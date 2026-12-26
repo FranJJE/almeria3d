@@ -1,5 +1,5 @@
 import { districts, places } from './almeria.js'
-import { districtCorners } from './rincones.js'
+import { districtCorners, districtEntry } from './rincones.js'
 import { streetKey } from './geo.js'
 
 const alternative = {
@@ -102,8 +102,15 @@ export function nombreExacto(item,query){
 
 export function cornerMatches(words,city){
   const query=words.join(' ')
-  const hits=[]
-  for(const item of districtCorners(city)){
+  const hits=[],corners=districtCorners(city)
+  // Una búsqueda por artista o por año sí lleva a su placa. Mantener la
+  // lista de rincones y las búsquedas de «Centro» libres de duplicados.
+  if(query.length>=3 && city?.estrellas)for(const [key,view] of city.estrellas){
+    const base=plain(view.star.name+' '+view.star.year)
+    if(words.some(w=>w.length>1 && base.includes(w)))
+      corners.push({...districtEntry('Centro',key),...view})
+  }
+  for(const item of corners){
     const base=terms(item.description).join(' ')
     const extra=plain([item.name,item.aliases||'',item.nombres||''].join(' '))
     const text=base+' '+extra

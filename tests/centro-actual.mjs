@@ -25,7 +25,7 @@ import { follow } from './a-pie.mjs'
 import { checkAcerasCentro, paso } from './aceras-centro.mjs'
 
 const comunes=[
-  ['Centro','CompaniaMaria Orbera Apolo EMMA FuentePurchena Amalia TenorIribarne Diputacion NavarroRodrigo ReyesCatolicos Educador Banesto Ficus Hacienda CasinoCultural FuenteCircular'],
+  ['Centro','CompaniaMaria Orbera Apolo EMMA FuentePurchena Amalia TenorIribarne Diputacion NavarroRodrigo ReyesCatolicos Educador Banesto Ficus Hacienda CasinoCultural FuenteCircular PaseoFama EstrellasCervantes'],
   ['Altamira','LaSalle'],['Oliveros','CeliaVinas Jesuitinas Telamones Prevision Pakyta']
 ]
 const incluidas=[
@@ -757,7 +757,10 @@ export function checkCentroActual(check,city,world,plan){
       const fin=(local.r-local.l)*.5
       paso(city,frente(-fin),frente(fin))
     }
-    const fila=city.streetProps.filter(t=>t.poda && t.copa==='ficus' && t.x<110)
+    // Contar solo las dos hileras del Paseo. Los ficus perpendiculares
+    // del pasaje del Cervantes llevan la misma poda, sin guirnaldas.
+    const fila=city.streetProps.filter(t=>t.poda && t.copa==='ficus' &&
+      city.net.nearest(t.x,t.z,{radius:10.1,filter:e=>e.paseo}))
     const luces=fila.filter(t=>t.garland)
     assert.ok(luces.length>64 && Math.abs(2*luces.length-fila.length)<=2)
   })

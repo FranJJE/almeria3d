@@ -36,6 +36,7 @@ import { checkNorteEquipamientos } from './norte-equipamientos.mjs'
 import { checkCaridad } from './popular-caridad.mjs'
 import { checkCentroActual } from './centro-actual.mjs'
 import { checkPaseosCentro } from './paseos-centro.mjs'
+import { checkEstrellas } from './estrellas.mjs'
 import { checkAmalia } from './amalia.mjs'
 import { checkNorteUrbano } from './norte-urbano.mjs'
 import { checkBirds } from './pajaros.mjs'
@@ -90,6 +91,7 @@ export function checkDistricts(check,city,world,plan){
   checkComerciosNorte(check,city,world,plan)
   checkCentroActual(check,city,world,plan)
   checkPaseosCentro(check,city,plan)
+  checkEstrellas(check,city,plan)
   checkAmalia(check,city,plan)
   checkCaridad(check,city,world,plan)
   check(plan+' · Rincones de barrio reúne los 34 barrios por distancia y conserva las vistas de la plaza Circular',()=>{

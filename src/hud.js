@@ -296,8 +296,12 @@ export class Hud {
     document.body.classList.toggle('playing',!!(sim.penalties||sim.rayuela||sim.weighing||sim.music||sim.roomState?.playing||sim.roomState?.practica))
     const passenger=sim.passenger
     const looking=!!sim.camera.scope,optic=byId('optics')
-    if(optic.hidden===looking)optic.hidden=!looking
-    if(looking)write(optic.lastElementChild,scopeReading(sim.camera))
+    const reading=!!sim.camera.scope?.lens.placa,binoculars=looking && !reading
+    const hud=byId('hud')
+    if(reading && !hud.classList.contains('placa'))byId('toast').hidden=true
+    hud.classList.toggle('placa',reading)
+    if(optic.hidden===binoculars)optic.hidden=!binoculars
+    if(binoculars)write(optic.lastElementChild,scopeReading(sim.camera))
     const training=sim.training,panel=byId('runPanel')
     if(panel.hidden===!!training)panel.hidden=!training
     if(training){
@@ -399,7 +403,7 @@ export class Hud {
         write(byId('walked'),Math.round(speed*3.6)+' km/h')
       }else if(walking){
         byId('doorHint').classList.remove('requested')
-        write(byId('walkMode'),walkMode(sim,speed,looking))
+        write(byId('walkMode'),reading?'Paseo de la Fama':walkMode(sim,speed,looking))
         const progress=sim.ride?Math.ceil(sim.ride.until-sim.time)+' s':asDistance(sim.distanceWalked)
         write(byId('walked'),exercise?(activity.rising?'Terminando…':'Avanza para acelerar'):progress)
       }
@@ -412,7 +416,8 @@ export class Hud {
       const pickName=cycle?cycle===sim.parkedBike?'Volver a la bici':'Coger bicicleta':
         pickup===sim.parkedRide?'Volver al patinete':'Coger patinete'
       const free=canUse && !pickup && !ride && !doorway && !offer && !sim.nearCar && !sim.canBoard
-      const scope=looking?'Dejar prismáticos':free && sim.nearbyScope?'Usar prismáticos':''
+      const star=reading || free && sim.nearbyStar
+      const scope=reading?'Volver al paseo':star?'Ver estrella':looking?'Dejar prismáticos':free && sim.nearbyScope?'Usar prismáticos':''
       const seat=activity?.seat||(free && sim.nearbyBench?.seat)
       const seatIcon=seat?.exercise?'exercise':seat?.swing?'swing':seat?.cafe?'cafe':seat?.bars?'music':'bench'
       const bench=seatAction(seat,activity)
@@ -473,17 +478,18 @@ export class Hud {
       else if(cycle && sim.nearCar)write(door.lastElementChild,'Subir al vehículo')
       else if(exit)write(door.lastElementChild,exit)
       else if(pickup)write(door.lastElementChild,pickName)
-      if(walking)htmlIcon(byId('enterTouch'),portrait?'album':plan?plan.icon:school?'scooter':penalty?'football':rayuela?'rayuela':scale?'scale':rink?'skate':harbour?'sail':course?'paw':walk?'nav':scope?'scope':bench?seatIcon:lever?sim.room.actionIcon||'valve':passenger?.bus||offer?.stop?'bus':cycle?'bike':pickup?'scooter':sim.room||doorway||ride?'door':'car')
-      if(walking)htmlIcon(byId('footStatus').firstElementChild,passenger?passenger.bus?'bus':'car':looking?'scope':activity?seatIcon:'walk')
+      if(walking)htmlIcon(byId('enterTouch'),portrait?'album':plan?plan.icon:school?'scooter':penalty?'football':rayuela?'rayuela':scale?'scale':rink?'skate':harbour?'sail':course?'paw':walk?'nav':star?'star':scope?'scope':bench?seatIcon:lever?sim.room.actionIcon||'valve':passenger?.bus||offer?.stop?'bus':cycle?'bike':pickup?'scooter':sim.room||doorway||ride?'door':'car')
+      if(walking)htmlIcon(byId('footStatus').firstElementChild,passenger?passenger.bus?'bus':'car':reading?'star':looking?'scope':activity?seatIcon:'walk')
       byId('enterTouch').setAttribute('aria-label',use||(pickup?pickName:'Subir o bajar'))
       const main=rider?(rider.exit?'Cancelar':'Bajar'):ride?sim.ride?'Bajar':'Subir a la noria':walking?sim.room?'Salir':doorway?'Entrar':sim.canBoard?'Subir al mirador':sim.canLeaveDeck?'Bajar del mirador':pickup?pickName:sim.nearCar?'Subir':'Recuperar coche':sim.exitRequested?'Cancelar':'Bajar'
       const move=exercise?controls('W/↑','Acelerar','info'):controls('WASD',looking?'Apuntar':walking?'Caminar':sim.bike?'Pedalear':'Conducir','info')
-      const hint=passenger?controls('V','Cámara','view')+controls('M','Mapa','map')+'<span><kbd>Espacio</kbd> Mantén para avanzar ×6</span>':(sim.ride?'':move)+
+      const hint=reading?controls('F','Volver al paseo','enter')+controls('V',sim.camera.scope.index?'Ver completa':'Ampliar','view'):
+        passenger?controls('V','Cámara','view')+controls('M','Mapa','map')+'<span><kbd>Espacio</kbd> Mantén para avanzar ×6</span>':(sim.ride?'':move)+
         (use?controls('F',use,'enter'):walking && !ride && !doorway && !pickup && !sim.room && !sim.nearCar && !sim.canBoard && !sim.canLeaveDeck?(offer || sim.walker.onDeck?controls('R','Recuperar coche','reset'):controls('F','Opciones','enter')):controls('F',main,'enter'))+
         (canUse?controls('G','Patinete','scooter'):rider?controls('B','Timbre','horn'):'')+
         controls('V',looking?'Aumentos':'Cámara','view')+controls('M','Mapa','map')
       if (hint!==this.hint) {this.hint=hint;byId('tips').innerHTML=hint;this.fitStreet()}
-      byId('tips').classList.toggle('fade',!!service || !!offer || !!pickup || ride || !!doorway || this.elapsed>3.5 && !passenger && (!walking || !sim.nearCar))
+      byId('tips').classList.toggle('fade',!reading && (!!service || !!offer || !!pickup || ride || !!doorway || this.elapsed>3.5 && !passenger && (!walking || !sim.nearCar)))
       if(this.pad)this.labels()
       const nav=byId('navigation')
       nav.hidden=!sim.goal || !!sim.agility || !!sim.room || !!sim.ride || !!passenger || looking

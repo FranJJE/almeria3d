@@ -20,6 +20,7 @@ import { huertas, dibujarHuertas } from './huertas.js'
 import { vegaLevante } from './vega-levante.js'
 import { cascoOeste } from './casco-oeste.js'
 import { centro } from './centro.js'
+import { paseoFama } from './paseo-fama.js'
 import { fotoActual } from './postales.js'
 import { equipamientos } from './equipamientos.js'
 import { parqueViejo } from './parque-viejo.js'
@@ -222,6 +223,7 @@ export class World {
       yield* cascoOeste(this)
       yield [76,'Abriendo las plazas del centro…']
       yield* centro(this)
+      yield* paseoFama(this)
       yield* parqueViejo(this)
       yield* equipamientos(this)
       yield* jardinesSanMiguel(this)

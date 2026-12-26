@@ -70,6 +70,41 @@ body.clean #hud,body.panelOpen #hud {opacity:0;visibility:hidden}
   padding:10px 18px;font:700 14px/1.22 ui-monospace,monospace;color:#ffe4a6;white-space:nowrap;
 }
 #optics button:hover {color:white}
+
+/* Al leer el bronce, dejar el suelo libre y mantener las dos acciones a
+   mano también en un móvil apaisado, donde se suelen ocultar las pistas. */
+#hud.placa :is(#radar,#touch,#footStatus,#doorHint,.brand),#hud.placa~#available {display:none}
+#hud.placa #locality {
+  top:var(--edge);bottom:auto;left:var(--edge);flex-direction:row;align-items:center;
+  gap:11px;background:#0b141ee6;padding:10px 15px;border-radius:12px;
+  max-width:calc(100vw - 83px);box-shadow:0 6px 19px #0002,inset 0 0 0 1px #ffffff18
+}
+#hud.placa #locality:before {content:'★';font-size:23px;color:var(--accent)}
+#hud.placa .placeText {display:grid;gap:4px;padding:0;margin:0}
+#hud.placa .placeText strong {max-width:none;font-size:clamp(14px,1.43vw,21px)}
+#hud.placa .zone {display:block;font-size:clamp(10px,.83vw,13px);letter-spacing:.11em}
+#hud.placa #tips {display:flex;gap:4px;padding:4px;bottom:max(28px,var(--bottom));background:#0b141eed}
+#hud.placa #tips button {display:flex;min-height:42px;padding:5px 12px;border-radius:9px}
+#hud.placa #tips button:last-child {color:var(--accent);background:#ffffff12}
+#hud.placa #tips button:hover {background:#ffffff22}
+@media (max-width:760px),(max-height:460px){
+  #hud.placa .utilities>:not(#pauseBtn) {display:none}
+  #hud.placa #locality {padding:8px;gap:8px}
+  #hud.placa .zone {font-size:10px;letter-spacing:.06em}
+  #hud.placa #tips {font-size:12px;bottom:max(19px,var(--bottom))}
+}
+@media (hover:none) and (pointer:coarse){
+  body:not(.padNav) #hud.placa #tips kbd {display:none}
+}
+@media (max-height:460px) and (min-aspect-ratio: 5/3){
+  #hud.placa #tips {flex-direction:column;left:var(--edge);transform:none}
+  #hud.placa #tips button {width:100%}
+}
+@media (max-width:371px){
+  #hud.placa #locality:before {display:none}
+  #hud.placa #tips button {padding:4px 7px}
+}
+
 .brand {
   position:absolute;left:var(--edge);top:calc(var(--edge)*.87);
   display:flex;align-items:center;gap:11px;filter:drop-shadow(0 2px 6px #0006);

@@ -16,6 +16,7 @@ export function checkPaseosCentro(check,city,plan){
     ['PaseoAlmeria',real?'Canillo':'FuentePurchena','FuenteCircular'],
     ['PaseoReyes','Diputacion',real?'SanNicolas':'ReyesCatolicos'],
     ['PaseoColegios','Orbera','Jesuitinas'],
+    ['PaseoFama','PaseoFama','EstrellasCervantes'],
     ['PaseoJavierSanz','CompaniaMaria','CeliaVinas']
   ])check(plan+' · Paseos del centro · '+key+' admite ida, vuelta y reanudación a mitad del GPS',()=>{
     const sim=new Simulation(city),item=activityEntry(sim,key)
@@ -39,6 +40,10 @@ export function checkPaseosCentro(check,city,plan){
         assert.ok(i>0 && i<points.length-2)
         for(let j=i+1;j<points.length;j++)paso(city,points[j-1],points[j],true)
       }
+    }else if(key==='PaseoFama'){
+      assert.ok(Math.abs(total-(real?142:122))<1)
+      for(const {face,key} of city.estrellas.values())
+        assert.ok(points.some((p,i)=>i && nearest(...face,points[i-1],p).d<.04),key)
     }else if(key==='PaseoColegios'){
       assert.ok(Math.abs(total-(real?1066:955))<1)
       const pasa=(zona,k)=>points.some(p=>distance(p,city.vistasBarrio.get(zona).get(k).access)<.04)

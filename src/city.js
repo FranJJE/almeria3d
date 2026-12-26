@@ -627,7 +627,7 @@ export class City {
       if(isPaseo(road)){paseoProps(this,e);continue}
       // La fachada y las jardineras del mercado llegan a las dos
       // bandas de arbolado que generaría la calle circundante.
-      if(e.ulpiano || this.survey && road.name==='Plaza Doctor Antonio Villaespesa')continue
+      if(e.ulpiano || this.survey && (road.name==='Plaza Doctor Antonio Villaespesa' || road.name==='Calle Poeta Villaespesa'))continue
       if(e.reyes && road.foot && e.plataforma)continue
       if(e.a[0]< -1920 && e.b[0]< -1920 && road.name==='Carretera de Málaga')continue
       const palms=/Marítimo|Rambla|Almería|Cabo de Gata|Federico García Lorca|Mediterráneo|Reina Regente|Nicolás Salmerón|del Parque|Nueva Almería/.test(road.name)

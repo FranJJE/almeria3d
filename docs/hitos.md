@@ -6,7 +6,7 @@ Esta lista sirve para continuar el modelado por calles. [El registro de avances]
 
 | Orden | Punto de partida | Qué revisar a pie | Estado |
 | --- | --- | --- | --- |
-| 1 | [Poeta Villaespesa, junto al Cervantes](http://127.0.0.1:4173/?real&offline&barrio=Centro) | Recorrer las estrellas entre el Paseo y la plaza, leer los nombres y llegar a la puerta del teatro. Comprobar la acera de enfrente, árboles, faroles y aparcabicis. | En curso |
+| 1 | [Paseo de la Fama](http://127.0.0.1:4173/?real&offline&plan=PaseoFama) y [Teatro Cervantes](http://127.0.0.1:4173/?local&offline&barrio=Centro&vista=Palco) | Recorrer las dos filas y probar la [lectura de una estrella](http://127.0.0.1:4173/?real&offline&buscar=Arnold+Schwarzenegger). Revisar los números 52 y 54 del Paseo y la fachada del 2 de Poeta Villaespesa. | Listas 40 placas, GPS, ficus, farolas, aparcabicis y las dos entradas del teatro en ambos planos. Falta la acera norte |
 | 2 | [Escuela de Arte](http://127.0.0.1:4173/?real&offline&barrio=Centro&vista=EscuelaArte) y plaza de Pablo Cazard | Contrastar la portada de la plaza, los balcones y las salidas a Poeta Villaespesa y General Tamayo. Conservar la entrada al claustro. | En curso |
 | 3 | [Portada de la Feria](http://127.0.0.1:4173/?real&offline&lugar=63) | Comparar el montaje de agosto de 2026 con la Casa de las Mariposas. Cruzar cada vano y comprobar las luces desde Acebo. | En curso |
 | 4 | [Calle de las casetas](http://127.0.0.1:4173/?real&offline&plan=Feria) | Revisar las fachadas, las barras y la distribución de mesas. Poder entrar y sentarse en una caseta tradicional. | En curso |

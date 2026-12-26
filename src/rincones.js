@@ -107,7 +107,8 @@ export function districtEntry(name,variant){
 export function districtVisit(city,item){
   const stop=item.corner==='Banco'?city.restStops?.get(item.name):item.corner==='Columpio' && city.swingStops?.get(item.name)
   if(stop)return {...item,...stop}
-  const extra=item.corner && city.vistasBarrio?.get(item.name)?.get(item.corner)
+  const extra=item.corner && (city.vistasBarrio?.get(item.name)?.get(item.corner) ||
+    item.name==='Centro' && city.estrellas?.get(item.corner))
   if(extra)return {...item,...extra}
   const fixed=city.districtViews?.get(item.name)
   if(fixed && item.corner!=='Calle'){

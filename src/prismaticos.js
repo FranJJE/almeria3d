@@ -55,6 +55,17 @@ export function nearbyScope(sim){
   })
 }
 
+// La placa más cercana gana en el pequeño solape entre dos losas.
+// Se puede leer en los dos sentidos, incluso llegando por un lateral.
+export function placaCercana(city,x,z){
+  let near,limit=1.53**2
+  for(const t of city.placas?.cell(x,z)||[]){
+    const d=(t.x-x)**2+(t.z-z)**2
+    if(d<limit){near=t;limit=d}
+  }
+  return near
+}
+
 export function observe(sim,lens){
   if(!lens)return false
   const c=sim.camera
@@ -74,6 +85,7 @@ export function putAway(sim){
 
 export function aim(sim,dx,dy){
   const c=sim.camera,{lens,index}=c.scope
+  if(lens.placa)return
   const k=.681/ratio[index]
   c.yaw=lens.yaw+clamp(angle(c.yaw-lens.yaw)+dx*k,-1.271,1.271)
   c.pitch=clamp(c.pitch+dy*k,-.295,.458)
@@ -87,7 +99,7 @@ function magnification(sim){
 export function changeZoom(sim){
   const scope=sim.camera.scope
   scope.from=magnification(sim)
-  scope.index=(scope.index+1)%ratio.length
+  scope.index=(scope.index+1)%(scope.lens.placa?2:ratio.length)
   scope.start=sim.time
   sim.event('click',1)
 }
@@ -101,6 +113,14 @@ export function scopeReading({yaw,scope}){
 export function scopeView(sim){
   const {yaw,pitch,scope:{lens}}=sim.camera
   const zoom=magnification(sim)
+  if(lens.placa){
+    // Cámara cenital orientada hacia la punta. En vertical la losa debe
+    // caber también por el lado corto de la pantalla.
+    const d=1.28,[x,z]=offset([lens.x,lens.z],0,d/Math.tan(pitch),yaw)
+    const span=1.219/Math.min(1,sim.aspect)/Math.max(1,zoom*.5)
+    return {eye:[x,lens.y+d,z],target:[lens.x,lens.y+.007,lens.z],yaw,hour:sim.hour,
+      fov:2*Math.atan(span/(2*d)),inside:true}
+  }
   const [x,z]=offset([lens.x,lens.z],0,-.674,yaw),y=lens.y+eye
   return {eye:[x,y,z],target:[x+Math.sin(yaw),y-Math.tan(pitch),z-Math.cos(yaw)],
     yaw,hour:sim.hour,fov:2*Math.atan(Math.tan(.5)/zoom),zoom,inside:true}

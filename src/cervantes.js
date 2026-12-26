@@ -5,6 +5,7 @@ import { contorno, frente } from './levante-arquitectura.js'
 import { along, distance, offset, pose, TAU } from './math.js'
 import { M } from './mesh.js'
 import { districtView } from './parcelas.js'
+import { connectStreet } from './paseos.js'
 import { villaespesa } from './poeta-villaespesa.js'
 import { districtRooms } from './rooms.js'
 import { walkLevel } from './suelo.js'
@@ -227,6 +228,43 @@ function shell(m,city,b,y,mid,top,upper){
   m.polygon(ring,height,upper?0xaa795e:0xd9c8ac,M.plaster,5,b.holes)
 }
 
+function abrirTeatro(city,sala,y,giro,entrada,yaw,access,face,carAccess){
+  const local=offset([0,0],entrada[0]-sala[0],entrada[1]-sala[1],-giro)
+  theatreRoom(city,[...sala,1,giro],y,[...local,2.756,yaw-giro])
+  districtView(city,'Centro','Teatro Cervantes · Poeta Villaespesa',access,face,-.355,
+    {roomId:districtRooms.theatre,aliases:'teatro cine escenario palcos poeta villaespesa paseo de almeria',carAccess})
+}
+
+// Gerona cruza la manzana por detrás en el plano aproximado. Reducir el
+// fondo del teatro a 26 m, manteniendo el ancho de la sala y sus puertas.
+export function cervantesLocal({city,m,h,p,y,rect,a},nivel){
+  const u=38.67,v=-6.824,w=53.38,puerta=22.58,alto=h(u,v)+nivel
+  rect(u,v-12.997,w,25.994,12.12)
+  m.box(u,alto+4.884,v-13.012,w,14.39,25.976,0xe6cfb0,M.plaster)
+  m.at(pose(u,alto,v),()=>villaespesa(m,w,puerta-u,false))
+  rect(puerta,v+.796,9.304,1.596,11.628)
+  m.at(pose(u+w/2,alto,v-13,-Math.PI/2),()=>villaespesa(m,26,0,true))
+  // La crujía del Paseo conserva el frente de cinco arcos del Círculo.
+  // El paso ante los bancos es más estrecho, sin terraza ni veladores.
+  m.at(pose(u-w/2,alto,v-13,Math.PI/2),()=>{
+    for(const s of [-1,1])for(const h of [.73,5.896])
+      m.at(pose(s*11.667,0,0),()=>windows(m,2.45,h,h>5))
+    facade(m)
+  })
+  rect(u-w/2-.397,v-13,.796,20.828,15.285)
+  m.at(pose(u,alto,v-26,-Math.PI),()=>{
+    windows(m,w,.737,false)
+    windows(m,w,5.762,true)
+    for(const h of [.218,4.728,10.718,12.03])m.box(0,h,.067,w,.269,.35,ivory,M.plaster)
+  })
+  const entrada=p(puerta,v+2.82),sala=p(u+w/2-18,v-13)
+  abrirTeatro(city,sala,y+alto,a-Math.PI/2,entrada,a,p(puerta+3.48,v+7.149),p(puerta,v+1.57),[54.5,265.4])
+  const desde=[p(0,1.12),p(8.7,1.13)],umbral={access:entrada,description:'Teatro Cervantes'}
+  connectStreet(city,city.districtViews.get('Centro'),...desde)
+  connectStreet(city,umbral,...desde,p(puerta,1.13))
+  city.rooms.get(districtRooms.theatre).streetWalk=umbral.streetWalk
+}
+
 // La sala y la caja de escena siguen en su posición. La entrada de público
 // da a Poeta Villaespesa, la terraza del Círculo mira al Paseo y el portón
 // de la plaza conserva el acceso que ya usaban las partidas guardadas.
@@ -252,14 +290,6 @@ export function* cervantes(world){
     t.face=paseo(-8.106,-4.391)
   }
   const base=city.land.base(lower.cx,lower.cz)
-  // Los naranjos de la calle estrecha se podan por debajo del balcón.
-  for(const t of city.features.scan(-2,298,48,310)){
-    if(t.type!=='tree')continue
-    const [u,v]=offset([0,0],t.x-norte.x,t.z-norte.z,-norte.yaw)
-    if(Math.abs(u)>norte.w/2 || v<2.6 || v>4.15)continue
-    t.copa='naranjo'
-    t.height=4.439+(t.seed&15)*.027
-  }
   const y=walkLevel(city,...punto(0,1.08)),m=new LandmarkMesh()
   const mid=base+lower.height,top=y+12.826
   upper.height=top-base
@@ -282,10 +312,7 @@ export function* cervantes(world){
   lower.modelled=upper.modelled=true
   world.attachLandmark(lower.cx,lower.cz,m,73,841,.61)
   const sala=punto(0,-18),entrada=calle(puerta,2.82)
-  const local=offset([0,0],entrada[0]-sala[0],entrada[1]-sala[1],-oeste.yaw)
-  theatreRoom(city,[...sala,1,oeste.yaw],y,[...local,2.756,norte.yaw-oeste.yaw])
-  districtView(city,'Centro','Teatro Cervantes · Poeta Villaespesa',calle(puerta+3.48,7.149),calle(puerta,1.57),-.355,
-    {roomId:districtRooms.theatre,aliases:'teatro cine escenario palcos poeta villaespesa paseo de almeria',carAccess:[65.47,220.11]})
+  abrirTeatro(city,sala,y,oeste.yaw,entrada,norte.yaw,calle(puerta+3.48,7.149),calle(puerta,1.57),[65.47,220.11])
   vistaBarrio(city,'Centro',{key:'CirculoMercantil',description:'Círculo Mercantil e Industrial · Paseo de Almería',
     access:paseo(-15.53,2.71),face:paseo(-1.521,-4.416),pitch:-.412,carAccess:[121.18,240.1],hour:10.12})
 }

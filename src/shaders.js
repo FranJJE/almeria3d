@@ -124,6 +124,7 @@ void main(){
   else if(kind>=116 && kind<=119)c*=texture(uTexture,vec3(vUV,33.)).rgb;
   else if(kind==120 || kind==121)c*=texture(uTexture,vec3(vUV,34.)).rgb;
   else if(kind==129)c*=.73;
+  else if(kind==130)c*=.862;
   else if(kind==128)c*=texture(uTexture,vec3(vUV,36.)).rgb;
   else if(kind==125 || kind==127){c*=texture(uTexture,vec3(vUV,kind==125?35.:36.)).rgb;light=.38+.61*uTime.z;}
   else if(kind>=111 && kind<=113)c*=texture(uTexture,vec3(vUV,float(kind-81))).rgb;
@@ -479,6 +480,16 @@ void main() {
     alb=mix(alb,vec3(1.),.43*bubbles);
     reflectivity=.28;gloss=1.1;power=21.;
     emissive=.14+bubbles*.32+night*.61;
+  } else if(kind==130){
+    // Cristales de granito de unos milímetros. Fundir el picado en el
+    // color medio cuando ya no se distinguen los granos al caminar.
+    vec2 p=vUV*146.;
+    vec2 span=fwidth(p);
+    float k=1.-smoothstep(.46,1.48,max(span.x,span.y));
+    float grano=hash(floor(p));
+    float veta=noise(p*.27)-.5;
+    alb*=.862+.154*veta+k*(.67*(grano-.5)+.46*(step(.94,grano)-step(grano,.06)));
+    reflectivity=.061;gloss=.18;power=51.;
   } else if(kind==56){
     vec2 p=vPos.xz*vec2(1.3,.86);
     vec3 grain=texture(uTexture,vec3(vPos.xz*.19,1.)).rgb;

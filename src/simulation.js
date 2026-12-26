@@ -15,7 +15,7 @@ import { restStep } from './descanso.js'
 import { availableBench, benchActor, benchStep, rise, sitDown } from './sentarse.js'
 import { swingFrame } from './balanceo.js'
 import { approachBars, musicView } from './baquetas.js'
-import { aim, changeZoom, nearbyScope, observe, putAway, scopeView } from './prismaticos.js'
+import { aim, changeZoom, nearbyScope, observe, placaCercana, putAway, scopeView } from './prismaticos.js'
 import { rotuloBarrio } from './vistas-barrio.js'
 import { districtVisit } from './rincones.js'
 import { canApproach, faceWalk, joinWalk, streetRoute } from './paseos.js'
@@ -292,6 +292,9 @@ export class Simulation {
     }
   }
   get nearbyScope(){return nearbyScope(this)}
+  get nearbyStar(){
+    if(this.city.placas && canApproach(this))return placaCercana(this.city,this.walker.x,this.walker.z)
+  }
   get nearbyHarbour(){return nearbyHarbour(this)}
   get nearbyRink(){return nearbyRink(this)}
   get nearbyCourse(){return nearbyCourse(this)}
@@ -486,6 +489,8 @@ export class Simulation {
       filter:e=>!(e.road.foot && e.road.layer<0)})
     const area=district(x,z)
     if(!this.drive){
+      const star=placaCercana(this.city,x,z)
+      if(star)return {name:star.name,area:'Paseo de la Fama · '+star.year}
       const corner=rotuloBarrio(this.city,x,z)
       if(corner)return corner
       const {adela,pickup,vega,nueva}=this.city
@@ -1035,7 +1040,7 @@ export class Simulation {
     else if(this.nearbyRide)return this.toggleScooter()
     else if(startSkate(this,this.nearbyRink))return true
     else if(startCourse(this,this.nearbyCourse))return true
-    else if(observe(this,this.nearbyScope))return true
+    else if(observe(this,this.nearbyScope || this.nearbyStar))return true
     else if(sitDown(this,this.nearbyBench))return true
     else if(followPark(this))return true
     else if(this.nearbyEncounter)return this.readPortrait(this.nearbyEncounter)

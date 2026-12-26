@@ -95,9 +95,15 @@ export function plazasLocales(polygon){
   for(const plan of reservadas)polygon('park',vertices(plan.local,plan.reducido||plan.borde))
 }
 
+export const villaespesaLocal=[49.72,298,Math.atan2(.12,-1)]
+
 export function solaresPlazas(){
   const grid=new Grid(96)
   plazasLocales((_,puntos)=>grid.insert(puntos,bounds(puntos)))
+  // Reservar el solar del Cervantes y el callejón hasta Gerona. No
+  // generar aquí la manzana continua que taparía la boca del paseo.
+  const calle=vertices(villaespesaLocal,[[11.1,10],[61,10],[73,3],[74,-5],[66,-5],[66,-33.1],[11.1,-33.1]])
+  grid.insert(calle,bounds(calle))
   return grid
 }
 
