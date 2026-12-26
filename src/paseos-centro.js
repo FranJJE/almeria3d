@@ -130,11 +130,29 @@ function paseoJavierSanz(city,vistas,oliveros){
     aliases:'colegios Javier Sanz Orberá instituto'+(city.survey?' Casa Sindical':'')})
 }
 
+function paseoClaustro(vistas){
+  const inicio=vistas.get('PabloCazard'),patio=vistas.get('Claustro'),fin=vistas.get('VirgenMar')
+  const paso=patio?.pasoCazard,salida=patio?.streetWalk?.points
+  if(!inicio || !paso || !salida || !fin)return
+  const ruta=walkingPath(inicio.access)
+  ruta.leg('Plaza de Pablo Cazard',paso.a)
+  ruta.leg('Escuela de Arte',paso.b)
+  // Cruzar entre las columnas y salir por el otro zaguán. La visita al
+  // patio ya conoce el camino desde la plaza de la Virgen del Mar.
+  ruta.leg('Claustro de Santo Domingo',[-40.371,323.5],patio.access)
+  ruta.leg('Escuela de Arte',...salida.slice(1,-1).reverse())
+  ruta.leg('Plaza de la Virgen del Mar',fin.access)
+  enlazar(inicio,fin,ruta,{activity:'PaseoClaustro',from:'Pablo Cazard',to:'Virgen del Mar',
+    hint:'Cruza la cancela de la Escuela de Arte y sigue los arcos del patio hasta salir a la plaza',
+    aliases:'Escuela de Arte claustro Santo Domingo plaza Pablo Cazard Virgen del Mar Artes y Oficios'})
+}
+
 export function paseosCentro(city){
   const vistas=city.vistasBarrio?.get('Centro')
   if(!vistas)return
   paseoAlmeria(city,vistas)
   paseoReyes(city,vistas)
+  paseoClaustro(vistas)
   const oliveros=city.vistasBarrio.get('Oliveros')
   paseoColegios(city,vistas,city.vistasBarrio.get('Altamira'),oliveros)
   paseoJavierSanz(city,vistas,oliveros)

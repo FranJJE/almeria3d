@@ -29,7 +29,7 @@ const comunes=[
   ['Altamira','LaSalle'],['Oliveros','CeliaVinas Jesuitinas Telamones Prevision Pakyta']
 ]
 const incluidas=[
-  ['Centro','Obelisco SantosZarate MercadoOrbera AguilarCampoo NaveMercado CirculoMercantil Canillo JuanLeal'],
+  ['Centro','Obelisco SantosZarate MercadoOrbera AguilarCampoo NaveMercado CirculoMercantil Canillo JuanLeal PabloCazard'],
   ['Centro','MendezNunez SanNicolas TaxiOrbera TaxiTamayo RelojPaseo CasaSindical CasaNavarro28 Almericentro CasaLangle GranAvenida'],
   ['Altamira','FuenteSalle CentenarioSalle PlazaRambla Artero Concordia PabellonSalle'],
   ['Barrio Alto','CascadaLateral'],
@@ -401,7 +401,10 @@ export function checkCentroActual(check,city,world,plan){
     const m=new Mesh(),materiales=[M.showcase,M.grocers,M.workshops,M.services]
     // Los desniveles de Tamayo, Gerona y el Paseo dejaban estos
     // paños sin vitrinas, incluso en la vista más cercana.
-    for(const [x,z,i] of [[-17.48,374.51,6],[-1.9,456.18,0],[97.95,254.46,10],
+    // En el 23 de Tamayo ya hay tres ventanales con vinilo y una
+    // puerta acristalada propia. Comprobar también las tiendas de al lado.
+    for(const [x,z,i,vidrios=materiales] of [
+      [-17.48,374.52,6,[M.glass,M.window]],[-54.46,361.18,13],[-1.9,456.18,0],[97.95,254.46,10],
       [387.75,-2.92,0],[409.31,-149.46,2],[104.5,313.06,5]]){
       const b=city.blocks.cell(x,z).find(t=>Math.hypot(t.cx-x,t.cz-z)<.1 && !t.minHeight)
       const f=frente(contorno(b),i)
@@ -410,7 +413,7 @@ export function checkCentroActual(check,city,world,plan){
         drawBuilding(m,b,city,detalle)
         const alturas=[]
         for(let k=0;k<m.n;k++){
-          if(!materiales.includes(m.bytes[k*STRIDE+15]))continue
+          if(!vidrios.includes(m.bytes[k*STRIDE+15]))continue
           const [u,y,v]=m.floats.subarray(k*7,k*7+3)
           const [a,d]=offset([0,0],u-f.x,v-f.z,-f.yaw)
           if(Math.abs(a)<f.w/2 && d>0 && d<.24)alturas.push(y-city.land.base(u,v))

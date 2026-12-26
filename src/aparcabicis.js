@@ -22,7 +22,7 @@ function allowed(city,p,yaw,anchors,margen=.557,plaza=false){
   for(const d of [0,.781,-.781]){
     const [x,z]=offset(p,.051,d,yaw)
     if(city.net.surface(x,z,margen,true) || city.net.surface(x,z,.117) || city.collision(x,z,.48))return false
-    // Los dos aparcamientos en plaza se apoyan de extremo a extremo
+    // Los aparcamientos en plaza se apoyan de extremo a extremo
     // en sus losas. Mantener el veto a escaleras, rampas y tarimas.
     const piso=city.stepAt(x,z)
     if(plaza?piso==null || Math.abs(piso-city.land.base(x,z))>.111:piso!=null)return false
@@ -41,6 +41,8 @@ function filaCentro(x,z){
   // Las Velas, paralela al carril bici y al oeste de los parterres.
   if(len2(x-86.35,z-594.54)<.142)return {u:0,v:-2.081,plaza:true}
   if(len2(x-5.93,z+161.07)<.142)return {u:0,v:0,plaza:true}
+  // Las dos filas de la Escuela de Arte se apoyan en Pablo Cazard.
+  if(len2(x+25.83,z-334.81)<.142 || len2(x+22.75,z-321.57)<.142)return {u:0,v:0,plaza:true}
   // En Juan Lirola las horquillas siguen el bordillo de Orberá.
   // Las partidas de la primera versión peatonal guardaban el giro
   // de la bocacalle. Asociar cada bici a su soporte anterior.

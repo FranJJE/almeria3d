@@ -9,6 +9,7 @@ import { edificio } from './fincas.js'
 import { letters } from './lettering.js'
 import { postal } from './postales.js'
 import { claustro } from './claustro-arte.js'
+import { accesoCazard, portadaCazard } from './portada-cazard.js'
 
 const crema=0xf9e4b9,moldura=0xe6c79c,cal=0xffefcf,oscuro=0x43332a,sombra=0xba956f,hierro=0x283131
 
@@ -23,7 +24,7 @@ function mirador(m,x,y,h,s,detalle){
   }
 }
 
-function medioPunto(m,x,y,ancho,h,detalle,cartel=false){
+function medioPunto(m,x,y,ancho,h,detalle,cartel=false,balcon=false){
   const r=ancho*.5,t=y+h-r
   paño(m,x,y+(h-r)*.5,.027,ancho+.527,h-r,moldura,M.ashlar)
   paño(m,x,y+(h-r)*.5,.053,ancho,h-r+.008,oscuro,M.window)
@@ -31,7 +32,11 @@ function medioPunto(m,x,y,ancho,h,detalle,cartel=false){
   if(!detalle)return
   arco(m,x,t,.186,r+.191,.066,sombra)
   m.box(x,t+r+.168,.168,.221,.374,.245,cal,M.ashlar)
-  reja(m,x,y+(h-r)*.5,.084,ancho,h-r,hierro)
+  if(balcon){
+    m.box(x,y+(h-r)*.5,.087,.05,h-r,.079,oscuro,M.iroko)
+    m.box(x,t,.092,ancho,.077,.082,oscuro,M.iroko)
+    paño(m,x,y+.347,.129,ancho,.683,hierro,M.rail)
+  }else reja(m,x,y+(h-r)*.5,.084,ancho,h-r,hierro)
   for(const s of [-1,1])m.box(x+s*(r+.099),t,.085,.359,.156,.274,sombra,M.marble)
   m.box(x,y-.127,.107,ancho+.672,.213,.487,moldura,M.marble)
   if(cartel){
@@ -82,7 +87,8 @@ function portada(m,b,detalle){
 
 function escuela(m,b,city,detalle,puerta){
   const {u,escala:s}=b.zaguan,alto=b.height,piso=b.clearance-.547
-  return volumenConPaso(m,b,city,detalle,crema,({i,w,wall,base,low})=>{
+  const cazard=(i,w)=>b.pasoCazard && (i===3 || i===4 && Math.abs(w-10.45)<.22)
+  return volumenConPaso(m,b,city,detalle,crema,({i,w,x,z,yaw,wall,base,low})=>{
     wall()
     if(w<1)return
     for(const h of [alto-.383,alto-.112])m.box(0,h,.067,w,.161,.269,moldura,M.marble)
@@ -97,6 +103,31 @@ function escuela(m,b,city,detalle,puerta){
       }
       return
     }
+    if(cazard(i,w)){
+      // Las dos filas de arcos siguen una imposta común. El hueco bajo
+      // se acorta al subir el enlosado hacia Poeta Villaespesa.
+      const imposta=alto-7.605,suelo=city.land.base(b.cx,b.cz)
+      if(i===3){
+        const {u}=b.pasoCazard
+        for(const [l,r] of [[-w/2,u-1.724],[u+1.724,w/2]])
+          m.box((l+r)*.5,imposta,.067,r-l,.108,.188,moldura,M.marble)
+        portadaCazard(m,w,base,alto,detalle,b.pasoCazard)
+        mirador(m,u,alto-2.394,2.202,1.13,detalle)
+      }else{
+        m.box(0,imposta,.067,w,.108,.188,moldura,M.marble)
+        // La boca de Villaespesa recorta los primeros 2,22 m del muro.
+        for(let j=0;j<3;j++)m.box((j-.647)*3.462,alto+.29,-.213,1.416,.623,.395,cal,M.ashlar)
+        m.box(w/2-.304,(alto+base)*.5-.02,.029,.609,alto-base+.21,.119,moldura,M.ashlar)
+      }
+      const ejes=i===3?[-17.62,-13.55,-9.48,-5.41,4.63,8.936,13.242,17.548]:[-1.823,2.354]
+      for(const a of ejes){
+        const y=city.land.base(...offset([x,z],a,0,yaw))-suelo+.438
+        medioPunto(m,a,y,1.359,imposta-y-.564,detalle)
+        medioPunto(m,a,imposta+.356,1.376,3.051,detalle,false,true)
+        mirador(m,a,alto-2.28,1.936,1,detalle)
+      }
+      return
+    }
     if(w<3.574)return
     const n=Math.max(1,Math.floor(w/4.319))
     for(let j=0;j<n;j++){
@@ -104,10 +135,10 @@ function escuela(m,b,city,detalle,puerta){
       mirador(m,x,alto-2.171*s,1.746*s,s,detalle && n<5)
       if(alto-low>5.45)ventana(m,x,low+1.558,.043,1.487,1.931,oscuro,0x433e38,detalle)
     }
-  },({i,l,r,top,base,low,patio})=>{
+  },({i,w,l,r,top,base,low,patio})=>{
     if(r-l<.245)return
     paño(m,(l+r)/2,(low+.494+base)/2,.012,r-l,base+.494-low,sombra,M.ashlar)
-    if(patio || i===puerta || r-l<2.66)return
+    if(patio || i===puerta || cazard(i,w) || r-l<2.66)return
     const n=Math.max(1,Math.floor((r-l)/4.3))
     for(let j=0;j<n;j++){
       const x=l+(r-l)*(j+.5)/n
@@ -130,5 +161,6 @@ export function escuelaArte(world){
   if(!real)b.holes=[[p(-3.892,-3.39),p(-3.892,-9.084),p(3.892,-9.084),p(3.892,-3.39)]]
   b.clearance=real?4.636:3.71
   b.passages=[...b.passages||[],{a:p(u,1.651),b:p(u,-fondo),width:r}]
+  accesoCazard(world,b)
   claustro(world,b,f)
 }

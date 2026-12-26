@@ -386,10 +386,16 @@ export function surveyRoads(map){
       return {...road,lanes:1,width:road.name==='Calle de las Tiendas'?3.29:3.47,kerbs:[-1,-1]}
     // Recuperar las dos aceras y las reservas de taxis y motos junto al
     // Paseo. La calle se estrecha entre las esquinas de los edificios.
-    if(!road.foot && !road.oneway && road.width===6.68 && !road.cycle){
-      if(road.name==='Calle General Tamayo' && road.points.some(p=>p[0]>0))
-        return {...road,width:5.072,kerbs:[-1,-1]}
-      if(road.name==='Calle Gerona')return {...road,width:5.31,kerbs:[-1,-1]}
+    if(!road.foot && !road.oneway && road.width===6.68){
+      // La calzada sigue con ese ancho al pie de la Escuela. Corregir
+      // el quiebro frente al Instituto de la Juventud sin mover los
+      // cruces extremos ni el arranque del carril de bicicletas.
+      if(road.name==='Calle General Tamayo' &&
+        (!road.cycle && road.points.some(p=>p[0]>0) || distance(road.points[0],[-26.24,352.78])<.11)){
+        const points=road.points.map(p=>distance(p,[-22.52,353.92])<.11?[-22.52,353.107]:p)
+        return {...road,points,width:5.072,kerbs:[-1,-1]}
+      }
+      if(!road.cycle && road.name==='Calle Gerona')return {...road,width:5.31,kerbs:[-1,-1]}
     }
     // La antigua fila de coches de San Leonardo es zona de estancia.
     if(road.name==='Calle San Leonardo' && road.oneway && road.width===4.7)

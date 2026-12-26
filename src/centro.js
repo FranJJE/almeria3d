@@ -32,6 +32,8 @@ import { refugios } from './refugios.js'
 import { santuario } from './virgen-del-mar.js'
 import { escuelaArte } from './escuela-arte.js'
 import { plazaVirgen } from './plaza-virgen.js'
+import { plazaCazard } from './plaza-cazard.js'
+import { fondoCazard } from './tamayo-cazard.js'
 import { sanAnton, sanJuan } from './almedina.js'
 import { sebastian, sanPedro, santiago } from './templos-centro.js'
 
@@ -77,6 +79,7 @@ export function* centro(world){
   yield
   if(santuarioMar)plazaVirgen(world)
   yield
+  if(city.survey)yield* plazaCazard(world)
   yield* circular(world)
   // La vista de la Compañía de María llega a la acera de los pares.
   // Corregir su alineación antes de comprobar que cabe el peatón.
@@ -102,6 +105,7 @@ export function* centro(world){
   yield* ulpianoDiaz(world)
   yield* diputacion(world)
   yield* reyesCatolicos(world)
+  if(city.survey)yield* fondoCazard(city)
   motosCentro(world)
   yield
   yield* frentesCentro(city)

@@ -10,7 +10,9 @@ import { contorno, frente } from '../src/levante-arquitectura.js'
 import { addressEntry } from '../src/map-fronts.js'
 import { along, distance, heading, offset } from '../src/math.js'
 import { M, Mesh, STRIDE } from '../src/mesh.js'
+import { drivingLane } from '../src/network.js'
 import { restorable, snapshot } from '../src/partida.js'
+import { districtRooms } from '../src/rooms.js'
 import { availableBench } from '../src/sentarse.js'
 import { at, Simulation } from '../src/simulation.js'
 import { walkLevel } from '../src/suelo.js'
@@ -756,6 +758,102 @@ export function checkAcerasCentro(check,city,plan){
     const altos=city.buildings.find(o=>o.datum?.[0]===b.cx && o.datum[1]===b.cz)
     assert.equal(altos.levels,4)
     assert.equal(altos.holes.length,2)
+  })
+
+  check(plan+' · Pablo Cazard enlaza Poeta Villaespesa, la cancela de la Escuela y la salida de los Refugios',()=>{
+    const sim=new Simulation(city),desde=[-15.532,305.718],vista=addressEntry(city,'Plaza Pablo Cazard',desde)
+    assert.equal(vista?.key,'PabloCazard')
+    assert.equal(addressEntry(city,'Plaza de Pablo Cazard',desde)?.key,vista.key)
+    assert.equal(addressEntry(city,'Pablo Cazard 1',desde)?.key,vista.key)
+    const b=city.buildingAt(...vista.face,.136,5.57)
+    assert.equal(b?.name,'Escuela de Arte y Superior de Diseño Carlos Pérez Siquier')
+    const ruta=accessWalk(city,vista)
+    assert.ok(ruta && distance(ruta.points.at(-1),vista.access)<.01)
+    const andar=puntos=>{
+      for(let j=1;j<puntos.length;j++)paso(city,puntos[j-1],puntos[j],true)
+      sim.placeWalker(...puntos[0],heading(puntos[0],puntos[1]))
+      follow(sim,puntos.slice(1).concat(puntos.slice(0,-1).reverse()))
+    }
+    andar(ruta.points)
+    // Se puede llegar por el paseo desde el Círculo o girar al
+    // terminar la primera fila de estrellas junto a los ficus.
+    const fama=city.vistasBarrio.get('Centro').get('PaseoFama').parkWalk.points
+    for(const origen of [fama[0],fama.reduce((a,b)=>a[0]<b[0]?a:b)]){
+      sim.placeWalker(...origen,0)
+      sim.target(vista)
+      assert.ok(distance(sim.route.points.at(-1),vista.access)<.01)
+      andar(sim.route.points)
+    }
+    const salida=city.rooms.get(districtRooms.refugio).doors[1].slice(0,2),sur=[-18.954,346.286]
+    andar([desde,[-16.752,327.636],vista.access,[-24.075,326.884],[-16.601,329.017],
+      [-19.796,336.59],[-20.127,342.87],sur,[-19.061,349.084]])
+    andar([sur,[-10.356,344.965],salida,[-3.234,344.579]])
+    // Los dos zaguanes desembocan en el claustro. Conservar también
+    // la ruta original que gira por General Tamayo junto al santuario.
+    const patio=addressEntry(city,'Claustro',desde),este=b.pasoCazard
+    andar([vista.access,este.a,este.b,[-40.371,323.5],[-46.527,324.226],patio.access])
+    const puerta=b.passages.find(p=>p.a[0]<-65)
+    andar([sur,[-27.976,346.882],[-30.043,348.169],[-68.781,336.986],[-71.125,335.152],puerta.a,puerta.b])
+    // Mantener el suelo del umbral en el vano de Virgen del Mar.
+    for(let i=0;i<20;i++){
+      const p=along(puerta.a,puerta.b,i*.1/distance(puerta.a,puerta.b))
+      assert.ok(Math.abs(walkLevel(city,...p)-city.land.base(...p))<.035)
+    }
+    for(const [nombre,key] of [['Escuela de Arte','EscuelaArte'],['Claustro','Claustro'],['Santuario de la Virgen del Mar','VirgenMar']]){
+      const destino=addressEntry(city,nombre,desde)
+      assert.equal(destino?.key,key,nombre)
+      assert.ok(sim.visit(destino,false) && distance(at(sim.player),destino.access)<.06,key)
+    }
+  })
+
+  check(plan+' · El enlosado de Pablo Cazard conserva las dos filas de bicis y permite sentarse en los cuatro bancos',()=>{
+    const sim=new Simulation(city),dentro=(x,z)=>x> -30 && x< -5 && z>311 && z<346
+    const filas=city.bikeStands.filter(s=>dentro(...s.points[0]))
+    assert.deepEqual(filas.map(s=>s.points.length),[8,8])
+    for(const s of filas)for(const p of s.points){
+      assert.ok(city.stepAt(...p)!=null)
+      assert.ok(Math.abs(walkLevel(city,...p)-city.land.base(...p))<.1)
+    }
+    const bancos=city.streetProps.filter(o=>o.type==='bench' && dentro(o.x,o.z))
+    assert.equal(bancos.length,4)
+    for(const banco of bancos){
+      const p=offset([banco.x,banco.z],0,-1.13,banco.yaw)
+      sim.placeWalker(...p,banco.yaw)
+      const oferta=availableBench(sim)
+      assert.equal(oferta?.seat,banco)
+      paso(city,p,oferta.stand,true)
+    }
+  })
+
+  check(plan+' · General Tamayo frente a Pablo Cazard deja ambas aceras, los dos pasos y los carriles de circulación',()=>{
+    const sim=new Simulation(city),desde=[-12,341],locales=[['Instituto Andaluz de la Juventud','23'],['CABA Clínicas Dentales','25']]
+    destinos(city,sim,desde,locales)
+    for(const [j,[nombre,numero]] of locales.entries()){
+      const local=addressEntry(city,nombre,desde),t=local.premise
+      assert.equal(city.frontage[t.id],t)
+      assert.equal(addressEntry(city,'General Tamayo '+numero,desde).premise,t)
+      assert.equal(addressEntry(city,j?'CABA':'IAJ',[164,104]).premise,t)
+      assert.equal(typeof t.modelo,'function')
+      const b=city.buildingAt(...t.wall,.08),f=frente(contorno(b),j?4:6)
+      const [a,c]=[-1,1].map(s=>offset([f.x,f.z],s*(f.w/2-.022),j?.823:.782,f.yaw))
+      idaYVuelta(city,sim,a,c)
+      paso(city,local.access,j?a:c,true)
+    }
+    for(const [a,b,nombre] of [[[-19.061,349.084],[-18.034,355.659],'Calle General Tamayo'],
+      [[-24.652,359.612],[-31.824,357.018],'Calle Martínez Campos']]){
+      paso(city,a,b)
+      const {e,t}=city.net.nearest(...along(a,b,.5),{drive:true,radius:.33})
+      assert.equal(e.road.name,nombre)
+      assert.ok(e.crossings?.some(d=>Math.abs(t*e.len-d)<.33))
+    }
+    for(const e of city.net.names.get('Calle General Tamayo').edges){
+      if(e.a[0]<-70 || e.b[0]>0)continue
+      assert.ok(!e.road.foot && !e.road.oneway)
+      for(const giro of [e.yaw,e.yaw+Math.PI])for(let i=0;i<=60;i++){
+        const p=offset(along(e.a,e.b,i/60),drivingLane(e.road),0,giro)
+        assert.ok(!carCollision(city,...p,giro),p.join())
+      }
+    }
   })
 
   check(plan+' · Méndez Núñez comunica las dos aceras comerciales del Educador con Reyes Católicos',()=>{

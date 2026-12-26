@@ -1,4 +1,4 @@
-import { area, offset, pose } from './math.js'
+import { area, nearest, offset, pose } from './math.js'
 import { M } from './mesh.js'
 import { arcadeTop } from './architecture.js'
 import { frente, paño } from './levante-arquitectura.js'
@@ -61,7 +61,7 @@ function galeria(site,x,z,w,d,n,yaw,altura){
   site.soffit(...q,w,d+.171,altura-.38,yaw)
 }
 
-function exposicion(site,ring,altura,real){
+function exposicion(site,ring,altura,real,paso){
   const {m,h}=site
   const puntos=area(ring)<0?ring.slice().reverse():ring
   for(let i=0;i<puntos.length;i++){
@@ -76,6 +76,7 @@ function exposicion(site,ring,altura,real){
           // con cuadros ni con las puertas laterales de las aulas.
           if(alto===y && (real?Math.abs(u+2.657)<2.767 && v>-14.05:Math.abs(u)<1.9 && v>-3.6))continue
           const ancho=w/n-.039
+          if(alto===y && paso && nearest(...site.p(u,v),paso.a,paso.b).d<paso.width+ancho/2)continue
           paño(m,0,alto+1.201,.017,ancho,2.487,real?0x9c4337:0xbd7562)
           m.box(0,alto+2.446,.029,ancho,.047,.063,basamento,M.marble)
           if(j===1 || j===3){
@@ -114,13 +115,21 @@ export function claustro(world,b,f){
     const largo=-limite
     const pasillo=[[u-r,.224],[u+r,.224],[u+r,limite],[u-r,limite]]
     suelo(pasillo,M.tile,0xebd2b4)
+    if(real){
+      // La acera de Virgen del Mar empieza un metro después del portón.
+      // El umbral de piedra salva el hueco entre el zaguán y la acera.
+      const a=u-r-.196,b=u+r+.196
+      const umbral=[[a,.132],[b,.132],[b,1.843],[a,1.843]]
+      paving(site,umbral,0xe0c49f,M.marble,-.014,2.117,[],.72)
+      surface(site,umbral,-.014)
+    }
     for(const s of [-1,1])ribbon(site,[[u+s*(r-.207),.207],[u+s*(r-.207),limite]],.083,caoba,M.marble,.02)
     site.soffit(u,limite*.5,r*2,largo,b.clearance+city.land.base(b.cx,b.cz)-site.y)
     for(const s of [-1,1]){
       galeria(site,x,z-d*s/2,w,real?3.5:1.221,real?5:3,s===1?0:Math.PI,alto)
       galeria(site,x+w*s/2,z,d,real?3.7:1.499,real?5:2,s*Math.PI/2,alto)
     }
-    exposicion(site,patio,alto,real)
+    exposicion(site,patio,alto,real,b.pasoCazard)
     const borde=[[x-w/2,z-d/2],[x+w/2,z-d/2],[x+w/2,z+d/2],[x-w/2,z+d/2]]
     ribbon(site,borde,real?.371:.173,0xb47c55,M.marble,.026,true)
     if(real)for(const [a,v] of [[-13.94,-22.76],[-9.04,-24.36]]){
@@ -150,6 +159,7 @@ export function claustro(world,b,f){
   const view={key:'Claustro',description:'Patio de la Escuela de Arte',aliases:['Claustro de Santo Domingo','Patio de Artes y Oficios'],
     access:p(paso,real?-19.119:-5.658),face:p(real?-12.95:-.187,real?-26.56:-7.76),pitch:real?-.286:-.237,
     streetGate:p(u,1.961),hour:13.33}
+  if(b.pasoCazard)view.pasoCazard=b.pasoCazard
   if(real)connectStreet(city,view,p(u,2.988),p(u,-15.006),p(paso,-15.006))
   vistaBarrio(city,'Centro',view)
 }
