@@ -14,6 +14,7 @@ import { newDriver } from '../src/simulation.js'
 import { serve } from '../tools/server.mjs'
 import { Sound } from '../src/audio.js'
 import { activityEntry } from '../src/actividades.js'
+import { districtRooms } from '../src/rooms.js'
 import { readSetting, saveSetting } from '../src/data.js'
 
 function cpu(){
@@ -262,6 +263,10 @@ test('All destinations generate complete near and distant scenery with valid ver
         assert.ok(piezas.every(o=>o.mesh.count>0 && o.model.every(Number.isFinite)))
         assert.ok(sim.interact())
       }
+    }else if(id===districtRooms.theatre){
+      // Dos hojas del telón, el sol, el pesquero y tres filas de olas.
+      assert.equal(moving.length,2+1+1+3)
+      assert.ok(moving.every(piece=>piece.model.every(Number.isFinite)))
     }else if(room.playAt==='Piano'){
       // En reposo se envía el teclado en una pieza. Al tocar, todas las
       // blancas comparten una malla y todas las negras, otra.
