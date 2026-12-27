@@ -85,11 +85,12 @@ La [galería de las cuatro visitas](galeria.html#visitas) reúne los accesos a p
 
 1. En las [500 Viviendas](galeria.html#quinientas) ya se puede [salir de la parada de Darrícal](http://127.0.0.1:4173/?real&offline&plan=PaseoDarrical) y cruzar entre el [Kiosko Matías](http://127.0.0.1:4173/?real&offline&buscar=Kiosko+Matías) y la [farmacia](http://127.0.0.1:4173/?real&offline&buscar=Farmacia+500+Viviendas). Probar el [banco de la plaza](http://127.0.0.1:4173/?real&offline&barrio=Ciudad+Jard%C3%ADn&vista=PlazaNino) y buscar el [portal 8 de Darrícal](http://127.0.0.1:4173/?real&offline&buscar=Darr%C3%ADcal+8). En el [plano aproximado](http://127.0.0.1:4173/?local&offline&plan=PaseoDarrical) se conserva el paso entre las mesas.
 
+2. Desde la [plaza de las Flores](galeria.html#calles), el [paseo de Azara](http://127.0.0.1:4173/?real&offline&plan=PaseoAzara) va por el lado del hotel entre las sombrillas y la marquesina. Pasa por el secadero de Muñoz y los balcones del 3, gira por las Tiendas y baja por Real a la fuente de Jovellanos. Son 138 m en el mapa incluido. También se puede [visitar de noche](http://127.0.0.1:4173/?real&offline&barrio=Centro&vista=FarolesAzara). Cubierto en `tests/real-tiendas.mjs`.
+
 ## Propuestas para continuar
 
 Estas revisiones quedan fuera de los 50 puntos anteriores. Se pueden hacer por separado.
 
-2. En la [plaza de las Flores](http://127.0.0.1:4173/?real&offline&barrio=Centro&vista=PlazaFlores), revisar las esquinas de Azara y el regreso a las Tiendas hacia Jovellanos. Comprobar especialmente el paso al otro lado de las terrazas.
 3. En [Méndez Núñez](http://127.0.0.1:4173/?real&offline&barrio=Centro&vista=MendezNunez), seguir desde los escaparates de Reyes Católicos hasta la [Casa Sindical](http://127.0.0.1:4173/?real&offline&barrio=Centro&vista=CasaSindical). Revisar los locales del lado de Javier Sanz y la continuidad de las aceras.
 
 ## Cómo cerrar cada tramo

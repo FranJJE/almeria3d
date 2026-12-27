@@ -394,6 +394,10 @@ const calles=[
   ['Centro','Quiosco de los Refugios y banco curvo','MarquesHeredia'],
   ['Centro','Heladería de Trajano','Alessandro'],
   ['Centro','Lachambre · La Cueva de 1900','Cueva1900'],
+  ['PaseoAzara','De la plaza de las Flores a la fuente de Jovellanos','PaseoAzara'],
+  ['Centro','Jamones Muñoz · Azara 2','Azara2'],
+  ['Centro','Los balcones del 3 de Azara','Azara3'],
+  ['Centro','Los faroles de Azara al anochecer','FarolesAzara'],
   ['Centro','Droguería Juanjo · Azara 13','JuanjoAzara'],
   ['Centro','Arte 21 · Calle de las Tiendas','Arte21'],
   ['Centro','Almacenes Barcelona · Tiendas 22','AlmacenesBarcelona'],
@@ -937,6 +941,8 @@ const shops=new Map([
   ['Alessandro','Gelateria Artesanal Alessandro'],
   ['Cueva1900','La Cueva de 1900'],
   ['JuanjoAzara','Droguería Juanjo'],
+  ['Azara2','Azara 2'],
+  ['Azara3','Azara 3'],
   ['Arte21','Arte 21'],
   ['AlmacenesBarcelona','Almacenes Barcelona Tiendas'],
   ['CerveceriaTiendas','Cervecería Las Tiendas'],
@@ -951,7 +957,7 @@ const shops=new Map([
 function href(id,image=id){
   if(garageImages.has(image))return garageImages.get(image)
   const car=mode.checked?'&coche':''
-  if(tren.some(([,,foto])=>foto===image) || comerciales.some(([plan,,foto])=>foto===image && typeof plan==='string') || image==='PaseoDarrical')
+  if(tren.some(([,,foto])=>foto===image) || id===image && typeof id==='string' && id.startsWith('Paseo'))
     return '../Almeria.html?real&offline&plan='+id+car
   if(shops.has(image))return '../Almeria.html?real&offline&buscar='+encodeURIComponent(shops.get(image))+car
   const stop=walking.get(String(image))

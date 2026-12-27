@@ -34,6 +34,54 @@ export function checkRealTiendas(check,city,plan){
   const titulo=plan+' · Tiendas, Real y Jovellanos · '
   const busca=nombre=>addressEntry(city,nombre,cruce)
 
+  check(titulo+'Azara 2 conserva la ficha de Muñoz y el 3 queda en la acera opuesta',()=>{
+    const sim=new Simulation(city),tienda=busca('Jamones Muñoz'),casa=busca('Calle Azara 3')
+    assert.equal(tienda?.premise?.id,85)
+    assert.equal(busca('Azara 2')?.premise?.id,tienda.premise.id)
+    assert.equal(casa?.premise?.kind,'door')
+    assert.ok(tienda.premise.dx*casa.premise.dx<-.89)
+    for(const local of [tienda,casa]){
+      const t=local.premise
+      assert.equal(typeof t.modelo,'function')
+      assert.ok(t.arrival && distance(t.arrival.access,local.access)<.01)
+      const p=offset(t.wall,0,.543,Math.atan2(t.dz,t.dx))
+      paso(city,local.access,p,true)
+      assert.ok(sim.visit(local,true) && !carCollision(city,...at(sim.car),sim.car.yaw))
+      assert.ok(sim.visit(local,false) && distance(at(sim.player),local.access)<.06)
+      follow(sim,[p,local.access])
+    }
+  })
+
+  check(titulo+'La ruta de Azara bordea las mesas por el hotel y se retoma antes de Las Tiendas',()=>{
+    const s=new Simulation(city),a=activityEntry(s,'PaseoAzara')
+    assert.ok(a && beginActivity(s,a))
+    assert.equal(a.start.corner,'SombrillasTorreluz')
+    assert.equal(s.goal?.corner,'BolaJovellanos')
+    assert.equal(Math.round(s.route?.total),138)
+    const puntos=s.route.points
+    for(let i=1;i<puntos.length;i++)paso(city,puntos[i-1],puntos[i],true)
+    assert.ok(puntos.some(p=>distance(p,busca('Taberna Torreluz').access)<1.2))
+    const esquina=puntos.findIndex(p=>distance(p,[-133.6,-78.85])<.1)
+    assert.ok(esquina>0)
+    follow(s,puntos.slice(1,esquina+1))
+    const t=new Simulation(city)
+    t.resumeFrom(restorable(snapshot(s),city.map))
+    assert.ok(t.route?.guidedWalk && t.route.total<s.route.total+1 && t.route.total>90)
+    follow(t,t.route.points.slice(1))
+    assert.ok(!t.goal && distance(at(t.player),puntos.at(-1))<.17)
+    t.target(a.start)
+    assert.ok(t.route?.guidedWalk && t.route.total>137)
+    follow(t,t.route.points.slice(1))
+    assert.ok(!t.goal && distance(at(t.player),puntos[0])<.17)
+    assert.ok(t.visit(a.start,true) && t.walkPreview?.total<12)
+    advance(t,.37)
+    t.interact()
+    advance(t,1.67)
+    assert.ok(!t.drive && t.route?.guidedWalk)
+    follow(t,t.route.points.slice(1))
+    assert.ok(!t.goal && distance(at(t.player),puntos[0])<.17)
+  })
+
   check(titulo+'El plano conserva las fichas y dirige al escaparate de la parcela correcta',()=>{
     const sim=new Simulation(city)
     const paseo=city.net.names.get('Calle de las Tiendas').edges.filter(e=>e.road.foot)
@@ -126,9 +174,9 @@ export function checkRealTiendas(check,city,plan){
     assert.ok(distance(at(t.player),puntos[0])<.17)
   })
 
-  check(titulo+'La parada de Jovellanos da paso a la fuente y a la calle Real al bajar del coche',()=>{
+  check(titulo+'Tras bajar del coche se llega a pie a la fuente, a Real y a los faroles de Azara',()=>{
     const sim=new Simulation(city)
-    for(const [key,d] of [['BolaJovellanos',8],['MuralSirena',45],['CasaPuga',5]]){
+    for(const [key,d] of [['BolaJovellanos',8],['MuralSirena',45],['CasaPuga',5],['FarolesAzara',39]]){
       const destino=districtEntry('Centro',key),fin=sim.resolve(destino).access
       assert.ok(sim.visit(destino,true) && sim.drive)
       assert.ok(sim.walkPreview?.total<d && sim.goal?.corner===key)
