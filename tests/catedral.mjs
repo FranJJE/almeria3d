@@ -22,7 +22,7 @@ export function checkCatedral(check,city,world){
 
   check(titulo+'El GPS termina en la acera de cada templo y en las dos terrazas tras aparcar',()=>{
     for(const [zona,k,d] of [[barrio,'Episcopal',14],[barrio,'TerrazaCatedral',14],[barrio,'SolPortocarrero',26],
-      [barrio,'Espronceda',27],['Centro','Milagro',17],['Centro','JardinesMar',12],['Centro','VirgenMar',8],['Centro','Marimorena',18]]){
+      [barrio,'Espronceda',27],[barrio,'CasaLeones',46],['Centro','Milagro',17],['Centro','JardinesMar',12],['Centro','VirgenMar',8],['Centro','Marimorena',18]]){
       const sim=new Simulation(city),v=city.vistasBarrio.get(zona).get(k)
       assert.ok(sim.visit(districtEntry(zona,k),true) && sim.drive,k)
       advance(sim,.32)

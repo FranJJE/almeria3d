@@ -16,6 +16,22 @@ export const rinconEspronceda=[
   [-200.41,272.49],[-201.793,270.16],[-202.654,268.288],[-202.59,266.386],[-202.408,264.334]
 ]
 
+// La calzada acaba antes del paso peatonal de Solís. Dejar sitio para
+// el morro al llegar a la última cochera. En el giro del otro extremo,
+// centrar los dos ramales sin alterar sus sentidos de circulación.
+export function calleManuelLuque(roads){
+  const i=roads.findIndex(r=>r.name==='Calle Manuel Luque' && r.hw==='living_street' &&
+    r.points.length===2 && distance(r.points[0],[-237.64,306.17])<.04 && distance(r.points[1],[-234.63,280.31])<.04)
+  if(i<0)return
+  const [cruce,solis]=roads[i].points
+  const j=roads.findIndex(r=>r.name==='Calle Braulio Moreno' && r.points.some(p=>distance(p,cruce)<.04))
+  if(j<0)return
+  const giro=[-238.32,305.65],cochera=[-234.997,282.682]
+  roads[j]={...roads[j],points:roads[j].points.map(p=>distance(p,cruce)<.04?giro:p)}
+  roads[i]={...roads[i],points:[giro,cochera],width:2.632,lanes:1,kerbs:[-1,-1],enlosado:true,realSur:true}
+  roads.push({name:'Calle Manuel Luque',foot:true,hw:'pedestrian',points:[cochera,solis],width:2.738})
+}
+
 export function pasosBendicho(roads){
   // El perímetro de la plazoleta era un circuito aislado por los muros.
   // El paso peatonal arranca en Cisneros y termina ante la cancela.

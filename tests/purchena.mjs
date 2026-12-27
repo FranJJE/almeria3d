@@ -167,7 +167,7 @@ export function checkPurchena(check,city,plan){
 
   for(const [marca,prueba,tope,calles] of [
     ['casco','Las calles junto a las Claras permiten los giros hasta Floridablanca',3.3,{Mariana:6,Jovellanos:5}],
-    ['realSur','Giros de coche y furgoneta entre Gerona y Real por Gravina y Murillo',3.4,{Real:34,Gravina:3,Murillo:3}]
+    ['realSur','Giros de coche y furgoneta entre Gerona y Manuel Luque por Real, Gravina y Murillo',3.4,{Real:34,Gravina:3,Murillo:3,'Manuel Luque':1}]
   ])check(titulo+prueba,()=>{
     const tramos=city.net.edges.filter(e=>e.road[marca])
     const furgoneta=bodySpec(7)
