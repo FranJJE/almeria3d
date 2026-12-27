@@ -235,10 +235,10 @@ export function activities(sim,here=[sim.player.x,sim.player.z]){
   function add(activity,category,name,venue,icon,hint,start,options={}){
     const target=options.door||sim.resolve(start),p=target?.access||target?.p
     if(!p)return
-    const {seat,parkWalk,streetWalk,carAccess,bikeId,dock}=target
+    const {seat,parkWalk,streetWalk,carAccess,bikeId,dock,continueOnFoot}=target
     const search=terms([name,venue,hint,options.aliases].join(' ')).join(' ')
     list.push({activity,category,name,description:venue,icon,hint,search,start,p,access:p,
-      carAccess,seat,parkWalk,streetWalk,bikeId,dock,action:options.action,goal:options.goal,deck:start.id===33})
+      carAccess,seat,parkWalk,streetWalk,bikeId,dock,continueOnFoot,action:options.action,goal:options.goal,deck:start.id===33})
   }
   if(city.wheel)add('noria','games','Subir a la noria','Recinto Ferial · La Goleta','wheel',
     'Da una vuelta en cabina. Cambia de cámara para ver la ciudad desde arriba.',link(64,'Cabina'),

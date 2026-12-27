@@ -42,6 +42,7 @@ import { checkNorteUrbano } from './norte-urbano.mjs'
 import { checkBirds } from './pajaros.mjs'
 import { checkActivities } from './actividades.mjs'
 import { checkGente } from './gente.mjs'
+import { checkCasetas } from './casetas-feria.mjs'
 import { checkAutoescuela } from './autoescuela.mjs'
 import { checkAndarax } from './andarax.mjs'
 import { checkAthletes } from './paso-pista.mjs'
@@ -62,6 +63,7 @@ export function checkDistricts(check,city,world,plan){
   checkAthletes(check,city,plan)
   checkActivities(check,city,plan)
   checkGente(check,city,plan)
+  checkCasetas(check,city,world,plan)
   checkAutoescuela(check,city,plan)
   checkAndarax(check,city,plan)
   checkNueva(check,city,plan)

@@ -1,4 +1,6 @@
+import { explanada } from './accesos-feria.js'
 import { escenario, escenarioFerial } from './escenario-ferial.js'
+import { casetaMunicipal, laPita, montarCaseta } from './casetas-feria.js'
 import { M, Mesh } from './mesh.js'
 import { TAU, pose, offset, random, seedAt, inside, outOfView } from './math.js'
 import { plant } from './landscape.js'
@@ -8,7 +10,6 @@ import { letters } from './lettering.js'
 const white=0xfff4dd,cream=0xffd470,gold=0xf9aa22,ink=0x143046
 const shades=[0xbc2437,0x0d8056,0xf67b20,0x196ab4,0xbe2265,0x1a958d]
 const snacks=['CHURROS','PATATAS','TURRÓN','ALGODÓN','GOFRES','HELADOS']
-const tents=['EL PASEO','LA VEGA','EL ABANICO','LAS FLORES','EL TABLAO','ANDARAX']
 
 // A mark on the ground, one support at each verge, then lanterns on a
 // suspended cable. Adjacent runs alternate two sets of coloured paper.
@@ -68,48 +69,6 @@ function stall(m,i){
       m.box(x,1.332,1.96,.29,.035,.43,k%2?0xecd26a:0xb15b30,M.plaster)
     }
   }
-}
-
-function caseta(m,i){
-  const c=shades[i],r=11.8,d=14.32
-  m.box(0,1.793,-d,2*r,5.552,.183,white,M.plaster)
-  for(const s of [-1,1]){
-    const x=s*r
-    m.box(x,1.721,0,.16,5.21,2*d,white,M.cloth)
-    for(let j=0;j<20;j++){
-      const z=2*d*(j/20-.5),b=z+2*d/20
-      m.quad([x,4.33,z],[x,4.33,b],[0,7.77,b],[0,7.77,z],j%2?c:white,M.cloth)
-    }
-    m.box(x,2.31,d,.38,4.923,.39,c,M.metal)
-    m.box(x*.47,1.522,d-6.134,3.291,3.273,2.49,c,M.plaster)
-    m.box(x*.47,3.191,d-6.134,3.498,.276,2.543,cream,M.lamp)
-    const a=[0,7.781,d],b=[x,4.314,d]
-    m.tri(a,b,[0,4.312,d],white,M.cloth)
-    m.tube(a,b,.14,.14,c,M.metal,5)
-    m.tube([0,7.911,d+.12],[x,4.45,d+.12],.059,.059,cream,M.lamp,5)
-    m.box(x*.76,1.753,d,5.07,5.25,.214,c,M.cloth)
-    m.box(x*.76,2.033,d+.11,3.269,2.14,.074,ink,M.glass)
-    bulbs(m,x*.76,3.227,d+.17,3.642,.186,cream)
-    for(const z of [-8,-1,6]){
-      m.box(s*3.823,.791,z,2.414,.134,1.323,white,M.plaster)
-      m.box(s*3.823,.304,z,.216,.96,.53,ink,M.metal)
-      for(const q of [-1,1])m.box(s*3.823,.462,z+q,2.6,.118,.324,c,M.plaster)
-    }
-    m.post(s*4.74,0,d,4.34,.127,cream,M.metal,7)
-    m.box(s*3.63,3.98,0,.073,.088,2*d,white,M.lamp)
-  }
-  m.box(0,4.342,d,2*r,.436,.49,c,M.plaster)
-  m.box(0,5.817,d+.201,9.808,1.376,.318,c,M.plaster)
-  letters(m,tents[i],[0,5.812,d+.402],[1,0],9.468,1.323)
-  bulbs(m,0,4.317,d+.311,r*2,.221,cream)
-  bulbs(m,0,5.203,d+.437,9.76,.115,white)
-  bulbs(m,0,6.446,d+.437,9.76,.115,white)
-  for(let j=0;j<14;j++){
-    const u=j-7
-    m.tri([u,4.188,d],[u+1,4.188,d],[u+.5,3.611,d],j%2?white:c,M.cloth)
-  }
-  m.box(0,.85,-d+3.01,19.713,1.73,2.263,c,M.plaster)
-  m.box(0,1.731,-d+3.01,20.034,.077,2.341,white,M.metal)
 }
 
 // Radial panels of alternating colours, scalloped valance and warm bulbs.
@@ -193,8 +152,11 @@ function carousel(m){
 // Long rows are submitted only for the current view, with a shorter range
 // for the costlier strings of paper lanterns.
 export class Fairground {
-  constructor({city,renderer}){
-    this.city=city
+  constructor(world){
+    if(world)for(const _ of this.prepare(world)){}
+  }
+  *prepare(world){
+    const {city,renderer}=world
     this.renderer=renderer
     this.objects=[]
     this.meshes=new Map()
@@ -223,24 +185,7 @@ export class Fairground {
       city.vendors.push({x:u,z:v,y:city.land.base(x,z)+.227,yaw:yaw+Math.PI,style:1+(i+3)%7,phase:x%12,gait:0,speed:0})
     }
     const house=(x,z,yaw,i)=>{
-      if(!fit(x,z,24.474,29.24,yaw))return
-      const pt=(u,v)=>offset([x,z],u,v,yaw)
-      const wall=(u,v,w,d,h)=>city.solid(...pt(u,v),w,d,yaw,h)
-      wall(0,-14.32,23.923,.443,5.211)
-      wall(0,-11.31,20.07,2.389,1.732)
-      for(const s of [-1,1]){
-        wall(s*11.8,0,.219,28.64,4.31)
-        wall(s*8.577,14.32,6.83,.41,4.414)
-        wall(s*4.74,14.32,.224,.286,4.321)
-        wall(s*5.546,8.186,3.374,2.548,3.371)
-        for(const v of [-8,-1,6])wall(s*3.823,v,2.632,2.277,.895)
-      }
-      const y=city.land.platform(x,z,12.083,14.625,yaw,3.11)
-      add(caseta,x,z,yaw,i,685,0,y)
-      for(const s of [-1,1]){
-        const [u,v]=pt(s*1.12,-6.881)
-        city.vendors.push({x:u,z:v,y:y-.091,yaw:yaw-s*1.59,style:1+(i+(s+1)*2)%7,phase:z%13,gait:0,speed:0})
-      }
+      if(fit(x,z,24.474,29.24,yaw))montarCaseta(world,add,x,z,yaw,i)
     }
     const ride=(x,z,draw)=>{
       if(!solid(x,z,20.11,20.11,0,9.515))return
@@ -263,6 +208,7 @@ export class Fairground {
       for(const x of [2911,2919,2927,2950,2958,2966,2974,2982,2990,2998,3006,3014,3022,3052,3060,3068,3076,3084,3092,3100]){
         stand(x,236+10.541*s,a,(Math.floor(x/8)+s+6)%6)
       }
+      yield
       for(const x of [2949,2957,2965,2973,2981,2989,2997,3005,3013,3021]){
         stand(x,311+10.111*s,a,(Math.floor(x/8)+s+3)%6)
       }
@@ -270,6 +216,7 @@ export class Fairground {
         stand(2938+s*10.214,z,s*TAU*.25,Math.floor(r()*6))
       }
     }
+    yield
     for(let i=0;i<17;i++)string(2907+i*11.781,236,TAU*.25,i)
     for(let i=0;i<33;i++)string(2938,151+i*12.193,0,i)
     for(let i=0;i<22;i++)string(3036,152+i*12.193,0,i)
@@ -283,6 +230,7 @@ export class Fairground {
           plant(city,x+s*6.67,v+8.331,'lamp',6.39)
       }
     }
+    yield
     if(solid(2984,185,53,55,0,10.451))add(circus,2984,185,0,0,825)
     const feria=city.solarFerial?[2958.54,720.47,0]:[2992,728.75,Math.PI]
     const {ancho,fondo,alto}=escenario
@@ -292,20 +240,26 @@ export class Fairground {
       add(escenarioFerial,u,v,feria[2],0,721,0,y)
       if(city.solarFerial || city.map.source==='local')city.pistaFerial=feria
     }
+    yield
     ride(3059,264,chairs)
     ride(2969,273,carousel)
     ride(3012,265,chairs)
     ride(2889,310,carousel)
     ride(3086,369,chairs)
     ride(2973,369,carousel)
-    for(const [x,z,n,a] of [[2883,188,2,0],[2986,345,2,0],[2914,430,4,-TAU*.25],[2963,430,4,TAU*.25],
+    yield
+    for(const [x,z,n,a,tipos] of [[2883,188,2,0,[casetaMunicipal,laPita]],[2986,345,2,0,[5,3]],
+        [2914,430,4,-TAU*.25],[2963,430,4,TAU*.25],
         [3010,430,4,-TAU*.25],[3062,430,4,TAU*.25],[2915,559,3,-TAU*.25],[2964,559,3,TAU*.25],
         [3009,559,3,-TAU*.25],[3062,559,3,TAU*.25],[2915,679,5,-TAU*.25],[3061,679,5,TAU*.25]]){
+      const inicio=Math.floor(r()*6)
       for(let j=0;j<n;j++){
         const [u,v]=offset([x,z],(a<0?-1:1)*j*26.472,0,a)
-        house(u,v,a,Math.floor(r()*6))
+        house(u,v,a,tipos?.[j]??(inicio+j)%6)
+        yield
       }
     }
+    explanada(world)
   }
   draw(list,{eye,time=0},dx,dz,cutoff){
     if(eye[0]<2020 || eye[0]>3890 || eye[2]<-710 || eye[2]>1690)return

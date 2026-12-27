@@ -126,7 +126,8 @@ export class World {
     this.aplazados=city.land.heights?.mdt?[]:null
     yield [62,'Preparando Carrefour y los barrios…']
     yield* addLandmarks(this)
-    this.fair=new Fairground(this)
+    this.fair=new Fairground()
+    yield* this.fair.prepare(this)
     yield [68,'Ajustando las pendientes…']
     yield* city.land.grades.finishing(city.land)
     const aplazados=this.aplazados

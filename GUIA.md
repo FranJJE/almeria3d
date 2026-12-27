@@ -336,7 +336,7 @@ Los enlaces de esta sección y de la galería dejan a salvo tu posición guardad
 5. En el Estadio, llega a pie y sigue recto por el túnel de Tribuna hasta el césped. También se puede recorrer la pista azul del Anexo y atravesar el Palacio de los Juegos Mediterráneos.
 6. Para entrar en **Carrefour**, camina recto desde el aparcamiento. Cuando aparezca «Entrar», pulsa **F**. Pruébalo también en la puerta de la plaza de la Catedral y en la entrada principal del Auditorio Maestro Padilla. Una vez dentro, pulsa **F** para salir. El coche se queda fuera.
 7. Si quieres llegar enseguida, busca uno de esos lugares en **M** y toca **Entrar**. En el Estadio hay un botón **Salir al césped**. El Palacio, el Moisés Ruiz y el mercado de Regiones también tienen accesos directos.
-8. Prueba «Del Estadio a la Feria» para recorrer La Goleta. Busca **Recinto Ferial** y pulsa **Ver la Feria de noche** para iluminar la portada. Llega andando a la taquilla de la noria o elige **Subir a la noria** en el mapa. **V** cambia entre tres vistas y **F** permite bajar antes de los 45 segundos que dura la vuelta.
+8. Prueba «Del Estadio a la Feria» para recorrer La Goleta. Abre [la portada de la Feria](#una-noche-en-la-feria) para recorrer las casetas. Llega andando a la taquilla de la noria o elige **Subir a la noria** en el mapa. **V** cambia entre tres vistas y **F** permite bajar antes de los 45 segundos que dura la vuelta.
 9. En **Club Natación**, sigue recto bajo el cartel de la entrada para pasar a la piscina de 25 metros. El mapa también incluye el acceso directo a la piscina cubierta.
 
 Al salir de Carrefour, las barreras del lado oeste se levantan al acercarse. En **M → Gasolinera Carrefour → Ir en coche** avanza con **W** para cruzar el túnel de lavado. Puedes parar con **Espacio** o usar **V** para ver el agua y los rodillos desde el asiento. El túnel se incluye en el mapa de la ciudad.
@@ -382,6 +382,14 @@ El primer tiro es a puerta vacía. Apunta dentro de la portería, mantén pulsad
 | Volver a pie | F | B | Salir |
 
 Si pega en el palo, espera al rebote. El gol cuenta cuando el balón cruza la línea por completo. Las vallas se iluminan en rojo y blanco y el marcador guarda cada acierto y cada fallo. Después del quinto tiro puedes guardar un JPG del resultado o elegir **Revancha**. El juego conserva tu mejor marca. Si lo cierras a media tanda, la partida normal vuelve a pie junto al balón.
+
+## Una noche en la Feria
+
+Abre [la portada iluminada](https://almeria3d.es/?real&offline&plan=Feria) frente a Acebo. Pasa por el centro, gira a la izquierda antes del puesto de turrón y sigue las luces verdes. La [Caseta Municipal](https://almeria3d.es/?real&offline&plan=CasetaMunicipal) tiene manteles blancos y un reloj sobre los tres arcos del fondo. La de al lado es [La Pita](https://almeria3d.es/?real&offline&plan=LaPita). La reconocerás por los toldos de rayas azules y la moqueta verde.
+
+En **M → Qué hacer → Café y descanso**, busca «caseta» y elige una de las dos mesas. **Ir** te deja en la silla. Si prefieres andar, sigue **Ruta GPS** hasta el lado libre de la mesa y pulsa **F**, **A** o el botón de sentarte. Vuelve a pulsarlo para levantarte.
+
+Si llegas [en coche](https://almeria3d.es/?real&offline&barrio=La%20Goleta&vista=Caseta&coche), baja en la calle Árbol del Paraíso. El GPS continúa a pie hasta la mesa. Para ver las luces desde arriba puedes [subir a la noria](https://almeria3d.es/?real&offline&plan=noria). En la zona de conciertos, busca al [Cantante Internacional](https://almeria3d.es/?real&offline&plan=Cantante) delante del escenario.
 
 ## Del Carrefour al Estadio en patinete
 
@@ -524,7 +532,7 @@ La versión incluida arranca con el **callejero de OpenStreetMap del 17 de dicie
 
 Hemos completado las manzanas que quedaban vacías con modelos generados a partir de las alturas y trazas de los edificios de [la Dirección General del Catastro](https://www.catastro.hacienda.gob.es/webinspire/). Se han ajustado al ancho de las vías jugables. Los modelos del juego carecen de valor catastral. En las casas comunes las texturas, los colores y los detalles como persianas y balcones son aproximaciones.
 
-Hay también un **plano aproximado** que puedes elegir en Cartografía. Combina puntos de referencia situados en coordenadas geográficas, trazados dibujados a mano y manzanas generadas. Tiene más detalle en el eje del Estadio, Carrefour, Trivium, Manuel Azaña, El Diezmo, Los Molinos, Nueva Andalucía, Padre Méndez y Regiones. La Goleta está ambientada en la Feria de agosto. La disposición de las atracciones y las casetas es ficticia. Hay calles secundarias estimadas, edificios repetidos y accesos simplificados. La disposición de las obras de soterramiento y del Estadio puede variar con el tiempo.
+Hay también un **plano aproximado** que puedes elegir en Cartografía. Combina puntos de referencia situados en coordenadas geográficas, trazados dibujados a mano y manzanas generadas. Tiene más detalle en el eje del Estadio, Carrefour, Trivium, Manuel Azaña, El Diezmo, Los Molinos, Nueva Andalucía, Padre Méndez y Regiones. La Goleta está ambientada en la Feria de agosto. La portada, La Pita y la Caseta Municipal se inspiran en las de 2026. La posición y el número de casetas y atracciones se adaptan al espacio de cada plano. Hay calles secundarias estimadas, edificios repetidos y accesos simplificados. La disposición de las obras de soterramiento y del Estadio puede variar con el tiempo.
 
 Si se inicia una compilación sin cartografía, el juego puede descargar datos de [OpenStreetMap](https://www.openstreetmap.org/copyright) cuando hay conexión. Se puede seguir jugando durante la descarga. Comprueba en **M → Cartografía** qué plano está activo. La opción **Descargar calles reales** vuelve a intentarlo. El GPS usa la red activa y distingue los itinerarios a pie de los de coche.
 
