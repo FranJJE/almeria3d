@@ -219,6 +219,8 @@ Tras `52b9972` se revisó el punto 36. El [paseo de la Catedral al museo](http:/
 
 Se verificaron los dos mapas con 30 pruebas dirigidas, incluido el último peldaño y la recuperación del paseo a mitad de camino. La galería abre las cinco vistas nuevas y se actualizaron las cuatro anteriores del museo.
 
+Al comprobar `17870db`, la búsqueda «Claustro» llevaba a la Catedral incluso desde Pablo Cazard. «Claustro» vuelve a abrir la Escuela de Arte y «Claustro de la Catedral» va a la galería oeste. La prueba de dibujo local comprueba el piso, las vitrinas, la maqueta y las seis cuerdas. Pasaron las nueve pruebas de regresión y las comprobaciones sin conexión de `Almeria.html` en WebGL y por software.
+
 Sigue el punto 37, [los Refugios de la Guerra Civil](http://127.0.0.1:4173/?real&offline&plan=sala-1006). Comprobar el pabellón en la plaza Manuel Pérez García, el descenso y las galerías. El [plan de lugares](docs/hitos.md) reserva los puntos 38 a 40 para los Depósitos de Santa Isabel, la plaza de España y el Teatro Apolo.
 
 ## Gente de Almería · 26 de diciembre de 2026

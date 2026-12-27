@@ -239,7 +239,7 @@ test('All destinations generate complete near and distant scenery with valid ver
     const scene=world.visible(sim.viewpoint(.5),Infinity)
     const moving=scene.filter(piece=>piece.model)
     // El museo reúne suelo pulido y acristalamiento, además de la sala y la cubierta.
-    const extra=id===districtRooms.museum?2:room.polished||room.glazed?1:0
+    const extra=id===districtRooms.museum || id===districtRooms.guitar?2:room.polished||room.glazed?1:0
     assert.equal(scene.length-moving.length,2+extra)
     if(room.railway){
       // Agujas, palanca, cuatro coches, ocho ejes, enganches y bielas.
@@ -267,6 +267,12 @@ test('All destinations generate complete near and distant scenery with valid ver
       }
     }else if(id===districtRooms.museum){
       assert.equal(moving.length,21)
+      assert.ok(moving.every(piece=>piece.model.every(Number.isFinite)))
+      assert.equal(scene.filter(piece=>piece.floor).length,1)
+      assert.equal(scene.filter(piece=>piece.blend && !piece.floor).length,1)
+    }else if(id===districtRooms.guitar){
+      // La maqueta, diez móviles y las seis cuerdas en reposo.
+      assert.equal(moving.length,1+10+6)
       assert.ok(moving.every(piece=>piece.model.every(Number.isFinite)))
       assert.equal(scene.filter(piece=>piece.floor).length,1)
       assert.equal(scene.filter(piece=>piece.blend && !piece.floor).length,1)

@@ -48,6 +48,10 @@ export function checkGuitarra(check,city,plan){
       assert.ok(distance(at(s.player),meta)<.35,k)
       if(k==='PuertaGuitarra')assert.ok(s.interact() && s.room?.id===id)
     }
+    if(city.survey){
+      assert.equal(addressEntry(city,'Claustro de la Catedral',[0,0])?.key,'GaleriaCatedral')
+      assert.equal(addressEntry(city,'Claustro',[0,0])?.key,'Claustro')
+    }
     for(const q of ['Museo de la Guitarra','Museo de la Guitarra Española Antonio de Torres','Ronda del Beato Diego Ventaja'])
       assert.equal(addressEntry(city,q,[0,0])?.key,'PuertaGuitarra',q)
   })

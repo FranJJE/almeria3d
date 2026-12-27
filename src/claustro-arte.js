@@ -156,7 +156,7 @@ export function claustro(world,b,f){
     }
   },real?37:16,155)
   const paso=real?x+w/5:-.354
-  const view={key:'Claustro',description:'Patio de la Escuela de Arte',aliases:['Claustro de Santo Domingo','Patio de Artes y Oficios'],
+  const view={key:'Claustro',description:'Patio de la Escuela de Arte',nombres:['Claustro','Claustro de Santo Domingo','Patio de Artes y Oficios'],
     access:p(paso,real?-19.119:-5.658),face:p(real?-12.95:-.187,real?-26.56:-7.76),pitch:real?-.286:-.237,
     streetGate:p(u,1.961),hour:13.33}
   if(b.pasoCazard)view.pasoCazard=b.pasoCazard
