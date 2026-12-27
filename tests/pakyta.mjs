@@ -60,6 +60,8 @@ export function checkPakyta(check,city,plan,paso){
   })
   if(!city.survey)return
   check(titulo+'Desde el mirador se cruza por las marcas de Arapiles para volver al museo',()=>{
+    const esquina=city.blocks.cell(26.38,470.27).find(b=>Math.hypot(b.cx-26.38,b.cz-470.27)<.04)
+    assert.ok(esquina?.modelo && !esquina.comercio)
     const sim=new Simulation(city),desde=sim.resolve(vista('Arapiles15'))
     const museo=sim.resolve(vista('PorchePakyta'))
     const ruta=sim.routeTo(museo,desde.access)

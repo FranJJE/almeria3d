@@ -24,6 +24,7 @@ import { Traffic } from '../src/traffic.js'
 import { follow } from './a-pie.mjs'
 import { checkAcerasCentro, paso } from './aceras-centro.mjs'
 import { checkJovellanos } from './jovellanos.mjs'
+import { checkBelen } from './belen.mjs'
 import { checkMercadoCentral } from './mercado-central.mjs'
 import { checkPurchena } from './purchena.mjs'
 import { checkSebastian } from './sebastian.mjs'
@@ -45,6 +46,7 @@ const incluidas=[
   ['Las Almadrabillas','CascadaVelas Pueblos']]
 
 export function checkCentroActual(check,city,world,plan){
+  checkBelen(check,city,plan)
   check(plan+' · Centro a pie desde Purchena hasta la Circular, con cinco fuentes enrasadas',()=>{
     const edges=city.net.names.get('Paseo de Almería').edges
     const paseo=edges.filter(e=>e.paseo)

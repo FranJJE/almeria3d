@@ -16,7 +16,7 @@ function aguja(m){
     const canto=y=>.956-y*.018
     for(let k=0;k<12;k++){
       const a=.87+k*1.35,b=a+1.35,u=canto(a),v=canto(b)
-      m.quad([-u,a,u],[u,a,u],[v,b,v],[-v,b,v],k===0?0xc2a575:0xead6b2,M.marble)
+      m.quad([-u,a,u],[u,a,u],[v,b,v],[-v,b,v],k===0?0xb79158:k===1?0xd4b67c:0xead6b2,M.marble)
       if(k<11)m.quad([-v,b-.019,v+.009],[v,b-.019,v+.009],[v,b,v+.009],[-v,b,v+.009],0xb4a48c,M.marble)
     }
     const v=canto(17.07)
@@ -25,11 +25,11 @@ function aguja(m){
   })
 }
 
-function arco(m,origen,fin,altura){
+function arco(m,origen,fin,altura,radio=.025){
   const [x,y,z]=origen
   const p=t=>[x+t*(fin[0]-x),y+t*(fin[1]-y)+4*t*(1-t)*altura,z+t*(fin[2]-z)]
   m.post(x,y-.162,z,.17,.062,0x646356,M.metal,6,.044)
-  for(let i=0;i<8;i++)m.tube(p(i/8),p((i+1)/8),.025,.023,chorro,M.jet,4,false)
+  for(let i=0;i<8;i++)m.tube(p(i/8),p((i+1)/8),radio,radio*.92,chorro,M.jet,4,false)
 }
 
 export function sonidoFuente({city,p},u,v,index){
@@ -54,9 +54,13 @@ function estanques(site){
   vaso(-37,-16,14.864,alto)
   m.box(0,alto+.015,-36.95,15,.136,.207,marmol,M.marble)
   m.at(pose(0,alto-.04,-28.87),()=>aguja(m))
+  for(const s of [-1,1]){
+    city.fixture(p(s*3.661,-28.87),y+alto+.17,.392)
+    city.fixture(p(0,-28.87+s*3.661),y+alto+.17,.392)
+  }
   for(let i=0;i<24;i++){
     const a=TAU*i/24,c=Math.cos(a),s=Math.sin(a)
-    arco(m,[c*5.991,alto+.087,-28.87+s*5.991],[c*3.303,alto,-28.87+s*3.303],1.731)
+    arco(m,[c*5.991,alto+.087,-28.87+s*5.991],[c*3.303,alto,-28.87+s*3.303],1.731,.038)
   }
   const bajo=h(0,17)+.214
   for(const s of [-1,1])m.box(s*4.988,alto+.014,-16,5.08,.109,.232,marmol,M.marble)
@@ -64,6 +68,7 @@ function estanques(site){
     const v=-16+k*2.624,t=(alto-bajo)/8
     vaso(v,v+2.624,4.914,alto-t*(k+1))
     m.box(0,alto-t*(k+.5),v+.041,4.538,t+.044,.176,0x98d4de,M.jet)
+    m.ellipsoid(0,alto-t*(k+1)+.031,v+.212,2.25,.076,.258,0xd3eff6,M.jet,9,3)
   }
   vaso(4.992,35.467,8.94,bajo)
   for(const s of [-1,1])m.box(s*3.509,bajo+.036,5,2.067,.129,.222,marmol,M.marble)
@@ -79,11 +84,21 @@ function estanques(site){
   m.polygon([[-2.673,35.132],[2.673,35.132],[0,37.829]],bajo+.008,agua,M.water,3.8)
   for(const s of [-1,1])for(let i=0;i<11;i++){
     const v=6.9+i*2.622
-    arco(m,[s*4.033,bajo+.121,v],[s*.474,bajo,v+.874],1.537+.136*Math.sin(i))
+    arco(m,[s*4.033,bajo+.121,v],[s*.474,bajo,v+.874],1.537+.136*Math.sin(i),.038)
     m.post(s*3.583,bajo,v,.034,.146,0xd4f4ff,M.lamp,7)
   }
   for(const v of [10,20,30]){
     nozzle(m,0,bajo,v,v===20?3.619:2.141,81+v,y)
+    // El penacho inferior y su espuma siguen visibles durante la
+    // bajada del chorro vertical. El foco queda sobre la boquilla.
+    city.fixture(p(0,v),y+bajo+.166,.312)
+    m.post(0,bajo-.046,v,.117,.287,0x535f5b,M.metal,10)
+    for(let i=0;i<7;i++){
+      const a=i*TAU/7,c=Math.cos(a),s=Math.sin(a)
+      const h=(v===20?1.57:1.021)+Math.sin(a*4)*.194
+      m.tube([.071*c,bajo,v+.071*s],[.211*c,bajo+h,v+.211*s],.074,.039,0xbce9ef,M.jet,5,false)
+      m.ellipsoid(.316*c,bajo+.027,v+.316*s,.206,.083,.237,0xb8e0df,M.jet,6,3)
+    }
     sonidoFuente(site,0,v,81+v)
   }
   sonidoFuente(site,0,-28.87,81)

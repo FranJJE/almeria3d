@@ -34,6 +34,9 @@ export function frenteGerona(city,sub){
   replantear(city,ocho,b)
   replantear(city,arapiles,[...d.slice(0,5),p(49.67,27.511),p(48.98,26.058),
     p(46.968,24.718),p(45.376,24.381),b[5]])
+  // El mirador sustituye a la oficina genérica. La entrada de aquella
+  // ficha aún apunta a una arista del chaflán anterior al replanteo.
+  delete arapiles.comercio
   casasGerona(seis,ocho,arapiles)
 }
 

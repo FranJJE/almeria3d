@@ -40,6 +40,7 @@ import { checkPaseoApolo } from './paseo-apolo.mjs'
 import { checkBarcelona } from './barcelona.mjs'
 import { checkCortijoGrande } from './cortijo-grande.mjs'
 import { checkCasaCine } from './casa-cine.mjs'
+import { checkSanJuan } from './san-juan.mjs'
 import { checkRefugios } from './refugios.mjs'
 import { checkPuras } from './puras.mjs'
 import { checkNorteEquipamientos } from './norte-equipamientos.mjs'
@@ -121,6 +122,7 @@ export function checkDistricts(check,city,world,plan){
   check(plan+' · El Zapillo y San Miguel conservan los accesos del paseo',()=>checkZapilloBarrio(city,city.map.source==='local'))
   checkCiudadJardin(check,city,plan)
   checkRefugios(check,city,plan)
+  checkSanJuan(check,city,plan)
   checkPuras(check,city,plan)
   checkNorteUrbano(check,city,world,plan)
   checkNorteEquipamientos(check,city,world,plan)

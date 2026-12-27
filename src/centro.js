@@ -44,7 +44,8 @@ import { plazaVirgen } from './plaza-virgen.js'
 import { santoDomingo } from './santo-domingo.js'
 import { plazaCazard } from './plaza-cazard.js'
 import { fondoCazard } from './tamayo-cazard.js'
-import { sanAnton, sanJuan } from './almedina.js'
+import { sanAnton } from './almedina.js'
+import { sanJuan } from './san-juan.js'
 import { sanSebastian } from './sebastian-portada.js'
 import { plazaSebastian } from './plaza-sebastian.js'
 import { frenteNorte } from './sebastian-murcia.js'
@@ -75,10 +76,7 @@ export function* centro(world){
     alto:city.survey?14.24:9.529,dibuja:santiago,hora:17.02,aliases:['Parroquia de Santiago Apóstol','Santiago Apóstol']})
   porticoSantiago(city,parroquia)
   yield
-  edificio(city,{barrio:'Casco histórico',key:'Almedina',nombre:'Iglesia San Juan Evangelista',
-    descripcion:'San Juan de la Almedina',aliases:['Mezquita Mayor','San Juan Evangelista'],
-    real:[-679.53,171.19,3,[17.728,7.93,-.365,11.44]],local:[-672.2,156.11,3,[.1,11.54,-.205]],
-    alto:11.111,dibuja:sanJuan,hora:9.66})
+  yield* sanJuan(world)
   edificio(city,{barrio:'La Hoya',key:'SanAnton',nombre:'Ermita de San Antón',
     real:[-736.35,26.12,1,[-.03,7.74,-.146]],local:[-737.93,59.06,3,[-.03,9.64,-.126]],
     alto:5.72,dibuja:sanAnton,hora:14.42})

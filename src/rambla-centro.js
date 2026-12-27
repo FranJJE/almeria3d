@@ -3,6 +3,9 @@ import { andenRambla, giroRambla, lateral, losaRambla, rambla, sueloRambla, tram
 import { forecourt } from './forecourt.js'
 import { andenEstacion } from './anden-estacion.js'
 import { fuentesRambla } from './fuentes-rambla.js'
+import { paseoBelen } from './belen-paseo.js'
+import { andenesBelen, curvasBelen } from './belen-solado.js'
+import { parterresBelen } from './belen-parterres.js'
 import { centenarioSalle } from './centenario-salle.js'
 import { quioscosRambla } from './quioscos-rambla.js'
 import { balconesRambla } from './balcones-rambla.js'
@@ -30,6 +33,7 @@ import { vistaBarrio } from './vistas-barrio.js'
 const piedra=0xf5ebdf,granito=0xce9f8c,hierro=0x465059
 const acero={family:'acero',paint:hierro}
 const alumbrado={family:'rambla',paint:0x787e7d}
+const luzBelen={family:'belen',paint:0x777d78}
 
 function quiosco(m,b,city,detalle){
   return volumen(m,b,city,hierro,({wall,w,base})=>{
@@ -93,6 +97,12 @@ function alamedas(city){
     a.height=(palma?9.782:u<11?7.177:7.824)+(a.seed&15)*.092
     a.yaw=giroRambla
     if(!palma)a.copa=u<11?'redonda':'extendida'
+    if(u>13 && u<15 && v> -149 && v< -67){
+      a.copa='ficus'
+      a.poda=true
+      a.anchoCopa=3.463
+      a.height=7.117+(a.seed&15)*.058
+    }
     if(Math.hypot(x-397.97,z-31.97)<5)a.anchoCopa=1.94
   }
   const b=parcela(city,433.57,-32.64,'')
@@ -114,7 +124,8 @@ function firme(site,desde,hasta){
       paving(site,[[x,z],[x+3.954,z-1.08],[x+3.954,z-.612],[x,z+.468]],
         piedra,M.tile,losaRambla+.024,2.814,[],.771)
     }
-    site.patch(-5.65,-fondo+4.313,2.538,.796,0xd19380,M.tactile,losaRambla+.024,1.166)
+    site.patch(-9.908,-fondo+.778,2.886,.822,0xd19380,M.tactile,losaRambla+.024,1.166)
+    return andenesBelen(site,(desde+hasta)/2)
   }
   // Juntas y cenefas longitudinales de la solería, con las mismas
   // muestras en el encuentro de dos colores. El carril bici pasa por arriba.
@@ -163,18 +174,10 @@ function banda(site,u,v,ancho,largo,flores=false){
 
 function jardines(site,desde,hasta){
   const mitad=(desde+hasta)/2
+  if(desde===-157)return
   for(const s of [-1,1]){
     const jardin=(a,b,u,w,flor)=>banda(site,s*u,(a+b)*.5-mitad,w,b-a,flor)
-    if(desde===-157){
-      jardin(-124.3,-104.4,5.092,4.963,true)
-      jardin(-103.63,-73.331,6.238,3.159,true)
-      for(const v of [-100.12,-91.25,-82.38,-75.83]){
-        const x=s*6.176,z=v-mitad
-        const base=site.h(x,z)
-        site.m.post(x,base+.1,z,.782,.056,0x665137,M.bark,6)
-        site.m.ellipsoid(x,base+1.141,z,.718,.644,.698,0x49722e,M.grass,9,5)
-      }
-    }else if(desde===-64){
+    if(desde===-64){
       jardin(-57.31,-35.14,8.52,4.444)
       jardin(-29.333,1.79,8.52,4.444)
     }else if(desde===13){
@@ -204,7 +207,7 @@ function mueble(city,u,v,tipo,altura){
   if(tipo==='bench' && city.objectAt(...p,1.047))return
   const obj=plant(city,...p,tipo,altura,giroRambla-Math.sign(u)*Math.PI*.5)
   if(!obj)return
-  obj.finish=tipo==='lamp'?alumbrado:acero
+  obj.finish=tipo==='lamp'?(v< -64?luzBelen:alumbrado):acero
   obj.y=city.land.base(...p)+losaRambla
   if(tipo==='tree'){
     if(u< -11 && v>249 && v<322){
@@ -290,9 +293,11 @@ export function* ramblaCentro(world){
     return
   }
   city.net.sueloRambla=sueloRambla
+  curvasBelen(city.net)
   alamedas(city)
   yield* ramblaAlta(world)
   yield* fuentesRambla(world)
+  yield* parterresBelen(world)
   miradorRambla(world)
   yield
   for(const [desde,hasta] of tramosRambla){
@@ -326,6 +331,7 @@ export function* ramblaCentro(world){
   vistaBarrio(city,'Centro',{key:'SantosZarate',description:'Santos Zárate · Fuente del Obelisco',
     aliases:['Poeta Paco Aquino','Farmacia Rambla 91'],access:rambla(9.966,-155.44),face:rambla(-12.15,-138.14),
     pitch:-.237,hour:10.62})
+  yield* paseoBelen(city)
   vistaBarrio(city,'Altamira',{key:'FuenteSalle',description:'La Rambla · Fuente de La Salle',
     access:rambla(-1.325,29.67),face:[418.69,11.16],carAccess,pitch:-.068,hour:12.62})
   vistaBarrio(city,'Altamira',{key:'CentenarioSalle',description:'San Juan Bautista de La Salle · Centenario',

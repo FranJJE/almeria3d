@@ -164,7 +164,14 @@ export function bench(m,finish,detail,name){
 }
 
 export function lantern(m,h,{family,paint}){
-  if(family==='rambla'){
+  if(family==='belen'){
+    // Los brazos del andén del Obelisco se abren en V bajo un
+    // solo reflector circular. El poste y el halo son los comunes.
+    for(const s of [-1,1])m.tube([0,h-.826,0],[.293*s,h-.141,0],.033,.026,paint,M.metal,6,false)
+    m.post(0,h-.184,0,.139,.387,paint,M.metal,12,.357)
+    m.post(0,h-.211,0,.056,.333,0xfff2d9,M.lamp,12,.369)
+    m.post(0,h-.064,0,.111,.331,paint,M.metal,12,.069)
+  }else if(family==='rambla'){
     m.box(0,h-.151,0,1.64,.077,.092,paint,M.metal)
     for(const s of [-1,1]){
       m.post(.796*s,h-.254,0,.187,.395,paint,M.metal,10,.21)
