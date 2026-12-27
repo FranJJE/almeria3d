@@ -5,6 +5,7 @@ import { letters } from './lettering.js'
 import { promenade } from './paseantes.js'
 import { broadleaf } from './forecourt.js'
 import { outsideMall, atriumIsland } from './torre-plan.js'
+import { puertaPlaza, puertaSur } from './torre-marquesinas.js'
 
 const white=0xf5f2e7,cream=0xefe9e2,steel=0xc6c7bf,iron=0x303439,glass=0x526576
 const red=0xad2428,gold=0xd6ac60
@@ -66,6 +67,47 @@ function avenue(m,from,to,names,index){
     m.floor(0,.026,1.44,w,2.947,0xcac3b6,M.marble)
     m.floor(0,.032,2.873,w,.146,iron,M.marble)
     m.floor(0,.031,3.105,w,.047,gold,M.metal)
+  })
+}
+
+// El cuerpo blanco de Primark gira sobre los escaparates sin bajar hasta
+// el suelo. La primera junta sigue el ángulo de la pared del pasaje.
+function esquinaPrimark(m){
+  const [lado,giro,fin]=outsideMall.slice(18,21)
+  const niveles=[[5.201,2.38],[7.781,2.92],[10.883,3.148],[13.93,3.127],[16.897,2.932]]
+  const p=(i,[y,r])=>{
+    if(i<0)return [10.015-i*2.087,y,45.088-r+i*.319]
+    if(i>8)return [10.015-r,y,45.088+(i-8)*2.187]
+    const a=i*Math.PI/16
+    return [10.015-r*Math.sin(a),y,45.088-r*Math.cos(a)]
+  }
+  for(let i=-10;i<26;i++){
+    for(let j=0;j<niveles.length-1;j++){
+      const a=p(i,niveles[j]),b=p(i+1,niveles[j])
+      const c=p(i+1,niveles[j+1]),d=p(i,niveles[j+1])
+      m.quad(a,b,c,d,i%3?0xe9e9e4:0xe4e5e3,M.metal)
+      m.tube(a,d,.018,.018,steel,M.metal,4,false)
+      m.tube(a,b,.021,.021,steel,M.metal,4,false)
+      if(!j){
+        const fondo=i<3?[0,0,2.33]:[2.05,0,0]
+        const dentro=v=>v.map((q,k)=>q+fondo[k])
+        m.quad(a,dentro(a),dentro(b),b,iron,M.metal)
+        m.tube(a,b,.094,.094,0xffdb94,M.lamp,6,false)
+      }
+    }
+  }
+  letters(m,'P R I M A R K',[0,0,0],[0,1],8.278,1.749,0x203342,(u,v)=>{
+    const d=u+1.691,r=3.271
+    const a=Math.min(d/r,0)
+    return [10.015-r*Math.cos(a),11.512+v,45.088+r*Math.sin(a)+Math.max(d,0)]
+  })
+  frontage(m,fin,giro,w=>{
+    for(const s of [-1,1])m.at(pose(s*w/4,0,0),()=>shoppingBay(m,w/2,0,5.19,'PRIMARK',s+2))
+  })
+  frontage(m,giro,lado,w=>{
+    m.box(0,1.67,.053,w,7.267,.234,iron,M.metal)
+    m.at(pose(4.56-w/2,0,.175),()=>shoppingBay(m,9.12,0,5.19,'PRIMARK',2))
+    for(let i=0;i<13;i++)m.box(9.184-w/2+i*2.52,2.144,.171,.075,6.077,.115,0x474b4d,M.metal)
   })
 }
 
@@ -137,21 +179,24 @@ export function coveredWalk(site){
     [f[23],f[22],['RKS','JOMA','LEFTIES','ZARA','PARFOIS','MANGO','MÓVIL','SPRINTER','BERSHKA','SILBON']],
     [f[22],f[21],['CINE YELMO','TAQUILLAS','BELROS','KFC','MERCADONA']],
     [f[21],f[20],['MERCADONA','JUGUETTOS','MOVISTAR','PRIMOR','FOTOPRIX','ENCUENTRO','H&M','SFERA','PRIMARK']],
-    [f[20],f[19],['PRIMARK','PRIMARK']],
+    [f[20],f[19],['PRIMARK']],
     [q[1],q[0],['MANGO','BASE','MOVISTAR','YOIGO','VODAFONE','LEFTIES','ZARA']],
     [q[2],q[1],['MCDONALD’S','UDON']],
     [q[3],q[2],['DÉCIMAS','SPRINGFIELD','MI STORE','ORANGE','JD SPORTS','ADIDAS','BURGER KING']],
     [q[0],q[3],['SFERA','PANDORA','TOUS','GAME','SEPHORA']],
     [[19.4,25.909],[31.052,-44.086],['SPRINTER','DRUNI','PARFOIS','ZARA','RITUALS','MANGO']]
   ]
-  for(let i=0;i<edges.length;i++)avenue(m,...edges[i],i)
+  for(let i=0;i<edges.length;i++){
+    if(edges[i][0]===f[20])esquinaPrimark(m)
+    else avenue(m,...edges[i],i)
+  }
   city.addStep(...p(70,-7.07),146.47,101.445,a,y-.025)
   m.floor(70,-.027,-7.07,146.47,101.445,0xe6e1d8,M.tile,[0,0,35,25])
   const [x,z]=p(76.205,-7.806)
   city.halls.push({name:'Torrecárdenas',x,z,y,w:67,d:47.385,h:15.237,cos:Math.cos(a),sin:Math.sin(a)})
   roof(site)
-  entrance(site,22.914,-57.198,2.246,14.369)
-  entrance(site,11.616,35.583,1.235,15.419)
+  entrance(site,...puertaPlaza)
+  entrance(site,...puertaSur)
   for(let i=0;i<9;i++){
     const [u,v]=[[28.684,-9.438],[29.481,-15.091],[100.144,-19.192],[116.753,-14.111],
       [123.485,17.711],[92.72,22.724],[73.243,33.913],[49.309,34.678],[64.518,-31.454]][i]

@@ -34,6 +34,7 @@ import { parkingCeiling } from './mall-plan.js'
 import { parkingLane, parkingRoute } from './salida-aparcamiento.js'
 import { underRoof, washZone } from './tunnel.js'
 import { advanceGates } from './parking-gates.js'
+import { abrirCorrederas } from './puertas-mediterraneo.js'
 import { boardingPlaces } from './platforms.js'
 import { busHit } from './surbus.js'
 import { busAssist,busCabinView,busHint,busKey,busNear,enterBus,exitBus,moveBus,recoverBus,serviceBus,takeBus } from './bus-control.js'
@@ -665,6 +666,7 @@ export class Simulation {
     this.resetCamera()
     this.sports.update(this)
     prepararTren(this)
+    if(this.city.correderas)for(const puerta of this.city.correderas)puerta.apertura=0
     this.traffic?.reset(this.player,this.car)
     this.replan()
     return true
@@ -1466,6 +1468,7 @@ export class Simulation {
     this.room?.advanceMotion?.(this.roomState,dt,this)
     this.sports.update(this)
     advanceGates(this,dt)
+    if(this.city.correderas)abrirCorrederas(this,dt)
     washZone(this)
     if(this.drive && this.car.bus)serviceBus(this,input,dt)
     if(this.drive && this.car.work?.kind==='taxi'){

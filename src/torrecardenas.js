@@ -1,4 +1,6 @@
 import { shoppingDistrict } from './torre-parque.js'
+import { marquesinas } from './torre-marquesinas.js'
+import { paseoTorrecardenas } from './paseos-comerciales.js'
 import { coveredWalk, shoppingBay } from './torre-paseo.js'
 import { M, tint } from './mesh.js'
 import { letters } from './lettering.js'
@@ -143,9 +145,10 @@ function plaza(site){
     prop(u,v,.151,9.998)
   }
   // Plinths and low landscape elements stop short of the through path.
-  for(const [u,v] of [[-35,-83.3],[-32,-70.97],[-11.53,-90.39],[5.372,-91.64],[-20.86,-57.843]]){
+  for(const [u,v] of [[-35,-83.3],[-32,-70.97],[-11.53,-90.39],[5.372,-91.64],[-20.86,-57.843],[-14.45,22.72],[-1.063,45.531]]){
     at(u,v,0,()=>{
       m.post(0,-.272,0,.819,.999,cream,M.marble,18,.866)
+      m.post(0,.104,0,.076,.985,0xffd691,M.lamp,18)
       m.ellipsoid(0,.71,0,.901,.553,.93,0x416731,M.grass,10,5)
     })
     prop(u,v,.953,1.08)
@@ -209,35 +212,11 @@ function plazaStair(site){
   rect(le-.133,end+.017,.26,5.517,5.37)
 }
 
-function canopy(site){
-  const {m,prop,soffit}=site
-  const c=[[-11.62,-55.65],[-.66,-85.714],[23.265,-75.218],[39.924,-61.113],[35.169,-46.024],[15.71,-50.33]]
-  const sky=(x,z,r)=>Array.from({length:32},(_,i)=>[x+r*Math.cos(i*TAU/32),z+r*Math.sin(i*TAU/32)])
-  const holes=[sky(8.835,-60.251,3.148),sky(19.73,-55.121,2.071)]
-  for(const y of [16.867,17.712])m.polygon(c,y,ivory,M.plaster,5,holes)
-  for(const edge of [c,...holes]){
-    for(let i=0;i<edge.length;i++){
-      const [u,v]=edge[i],[x,z]=edge[(i+1)%edge.length]
-      m.quad([u,16.865,v],[x,16.865,z],[x,17.717,z],[u,17.717,v],cream,M.plaster)
-      m.tube([u,16.859,v],[x,16.859,z],.081,.081,white,M.lamp,5,false)
-    }
-  }
-  for(const [u,v,a] of [[4.766,-78.548,.573],[3.277,-56.389,.581],[18.387,-70.639,.569]]){
-    m.post(u,-.35,v,12.8,.195,ivory,M.metal,10,.126)
-    m.post(u,.018,v,.569,.458,silver,M.metal,11)
-    for(const s of [-1,1]){
-      const [x,z]=offset([u,v],3.7*s,0,a)
-      m.tube([u,11.971,v],[x,16.936,z],.146,.107,white,M.metal,8,false)
-    }
-    prop(u,v,.414,12.413)
-  }
-  soffit(18.053,-64.149,33.221,18.127,16.83,.409)
-}
-
 function exterior(site){
   const {m}=site
   site.volume(outsideMall,-11.88,16.58,0xb7b9b8,M.metal,0xbdbfbc)
-  for(let i=0;i<19;++i){
+  // La última fachada rodea la esquina de Primark en el paseo cubierto.
+  for(let i=0;i<18;++i){
     const from=outsideMall[i+1],to=outsideMall[i]
     frontage(m,from,to,w=>{
       const n=Math.max(2,Math.ceil(w/2.187))
@@ -264,7 +243,7 @@ function exterior(site){
     for(const s of [-1,1])m.post(u+s*2.503,18.426,v,.307,1.639,rail,M.metal,12)
   }
   videoFront(site)
-  canopy(site)
+  marquesinas(site)
   coveredWalk(site)
 }
 
@@ -283,7 +262,7 @@ export function torreCardenas(world){
     promenade(city,px,y-.062,pz,a+.415,30.166,1.012,[
       [1.73,2,1.365],[10.61,4,1.03],[12.35,3,1.033],[34.86,5,1.106],[51.316,7,1.259],[59.7,1,1.171]
     ])
-    city.entrances.set(25,{...places[25],p:p(-6.48,-48.44),access:p(-19.523,-69.447),
+    city.entrances.set(25,{...places[25],p:p(-6.48,-48.44),access:p(-19.523,-69.447),views:paseoTorrecardenas(city,p),
       face:p(1.377,-47.42),pitch:-.214,carAccess:p(-39.25,-40.075)})
   },285,977)
 }

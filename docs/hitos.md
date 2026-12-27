@@ -65,6 +65,13 @@ La [foto de la calle en 2022](https://commons.wikimedia.org/wiki/File:Paseo_de_l
 
 El [tren turístico](http://127.0.0.1:4173/?real&offline&plan=TrenTuristico) sale de Reina Regente y pasa por la Fuente de los Peces. Se puede bajar [al pie de la Alcazaba](http://127.0.0.1:4173/?real&offline&plan=TrenAlcazaba) o seguir por el parque Nicolás Salmerón y el Cable Inglés hasta [la antigua estación](http://127.0.0.1:4173/?real&offline&plan=TrenEstacion). La [galería del recorrido](galeria.html#tren) incluye la vista desde la cabina y el giro de los tres vagones.
 
+## Las entradas de los centros comerciales
+
+Los dos paseos de la [galería de centros comerciales](galeria.html#comerciales) se pueden retomar a mitad de camino.
+
+- En [Mediterráneo](http://127.0.0.1:4173/?real&offline&plan=PaseoMediterraneo), bajar del porche sur a las palmeras, entrar por las [correderas del norte](http://127.0.0.1:4173/?real&offline&lugar=23&vista=Cristaleras) y regresar por la puerta sur. Acercarse a una puerta y alejarse para verla cerrar.
+- En [Torrecárdenas](http://127.0.0.1:4173/?real&offline&plan=PaseoTorrecardenas), mirar las claraboyas, rodear los escaparates de Primark y cruzar el pasaje hasta las fuentes. Para ver la marquesina desde arriba, subir por la [escalera de la plaza](http://127.0.0.1:4173/?real&offline&lugar=25&vista=CineEscalera). En el [plano aproximado](http://127.0.0.1:4173/?local&offline&plan=PaseoTorrecardenas) se recorre la fachada exterior.
+
 ## Cuatro visitas propuestas por los jugadores
 
 La [galería de las cuatro visitas](galeria.html#visitas) reúne los accesos a pie y en coche. En los dos planos puedes hacer estos recorridos adicionales.

@@ -10,6 +10,8 @@ import { directorioAlcampo, inicialAlcampo, nombreAlcampo } from './alcampo-rotu
 import { mallOrigin as origin } from './mall-plan.js'
 import { shoppingGallery } from './galerias.js'
 import { parkingHall } from './parking-hall.js'
+import { correderas, frenteCristal } from './puertas-mediterraneo.js'
+import { paseoMediterraneo } from './paseos-comerciales.js'
 const stone=0x9ca49a,dove=0xddd8c9,verdigris=0x79968c,jasper=0x627d73
 const silver=0xc6cbca,ash=0x4d4d47,ivory=0xfff8ea,red=0xc72239,blue=0x1d4375
 const entranceAngle=-.75466,entrance=[71.125,107.86]
@@ -48,31 +50,26 @@ function lobby(m,header='MEDITERRÁNEO'){
   for(const s of [-1,1]){
     m.box(s*6.867,4.459,.137,4.813,12.284,.455,jasper,M.marble)
     m.box(4.175*s,5.267,.236,.51,12.873,.746,ash,M.metal)
-    for(let i=0;i<4;i++){
-      const u=(i+.5)*.995*s
-      m.box(u,1.411,.392,.986,3.074,.167,0x35454d,M.window)
-      m.box((i+.031)*.995*s,1.41,.481,.062,3.08,.055,silver,M.metal)
-      m.box(u,1.045,.506,.985,.096,.03,ivory,M.metal)
-      m.box(u,.208,.519,.992,.067,.041,silver,M.metal)
-      m.tri([u-.125,1.49,.532],[u+.125,1.49,.532],[u,1.716,.532],0x269683,M.metal)
+    for(const altura of [.64,2.733,4.829,6.927,9.023]){
+      m.box(s*6.867,altura,.378,4.784,.029,.048,0x495b54,M.metal)
     }
+    m.box(s*4.68,2.12,.412,.101,4.267,.101,bronze,M.metal)
+    m.box(s*4.68,2.39,.485,.057,3.586,.096,0xffdda1,M.lamp)
     for(const k of [.046,4.46]){
       m.box((4.552+k)*s,4.395,.432,.042,10.484,.053,silver,M.metal)
     }
   }
   m.box(0,6.42,.121,8.48,7.62,.692,0x4e6766,M.window)
-  m.box(0,4.944,.519,8.59,3.888,.237,0x7d867b,M.marble)
+  m.box(0,4.944,.519,8.59,3.888,.237,0x494843,M.marble)
+  for(let i=-2;i<=2;i++)m.box(i*1.72,4.956,.646,.022,3.668,.017,0x373a35,M.metal)
+  letters(m,header,[0,5.368,.661],[1,0],8.072,1.219,0x251e15)
   m.box(0,3.00,.558,8.716,.169,.638,bronze,M.metal)
   m.box(0,3.081,.872,8.589,.046,.039,0xfad091,M.lamp)
-  letters(m,header,[0,5.434,.68],[1,0],8.072,1.046,0xfffcdd,null,M.backlit)
-  letters(m,'CENTRO COMERCIAL',[0,4.268,.68],[1,0],8.139,.931,0xfffcdd,null,M.backlit)
+  letters(m,header,[0,5.434,.715],[1,0],8.072,1.219,0xfff0bf,null,M.backlit)
+  letters(m,'CENTRO COMERCIAL',[0,4.268,.715],[1,0],8.139,1.01,0xfff0bf,null,M.backlit)
   directorioAlcampo(m,-6.836,3.985,.433,4.059)
   for(let i=-3;i<=3;i++)m.box(i*1.243,8.925,.51,.051,3.96,.127,bronze,M.metal)
-  for(const s of [-1,1]){
-    m.box(3.83*s,1.612,.522,.492,.686,.041,ivory,M.plaster)
-    letters(m,s===1?'ABIERTO':'HORARIO',[3.83*s,1.789,.548],[1,0],.434,.097,0x222525)
-    for(let i=0;i<4;i++)m.box(3.83*s,1.635-.077*i,.556,.341,.026,.015,ash,M.metal)
-  }
+  m.at(pose(0,0,.49),()=>frenteCristal(m))
 }
 function canopy(m){
   // The roof is wider at the doors and has two chamfered corners over
@@ -111,7 +108,10 @@ function corner(site,north){
       for(const [i,[x,z]] of [[7.088,1.931],[8.331,2.224],[7.993,3.776],[7.385,10.731]].entries()){
         const pt=local(x*s,z)
         const height=h(...pt)-y
-        m.at(pose(x*s,height,z),()=>broadleaf(m,443+31*i+s,1.516+.273*i,0x433e38))
+        m.at(pose(x*s,height,z),()=>{
+          if(i===1 || i===2)broadleaf(m,443+31*i+s,3.232+.729*i,0x4d4641)
+          else yuca(m,1.04+.15*i,s)
+        })
         prop(...pt,.377,1.261)
       }
     }
@@ -127,7 +127,8 @@ function corner(site,north){
       }
     }
   })
-  return p(...local(0,2.569))
+  const [x,z]=p(...local(0,.49))
+  return {face:p(...local(0,2.569)),puerta:[x,y+site.y,z]}
 }
 
 function basementShell(site,points,faces,top,c,mat,roof){
@@ -210,8 +211,8 @@ function structure(site){
     m.box(40.37,plate+.731,v,5.393,.554,11.541,0x608390,M.window)
     for(let i=-2;i<=2;i++)m.box(40.37+i*1.236,plate+1.058,v,.053,.147,11.619,dove,M.metal)
   }
-  corner(site,true)
-  return corner(site,false)
+  const norte=corner(site,true),sur=corner(site,false)
+  return {face:sur.face,anclajes:[sur.puerta,norte.puerta]}
 }
 
 function visera(m){
@@ -311,7 +312,7 @@ function serviceStation({m,at,rect,tree,city,p}){
   tree(80.21,157.468,'palm',9.3)
 }
 
-function maceton(m,i){
+export function maceton(m,i){
   m.post(0,-.074,0,.739,.331,red,M.body,14,.483)
   m.post(0,.622,0,.103,.515,red,M.body,14)
   m.post(0,.717,0,.014,.468,0x56372b,M.dirt,12)
@@ -321,6 +322,26 @@ function maceton(m,i){
     const a=TAU*(j+i*.38)/7
     m.ellipsoid(.316*Math.cos(a),1.576+.158*Math.sin(3*a),.317*Math.sin(a),.341,.364,.326,
       j%2?0x3c5a27:0x516f31,M.grass,6,4)
+  }
+}
+
+// Las yucas de las puertas alternan con hojas anchas de estrelitzia.
+// Cada copa nace en la punta de su tronco, a distinta altura.
+export function yuca(m,h,s){
+  m.post(0,-.254,0,.891,.318,0x3e3a37,M.plaster,12,.491)
+  m.post(0,.622,0,.064,.502,0x2d2b29,M.metal,12)
+  m.post(0,.666,0,.028,.442,0x573f2e,M.dirt,12)
+  for(const [x,z,k] of [[-.26,.18,.569],[.296,.087,.982],[.012,-.279,1.561]]){
+    const copa=[s*x,.646+k*h,z]
+    m.tube([x*.196,.674,z*.209],copa,.093,.052,0x9a7850,M.bark,7)
+    for(let i=0;i<27;i++){
+      const a=i*2.3999,c=Math.cos(a),b=Math.sin(a)
+      const r=.81-i*.025,alto=.151+i*.027
+      const p=(u,v,t)=>[copa[0]+c*u-b*t,copa[1]+v,copa[2]+b*u+c*t]
+      const punta=p(r,alto-.342*r,0)
+      const hoja=tint(i%2?0x729148:0x5e8034,.83+(i%6)*.059)
+      m.quad(copa,p(r*.613,alto*.723,.062),punta,p(r*.58,alto*.735,-.062),hoja,M.plaster,undefined,[-c*.53,.85,-b*.53])
+    }
   }
 }
 
@@ -366,10 +387,20 @@ function esplanade(site){
   }
   for(const [u,v] of [[85.97,81.29],[85.94,101.69],[91.341,111.093],[71.286,124.283],[66.859,122.97],
     [63.568,128.035],[58.337,134.375],[42.176,134.617],[35.724,134.406]]){
-    if(!tree(u,v,'palm',8.103+rng()*3.04))continue
+    const palma=tree(u,v,'palm',8.103+rng()*3.04)
+    if(!palma)continue
+    palma.radius=1.31
+    at(u,v,0,()=>{
+      m.post(0,-.342,0,.642,1.391,dove,M.marble,20)
+      m.post(0,.277,0,.119,1.407,ivory,M.marble,20)
+      m.post(0,.372,0,.061,1.278,0x56372b,M.dirt,20)
+    })
     for(let j=0;j<4;j++){
       const a=TAU*(j+.16)/4
-      at(u+Math.cos(a),v+Math.sin(a),0,()=>broadleaf(m,j+1771,1.252+.543*rng(),null))
+      at(u+Math.cos(a)*.885,v+Math.sin(a)*.885,0,()=>{
+        const altura=1.547+.723*rng()
+        m.at(pose(0,.389,0),()=>broadleaf(m,j+1771,altura,null))
+      })
     }
   }
   for(const [u,v] of [[-13.174,161.228],[-1.761,170.993],[13.162,182.261],[28.277,160.814],[43.539,187.088]]){
@@ -391,16 +422,17 @@ function esplanade(site){
 
 export function shoppingPark(world){
   forecourt(world,origin,site=>{
-    const {city,p}=site,face=structure(site)
+    const {city,p}=site,{face,anclajes}=structure(site)
     parkingHall(site)
     shoppingGallery(site,porch)
+    correderas(world,anclajes)
     esplanade(site)
     const access=p(...porch(0,20.72))
     // El vial del porche permite continuar hacia la avenida. La visita al
     // aparcamiento empieza alineada con el carril azul de entrada al sótano.
     const Alcampo={description:'Torre y acceso desde la avenida',
       access:[1547.383,-1359.32],face:[1543.14,-1399.789],pitch:-.312}
-    city.entrances.set(23,{...places[23],p:face,access,face,pitch:-.177,views:{Alcampo},
+    city.entrances.set(23,{...places[23],p:face,access,face,pitch:-.177,views:{Alcampo,...paseoMediterraneo(city,p)},
       carAccess:p(...porch(0,30.61)),parkingEntry:p(28.614,136.708),roadside:[...face,-.119]})
   },192,946)
 }
