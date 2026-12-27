@@ -75,6 +75,11 @@ test('El piloto absorbe los baches y la frenada y deja de impulsar el patinete a
   assert.ok(flex<-.033 && flex>-.137)
   assert.deepEqual(hits,['bump'])
   assert.equal(s.speed,0)
+  // Tras la caída se levanta y vuelve a apoyarse en la fachada.
+  for(let i=0;i<500;i++)step(sim,1)
+  assert.ok(!s.golpe)
+  assert.deepEqual(hits,['bump'])
+  assert.equal(s.speed,0)
   const {spin,frontSpin,push}=s
   for(let i=0;i<128;i++)step(sim,1)
   assert.deepEqual([s.spin,s.frontSpin,s.push],[spin,frontSpin,push])

@@ -21,6 +21,7 @@ import { Traffic, TrafficView } from './traffic.js'
 import { setSail } from './travesia.js'
 import { People, playerAppearance } from './people.js'
 import { PlayerCar, finishes } from './car.js'
+import { HuellasView } from './huellas.js'
 import { World } from './world.js'
 import { loadSurfaces, startShaders, Renderer } from './render.js'
 import { SoftwareRenderer } from './software.js'
@@ -77,7 +78,7 @@ function keepGame(){
     }
   }
 }
-let renderer,canvas,car,people,trafficView,sim,world,big,atlas,garage,air
+let renderer,canvas,car,huellas,people,trafficView,sim,world,big,atlas,garage,air
 const prefs={quality:'auto',pacing:'auto',hour:17+10/60,cycle:false,traffic:true,sound:true,busVoice:true,gpsVoice:true,parkTones:true,stickDrive:false,vibration:true,color:0,found:[],...readSetting(settingsKey,{})}
 if(!Number.isInteger(prefs.color) || !finishes[prefs.color])prefs.color=0
 if(!catalogue.some(v=>v.id===prefs.garage))prefs.garage=-1
@@ -1101,6 +1102,7 @@ function draw(dt,budget,preview=null) {
     renderer.setNavigation(atlas.dashboard(sim,software))
     dashboardTime=sim.time
   }
+  if(!sim.room && !preview)huellas.draw(items,sim.huellas)
   if(!sim.room || preview)car.draw(items,sim.car,sim.drive&&camera.inside,sim.drive&&camera.hideActor,sim.transfer)
   const context=preview?air.context():null
   if(!preview || context.near || camera.voyage)people.drawPlayer(items,sim,camera)
@@ -1276,6 +1278,7 @@ async function start(){
   }
   await pause()
   car=new PlayerCar(renderer)
+  huellas=new HuellasView(renderer)
   await pause()
   people=new People(renderer,true,appearance)
   await prepare(people.build())

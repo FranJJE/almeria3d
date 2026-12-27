@@ -1,3 +1,4 @@
+import { jinete } from './golpes.js'
 import { M, Mesh } from './mesh.js'
 import { mul, point, pose } from './math.js'
 import { drawArm, drawLeg } from './limbs.js'
@@ -45,7 +46,8 @@ export class CycleView{
     draw(parts.wheel,pose(0,rueda,trasera,0,a.spin))
     draw(parts.wheel,mul(horq,pose(0,rueda,delantera,0,a.frontSpin)))
     draw(parts.cranks,pose(...eje,0,-a.cycle.t))
-    if(!inside){
+    if(a.golpe && !inside)people.draw(items,jinete(a,parts.helmet),a.style,time)
+    else if(!inside){
       draw(rig.chest,torso)
       draw(rig.head.animated(time),cabeza)
       if(rig.head.cap)draw(rig.head.cap,cabeza)
@@ -54,6 +56,7 @@ export class CycleView{
     for(const s of [-1,1]){
       const {cadera,plataforma,zapato,tobillo,mano,muñeca}=lado(s)
       draw(parts.pedal,plataforma)
+      if(a.golpe)continue
       const [knee,foot]=joint(cadera,tobillo,[s*.124,0,-1],.451,.445)
       drawLeg(draw,rig,s,bone(cadera,knee,right),bone(knee,foot,right))
       draw(rig.foot,zapato)

@@ -201,6 +201,15 @@ export class Riders{
     this.list=this.list.filter(a=>{
       const near=len2(a.x-player.x,a.z-player.z)
       if(near>143 || a.stuck>4.5 && near>32)return false
+      if(a.golpe){
+        a.stuck=0
+        fit(this.city,a)
+        return true
+      }
+      if(a.buscar){
+        a.next=continuation(a.e,a.reverse)
+        a.buscar=false
+      }
       const aside=clearReverse(this.traffic,a,'rider',dt,player,car,scooter)
       if(aside){
         // Apartar la bici a pie. Sólo gira la rueda por el avance en

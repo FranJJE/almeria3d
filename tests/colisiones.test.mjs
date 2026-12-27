@@ -113,7 +113,9 @@ for(const mode of modes)test(mode+' · ningún contacto frontal atraviesa al otr
     const {sim,p,engine,tick}=scene(mode)
     add(sim,kind,0,-10,kind==='remolque'?0:Math.PI*.5)
     engine.speed=mode==='coche'?41:6.23
-    tick(3,1)
+    // Incluye caerse de las dos ruedas, levantarse y volver a apoyarse.
+    tick(6,1)
+    assert.ok(!engine.golpe,kind)
     assert.ok(p.z< -1.5 && p.z> -9.48,kind+' '+p.z)
     assert.ok(Math.abs(engine.speed)<.141,kind)
     if(['peatón','patinete','bici','carrito'].includes(kind))assert.equal(sim.events.length,0,kind)

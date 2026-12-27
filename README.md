@@ -156,6 +156,7 @@ Lo básico en cada dispositivo:
 | Moverte o conducir | <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> o flechas | Palanca izquierda. Gatillos para acelerar y frenar | Palanca izquierda y pedales |
 | Mirar alrededor | Arrastrar con el ratón | Palanca derecha | Arrastrar con el dedo |
 | Correr | <kbd>Mayús</kbd> | Botón frontal izquierdo | Palanca hasta el borde |
+| Freno de mano al volante | <kbd>Mayús</kbd> | Botón frontal izquierdo | Botón «Mano» |
 | Interactuar, subir y bajar | <kbd>F</kbd> o <kbd>E</kbd> | <kbd>A</kbd> (botón inferior) | Botón de la acción |
 | Cambiar de cámara | <kbd>V</kbd> o <kbd>C</kbd> | <kbd>Y</kbd> (botón superior) | Botón de cámara |
 | Mapa | <kbd>M</kbd> | Botón central | Tocar el radar |
