@@ -737,6 +737,15 @@ const visitas=[
   ['Cortijo Grande','En el aire · SER Almería','RadioAlmeria']
 ]
 groups.push(['El Puche, Alcampo, plaza Galeno y La Voz de Almería','De la pista a la radio',visitas])
+const tren=[
+  ['TrenRegente','La locomotora en Reina Regente','TrenRegente'],
+  ['TrenTuristico','Subir al segundo vagón','TrenTuristico'],
+  ['TrenTuristico','Desde la cabina · Pulsa V dos veces','TrenCabina'],
+  ['TrenTuristico','La curva de la Fuente de los Peces','TrenPeces'],
+  ['TrenAlcazaba','Bajo la muralla de la Alcazaba','TrenAlcazaba'],
+  ['TrenEstacion','La estación de ferrocarril al anochecer','TrenEstacion']
+]
+groups.push(['En el tren turístico de Almería','Tren turístico',tren])
 // Los destinos numéricos conservan su número de lugar. Los demás son
 // accesos de barrio y no necesitan un número de descubrimiento.
 const walks=[
@@ -923,6 +932,7 @@ const shops=new Map([
 function href(id,image=id){
   if(garageImages.has(image))return garageImages.get(image)
   const car=mode.checked?'&coche':''
+  if(tren.some(([,,foto])=>foto===image))return '../Almeria.html?real&offline&plan='+id+car
   if(shops.has(image))return '../Almeria.html?real&offline&buscar='+encodeURIComponent(shops.get(image))+car
   const stop=walking.get(String(image))
   if(stop){
@@ -937,7 +947,7 @@ function href(id,image=id){
 let current=0
 groups.forEach(([title,label,items],i)=>{
   const link=document.createElement('a')
-  const anchor=items===walks?'barrios':items===centro?'centro':items===poniente?'poniente':items===parque?'parque':items===ferrocarril?'ferrocarril':items===cine?'cine':items===litoral?'litoral':items===calles?'calles':items===abastos?'abastos':items===toros?'toros':items===infantil?'infantil':items===parques?'parques':items===campus?'campus':items===hospital?'hospital':items===quinientas?'quinientas':items===luteria?'luteria':items===refugios?'refugios':items===santaisabel?'santaisabel':items===ciudadjardin?'ciudadjardin':items===apolo?'apolo':items===puras?'puras':items===villaespesa?'villaespesa':items===gerona?'gerona':items===circular?'circular':items===belen?'belen':items===sanjuan?'sanjuan':items===fischer?'fischer':items===visitas?'visitas':'grupo'+i
+  const anchor=items===walks?'barrios':items===centro?'centro':items===poniente?'poniente':items===parque?'parque':items===ferrocarril?'ferrocarril':items===cine?'cine':items===litoral?'litoral':items===calles?'calles':items===abastos?'abastos':items===toros?'toros':items===infantil?'infantil':items===parques?'parques':items===campus?'campus':items===hospital?'hospital':items===quinientas?'quinientas':items===luteria?'luteria':items===refugios?'refugios':items===santaisabel?'santaisabel':items===ciudadjardin?'ciudadjardin':items===apolo?'apolo':items===puras?'puras':items===villaespesa?'villaespesa':items===gerona?'gerona':items===circular?'circular':items===belen?'belen':items===sanjuan?'sanjuan':items===fischer?'fischer':items===visitas?'visitas':items===tren?'tren':'grupo'+i
   link.textContent=label;link.href='#'+anchor
   el('nav').insertBefore(link,el('nav label'))
   const section=document.createElement('section')

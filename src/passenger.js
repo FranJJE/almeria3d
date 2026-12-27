@@ -1,10 +1,12 @@
 import { besideStop, departureOn } from './platforms.js'
 import { atRank, endHire } from './taxi-ride.js'
-import { angle, clamp, damp, distance, heading, offset, point, pose, turn } from './math.js'
+import { angle, clamp, damp, distance, heading, offset, point, pose, smooth, turn } from './math.js'
 import { makeRoute, routeProgress } from './network.js'
 import { design as body, mini } from './bus-types.js'
 import { busEnds } from './surbus.js'
 import { freeStep } from './contactos.js'
+import { aceraTren, asientoTren, ofertaTren, prepararTren, subirTren } from './tren-turistico.js'
+import { puntoTren } from './ruta-tren.js'
 
 const here=v=>[v.x,v.z]
 const front=v=>body(v).doors[0]
@@ -40,8 +42,11 @@ export function nextCall(a){
 
 export function boardingOffer(sim){
   if(sim.car.bus && sim.nearCar)return null
-  if(!sim.traffic?.enabled || sim.passenger || sim.drive || sim.rider || sim.room ||
+  if(sim.passenger || sim.drive || sim.rider || sim.room ||
     sim.ride || sim.walker.onDeck || sim.walker.jump>.25)return null
+  const tren=ofertaTren(sim)
+  if(tren)return tren
+  if(!sim.traffic?.enabled)return null
   const p=here(sim.player)
   let stop=besideStop(sim)
   const cars=sim.traffic.cars
@@ -87,6 +92,12 @@ function setLeg(sim,next){
 
 export function boardBus(sim,offer){
   const {stop,departure}=offer
+  if(offer.train){
+    subirTren(sim,stop)
+    ajustarCamara(sim)
+    movePassenger(sim,0,{})
+    return true
+  }
   const v=offer.vehicle||sim.traffic.arriveAt(stop,departure.line,sim.time,departure)
   if(!v)return false
   sim.chosenBus=null
@@ -148,10 +159,14 @@ export function leavePassenger(sim,message){
   const p=sim.passenger
   if(!p)return false
   const a=p.vehicle
-  const pos=pavement(sim,a)||p.origin
-  const yaw=heading(pos,here(a))
+  const pos=p.train?aceraTren(sim):pavement(sim,a)||p.origin
+  const yaw=heading(pos,p.train?p.stop.face:here(a))
   releaseSeat(sim)
   sim.placeWalker(...pos,yaw)
+  if(p.train){
+    if(!p.wait)prepararTren(sim)
+    else sim.tren.tiempo=-8
+  }
   sim.resetCamera()
   sim.camera.pitch=.042
   sim.replan()
@@ -168,7 +183,7 @@ export function stopRequest(sim){
     v.hire.exit=p.called
     return true
   }
-  if(p.wait && v.door>.32 && v.speed<.24)return leavePassenger(sim,v.lastStop?.name)
+  if(p.wait && (p.train || v.door>.32) && v.speed<.24)return leavePassenger(sim,p.stop?.name)
   p.alight=null
   p.called=!p.called
   v.requested=p.called
@@ -176,34 +191,58 @@ export function stopRequest(sim){
   return true
 }
 
+const mirada=sim=>sim.passenger.train && sim.passenger.view===0?sim.tren.coches[0]:sim.passenger.vehicle
+function giro(sim){
+  const p=sim.passenger
+  if(!p.train)return [-.132,-.49,1.278][p.view]
+  if(p.view!==1)return p.view===0?.018:1.56
+  // En el casco histórico hay muy poco margen entre los dos frentes
+  // de fachada. Adelantar la cámara hacia el eje de la calzada.
+  const tren=sim.tren
+  const d=tren.s-tren.ruta.stops[1].s
+  const centro=smooth(-540,-426,d)*(1-smooth(418,525,d))
+  return 2.38+(sim.city.survey?.46:.28)*centro
+}
+const inclinacion=p=>p.train?[.038,.162,.026][p.view]:[.083,.207,.026][p.view]
+
+function ajustarCamara(sim){
+  const p=sim.passenger
+  const yaw=p.lastYaw=mirada(sim).yaw
+  sim.camera.manual=0
+  sim.camera.yaw=yaw+giro(sim)
+  sim.camera.pitch=inclinacion(p)
+}
+
 export function passengerCamera(sim){
   const p=sim.passenger
   p.view=(p.view+1)%3
-  const yaw=p.vehicle.yaw
-  sim.camera.manual=0
-  sim.camera.yaw=yaw+[-.132,-.49,1.278][p.view]
-  sim.camera.pitch=[.083,.207,.026][p.view]
-  sim.announce(['Desde el asiento','Exterior','Ventanilla'][p.view])
+  ajustarCamara(sim)
+  sim.announce((p.train?['Desde la locomotora','Exterior','Desde el vagón']:['Desde el asiento','Exterior','Ventanilla'])[p.view])
 }
 
 export function movePassenger(sim,dt,input){
   const p=sim.passenger
   const v=p.vehicle
-  if(!sim.traffic.enabled || !sim.traffic.cars.includes(v)){
+  if(!p.train && (!sim.traffic.enabled || !sim.traffic.cars.includes(v))){
     leavePassenger(sim,'Fin de trayecto')
     return
   }
   const w=sim.walker,c=sim.camera
   const loc=pose(v.x,v.y,v.z,v.yaw,v.pitch,v.roll)
-  const seat=p.bus?body(v)===mini?[.052,.784,-.623]:[.596,.842,body(v).start+1.984]:[.361,.272,.054]
+  const seat=p.train?asientoTren:p.bus?body(v)===mini?[.052,.784,-.623]:[.596,.842,body(v).start+1.984]:[.361,.272,.054]
   const [x,y,z]=point(loc,seat)
   Object.assign(w,{x,y,z,yaw:v.yaw,speed:v.speed,gait:0,phase:0,vy:0,jump:0,airY:null,motion:null,stance:null,gesture:0})
-  c.yaw+=angle(v.yaw-p.lastYaw)
-  p.lastYaw=v.yaw
+  const orientacion=mirada(sim).yaw
+  c.yaw+=angle(orientacion-p.lastYaw)
+  p.lastYaw=orientacion
   if(input.right)sim.look(input.right*dt*1.93,0)
   if(c.manual<=0){
-    c.yaw=turn(c.yaw,v.yaw+[-.132,-.49,1.278][p.view],4.7,dt)
-    c.pitch=damp(c.pitch,[.083,.207,.026][p.view],4.2,dt)
+    c.yaw=turn(c.yaw,orientacion+giro(sim),4.7,dt)
+    c.pitch=damp(c.pitch,inclinacion(p),4.2,dt)
+  }
+  if(p.train){
+    if(p.wait && p.called)leavePassenger(sim,p.stop.name)
+    return
   }
   if(!p.bus){
     sim.remaining=p.remaining=Math.max(0,v.hire.remaining??p.route.total)
@@ -239,21 +278,24 @@ export function passengerView(sim,aspect){
   const {pitch}=sim.camera
   let yaw=sim.camera.yaw+(sim.lookBack?Math.PI:0)
   const ext=p.view===1
+  const cabina=p.train && p.view===0
   let eye,target
   const narrow=clamp(1.46-aspect,0,1)
   if(!ext){
-    const seat=here(sim.walker)
-    const [x,z]=offset(seat,0,-.076,v.yaw)
-    const y=sim.walker.y+.934+.012*Math.sin(sim.time*4.15)
-    eye=[x,y,z]
-    const tilt=pitch-(v.pitch||0)*Math.cos(yaw-v.yaw)
+    const frente=mirada(sim)
+    if(cabina)eye=point(pose(frente.x,frente.y,frente.z,frente.yaw,frente.pitch,frente.roll),[-.34,1.868,.865])
+    else{
+      const [x,z]=offset(here(sim.walker),0,-.076,v.yaw)
+      eye=[x,sim.walker.y+.934+.012*Math.sin(sim.time*4.15),z]
+    }
+    const [x,y,z]=eye
+    const tilt=pitch-(frente.pitch||0)*Math.cos(yaw-frente.yaw)
     target=[x+Math.sin(yaw),y-Math.tan(tilt),z-Math.cos(yaw)]
   }else{
-    const rear=v.articulated?3.81:0
-    const [x,z]=offset(here(v),0,rear,v.yaw)
-    const y=v.y+(p.bus?1.37:1.021)
+    const [x,z]=p.train?puntoTren(sim.tren.ruta,sim.tren.s+4.21):offset(here(v),0,v.articulated?3.81:0,v.yaw)
+    const y=v.y+(p.bus||p.train?1.37:1.021)
     target=[x,y,z]
-    const radius=(v.articulated?15.83:p.bus?v.line===1?8.82:11.75:6.997)*(1+narrow*.628)
+    const radius=(p.train?14.84:v.articulated?15.83:p.bus?v.line===1?8.82:11.75:6.997)*(1+narrow*.628)
     const dx=Math.sin(yaw),dz=-Math.cos(yaw)
     const lift=Math.tan(clamp(pitch,-.163,1.086))
     let reach=radius
@@ -264,10 +306,15 @@ export function passengerView(sim,aspect){
         break
       }
     }
-    if(reach<(p.bus?7.3:3.52)){
+    if(p.train){
+      // Si una fachada impide abrir el plano, conservar la distancia al
+      // centro del tren levantando la cámara por encima de los toldos.
+      const altura=Math.max(lift*reach,(radius-reach)*1.12)
+      eye=[x-reach*dx,y+altura,z-reach*dz]
+    }else if(reach<(p.bus?7.3:3.52)){
       const t=clamp((8-reach)*.195,0,1)
       eye=[x-reach*dx,Math.max(y+lift*reach,v.y+3.68+t*5.77),z-reach*dz]
     }else eye=[x-reach*dx,y+lift*reach,z-reach*dz]
   }
-  return {hour:sim.hour,yaw,eye,target,fov:(ext?.973:1.096)+narrow*.22,passenger:true,inside:!ext}
+  return {hour:sim.hour,yaw,eye,target,fov:(ext?.973:1.096)+narrow*.22,passenger:true,inside:!ext,cabina}
 }

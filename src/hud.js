@@ -392,15 +392,15 @@ export class Hud {
       write(byId('brakeTouch'),passenger?'×6':walking?jump:'Freno')
       byId('onBoard').hidden=!passenger
       if(passenger){
-        const {bus,wait,called,next,remaining}=passenger
+        const {bus,train,wait,called,next,remaining}=passenger
         const title=passenger.title.split(' · ')
         write(byId('serviceBadge'),title[0])
-        write(byId('serviceName'),!bus?(called?'Deteniéndose':'Destino'):(passenger.alight && !called?'Bajar en '+passenger.alight.name:(called?'Parada solicitada':wait?'En parada':'Próxima parada')+' · '+title[1]))
+        write(byId('serviceName'),!bus && !train?(called?'Deteniéndose':'Destino'):(passenger.alight && !called?'Bajar en '+passenger.alight.name:(called?'Parada solicitada':wait?'En parada':'Próxima parada')+' · '+title[1]))
         write(byId('nextStop'),wait?passenger.stop.name:next?.name||'Fin de línea')
         write(byId('stopDistance'),wait?'':asDistance(remaining))
         byId('onBoard').classList.toggle('requested',!!called)
         byId('doorHint').classList.toggle('requested',!!called)
-        write(byId('walkMode'),passenger.bus?'Surbus':'Taxi')
+        write(byId('walkMode'),train?'Tren turístico':bus?'Surbus':'Taxi')
         write(byId('walked'),Math.round(speed*3.6)+' km/h')
       }else if(walking){
         byId('doorHint').classList.remove('requested')
@@ -471,7 +471,7 @@ export class Hud {
       else if(service){
         write(door.lastElementChild,service)
         door.classList.toggle('requested',!!car.work?.due || !!car.work?.waiting)
-      }else if(passenger)write(door.lastElementChild,!passenger.bus?(passenger.called?'Continuar':'Bajar del taxi'):passenger.wait?'Bajar aquí':passenger.called?'Cancelar aviso':'Pedir parada')
+      }else if(passenger)write(door.lastElementChild,!passenger.bus && !passenger.train?(passenger.called?'Continuar':'Bajar del taxi'):passenger.wait?'Bajar aquí':passenger.called?'Cancelar aviso':'Pedir parada')
       else if(offer)write(door.lastElementChild,offer.label)
       else if(ride)write(door.lastElementChild,sim.ride?'Bajar de la noria':'Subir a la noria')
       else if(cycle && sim.bikeTarget!=null)write(door.lastElementChild,pickName)
@@ -479,8 +479,8 @@ export class Hud {
       else if(cycle && sim.nearCar)write(door.lastElementChild,'Subir al vehículo')
       else if(exit)write(door.lastElementChild,exit)
       else if(pickup)write(door.lastElementChild,pickName)
-      if(walking)htmlIcon(byId('enterTouch'),portrait?'album':plan?plan.icon:school?'scooter':penalty?'football':rayuela?'rayuela':scale?'scale':rink?'skate':harbour?'sail':course?'paw':walk?'nav':star?'star':scope?'scope':bench?seatIcon:lever?sim.room.actionIcon||'valve':passenger?.bus||offer?.stop?'bus':cycle?'bike':pickup?'scooter':sim.room||doorway||ride?'door':'car')
-      if(walking)htmlIcon(byId('footStatus').firstElementChild,passenger?passenger.bus?'bus':'car':reading?'star':looking?'scope':activity?seatIcon:'walk')
+      if(walking)htmlIcon(byId('enterTouch'),portrait?'album':plan?plan.icon:school?'scooter':penalty?'football':rayuela?'rayuela':scale?'scale':rink?'skate':harbour?'sail':course?'paw':walk?'nav':star?'star':scope?'scope':bench?seatIcon:lever?sim.room.actionIcon||'valve':passenger?.train||offer?.train?'train':passenger?.bus||offer?.stop?'bus':cycle?'bike':pickup?'scooter':sim.room||doorway||ride?'door':'car')
+      if(walking)htmlIcon(byId('footStatus').firstElementChild,passenger?passenger.train?'train':passenger.bus?'bus':'car':reading?'star':looking?'scope':activity?seatIcon:'walk')
       byId('enterTouch').setAttribute('aria-label',use||(pickup?pickName:'Subir o bajar'))
       const main=rider?(rider.exit?'Cancelar':'Bajar'):ride?sim.ride?'Bajar':'Subir a la noria':walking?sim.room?'Salir':doorway?'Entrar':sim.canBoard?'Subir al mirador':sim.canLeaveDeck?'Bajar del mirador':pickup?pickName:sim.nearCar?'Subir':'Recuperar coche':sim.exitRequested?'Cancelar':'Bajar'
       const move=exercise?controls('W/↑','Acelerar','info'):controls('WASD',looking?'Apuntar':walking?'Caminar':sim.bike?'Pedalear':'Conducir','info')

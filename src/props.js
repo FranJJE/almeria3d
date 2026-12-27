@@ -145,6 +145,26 @@ function alcorque(m,city,{x,z,yaw}){
   })
 }
 
+function paradaTren(m,actual){
+  const rojo=0xb6212e,crema=0xfff8df,azul=0x203347,oro=0xfcc054
+  m.post(0,-.17,0,.42,.118,azul,M.metal,10)
+  m.post(0,.204,0,2.61,.049,rojo,M.paint,10)
+  m.post(0,2.768,0,.08,.096,oro,M.metal,10,.055)
+  m.box(0,2.136,0,1.076,1.254,.096,azul,M.metal)
+  m.box(0,2.565,0,1.093,.392,.11,rojo,M.paint)
+  for(const s of [-1,1]){
+    const texto=(t,u,y,w,h,c)=>letters(m,t,[s*u,y,s*.067],[s,0],w,h,c,null,M.backlit)
+    texto('TREN',0,2.648,.817,.184,crema)
+    texto('TURÍSTICO',0,2.464,.923,.143,crema)
+    m.box(-s*.433,1.964,s*.055,.019,.548,.008,crema,M.light)
+    for(const [i,t] of ['REINA REGENTE','ALCAZABA','ESTACIÓN'].entries()){
+      const y=2.212-i*.244,c=i===actual?oro:crema
+      m.tube([-s*.433,y,s*.055],[-s*.433,y,s*.064],.047,.047,c,M.light,10)
+      texto(t,.068,y,.767,.112,c)
+    }
+  }
+}
+
 export function drawProp(m,shade,city,obj,detail){
   const {x,z,type,variant,seed,yaw,height:h}=obj
   if(type==='moto'){
@@ -256,6 +276,7 @@ export function drawProp(m,shade,city,obj,detail){
     }
     if (type==='signal') trafficSignal(m,3.52,detail,variant)
     if (type==='sign')roadSign(m,obj)
+    if (type==='paradaTren')paradaTren(m,variant)
     if(detail && obj.label){
       const text=streetLabel(obj.label),w=clamp(.12*text.length+.24,1.3,3.04),v=type==='signal'?2.474:2.972
       if(type==='sign' && obj.sign!=='name')m.post(0,2.38,0,.62,.045,0x73797b,M.metal,6)

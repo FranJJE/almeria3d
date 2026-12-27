@@ -30,6 +30,7 @@ function active(sim,item){
     return true
   }
   if(action==='scope')return sim.camera.scope
+  if(action==='tren')return sim.passenger?.train
   if(action==='bike')return sim.bike
   if(key==='noria')return sim.ride
   if(item.category==='ride')return sim.scooter

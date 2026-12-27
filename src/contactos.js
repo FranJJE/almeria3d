@@ -171,6 +171,8 @@ function nearbySolids(sim,p,span,omit){
   parkedCars(list,city,p,near)
   const close=v=>near(v,reach(v))
   if(car && car!==p && close(car))list.push(...vehicleParts(car,true))
+  const tren=sim.tren||traffic?.tren
+  if(tren)for(const c of tren.coches)if(near(c,2.26))list.push(c.huella)
   addParked(list,sim,near,omit)
   if(traffic && traffic.enabled!==false){
     for(const a of traffic.cars||[])if(a!==p && close(a))for(const b of vehicleParts(a)){
@@ -407,6 +409,7 @@ export function canSpawn(traffic,a,kind,player,car,rider){
   const {city,parkedBike,parkedRide}=traffic
   const span=kind==='car'?reach(a):kind==='stroller'?1.36:kind==='rider'?.96:.285
   const list=nearbySolids({city,traffic,car,parkedBike,parkedRide},a,span+.03)
+  if(traffic.tren)list.push(...traffic.tren.paso)
   if(player && player!==car && !player.onDeck)list.push(onFootOrRiding(player,rider))
   return !agentParts(a,a,kind).some(p=>list.some(b=>contact(p,b,.01)))
 }
@@ -436,6 +439,7 @@ export function entersPlayer(traffic,a,next,kind,player,car,rider){
   if(steps)for(const step of steps)if(near(step,step.n+step.r))obstacles.push(step)
   if(pedestrian)obstacles.push(onFootOrRiding(player,rider))
   if(aboard)obstacles.push(...vehicleParts(cabin))
+  if(traffic?.tren)for(const b of traffic.tren.paso)if(near(b,2.42))obstacles.push(b)
   if(traffic)addParked(obstacles,traffic,near)
   // El paso de los peatones y las dos ruedas se resuelve después del
   // tráfico. No cerrar el hueco que dejó un vehículo al ceder el paso.

@@ -120,6 +120,10 @@ export function snapshot(sim){
   // A passenger steps out to the right, onto the pavement, when it is free.
   let kerb=ride && {x:ride.x+Math.cos(ride.yaw)*3.6,z:ride.z+Math.sin(ride.yaw)*3.6,yaw:ride.yaw}
   if(kerb && sim.city.collision?.(kerb.x,kerb.z,.36))kerb={x:ride.x,z:ride.z,yaw:ride.yaw}
+  if(sim.passenger?.train){
+    const {p,face}=sim.passenger.stop
+    kerb={x:p[0],z:p[1],yaw:heading(p,face)}
+  }
   const rink=sim.skate?.rink
   const foot=rink?{x:rink.access[0],z:rink.access[1],yaw:heading(rink.access,rink.face)}:
     ride?kerb:sim.room || sim.ride?sim.outside||walker:walker

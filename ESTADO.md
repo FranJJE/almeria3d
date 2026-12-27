@@ -1,5 +1,13 @@
 # Almería · A tu aire
 
+## Tren turístico · 27 de diciembre de 2026
+
+[Viaje en el mapa incluido](http://127.0.0.1:4173/?real&offline&plan=TrenTuristico) · [Plano aproximado](http://127.0.0.1:4173/?local&offline&plan=TrenTuristico) · [Seis capturas](docs/galeria.html#tren) · [Controles](GUIA.md#una-vuelta-en-el-tren-turístico)
+
+La locomotora y tres remolques unen Reina Regente, la Alcazaba y la antigua estación. Puedes subir desde la acera o comenzar en el segundo vagón. La vista exterior se acerca al eje de las calles estrechas. Las otras dos cámaras miran desde el asiento y la cabina. El tren sigue circulando después de bajar.
+
+El recorrido mide 4,87 km en la cartografía incluida y 3,69 km en el plano aproximado. Las pruebas de [tren turístico](tests/tren-turistico.mjs) cubren las curvas, la salida con tráfico, las cámaras, la petición de parada y la recuperación de la partida. Se conservan el mapa comprimido y las texturas.
+
 ## El Puche, Alcampo, plaza Galeno y La Voz · 27 de diciembre de 2026
 
 La [galería de las cuatro visitas](docs/galeria.html#visitas) abre los destinos a pie o en coche. Los paseos y los interiores funcionan en la cartografía incluida y en el plano aproximado.
