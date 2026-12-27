@@ -122,39 +122,56 @@ export function checkCarAccess(check,city,plan){
     }
   })
 
-  check(plan+' · Solo se traslada el coche de una llegada antigua sin salida al recuperar un GPS',()=>{
-    for(const [id,x,z,yaw,tour] of [[6,12.43,150.84,.077,15],[14,107.46,-104.92,-.944,1]]){
-      const sim=new Simulation(city)
-      const old={...snapshot(sim),drive:true,car:{x,z,yaw,lights:false},driven:428,view:2}
-      const gps={place:47},access=sim.resolve(places[id]).carAccess
-      for(const data of [old,{...old,gps,car:{...old.car,x:x+.01}},{...old,gps,car:{...old.car,yaw:yaw+.001}}]){
-        assert.ok(!sim.resumeFrom(restorable(data,city.map)))
-        assert.deepEqual(at(sim.car),at(data.car))
-        assert.equal(sim.car.yaw,data.car.yaw)
-        if(!data.gps){
-          assert.ok(!sim.streetRecovery)
-          continue
-        }
-        assert.deepEqual(sim.streetRecovery,access)
-        sim.recover()
-        assert.ok(!sim.streetRecovery && sim.route?.total>0 && !sim.car.lights)
-        assert.ok(distance(at(sim.car),access)<.1)
-        assert.deepEqual(snapshot(sim).gps,gps)
-      }
-      assert.ok(sim.resumeFrom(restorable({...old,gps},city.map)))
-      assert.ok(sim.drive && !sim.car.lights && distance(at(sim.car),access)<.1)
-      assert.equal(sim.view,2)
+  check(plan+' · Al reanudar en Conde Ofalia se conserva el coche y el GPS sale por Lachambre',()=>{
+    const sim=new Simulation(city),gps={place:47}
+    // Antes del cambio de sentido, la llegada quedaba mirando al Educador.
+    for(const yaw of [.077,-3.064]){
+      const car={x:12.43,z:150.84,yaw,lights:false}
+      const saved=restorable({...snapshot(sim),drive:true,car,view:2,driven:428,gps},city.map)
+      assert.ok(!sim.resumeFrom(saved))
+      assert.deepEqual(at(sim.car),at(car))
+      assert.equal(sim.car.yaw,yaw)
       assert.equal(sim.distanceDriven,428)
+      assert.ok(!sim.streetRecovery)
+      connected(sim.route)
+      assert.deepEqual([...new Set(sim.route.edges.map(e=>e.road.name))].slice(0,3),
+        ['Calle Conde Ofalia','Calle Lachambre','Calle Rueda López'])
       assert.deepEqual(snapshot(sim).gps,gps)
-      assert.ok(sim.route?.total>0)
-      assert.ok(!sim.resumeFrom(restorable(snapshot(sim),city.map)))
-      const saved=restorable({...old,gps:{tour,stop:1}},city.map)
-      assert.ok(sim.resumeFrom(saved))
-      assert.ok(sim.startTour(saved.tour.id,saved.tour.index))
-      assert.equal(sim.goal.id,id)
-      advance(sim,.3)
-      assert.ok(sim.tour.index===2 && !sim.lastMetres && sim.route?.total>0)
     }
+  })
+
+  check(plan+' · Solo se traslada el coche de una llegada antigua sin salida al recuperar un GPS',()=>{
+    const id=14,x=107.46,z=-104.92,yaw=-.944,tour=1
+    const sim=new Simulation(city)
+    const old={...snapshot(sim),drive:true,car:{x,z,yaw,lights:false},driven:428,view:2}
+    const gps={place:47},access=sim.resolve(places[id]).carAccess
+    for(const data of [old,{...old,gps,car:{...old.car,x:x+.01}},{...old,gps,car:{...old.car,yaw:yaw+.001}}]){
+      assert.ok(!sim.resumeFrom(restorable(data,city.map)))
+      assert.deepEqual(at(sim.car),at(data.car))
+      assert.equal(sim.car.yaw,data.car.yaw)
+      if(!data.gps){
+        assert.ok(!sim.streetRecovery)
+        continue
+      }
+      assert.deepEqual(sim.streetRecovery,access)
+      sim.recover()
+      assert.ok(!sim.streetRecovery && sim.route?.total>0 && !sim.car.lights)
+      assert.ok(distance(at(sim.car),access)<.1)
+      assert.deepEqual(snapshot(sim).gps,gps)
+    }
+    assert.ok(sim.resumeFrom(restorable({...old,gps},city.map)))
+    assert.ok(sim.drive && !sim.car.lights && distance(at(sim.car),access)<.1)
+    assert.equal(sim.view,2)
+    assert.equal(sim.distanceDriven,428)
+    assert.deepEqual(snapshot(sim).gps,gps)
+    assert.ok(sim.route?.total>0)
+    assert.ok(!sim.resumeFrom(restorable(snapshot(sim),city.map)))
+    const saved=restorable({...old,gps:{tour,stop:1}},city.map)
+    assert.ok(sim.resumeFrom(saved))
+    assert.ok(sim.startTour(saved.tour.id,saved.tour.index))
+    assert.equal(sim.goal.id,id)
+    advance(sim,.3)
+    assert.ok(sim.tour.index===2 && !sim.lastMetres && sim.route?.total>0)
   })
 
   check(plan+' · La salida de Alcampo y el paso de Instinción conservan el GPS al reanudar',()=>{

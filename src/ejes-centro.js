@@ -157,6 +157,11 @@ export function aceraCentro(e,real){
     e.pavement=[3.796,3.718]
     return
   }
+  if(real && name==='Calle Ricardos' && !e.road.foot && !e.road.oneway){
+    // Junto al Goya, dejar el rótulo detrás del paso junto al bordillo.
+    e.margenSenal=1.43
+    return
+  }
   if(real && name==='Calle Lachambre' && e.road.oneway && e.road.width<4){
     // Los apliques de La Cueva iluminan el tramo de las vitrinas.
     // Una farola al lado del alcorque cortaría la acera de ese lado.

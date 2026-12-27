@@ -42,8 +42,8 @@ const closeViews={
   Futbol:'Salir al campo',Pista:'Ir a las pistas de tenis',
   Feria:'Ver la Feria de noche',Piscina:'Entrar en la piscina cubierta'
 }
-// En Conde Ofalia y Obispo Orberá el sentido único termina en la zona
-// peatonal. En coche se llega por Reyes Católicos y González Garbín.
+// En coche se llega por Reyes Católicos y González Garbín. Conde Ofalia
+// ya tiene salida por Lachambre. Sigue sin tenerla la antigua llegada de Orberá.
 // Conservar la puerta para poder seguir a pie desde cada esquina.
 export function centreEntrances(city){
   for(const [id,carAccess,roadside] of [
@@ -51,7 +51,7 @@ export function centreEntrances(city){
     [14,[211.14,-104.54],[174.3,-60.3,.055]]
   ]){
     const place=city.entrances.get(id)||places[id]
-    city.entrances.set(id,{...place,carAccess,roadside,continueOnFoot:true,previousParking:place.carAccess})
+    city.entrances.set(id,{...place,carAccess,roadside,continueOnFoot:true,previousParking:id===14?place.carAccess:undefined})
   }
 }
 
