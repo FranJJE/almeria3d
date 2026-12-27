@@ -8,33 +8,33 @@ import { exhibition } from './museo-plan.js'
 import { districtRooms, registerRoom } from './rooms.js'
 
 const ivory=0xfff0cc,walnut=0x5b3022,oak=0xb47744,brass=0xc58b45
-const green=0x194643,iron=0x49453a,black=0x262727,red=0x9d4432,plaster=0xf6e5c7
+const green=0x194643,iron=0x49453a,black=0x262727,red=0x9d4432,plaster=0xfffcf5
 const plan=exhibition({width:7.966,depth:12.934,atrium:4.949,end:6.839,rise:3.78,run:3.588,
   top:11.693,signs:['1   TALLER','2   RECITAL']})
 const {width:w,depth:d,rise,level,ceiling,drawPlan}=plan
 
-// Las piezas de la instalación cuelgan de los mismos ejes que sus varillas.
-// Un giro lento deja ver los aros y el fondo desde las dos galerías altas.
+// La caja abierta queda horizontal sobre la sala, entre las dos galerías.
+// Se amplía la malla en local para conservar las normales de las cuerdas.
 function installation(m,r){
-  const size=7.52
+  const size=11.36,z=-4.726,y=4.652
   const body=new Mesh()
-  guitar(body,{detail:true,top:0xffbc53,back:0x8e331d})
+  guitar(body,{detail:true,top:0xffbd73,back:0x682f17,cutaway:true})
   body.edit(0,(a,first,last)=>{
     for(let i=first*7;i<last*7;i+=7)for(let k=0;k<3;k++)a[i+k]*=size
   })
-  body.post(0,7.067,-.218,.916,.042,brass,M.metal,9)
-  body.box(0,7.352,-.218,.528,.059,.346,brass,M.metal)
-  const turn=t=>.77*Math.sin(t*.246)
-  const [ax,az]=r.point(0,-2.578)
-  const y=r.y+3.69
-  r.mobiles=[{mesh:body,motion(t){
-    const a=turn(t)+r.yaw
-    return pose(ax-.218*Math.sin(a),y,az+.218*Math.cos(a),a)
-  }}]
-  m.post(0,11.548,-2.578,.192,.343,black,M.metal,12)
+  const [ax,az]=r.point(0,z),base=pose(ax,r.y+y,az,r.yaw+Math.PI,-Math.PI/2)
+  r.mobiles=[{mesh:body,motion:()=>base}]
+  for(const [v,span] of [[.124,2.155],[.354,1.618],[.759,.416]]){
+    const t=z+size*v,h=y-(v>.486?-.309:.598)
+    m.box(0,h,t,span*2,.087,.119,iron,M.metal)
+    for(const s of [-1,1]){
+      m.post(span*s,h,t,11.44-h,.014,iron,M.metal,6)
+      m.post(span*s,11.349,t,.24,.091,black,M.metal,8)
+    }
+  }
   for(const s of [-1,1])for(let i=0;i<5;i++){
-    const u=s*(2.036+i*.473),v=-2.614+.19*i*i
-    const h=7.71-.948*i
+    const u=s*4.38,v=(i-2)*2.38
+    const h=1.948-.214*i
     const [a,b]=r.point(u,v)
     const panel=new Mesh(128)
     panel.post(0,-.612,0,.679,.019,black,M.metal,6)
@@ -183,20 +183,20 @@ function tryout(m,r){
 }
 
 function hall(m,r,roof,tiles){
-  tiles.floor(0,0,0,2*w,2*d,0xe5cda9,M.iroko,[0,0,11,18])
+  tiles.floor(0,0,0,2*w,2*d,0xd3a675,M.iroko,[0,0,11,18])
   for(const side of [-1,1]){
     roof.box((w+.082)*side,5.786,0,.164,11.86,2*d,plaster,M.plaster)
-    roof.box(0,5.796,(d+.083)*side,2*w+.42,11.81,.166,green,M.plaster)
-    for(let i=-12;i<=12;i++){
-      const z=i*.981
-      m.box(side*(w-.027),5.766,z,.061,11.571,.08,oak,M.iroko)
+    roof.box(0,5.796,(d+.083)*side,2*w+.42,11.81,.166,plaster,M.plaster)
+    for(let i=-2;i<=2;i++){
+      const z=i*5.901
+      m.box(side*(w-.027),5.766,z,.061,11.571,.08,0xe6ded0,M.plaster)
     }
     for(let j=0;j<3;j++){
       const y=j*rise
       m.box((w-.044)*side,y+.129,0,.112,.237,d*2,walnut,M.iroko)
       m.box((w-.062)*side,y+3.294,0,.116,.052,2*d-.324,0xffcb76,M.light)
-      for(let i=0;i<13;i++){
-        const u=(i+1)*.579
+      for(let i=0;i<4;i++){
+        const u=5.463+i*.579
         m.box(side*u,y+1.719,d-.072,.097,3.438,.104,oak,M.iroko)
       }
     }
@@ -209,13 +209,13 @@ function hall(m,r,roof,tiles){
   m.at(pose(0,0,d-.142,Math.PI),()=>{
     m.box(0,1.409,0,3.261,2.867,.112,0x375058,M.window)
     for(const x of [-1.6,0,1.6])m.box(x,1.415,.093,.076,2.919,.089,brass,M.metal)
-    letters(m,'SALIDA',[0,3.143,.088],[1,0],1.968,.244,ivory)
+    letters(m,'SALIDA',[0,3.143,.088],[1,0],1.968,.244,green)
   })
   for(let j=0;j<3;j++){
     const y=j*rise
     m.box(0,y+.151,-d+.032,w*2,.282,.076,oak,M.iroko)
     letters(m,['MUSEO DE LA GUITARRA','EL TALLER','SALA DE MÚSICA'][j],
-      [0,y+3.009,-d+.072],[1,0],9.861,j===0?.688:.47,ivory)
+      [0,y+3.009,-d+.072],[1,0],9.861,j===0?.688:.47,green)
     if(j!==1)for(const side of [-1,1]){
       m.at(pose(side*5.91,y+1.614,-d+.492),()=>rosette(m,.651))
     }
@@ -224,10 +224,11 @@ function hall(m,r,roof,tiles){
       m.at(pose(i*1.073,y+.837,-d+.376,0,0,Math.sin(i*1.89)*.19),()=>guitar(m,{top:i%2?ivory:0xfbb968}))
     }
   }
+  letters(m,'ANTONIO DE TORRES JURADO',[0,10.889,d-.162],[-1,0],9.892,.488,iron)
   roof.box(0,11.783,0,2*w,.146,2*d,plaster,M.plaster)
   roof.box(0,11.669,0,6.838,.179,14.836,0xf5ebd7,M.light)
-  for(let i=-10;i<=10;i++)m.box(0,11.439,i*1.19,2*w,.324,.143,walnut,M.iroko)
-  for(const u of [-3.526,3.526])m.box(u,11.248,0,.163,.239,14.871,oak,M.iroko)
+  for(let i=-10;i<=10;i++)m.box(0,11.439,i*1.19,2*w,.324,.143,plaster,M.plaster)
+  for(const u of [-3.526,3.526])m.box(u,11.248,0,.163,.239,14.871,plaster,M.plaster)
 }
 
 function draw(m,r,roof,tiles,glass){
@@ -259,7 +260,7 @@ export function guitarRoom(city,{point,yaw,y},name){
   registerRoom(city,districtRooms.guitar,[...point(0,-d),1,yaw],y,{
     name,label:'Museo',title:'Guitarra española',w,d,h:11.693,stacked:true,polished:true,
     doors:[[0,d+1.486,3.263]],entry:[-1.024,5.346,.137,-.334],exit:[0,d-.158],
-    arrivals:{Taller:[-1.383,-9.173,.338,.41,rise],Tocar:[0,-.743,0,-.038]},
+    arrivals:{CajaGuitarra:[-3.867,7.286,.42,.468,2*rise],Taller:[-1.383,-9.173,.338,.41,rise],Tocar:[0,-.743,0,-.038]},
     playAt:'Tocar',
     exitAt:(x,z,y)=>y<.08 && z>d-2.332 && Math.abs(x)<2.646?0:null,exitLabels:['Salir a la ronda'],
     ...musicStand,level,ceiling,drawPlan,draw

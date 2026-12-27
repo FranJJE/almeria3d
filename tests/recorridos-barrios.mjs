@@ -28,6 +28,7 @@ import { checkCascoOeste } from './casco-oeste.mjs'
 import { checkPoniente } from './poniente.mjs'
 import { checkPonienteLocal } from './poniente-local.mjs'
 import { checkComerciosNorte } from './comercios-norte.mjs'
+import { checkGuitarra } from './museo-guitarra.mjs'
 import { checkMatias } from './kiosko-matias.mjs'
 import { checkCampus } from './campus-ual.mjs'
 import { checkPuertoSur } from './puerto-sur.mjs'
@@ -99,6 +100,7 @@ export function checkDistricts(check,city,world,plan){
   checkPonienteLocal(check,city,world,plan)
   checkCampus(check,city,plan)
   checkMatias(check,city,plan)
+  checkGuitarra(check,city,plan)
   checkPuertoSur(check,city,world,plan)
   checkIntermodal(check,city,world,plan)
   checkBarcelona(check,city,world,plan)

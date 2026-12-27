@@ -21,6 +21,7 @@ import { levante } from './levante.js'
 import { huertas, dibujarHuertas } from './huertas.js'
 import { vegaLevante } from './vega-levante.js'
 import { cascoOeste } from './casco-oeste.js'
+import { paseoGuitarra } from './paseo-guitarra.js'
 import { paseoHospital } from './paseo-hospital.js'
 import { centro } from './centro.js'
 import { paseoFama } from './paseo-fama.js'
@@ -165,8 +166,8 @@ export class World {
       yield
     }
     if(city.survey || city.map.source==='local')yield* museum(this)
-    if(city.survey){
-      guitarMuseum(this)
+    if(city.survey || city.map.source==='local'){
+      yield* guitarMuseum(this)
       yield
     }
     if(city.quemadero){
@@ -244,6 +245,7 @@ export class World {
       yield* parqueViejo(this)
       yield* accesosParque(city)
       yield* paseoHospital(city)
+      yield* paseoGuitarra(city)
       yield* equipamientos(this)
       yield* jardinesSanMiguel(this)
       parqueOliveros(this)

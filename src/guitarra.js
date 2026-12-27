@@ -53,7 +53,7 @@ function plate(m,z,color,a,b,c,d,direction=Math.sign(z)){
   m.index(i,i+2,i+3)
 }
 
-function body(m,top,back,detail,bare){
+function body(m,top,back,detail,bare,cutaway){
   const path=profile(detail?14:7)
   const half=y=>{
     const i=path.findIndex(q=>q[1]>=y)
@@ -70,13 +70,20 @@ function body(m,top,back,detail,bare){
     if(b-a<.000001)continue
     const l=half(a),h=half(b)
     plate(m,-face,back,[-l,a],[-h,b],[h,b],[l,a])
-    if(bare)plate(m,-.047,0xc48749,[-l,a],[l,a],[h,b],[-h,b],1)
+    if(bare || cutaway)plate(m,-.047,0xc48749,[-l,a],[l,a],[h,b],[-h,b],1)
     for(const s of [-1,1]){
       const x=l*s,v=h*s
       m.quad([x,a,-face],[x,a,face],[v,b,face],[v,b,-face],back,M.iroko,[0,0,.54,.27])
       if(bare)continue
       const u=open(a)*s,q=open(b)*s
-      plate(m,face,top,[u,a],[x,a],[v,b],[q,b])
+      // En la maqueta se puede mirar dentro entre el puente y el aro.
+      // Se conserva el filete del borde y la parte central con su roseta.
+      if(cutaway && s>0){
+        const edgeA=Math.min(x,.065),edgeB=Math.min(v,.065)
+        plate(m,face,top,[u,a],[edgeA,a],[edgeB,b],[q,b])
+        m.quad([edgeA,a,.05],[edgeA,a,.047],[edgeB,b,.047],[edgeB,b,.05],ivory,M.iroko)
+        m.quad([x*.974,a,.05],[x*.974,a,-.047],[v*.974,b,-.047],[v*.974,b,.05],0xb77945,M.iroko)
+      }else plate(m,face,top,[u,a],[x,a],[v,b],[q,b])
       if(q || u)m.quad([u,a,face],[u,a,.038],[q,b,.038],[q,b,face],rose,M.iroko)
       if(detail){
         m.quad([x*.974,a,.0503],[x,a,.0503],[v,b,.0503],[v*.974,b,.0503],rose,M.plaster,undefined,[0,0,1])
@@ -85,10 +92,12 @@ function body(m,top,back,detail,bare){
     }
   }
   m.box(0,.4855,0,.049,.001,.1,back,M.iroko)
-  if(bare){
+  if(bare || cutaway){
     for(const y of [.107,.241,.392])m.box(0,y,-.041,2*half(y),.008,.014,ivory,M.iroko)
     m.box(0,.243,-.045,.009,.477,.004,0xbb6d30,M.iroko)
-    return
+    if(bare)return
+    for(const y of [.071,.251,.409])m.box(.5*half(y),y,.042,half(y),.009,.013,0xffcf88,M.iroko)
+    for(let i=0;i<3;i++)m.tube([.083+i*.029,.024+i*.008,.041],[.056+i*.016,.235,.041],.003,.003,0xd1934c,M.iroko,5)
   }
   m.tube([0,hole,-.048],[0,hole,.008],.046,.046,0x1d1413,M.plaster,32)
   m.at(pose(0,hole,.0506),()=>rosette(m,radius,detail))
@@ -97,8 +106,8 @@ function body(m,top,back,detail,bare){
   m.box(0,bridge,.061,.084,.003,.005,ivory,M.plaster)
 }
 
-export function guitar(m,{top=0xffc26e,back=rose,detail=false,bare=false,strings=true}={}){
-  body(m,top,back,detail,bare)
+export function guitar(m,{top=0xffc26e,back=rose,detail=false,bare=false,strings=true,cutaway=false}={}){
+  body(m,top,back,detail,bare,cutaway)
   if(bare)return
   m.box(0,.491,.014,.049,.035,.071,back,M.iroko)
   m.box(0,.646,.04,.05,.334,.021,back,M.iroko)

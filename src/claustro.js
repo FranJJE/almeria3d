@@ -111,26 +111,29 @@ function spring(m,city){
 }
 
 const lower=25.054,upper=16.391,gap=1.647,steps=20
-const rise=3.524,tread=(lower-upper)/steps
+// La huella inferior acaba sobre la pendiente de la ronda. Es más corta
+// para que la losa no se hunda en el terreno por el lado del claustro.
+const rise=3.558,foot=.296,tread=(lower-upper-foot)/(steps-1)
 function staircase(m,city){
   const first=(lower+upper)/2
-  const lift=v=>rise*clamp(Math.floor((lower-v)/tread)+1,1,steps)/steps
+  const lift=v=>rise*clamp(Math.floor((lower-foot-v)/tread)+2,1,steps)/steps
+  const centre=i=>i?lower-foot-(i-.5)*tread:lower-foot/2
   city.addStep(...p(0,0),wide*2+.24,long*2+.24,yaw,level,
     (x,z)=>Math.abs(x)<gap && z>=upper?null:0)
   city.addStep(...p(0,first),2*gap,lower-upper+.021,yaw,level-rise,(_,v)=>v+first>lower?null:lift(v+first))
   for(let i=0;i<steps;i++){
-    const z=lower-(i+.5)*tread,y=lift(z)-rise
-    brick(m,0,y-.279,z,gap*2,.278,tread+.009)
-    m.box(0,y-.032,z,gap*2+.053,.061,tread+.046,stone,M.marble)
-    if(i%4===0)m.box(0,y-.076,z+tread/2+.011,2.079,.024,.021,0xffddb4,M.lamp)
+    const z=centre(i),y=lift(z)-rise,d=i?tread:foot
+    brick(m,0,y-.279,z,gap*2,.278,d+.009)
+    m.box(0,y-.032,z,gap*2+.053,.061,d+.046,stone,M.marble)
+    if(i%4===0)m.box(0,y-.076,z+d/2+.011,2.079,.024,.021,0xffddb4,M.lamp)
   }
   for(const s of [-1,1]){
     const x=(gap+.04)*s
     city.solid(...p(x,first),.149,lower-upper,yaw,1.626)
     for(let i=0;i<steps;i++){
-      const z=lower-(i+.5)*tread,top=lift(z)-rise
+      const z=centre(i),top=lift(z)-rise
       const high=z<long?.034:top+.174
-      brick(m,x,top-.458,z,.217,high-top+.458,tread+.004)
+      brick(m,x,top-.458,z,.217,high-top+.458,(i?tread:foot)+.004)
       if(i%3===0)m.post(x,top-.139,z,1.147,.038,iron,M.metal,7)
     }
     m.tube([x,1.042,upper],[x,1.042-rise,lower],.063,.063,bronze,M.metal,8)

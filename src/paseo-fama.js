@@ -3,6 +3,7 @@ import { homenajes, placa } from './estrellas.js'
 import { forecourt } from './forecourt.js'
 import { casasFamaLocal } from './frente-villaespesa.js'
 import { marquesHeredia } from './marques-heredia.js'
+import { horquillas } from './horquillas.js'
 import { Grid, heading, offset, pose } from './math.js'
 import { M } from './mesh.js'
 import { papelera } from './mobiliario.js'
@@ -79,28 +80,6 @@ function arbolado({city,p,a,m,h,prop,y}){
   }
 }
 
-function horquillas({m,h,rect},inicio){
-  // Seis U de acero sin placas publicitarias en la fachada norte.
-  const metal=0xbcbbb6
-  for(let i=0;i<6;i++){
-    const u=inicio+i*.922,v=3.063
-    rect(u,v,.056,1.047,.852)
-    m.at(pose(u,h(u,v)+nivel,v),()=>{
-      for(const s of [-1,1]){
-        m.post(0,-.013,s*.49,.023,.054,metal,M.metal,9)
-        m.post(0,0,s*.49,.735,.022,metal,M.metal,8)
-        let a=[0,.735,s*.49]
-        for(let j=1;j<=4;j++){
-          const t=j*Math.PI/8,b=[0,.735+.122*Math.sin(t),s*(.368+.122*Math.cos(t))]
-          m.tube(a,b,.022,.022,metal,M.metal,7,false)
-          a=b
-        }
-      }
-      m.tube([0,.857,-.368],[0,.857,.368],.022,.022,metal,M.metal,8,false)
-    })
-  }
-}
-
 function macetasCirculo({m,h,prop}){
   // La terraza acaba en la balaustrada. A su lado siguen sobre el
   // pavimento tres macetones de barro con olivos pequeños.
@@ -169,7 +148,7 @@ export function* paseoFama(world){
     solar(site,local)
     encuentro(site,local)
     arbolado(site)
-    horquillas(site,local?13.17:3.71)
+    horquillas(site,local?13.17:3.71,6,3.063,nivel)
     if(!local)macetasCirculo(site)
   },86,266)
   yield

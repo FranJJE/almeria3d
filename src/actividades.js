@@ -61,6 +61,7 @@ const rooms={
   Ensayo:['Ver el ensayo del cuarteto','Toma asiento y escucha «Palmeras de San Isidro». Puedes pausar y cambiar de vista.','music'],
   Batuta:['Dirigir el cuarteto','Marca el pulso con la batuta y ajusta el tempo de los músicos.','music'],
   Tocar:['Tocar la guitarra','Cambia de acorde y pulsa o rasguea las seis cuerdas.','guitar'],
+  CajaGuitarra:['Ver la guitarra desde arriba','Asómate a la galería de la segunda planta para ver el interior de la caja.','door'],
   Taller:['Subir al taller de guitarras','Explora las herramientas y los instrumentos del taller.','guitar'],
   Cines:['Visitar las taquillas del cine','Acércate a la cartelera de Kinépolis.','store'],
   Tiendas:['Pasear por las tiendas','Recorre los escaparates de la galería.','store'],

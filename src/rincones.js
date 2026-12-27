@@ -88,6 +88,7 @@ const rooms=[
   ['Nueva Almería','Piano','Tocar el piano de cola'],
   ['Oliveros','Maqueta','Tren en miniatura'],
   ['Casco histórico','Tocar','Tocar la guitarra'],
+  ['Casco histórico','CajaGuitarra','Ver la guitarra desde arriba'],
   ['Casco histórico','Taller','Subir al taller de guitarras']
 ]
 
