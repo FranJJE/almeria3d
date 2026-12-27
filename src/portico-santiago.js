@@ -20,6 +20,8 @@ export function porticoSantiago(city,b){
   b.passages=[{a:q(-4.42,eje),b:q(4.42,eje),width:radio},
     {a:q(0,1.572),b:q(0,eje),width:1.215}]
   b.porticoSantiago={x,z,yaw}
+  const vista=city.vistasBarrio.get('Centro')?.get('Santiago')
+  if(vista)vista.arcos=[q(-5,eje),q(4.5,eje)]
   city.addCeiling(...q(0,eje),5.788,3.737,yaw,city.land.base(b.cx,b.cz)+b.clearance)
 }
 

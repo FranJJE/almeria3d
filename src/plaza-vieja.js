@@ -137,6 +137,7 @@ export function* laConstitucion(world){
   else connectStreet(city,acceso)
   entrada.streetWalk=acceso.streetWalk
   const mon=registrada?[-293.22,-39.96]:[-293,-40]
+  if(registrada)entrada.coloraos={face:mon,access:offset(mon,0,-5.382,lados[1].a)}
   const sitio={city,world,y,real:registrada,lados,mon}
   nivelar(sitio)
   // El solado usa sólo polígonos, sin cajas diferidas que comprimir.

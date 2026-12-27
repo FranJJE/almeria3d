@@ -4,6 +4,7 @@ import { cotaPista } from './channel.js'
 import { trackHeight } from './cycleways.js'
 import { isPaseo, losasPaseo } from './paseo.js'
 import { losasReyes } from './losas-reyes.js'
+import { losasTiendas } from './losas-tiendas.js'
 import { clamp, distance, len2, mix, normal, random, TAU, unit } from './math.js'
 import { M, Mesh, UP, tint } from './mesh.js'
 import { SURFACE } from './terrain.js'
@@ -216,7 +217,7 @@ function kerbBend(city,mesh,node,e,q,material,stone,clip){
   }
   for(let i=0;i<n;i++){
     if(a.w<a.r || b.w<b.r)slab(i,'w',.005,'r',.005,0xebe8e3,M.road)
-    if(e.road.regocijos && q.road.regocijos){
+    if(e.road.enrasada && q.road.enrasada){
       slab(i,'r',.004,'outer',.004,0x999596,M.paving)
       continue
     }
@@ -359,6 +360,10 @@ export function roadMesh(city,parts,detail,mesh) {
       losasPaseo(e,start,end,n,detail,plane)
       continue
     }
+    if(e.tiendas){
+      losasTiendas(e,start,end,detail,plane)
+      continue
+    }
     if(e.reyes && e.plataforma || e.bocacalleReyes){
       losasReyes(e,start,end,detail,plane)
       if(e.bocacalleReyes && e.fin && end>len-e.fin)
@@ -407,9 +412,9 @@ export function roadMesh(city,parts,detail,mesh) {
           if (hi-lo<.1) continue
           const pave=(l,r,u)=>{
             if(r-l<.001)return
-            if(e.sanLeonardo || road.regocijos){
+            if(e.sanLeonardo || road.enrasada){
               // Rigola y loseta a ras del asfalto, sin resalto vertical.
-              plane(s*u,s*(u+.163),l,r,.004,road.regocijos?0xd4c4ac:0x928e86,M.tile,3)
+              plane(s*u,s*(u+.163),l,r,.004,road.enrasada?0xd4c4ac:0x928e86,M.tile,3)
               const banda=s>0 && e.sanLeonardo
               if(banda)plane(u+.163,u+1.411,l,r,.004,0xe5d9c6,M.paving,4.234)
               plane(s*(u+(banda?1.411:.163)),s*extent(s),l,r,.004,0x999596,M.paving,4.234)

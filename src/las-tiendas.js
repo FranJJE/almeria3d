@@ -2,11 +2,9 @@ import { dulces, expositor, floristeria, muebles, vitrina } from './comercios-no
 import { entradaModa } from './escaparate-moda.js'
 import { casaAmorino, casaJuguetes, esquina, galeriaMena, zocaloMena } from './fachadas-tiendas.js'
 import { sobreZocalo } from './fincas.js'
-import { forecourt } from './forecourt.js'
 import { letters } from './lettering.js'
 import { paño } from './levante-arquitectura.js'
 import { alta, colocar } from './locales-centro.js'
-import { ribbon } from './suelo.js'
 import { banderola } from './tiendas-mendez.js'
 import { M } from './mesh.js'
 
@@ -181,13 +179,6 @@ export function* lasTiendas(world,finca){
   if(flores){
     revestir(paso,[1],galeriaMena)
     Object.assign(flores,{modelo:floristeria,number:'18',nombres:['Floristería Azabache']})
-    // La banda de losas claras sigue la parte peatonal hasta la boca
-    // de Perea. Los bordes oscuros giran con ella al pasar el chaflán.
-    forecourt(world,[-124.16,-128.03,Math.atan2(21.76,-23.19)],site=>{
-      const linea=v=>[[4.056,.726+v],[8.788,.682+v],[18.021,.17+v],[28.409,v]]
-      ribbon(site,linea(0),.673,0xe6dbca,M.marble,-.011)
-      for(const s of [-1,1])ribbon(site,linea(s*.379),.116,0x8c786a,M.tile,-.012)
-    },30,128)
   }
   yield
 }

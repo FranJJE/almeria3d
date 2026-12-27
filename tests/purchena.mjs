@@ -4,6 +4,7 @@ import { bodySpec } from '../src/body-spec.js'
 import { drawBuilding } from '../src/buildings.js'
 import { busContact } from '../src/bus-control.js'
 import { carCollision } from '../src/driving.js'
+import { toldosCentro } from '../src/entoldado.js'
 import { roadMesh } from '../src/ground.js'
 import { contorno, frente } from '../src/levante-arquitectura.js'
 import { addressEntry } from '../src/map-fronts.js'
@@ -123,6 +124,72 @@ export function checkPurchena(check,city,plan){
         const p=u=>offset(origen,u,0,e.yaw)
         paso(city,p(-2.526),p(2.526))
         for(const u of [-2.526,0,2.526])assert.ok(Math.abs(walkLevel(city,...p(u))-city.land.base(...p(u))-.013)<.002)
+      }
+    }
+  })
+
+  check(titulo+'La franja de mármol llega sin cortes desde Santiago hasta Jovellanos',()=>{
+    const tramos=city.net.names.get('Calle de las Tiendas').edges.filter(e=>e.road.foot)
+    assert.equal(tramos.length,5)
+    let junta=[]
+    for(const e of tramos){
+      const m=new Mesh(),inicio=[],fin=[]
+      roadMesh(city,[{e,start:0,end:e.len}],true,m)
+      for(let i=0;i<m.n;i++){
+        const ny=m.bytes[i*STRIDE+13]
+        assert.ok(ny>0 && ny<=127)
+        if(m.bytes[i*STRIDE+15]!==M.marble)continue
+        const [x,y,z]=m.floats.subarray(i*7,i*7+3)
+        if(distance([x,z],e.a)<.39)inicio.push([x,y,z])
+        if(distance([x,z],e.b)<.39)fin.push([x,y,z])
+      }
+      assert.equal(inicio.length,2)
+      assert.equal(fin.length,2)
+      for(const p of junta)assert.ok(inicio.some(q=>Math.hypot(...p.map((x,i)=>x-q[i]))<.001))
+      junta=fin
+    }
+  })
+
+  check(titulo+'El entoldado de Tenor Iribarne y San Francisco deja libre la calle fuera de verano',()=>{
+    for(const entoldado of [true,false]){
+      const paños=[0,0]
+      const mundo={city,entoldado,attachLandmark(x,z,{raw:m}){
+        for(let i=0;i<m.n;i++)if(m.bytes[i*STRIDE+15]===M.cloth){
+          const [u,h,v]=m.floats.subarray(i*7,i*7+3)
+          assert.ok(h-city.land.base(u,v)>5)
+          paños[z< -90?0:1]++
+        }
+      }}
+      for(const _ of toldosCentro(mundo)){}
+      for(const n of paños)assert.ok(entoldado?n>512:n===0)
+    }
+  })
+
+  check(titulo+'Las calles junto a las Claras permiten los giros hasta Floridablanca',()=>{
+    const tramos=city.net.edges.filter(e=>e.road.casco)
+    const furgoneta=bodySpec(7)
+    assert.equal(tramos.filter(e=>e.road.name==='Calle Mariana').length,6)
+    assert.equal(tramos.filter(e=>e.road.name==='Calle Jovellanos').length,5)
+    for(const e of tramos){
+      assert.ok(e.road.lanes===1 && e.road.width<3.3 && !e.road.foot)
+      if(e.road.cycle?.[1])assert.ok(e.ciclocalle)
+      for(let i=0;i<=60;i++)assert.ok(!carCollision(city,...along(e.a,e.b,i/60),e.yaw,null,furgoneta),e.road.name)
+    }
+    const nodos=new Set(tramos.flatMap(e=>[e.from,e.to]))
+    for(const n of nodos){
+      const calles=n.edges.filter(e=>!e.road.foot)
+      const proximo=e=>along(n.p,e.from===n?e.b:e.a,Math.min(.997,6.31/e.len))
+      for(const a of calles)for(const b of calles){
+        if(a===b || a.road.oneway && a.to!==n || b.road.oneway && b.from!==n)continue
+        const origen=proximo(a),destino=proximo(b)
+        const p=offset(origen,drivingLane(a.road),0,heading(origen,n.p))
+        const q=offset(destino,drivingLane(b.road),0,heading(n.p,destino))
+        const giro=a.road.name+' → '+b.road.name
+        for(let i=0;i<=50;i++){
+          const t=i/50,l=along(p,n.p,t),r=along(n.p,q,t),yaw=heading(l,r),pos=along(l,r,t)
+          assert.ok(!carCollision(city,...pos,yaw),giro+' · '+pos)
+          assert.ok(!carCollision(city,...pos,yaw,null,furgoneta),giro+' · furgoneta · '+pos)
+        }
       }
     }
   })

@@ -7,7 +7,7 @@ import { restorable, snapshot } from '../src/partida.js'
 import { fuentesPaseo } from '../src/plazas-paseo.js'
 import { districtEntry } from '../src/rincones.js'
 import { Simulation, at } from '../src/simulation.js'
-import { follow } from './a-pie.mjs'
+import { advance, follow } from './a-pie.mjs'
 import { paso } from './aceras-centro.mjs'
 
 export function checkPaseosCentro(check,city,plan){
@@ -17,7 +17,7 @@ export function checkPaseosCentro(check,city,plan){
     ['PaseoReyes','Diputacion',real?'SanNicolas':'ReyesCatolicos'],
     ['PaseoColegios','Orbera','Jesuitinas'],
     ['PaseoFama','PaseoFama','EstrellasCervantes'],
-    ...(real?[['PaseoClaustro','PabloCazard','VirgenMar']]:[]),
+    ...(real?[['PaseoClaustro','PabloCazard','VirgenMar'],['PaseoTiendas','Amalia','Coloraos']]:[]),
     ['PaseoJavierSanz','CompaniaMaria','CeliaVinas']
   ])check(plan+' · Paseos del centro · '+key+' admite ida, vuelta y reanudación a mitad del GPS',()=>{
     const sim=new Simulation(city),item=activityEntry(sim,key)
@@ -51,6 +51,19 @@ export function checkPaseosCentro(check,city,plan){
       for(const q of [patio.pasoCazard.a,patio.pasoCazard.b,patio.access,patio.streetWalk.points[1]])
         assert.ok(points.some(p=>distance(p,q)<.04))
       for(let j=1;j<points.length;j++)paso(city,points[j-1],points[j],true)
+    }else if(key==='PaseoTiendas'){
+      const vistas=city.vistasBarrio.get('Centro')
+      const refugios=vistas.get('Refugios'),flores=vistas.get('PlazaFlores')
+      assert.ok(Math.abs(total-415)<1)
+      for(const p of [refugios.access,...vistas.get('Santiago').arcos,flores.access,[-256.66,-28.33]])
+        assert.ok(points.some(q=>distance(p,q)<.05))
+      // Se cruza ante Siloy, la boca de Lectoral Sirvent y Jovellanos.
+      // El último tramo hasta la escalera va por la acera de las Claras.
+      const cruces=[[-102.28,-106.56],[-196.6,-64.62],[-220.02,-54.09]]
+      for(let j=1;j<points.length;j++){
+        const a=points[j-1],b=points[j]
+        if(!cruces.some(p=>nearest(...p,a,b).d<1.12))paso(city,a,b,true)
+      }
     }else if(key==='PaseoColegios'){
       assert.ok(Math.abs(total-(real?1066:955))<1)
       const pasa=(zona,k)=>points.some(p=>distance(p,city.vistasBarrio.get(zona).get(k).access)<.04)
@@ -97,5 +110,20 @@ export function checkPaseosCentro(check,city,plan){
     }
     follow(partida,partida.route.points.slice(1))
     assert.ok(distance(at(partida.player),item.p)<.16 && !partida.goal)
+  })
+
+  if(real)check(plan+' · Paseos del centro · Al aparcar en Mariana el GPS lleva hasta los Coloraos',()=>{
+    const sim=new Simulation(city),fin=districtEntry('Centro','Coloraos')
+    assert.ok(sim.visit(fin,true) && sim.drive)
+    advance(sim,.35)
+    assert.ok(Math.abs(sim.walkPreview.total-99)<1)
+    sim.interact()
+    advance(sim,1.58)
+    const copia=new Simulation(city)
+    copia.resumeFrom(restorable(snapshot(sim),city.map))
+    assert.ok(!copia.drive && copia.goal.corner==='Coloraos' && copia.route.total<103)
+    follow(copia,copia.route.points.slice(1))
+    advance(copia,.32)
+    assert.ok(!copia.goal && distance(at(copia.player),city.vistasBarrio.get('Centro').get('Coloraos').access)<.18)
   })
 }

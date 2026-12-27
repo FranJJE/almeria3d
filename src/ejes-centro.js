@@ -55,6 +55,11 @@ export function sueloRambla(x,z,margen=0){
 export function aceraCentro(e,real){
   const {name}=e.road
   if(real && e.road.foot){
+    if(name==='Calle de las Tiendas'){
+      e.tiendas=true
+      e.anden=4.025
+      return
+    }
     // Ensanches peatonales entre las dos torres y hacia Salitre. El
     // extremo más próximo al carril se funde con la acera de la Rambla.
     if(e.len>20 && (name==='Calle Calar Alto' || name==='Calle Salitre')){
@@ -155,6 +160,13 @@ export function aceraCentro(e,real){
   if(real && name==='Calle Terriza' && e.a[0]>420){
     e.pavement=[3.467,2.833]
     e.margenSenal=.318
+    return
+  }
+  if(real && e.road.casco){
+    e.ciclocalle=!!e.road.cycle?.[1]
+    e.pavement=e.road.enlosado?[2.268,4.663]:[4.656,4.93]
+    e.terrazo=0xd4c4ac
+    e.luzEnFachada=true
     return
   }
   if(real && e.road.santiago){

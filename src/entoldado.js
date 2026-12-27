@@ -1,11 +1,12 @@
 import { contorno } from './levante-arquitectura.js'
 import { M } from './mesh.js'
-import { mix } from './math.js'
+import { along, mix } from './math.js'
+import { forecourt } from './forecourt.js'
 
 // La calle se estrecha al norte de Minero y se abre en Padre Santaella.
 // Intersecar el tirante con cada pared a su altura, incluidos los pisos
 // retirados respecto de la planta baja. Las bocacalles quedan a cielo abierto.
-function apoyo({city,p,a,y},v,h,s){
+function apoyo({city,p,a,y},v,h,s,min){
   const [x,z]=p(0,v),c=Math.cos(a),r=Math.sin(a)
   let distancia=8.77
   for(const b of city.blocks.scan(x-9,z-9,x+9,z+9)){
@@ -17,7 +18,7 @@ function apoyo({city,p,a,y},v,h,s){
         const [l,d]=puntos[i%puntos.length],q=(l-x)*c+(d-z)*r,f=(d-z)*c-(l-x)*r
         if(i && (f>0)!==(t>0)){
           const k=s*mix(u,q,t/(t-f))
-          if(k>2.42 && k<distancia)distancia=k
+          if(k>min && k<distancia)distancia=k
         }
         u=q
         t=f
@@ -50,13 +51,13 @@ function paño(m,a,b,s){
   }
 }
 
-export function entoldado(site,inicio,fin){
+export function entoldado(site,inicio,fin,min=2.42){
   const {m,world,h}=site
   const n=Math.max(1,Math.round((fin-inicio)/4.617))
   let anterior
   for(let i=0;i<=n;i++){
     const z=mix(inicio,fin,i/n),y=h(0,z)+6.71
-    const l=apoyo(site,z,y,-1),r=apoyo(site,z,y,1)
+    const l=apoyo(site,z,y,-1,min),r=apoyo(site,z,y,1,min)
     if(l==null || r==null){anterior=null;continue}
     const actual={l,r,y,z}
     for(const x of [l,r]){
@@ -67,5 +68,22 @@ export function entoldado(site,inicio,fin){
     if(world.entoldado || i%3===0)m.tube([l,y,z],[r,y,z],.012,.012,cable,M.metal,4,false)
     if(anterior && world.entoldado)for(const s of [-1,1])paño(m,anterior,actual,s)
     anterior=actual
+  }
+}
+
+// En las calles más estrechas del centro los anclajes pueden caer
+// a menos de dos metros del eje. Dejar libres los cruces y la esquina
+// de la Peña El Taranto. Los tensores se ven también fuera de verano.
+export function* toldosCentro(world){
+  for(const name of ['Calle Tenor Iribarne','Calle San Francisco de Asís']){
+    for(const e of world.city.net.names.get(name)?.edges||[]){
+      if(!e.road.foot || e.len<16)continue
+      const centro=along(e.a,e.b,.5),giro=Math.atan2(-e.dx,e.dz)
+      forecourt(world,[...centro,giro],site=>{
+        const d=e.len*.5
+        entoldado(site,3.855-d,d-3.746,1.234)
+      },e.len*.5+9,222)
+      yield
+    }
   }
 }

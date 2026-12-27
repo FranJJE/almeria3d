@@ -317,7 +317,7 @@ function salidasPurchena(roads){
   const j=tramo('Calle Regocijos',[-36.11,-193.36],[-41.98,-246.6],4)
   if(j<0 || roads[j].points.length<6)return
   const r=roads[j],points=[r.points[0],[-37.652,-198.371],[-38.607,-205.113],[-40.998,-224.509],r.points[4]]
-  roads.splice(j,1,{...r,points,lanes:1,width:3.325,kerbs:[-1,-1],regocijos:true},
+  roads.splice(j,1,{...r,points,lanes:1,width:3.325,kerbs:[-1,-1],regocijos:true,enrasada:true},
     {...r,points:r.points.slice(4)})
 }
 
@@ -353,6 +353,58 @@ function acerasSantiago(roads){
   const oeste=roads[k]
   roads.splice(k,1,{...oeste,points:oeste.points.slice(0,-1)},
     {...oeste,...aceras,width:2.589,points:oeste.points.slice(-2)})
+}
+
+// En las calles estrechas de las Claras el ancho del extracto incluye
+// las dos aceras. Corregir el eje también en la boca de cada calle lateral
+// para mantener los nodos compartidos, incluido el pie de la escalera.
+function juntoAlConvento(roads){
+  const i=roads.findIndex(r=>r.name==='Calle Mariana' && r.oneway && r.points.length===7 &&
+    distance(r.points[0],[-220.02,-54.09])<.08 && distance(r.points[6],[-289.12,18.12])<.08)
+  if(i<0)return
+  const calzada={lanes:1,kerbs:[-1,-1],enrasada:true,casco:true}
+  roads[i]={...roads[i],...calzada,width:2.537,enlosado:true}
+  const ajustes=[
+    [-237.48,-28.7,-237.86,-29.06],[-246.9,-18.85,-247.39,-19.35],
+    [-248.03,-17.67,-248.56,-18.17],[-253.6,-11.73,-254.33,-12.52],
+    [-271.11,2.53,-271.66,1.89],[-289.12,18.12,-289.81,17.33],
+    [-189.08,-30.24,-189.6,-29.54],[-181.47,-24.58,-181.944,-23.91],
+    [-234.88,3.42,-235.87,4.14],[-170.1,-16.55,-171.055,-16.279],
+    [-166.69,-5.87,-167.314,-5.657],[-148.16,35.92,-148.022,36.302],
+    [-117.11,23.77,-116.83,24.535]
+  ]
+  const zona=new Set(['Calle Mariana','Calle Jovellanos','Plaza de la Administración Vieja','Calle Lope de Vega',
+    'Calle Real','Calle Arco','Calle Emilio Ferrera','Calle Padre Tapia','Calle Floridablanca','Calle Siloy',''])
+  for(const [j,r] of roads.entries()){
+    if(!zona.has(r.name))continue
+    if(r.name==='Calle Jovellanos' && r.oneway && !r.foot && r.points[0][0]<-179)
+      roads[j]={...r,...calzada,width:3.251}
+    if(r.name==='Calle Padre Tapia' && r.hw==='living_street')
+      roads[j]={...r,...calzada,width:3.027,enlosado:true}
+    // La antigua segunda fila enviaba el GPS al escaparate al doblar
+    // hacia Real. La bici comparte el carril hasta Floridablanca.
+    if(r.name==='Calle Real' && r.oneway && r.points.length===5 && distance(r.points[0],[-170.1,-16.55])<.1)
+      roads[j]={...r,...calzada,width:3.214}
+    if(r.name==='Calle Floridablanca' && r.oneway && distance(r.points[0],[-148.16,35.92])<.1)
+      roads[j]={...r,...calzada,width:3.083}
+    let puntos
+    for(const [k,[x,z]] of r.points.entries()){
+      if(x< -290 || x> -116 || z< -31 || z>36)continue
+      const giro=ajustes.find(([u,v])=>Math.abs(u-x)<.012 && Math.abs(v-z)<.012)
+      if(!giro)continue
+      puntos??=r.points.slice()
+      puntos[k]=giro.slice(2)
+    }
+    if(puntos)roads[j]={...roads[j],points:puntos}
+  }
+  // Lope de Vega se estrecha entre las dos tabernas. Mantener el
+  // sentido hacia Jovellanos y la plaza con la misma entrada de garaje.
+  const k=roads.findIndex(r=>r.name==='Calle Lope de Vega' && r.oneway && r.points.length===9 &&
+    distance(r.points.at(-1),[-214.46,-49.1])<.08)
+  if(k<0)return
+  const p=roads[k]
+  roads.splice(k,1,{...p,points:p.points.slice(0,-1)},
+    {...p,...calzada,enlosado:true,width:2.545,points:p.points.slice(-2)})
 }
 
 // Preserve the original point IDs at both ends of each section. The two
@@ -516,6 +568,7 @@ export function surveyRoads(map){
   plataformaLeonardo(roads)
   salidasPurchena(roads)
   acerasSantiago(roads)
+  juntoAlConvento(roads)
   extendPromenade(roads)
   // El paseo de Oliveros se detenía antes de la acera, dejando la
   // zona infantil sin salida en el GPS. Cruzar el carril bici por el
