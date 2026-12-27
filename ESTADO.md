@@ -184,6 +184,8 @@ La calle infantil de la Feria se publicó en `618df31` y `0f3c4e1`, con `web` en
 - **31.** [Del puente al templete del Andarax](http://127.0.0.1:4173/?real&offline&plan=PaseoAndarax) hay 258 o 301 m. Paseo de la orilla enlazado al de Trufa, pérgola de buganvillas, jardín de cactus, merendero y [banco en la plataforma](http://127.0.0.1:4173/?real&offline&plan=Vega+de+Acá-BancoTemplete). La entrada de Jaúl Bajo y las treinta farolas solares del Camino del Sauce están en la cartografía incluida. Se estiman anchos, alturas y posición del mobiliario en [las referencias](docs/referencias.md).
 - Pasan las 230 pruebas dirigidas y los 564 enlaces de la [galería](docs/galeria.html#parques). Se comprobaron 684 llegadas, 57 destinos entre los dos planos con los doce coches. Se han recorrido 582 tramos en autobús sin tráfico y 87 con tráfico sin incidencias.
 
+Tras la primera comprobación conjunta se desplazaron las verjas del Parque de las Familias para liberar la acera y los dos sentidos del carril bici. Se separó la placa del Camino del Sauce del sendero. La [estación de autobuses](http://127.0.0.1:4173/?real&offline&lugar=27&vista=Bicicleta&coche) y ambos parques conservan el destino al abrir un enlace con `&coche`. Se repitieron 162 pruebas, incluidas las tres de colisiones de la red. La comprobación de transporte completó 660 de 660 trayectos.
+
 Sigue el punto 32, [el campus de La Cañada](http://127.0.0.1:4173/?real&offline&lugar=19). Revisar la Biblioteca, los aularios, la plaza del Edificio Central y la llegada desde el paseo marítimo y las líneas de autobús.
 
 ## Gente de Almería · 26 de diciembre de 2026

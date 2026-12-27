@@ -123,7 +123,8 @@ export function* accesosAndarax(world){
     forecourt(world,[3019.917,1625.988,.008],maceteros,22,208)
     forecourt(world,[...rotonda,0],site=>{
       tablilla(site,-14.141,-9.955,.568,'CAMINO DE LA BORRAJA')
-      tablilla(site,16.602,-4.238,-1.885,'CAMINO DEL SAUCE')
+      // Tras el desvío, fuera de la curva del sendero.
+      tablilla(site,16.602,-1.17,-1.885,'CAMINO DEL SAUCE')
     },21,154)
   }else{
     forecourt(world,[3052,1712,0],site=>{

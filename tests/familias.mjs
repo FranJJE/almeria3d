@@ -53,7 +53,8 @@ export function checkFamilias(check,city,plan){
     const puerta=sim.resolve(visitas[0]).access
     for(const lugar of [places[12],...juegos,...visitas]){
       const {access,variant,corner}=sim.resolve(lugar)
-      assert.ok(sim.visit(lugar,true) && sim.drive)
+      const enlace=variant?galleryEntry(new URLSearchParams({lugar:12,vista:variant,coche:''})):lugar
+      assert.ok(sim.visit(enlace,true) && sim.drive)
       assert.ok(sim.walkPreview?.guidedWalk && sim.walkPreview.total<315,variant||corner)
       assert.ok(sim.walkPreview.points.some(p=>distance(p,puerta)<.1))
       transitable(city,sim.walkPreview,false)
@@ -75,7 +76,8 @@ export function checkFamilias(check,city,plan){
       const sim=new Simulation(city),lugar=foto(k)
       const {access}=sim.resolve(lugar)
       assert.ok(!city.net.surface(...access,.34,true))
-      assert.ok(sim.visit(lugar,true) && sim.walkPreview?.total<17)
+      const enlace=galleryEntry(new URLSearchParams({lugar:12,vista:k,coche:''}))
+      assert.ok(sim.visit(enlace,true) && sim.walkPreview?.total<17)
       sim.interact()
       advance(sim,1.66)
       const copia=new Simulation(city)

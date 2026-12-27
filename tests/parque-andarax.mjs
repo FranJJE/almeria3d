@@ -78,7 +78,9 @@ export function checkParqueAndarax(check,city,plan){
         const [x,z]=p.access,h=walkLevel(city,x,z)
         assert.ok(city.belowCeiling(x,z,h+4,h)<h+2.7)
       }
-      assert.ok(sim.visit(lugar,true) && sim.drive)
+      const enlace=lugar.variant?galleryEntry(new URLSearchParams({lugar:21,vista:nombre,coche:''})):lugar
+      assert.ok(sim.visit(enlace,true) && sim.drive)
+      assert.ok(distance(sim.walkPreview.points.at(-1),p.access)<.09)
       const {x,z,yaw}=sim.car
       assert.ok(city.net.surface(x,z,.39,true) && !carCollision(city,x,z,yaw),nombre)
       assert.ok(sim.walkPreview?.total>10,nombre)

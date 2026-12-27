@@ -75,7 +75,8 @@ export function checkBarcelona(check,city,world,plan){
   check(titulo+'El coche llega junto al paso y el préstamo se recupera con su soporte',()=>{
     const sim=new Simulation(city)
     for(const key of vistas){
-      assert.ok(sim.visit(vista(key),true))
+      const enlace=galleryEntry(new URLSearchParams({lugar:27,vista:key,coche:''}))
+      assert.ok(sim.visit(enlace,true))
       assert.ok(sim.drive)
       assert.ok(!city.net.surface(...at(sim.car),.05,true)?.e.road.roundabout)
       const destino=sim.resolve(vista(key))

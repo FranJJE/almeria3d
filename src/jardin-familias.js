@@ -9,7 +9,7 @@ import { settleGarden, walkway } from './suelo.js'
 
 // El anillo de bici pasa por el exterior. Se dibujan las hojas recogidas
 // contra la valla para que la entrada siga abierta por los dos lados.
-function puerta(city,m,x,z,yaw){
+function puerta(city,m,x,z,yaw,lateralLibre=false){
   const y=city.land.base(x,z),verde=0x30604d,blanco=0xfff3d9
   m.at(pose(x,y,z,yaw),()=>{
     for(const s of [-1,1]){
@@ -18,6 +18,9 @@ function puerta(city,m,x,z,yaw){
       m.box(v,.275,0,.485,1.087,.482,0xd7d1bd,M.ashlar)
       m.box(v,3.8,0,.314,.334,.367,0xffe6bd,M.lamp)
       city.solid(...offset([x,z],v,0,yaw),.484,.491,yaw,3.913)
+      // En las puertas laterales el carril toca un lado de la entrada.
+      // El paño fijo de verja termina en el pilar de ese lado.
+      if(lateralLibre && s>0)continue
       const u=5.543*s
       for(const h of [.153,2.025])m.box(u,h,0,4.128,.104,.128,verde,M.metal)
       for(let j=0;j<=16;j++)m.box(u+(j-8)*.254,.946,0,.047,2.278,.067,verde,M.metal)
@@ -104,8 +107,10 @@ function arboleda(city,real,paseo,ramales){
 
 export function* jardinesFamilias(world,real,paseo,ramales){
   const {city}=world,first=city.streetProps.length,m=new LandmarkMesh()
-  const puertas=real?[[1646.97,1125.17,1.437],[1617.72,970.36,1.46],[1671.195,926.971,3.012],[1778.351,1026.05,-1.678]]:
-    [[1647,1090,1.571],[1802,1090,-1.571],[1736,960,3.241],[1723,1197,0]]
+  const puertas=real?[
+    [1655.953,1123.94,1.437],[1621.5,969,1.46,true],
+    [1671.195,926.971,3.012],[1777.1,1028.62,-1.678,true]
+  ]:[[1647,1090,1.571],[1802,1090,-1.571],[1735.6,963.7,3.241],[1723,1197,0]]
   for(const p of puertas)puerta(city,m,...p)
   world.attachLandmark(1702,1054,m,161,441,.19)
   yield

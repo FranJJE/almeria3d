@@ -99,6 +99,10 @@ const coast={
   15:{district:'Nueva Almería',pier:'Faluca'}
 }
 
+// En estos lugares cada vista conserva su propia llegada a pie aunque
+// la visita comience con el coche en la parada común.
+const accesoPorVista=new Set([12,21,27])
+
 export function galleryEntry(options){
   const n=options.get('lugar')
   if(!/^\d+$/.test(n))return null
@@ -111,7 +115,8 @@ export function galleryEntry(options){
   if(p.id===11 && (name==='Sol' || name==='Sombra' || name==='Ruedo' && options.has('coche')))
     return districtEntry('Plaza de Toros',name==='Sombra'?undefined:name)
   if(p.id===33 && Object.hasOwn(miradoresCable,name))return {...p,...miradoresCable[name],variant:name}
-  if(options.has('coche') && !(p.id===9 && ['Barrera','ParkingEstadio'].includes(name)))return p
+  if(options.has('coche') && !accesoPorVista.has(p.id) &&
+    !(p.id===9 && ['Barrera','ParkingEstadio'].includes(name)))return p
   if((p.id===36 || p.id===70) && (name==='Cien' || name==='Vuelta'))return {...p,trial:name==='Vuelta'?400:100}
   if(name==='Bicicleta' && [4,8,15,19,27,30,49].includes(p.id))return {...p,variant:name}
   if(p.id===30 && name==='Recogida')return {...p,variant:name}
@@ -129,7 +134,7 @@ export function galleryEntry(options){
     const [where,,access,face,pitch,survey]=angles[name]
     // Las visitas a los dos parques y la Plaza de Barcelona comparten
     // el GPS con las entradas que se construyen en cada plano.
-    const surveyView=!!survey && ![12,21,27].includes(where)
+    const surveyView=!!survey && !accesoPorVista.has(where)
     return p.id===where?{...p,access,face,pitch,variant:name,surveyView}:p
   }
   if(!Object.hasOwn(views,name))return quickEntry(p.id,name)||p

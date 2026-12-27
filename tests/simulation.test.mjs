@@ -1017,6 +1017,10 @@ test('Los enlaces de la galería identifican cada vista y conservan la llegada e
       assert.ok(coche.district && coche.corner===name)
       assert.deepEqual(sim.resolve(coche).access,sim.resolve(p).access)
       assert.ok(sim.visit(coche,true) && sim.drive && sim.walkPreview?.total<60)
+    }else if(name==='Faro'){
+      assert.equal(coche.variant,name)
+      assert.ok(sim.visit(coche,true) && sim.drive && sim.walkPreview?.total<205)
+      assert.ok(distance(sim.walkPreview.points.at(-1),q)<.05)
     }else assert.equal(coche,places[id])
   }
 })
