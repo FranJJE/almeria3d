@@ -389,7 +389,11 @@ Abre [la portada iluminada](https://almeria3d.es/?real&offline&plan=Feria) frent
 
 En **M → Qué hacer → Café y descanso**, busca «caseta» y elige una de las dos mesas. **Ir** te deja en la silla. Si prefieres andar, sigue **Ruta GPS** hasta el lado libre de la mesa y pulsa **F**, **A** o el botón de sentarte. Vuelve a pulsarlo para levantarte.
 
-Si llegas [en coche](https://almeria3d.es/?real&offline&barrio=La%20Goleta&vista=Caseta&coche), baja en la calle Árbol del Paraíso. El GPS continúa a pie hasta la mesa. Para ver las luces desde arriba puedes [subir a la noria](https://almeria3d.es/?real&offline&plan=noria). En la zona de conciertos, busca al [Cantante Internacional](https://almeria3d.es/?real&offline&plan=Cantante) delante del escenario.
+Si llegas [en coche](https://almeria3d.es/?real&offline&barrio=La%20Goleta&vista=Caseta&coche), baja en la calle Árbol del Paraíso. El GPS continúa a pie hasta la mesa.
+
+Para recorrer [el paseo de la Feria](https://almeria3d.es/?real&offline&plan=PaseoFeria), cruza la portada y sigue los arcos de luces hasta el final de los puestos. Gira a la derecha y busca las señales con una rueda en miniatura. Junto a [la taquilla](https://almeria3d.es/?real&offline&barrio=La%20Goleta&vista=Taquilla) pulsa **F**, **A** o el botón de subir. También puedes [empezar en una cabina](https://almeria3d.es/?real&offline&plan=noria). Tienes 45 segundos para mirar el Estadio y la ciudad desde arriba. Cambia de cámara con **V**, **Y** o el botón de la vista. Puedes bajar en cualquier momento.
+
+En la zona de conciertos, busca al [Cantante Internacional](https://almeria3d.es/?real&offline&plan=Cantante) delante del escenario.
 
 ## Del Carrefour al Estadio en patinete
 

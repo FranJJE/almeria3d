@@ -41,7 +41,7 @@ function carpa(m,i){
   const c=colores[i],j=joven(i),pita=i===laPita,muni=i===casetaMunicipal
   const tope=j?-6.062:frente
   const suelo=pita?0x838437:muni?0x2d537b:j?0x504550:0x9f7150
-  m.box(0,-.17,(frente-fondo)/2,radio*2,.34,frente+fondo,suelo,M.cloth,false)
+  m.box(0,-.624,(frente-fondo)/2,radio*2,1.248,frente+fondo,suelo,M.cloth,false)
   m.quad([-radio,cotaCalle-.017,fondo],[radio,cotaCalle-.017,fondo],[radio,0,frente],[-radio,0,frente],
     0xd4c19b,M.paving,[0,0,5,.282])
   m.box(0,alero/2-.157,-fondo,2*radio,alero+.314,.153,marfil,M.cloth,false)

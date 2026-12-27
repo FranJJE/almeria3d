@@ -1,4 +1,5 @@
 import { places } from './almeria.js'
+import { distanciaEmbarque } from './goleta-plan.js'
 import { nearestBike } from './bicicleta.js'
 import { districtEntry, districtOptions } from './rincones.js'
 
@@ -85,7 +86,10 @@ export function otherView(item,city) {
   if(id!==73 && id!==74 && city.map.source!=='local' && !city.entrances.has(id))return null
   return {name:closeViews[angle],place:galleryEntry(new URLSearchParams({lugar:id,vista:angle}))}
 }
-const cabin=()=>({...places[64],access:[3067.888,287],pitch:-.22,variant:'Cabina'})
+const cabin=()=>{
+  const place=places[64],[x,z]=place.p
+  return {...place,access:[x-distanciaEmbarque,z],pitch:-.22,variant:'Cabina'}
+}
 const nuevaCorners=['Bicicleta','Vida','Quiosco','Churros','Estanque','Esfera','Juegos','Ocho','Monopatin','Padre','Conservatorio','Columpio']
 // Las fichas del litoral comparten con su barrio el embarque y la salida.
 const coast={

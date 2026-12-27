@@ -104,6 +104,17 @@ function marker(world,[x,z],back,next,{from,to,icon}){
           m.tri([.188,.071,z],[.021,.071,z],[.021,.296,z],cream,M.cloth,[0,0,s])
         }
       })
+    }else if(icon==='wheel'){
+      m.at(pose(0,3.376,0,next-Math.PI/2),()=>{
+        for(const s of [-1,1])m.tube([0,0,0],[.159*s,-.327,0],.024,.024,iron,M.metal,6)
+        const nodo=i=>[.232*Math.sin(i*Math.PI/6),.232*Math.cos(i*Math.PI/6),0]
+        for(let i=0;i<12;i++){
+          const p=nodo(i)
+          m.tube([0,0,0],p,.011,.011,gold,M.metal,4,false)
+          m.tube(p,nodo(i+1),.012,.012,cream,M.metal,5,false)
+          m.box(...p,.062,.047,.093,i%2?0x75edff:0xff91df,M.lamp)
+        }
+      })
     }else if(icon==='paw'){
       m.at(pose(0,3.248,0,next,Math.PI/2),()=>{
         m.post(0,-.041,0,.082,.226,iron,M.metal,16)
@@ -124,10 +135,15 @@ function* signRoute(world,plan,labels=plan){
   const bird=labels.icon==='bird'
   function place(p,back,next,spacing){
     if(labels.icon==='market' && distance(p,points.at(-1))<52)return
+    // En el rellano de la taquilla se ve la rueda completa. La última
+    // flecha queda antes del carril bici, fuera de la vista del hito 64.
+    if(labels.icon==='wheel' && distance(p,points.at(-1))<33)return
     if(signs.some(s=>distance([s.x,s.z],p)<spacing))return
     if(labels.group?.some(w=>w!==plan && w.signs?.some(s=>distance([s.x,s.z],p)<10.5)))return
     const a=next+angle(back-next)/2
-    for(const side of [-2.26,2.26,-3.39,3.39]){
+    const lados=[-2.26,2.26,-3.39,3.39]
+    if(labels.icon==='wheel')lados.push(-5.95,5.95)
+    for(const side of lados){
       const x=p[0]+side*Math.sin(a),z=p[1]-side*Math.cos(a)
       if(onCrossing?.(x,z) || city.net.surface(x,z,.634) || city.collision(x,z,.946))continue
       if(paths.some(w=>w?.points?.some((q,j)=>j && nearest(x,z,w.points[j-1],q).d<1.17)))continue
@@ -154,6 +170,8 @@ function* signRoute(world,plan,labels=plan){
 }
 
 export function* walkingSigns(world){
+  const feria=world.city.vistasBarrio?.get('La Goleta')?.get('PortadaFeria')?.parkWalk
+  yield* signRoute(world,feria,{from:'Portada',to:'Noria',icon:'wheel'})
   const group=Object.values(world.city.nueva?.walks||{})
   for(const plan of group){
     const {from,to,icon}=plan

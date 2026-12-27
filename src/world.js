@@ -74,6 +74,7 @@ import { addCycleParking, parkedRides } from './aparcabicis.js'
 import { centreEntrances, stopEntrances } from './arrivals.js'
 import { addBays, addTaxiRanks, ParkedCars } from './parking.js'
 import { Fairground } from './feria.js'
+import { paseoFeria } from './paseo-feria.js'
 import { drawWasher } from './tunnel.js'
 import { drawGates } from './parking-gates.js'
 import { drawDucks } from './andarax.js'
@@ -259,6 +260,7 @@ export class World {
     yield
     yield* addCycleParking(city)
     yield
+    yield* paseoFeria(city)
     yield* walkingSigns(this)
     yield* prepareBikeVisits(city)
     yield* encuentros(this)

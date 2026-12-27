@@ -31,7 +31,7 @@ function luces(m){
   perfil(4.336,6.67,4.336,8.412)
 }
 
-function arco({m,p,h,prop,city},u,v){
+export function arcoFerial({m,p,h,prop,city},u,v){
   m.at(pose(u,0,v,Math.PI/2),()=>{
     for(const s of [-1,1]){
       const x=6.817*s,y=h(u,v+x)
@@ -97,7 +97,7 @@ export function calleCasetas(world,origen,fondo,pita){
       patch(u,v+centro,1.09,1.09,0x92745f,M.tile,-.036)
       patch(u,v+centro,.857,.857,0x55422e,M.dirt,-.028)
     }
-    arco(site,-11.528,centro)
+    arcoFerial(site,-11.528,centro)
     terraza(site,pita)
     promenade(city,x,(u,v)=>city.land.base(u,v)+cotaCalle,z,a,17.716,1.421,
       pita?[[1.27,5,1.13],[8.65,7,1.12],[23.87,2,1.21],[33.5,6,1.04]]:

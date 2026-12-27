@@ -1,7 +1,9 @@
 // West edge of the fairground, south of the access to Preferencia.
 // The festival walks and the organisation of the stands are an interpretation
 // of the night fair, kept separate from the public driving network.
-export const gate=[2894,236,Math.PI/2],wheel=[3078,287,Math.PI/2]
+// La estación queda entre el vial del ferial y la mota del Andarax.
+export const gate=[2894,236,Math.PI/2],wheel=[3065,287,Math.PI/2]
+export const distanciaEmbarque=10.112
 // El paseo y la calzada comparten el mismo cruce. Redondear el extremo
 // del paseo por separado deja la conexión peatonal a unos décimos de mm.
 export const accesoConciertos=[2835.056,649]
@@ -14,7 +16,7 @@ export const goletaPlots=[
 ]
 export const goletaPlaces=[
   ['Recinto Ferial · Portada',2894,236,'plaza',[2869.6,236.18],[2897,236],-.284,[2863.8,235]],
-  ['Noria de la Feria',3078,287,'plaza',[3036,285],[3078,287],-.281,[2847,283]],
+  ['Noria de la Feria',wheel[0],wheel[1],'plaza',[3036,285],wheel.slice(0,2),-.354,[2847,283]],
   ['Club Natación Almería',2945,1013,'stadium',[2844,976],[2889,977.18],-.034,[2823,976]],
   ['McDonald’s del Estadio',2898,-192,'plaza',[2862,-189],[2898,-192],-.054,[2850,-189]]
 ]
@@ -64,7 +66,7 @@ export function goletaDistrict({way,walk,polygon,data,circle,ring,goleta}){
   walk('',[[2842,497],[2897,511],[2938,535],[3036,535],[3111,535]],4.351)
   walk('',[[2844,139],[2938,141],[3036,141],[3036,236],[3036,287],[3036,408],[3036,535],[3036,649],[3036,809]],4.6)
   walk('',[[2938,311],[2990,311],[3036,311]],4.392)
-  walk('',[[3036,287],[3065,287]],3.348)
+  walk('',[[3036,287],[wheel[0]-13,wheel[1]]],3.348)
   walk('',[[3111,236],[3111,408],[3111,535],[3111,649],[3036,649],[2938,649],accesoConciertos],4.184)
   walk('',[[2823,976],[2841,976],[2874,979]],3.89)
   walk('',[[2850,-189],[2866,-189],[2880,-192]],3.085)

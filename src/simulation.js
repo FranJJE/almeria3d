@@ -49,7 +49,7 @@ import { bikeLamp, bikeStep, handlebarView, leaveBike, nearbyBike, nearestBike, 
 import { nearbyRide, parkingPoints } from './patinetes.js'
 import { mount, dismount, scooterStep, scooterLamp, empezarVuelta } from './scooter.js'
 import { riderPose } from './equilibrio.js'
-import { startWheel, leaveWheel, moveCabin, wheelView } from './wheel.js'
+import { startWheel, leaveWheel, moveCabin, wheelView, recuperarEmbarque } from './wheel.js'
 import { stopsFor, tours } from './tours.js'
 import { advanceTransfer, beginTransfer, transferView } from './transfer.js'
 import { angle, clamp, damp, distance, heading, len2, mix, nearest, offset, point, smooth, turn } from './math.js'
@@ -523,7 +523,8 @@ export class Simulation {
   // A road can have moved, so re-check each vehicle position before reusing it.
   resumeFrom(previous) {
     const {car,walker,goal,drive,camera}=previous
-    const outside=previous.outside || previous.player
+    let outside=previous.outside || previous.player
+    if(!drive && !previous.city)outside=recuperarEmbarque(this.city,outside)
     const access=drive && !previous.city && (goal || previous.tour) && previousParking(this.city,car)
     const relocated=access && this.travel(...access,true)
     if(!relocated)this.travel(outside.x,outside.z,drive)

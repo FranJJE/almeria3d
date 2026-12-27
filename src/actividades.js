@@ -302,7 +302,11 @@ export function beginActivity(sim,item){
   if(item.action==='bike')return takeBike(sim)
   if(item.action==='scooter')return sim.toggleScooter()
   else if(item.action==='scope')observe(sim,sim.nearbyScope)
-  else if(item.goal){sim.target(item.goal);faceWalk(sim)}
+  else if(item.goal){
+    if(Number.isFinite(item.parkWalk?.hour))sim.hour=item.parkWalk.hour
+    sim.target(item.goal)
+    faceWalk(sim)
+  }
   return true
 }
 

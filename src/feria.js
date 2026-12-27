@@ -1,4 +1,5 @@
 import { explanada } from './accesos-feria.js'
+import { callePuestos } from './calle-puestos.js'
 import { escenario, escenarioFerial } from './escenario-ferial.js'
 import { casetaMunicipal, laPita, montarCaseta } from './casetas-feria.js'
 import { M, Mesh } from './mesh.js'
@@ -16,7 +17,7 @@ const snacks=['CHURROS','PATATAS','TURRÓN','ALGODÓN','GOFRES','HELADOS']
 function festoon(m,variant){
   const n=19
   for(const s of [-1,1]){
-    m.post(s*6.461,-.557,0,7.63,.092,0x31343b,M.metal,6)
+    m.post(s*6.461,-1.57,0,8.643,.092,0x31343b,M.metal,6)
     m.post(s*6.461,6.859,0,.252,.183,white,M.lamp,6)
   }
   const pt=i=>[(i/n-.5)*12.92,5.23+1.732*(i/n*2-1)**2,0]
@@ -34,7 +35,8 @@ function festoon(m,variant){
 // places serving food have their own lettering and a vendor behind the bar.
 function stall(m,i){
   const c=shades[i]
-  m.box(0,.387,0,6.42,1.429,4.35,c,M.metal)
+  // El faldón llega al pavimento en la bajada de Nueva Andalucía.
+  m.box(0,.081,0,6.42,2.041,4.35,c,M.metal)
   m.box(0,1.137,0,6.59,.131,4.61,white,M.metal)
   m.box(0,2.025,-2.131,6.397,1.714,.146,0xf3cb87,M.plaster)
   m.box(0,2.867,0,6.87,.203,4.89,white,M.metal)
@@ -160,7 +162,11 @@ export class Fairground {
     this.renderer=renderer
     this.objects=[]
     this.meshes=new Map()
-    const fit=(x,z,w,d,a)=>city.site(x,z,w,d,a,0)
+    // La mota del Andarax se aproxima a la calle de los puestos por
+    // el norte. Comprobar la huella entera, incluidos los vuelos.
+    const cabe=(x,z,w,d,a)=>[-1,1].every(s=>[-1,1].every(t=>
+      city.land.channel.edge(...offset([x,z],s*w/2,t*d/2,a))>.68))
+    const fit=(x,z,w,d,a)=>cabe(x,z,w,d,a) && city.site(x,z,w,d,a,0)
     const solid=(x,z,w,d,a,h)=>{
       if(!fit(x,z,w,d,a))return false
       city.solid(x,z,w,d,a,h)
@@ -179,16 +185,17 @@ export class Fairground {
       this.objects.push({mesh,x,y:level,z,yaw,model:pose(x,level,z,yaw),speed,far})
     }
     const stand=(x,z,yaw,i)=>{
-      if(!solid(x,z,6.51,4.52,yaw,3.376))return
-      add(stall,x,z,yaw,i)
+      if(!cabe(x,z,7.1,6.56,yaw) || !solid(x,z,6.51,4.52,yaw,3.376))return
+      const y=city.land.platform(x,z,3.31,2.32,yaw,2.52)
+      add(stall,x,z,yaw,i,374,0,y)
       const [u,v]=offset([x,z],i%2?.661:-.311,.81,yaw)
-      city.vendors.push({x:u,z:v,y:city.land.base(x,z)+.227,yaw:yaw+Math.PI,style:1+(i+3)%7,phase:x%12,gait:0,speed:0})
+      city.vendors.push({x:u,z:v,y:y+.227,yaw:yaw+Math.PI,style:1+(i+3)%7,phase:x%12,gait:0,speed:0})
     }
     const house=(x,z,yaw,i)=>{
       if(fit(x,z,24.474,29.24,yaw))montarCaseta(world,add,x,z,yaw,i)
     }
     const ride=(x,z,draw)=>{
-      if(!solid(x,z,20.11,20.11,0,9.515))return
+      if(!cabe(x,z,21,21,0) || !solid(x,z,20.11,20.11,0,9.515))return
       const y=city.land.platform(x,z,10.481,10.481,0,4)
       add(platform,x,z,0,0,536,0,y)
       add(draw,x,z,0,0,536,draw===carousel?.41:.806,y)
@@ -196,6 +203,8 @@ export class Fairground {
     const string=(x,z,a,j)=>{
       const sides=[-1,1].map(s=>offset([x,z],s*6.461,0,a))
       if(sides.some(p=>city.collision(...p,.355) || city.net.surface(...p,.521)))return
+      const y=city.land.base(x,z)
+      if(sides.some(p=>Math.abs(city.land.base(...p)-y)>1.39))return
       for(const p of sides){
         city.prop('wall',...p,a,.156,7.14)
         if(j%2===0)plant(city,...offset(p,0,2.138,a),'lamp',5.81,a)
@@ -217,9 +226,11 @@ export class Fairground {
       }
     }
     yield
-    for(let i=0;i<17;i++)string(2907+i*11.781,236,TAU*.25,i)
-    for(let i=0;i<33;i++)string(2938,151+i*12.193,0,i)
-    for(let i=0;i<22;i++)string(3036,152+i*12.193,0,i)
+    yield* callePuestos(world)
+    if(!city.survey)for(let i=11;i<17;i++)string(2907+i*11.781,236,TAU*.25,i)
+    // Mantener despejados los ejes de la portada y de la taquilla.
+    for(let i=0;i<33;i++)if(i!==7)string(2938,151+i*12.193,0,i)
+    for(let i=0;i<22;i++)if(i!==11)string(3036,152+i*12.193,0,i)
     for(let i=0;i<11;i++)string(2949+i*11.534,287,TAU*.25,i)
     for(const x of [2938,3036]){
       for(let j=0;j<21;j++)for(const s of [-1,1]){
@@ -241,11 +252,13 @@ export class Fairground {
       if(city.solarFerial || city.map.source==='local')city.pistaFerial=feria
     }
     yield
-    ride(3059,264,chairs)
+    if(city.survey)ride(2993.5,193,chairs)
+    else ride(3059,261,chairs)
     ride(2969,273,carousel)
     ride(3012,265,chairs)
     ride(2889,310,carousel)
-    ride(3086,369,chairs)
+    if(city.survey)ride(2992,387,chairs)
+    else ride(3086,369,chairs)
     ride(2973,369,carousel)
     yield
     for(const [x,z,n,a,tipos] of [[2883,188,2,0,[casetaMunicipal,laPita]],[2986,345,2,0,[5,3]],
