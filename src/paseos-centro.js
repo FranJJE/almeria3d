@@ -1,3 +1,4 @@
+import { accesosCatedral } from './accesos-catedral.js'
 import { orbera, rambla } from './ejes-centro.js'
 import { offset } from './math.js'
 import { walkingPath } from './paseos.js'
@@ -154,7 +155,10 @@ export function paseosCentro(city){
   paseoAlmeria(city,vistas)
   paseoReyes(city,vistas)
   paseoClaustro(vistas)
-  if(city.survey)paseoTiendas(city,vistas)
+  if(city.survey){
+    paseoTiendas(city,vistas)
+    accesosCatedral(city,vistas)
+  }
   const oliveros=city.vistasBarrio.get('Oliveros')
   paseoColegios(city,vistas,city.vistasBarrio.get('Altamira'),oliveros)
   paseoJavierSanz(city,vistas,oliveros)

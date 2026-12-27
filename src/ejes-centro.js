@@ -176,6 +176,14 @@ export function aceraCentro(e,real){
     e.luzEnFachada=true
     return
   }
+  if(real && !e.road.foot && e.road.cycle?.[1] && (name==='Plaza Virgen del Mar' || name==='Calle Martínez Almagro')){
+    // La pintura de bicicleta se queda en la calzada. En el tramo
+    // estrecho la banda lateral llegaría hasta los portales.
+    e.ciclocalle=true
+    e.terrazo=0xd4c4ae
+    e.pavement=[2.534,2.973]
+    return
+  }
   if(real && name==='Calle Murcia' && e.road.oneway && e.road.cycle?.[1]){
     // Las bicicletas comparten la calzada en sentido a la Rambla.
     // El bajo de la farmacia queda a 7,7 m del eje junto al chaflán.

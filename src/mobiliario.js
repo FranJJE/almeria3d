@@ -75,7 +75,8 @@ function nameplate(m,name,y,z,paint){
 
 export function bench(m,finish,detail,name){
   const {family,paint}=finish,tiles=family==='azulejo',sea=family==='costa',old=family==='forja'
-  const wood=old?0x95562e:sea?0xc19764:0xaf7246
+  const fundicion=old && finish.rejilla
+  const wood=fundicion?paint:old?0x95562e:sea?0xc19764:0xaf7246
   const h=seatHeight
   if(family==='oliveros'){
     // Un asiento de chapa plegada en el centro del banco corrido.
@@ -130,9 +131,14 @@ export function bench(m,finish,detail,name){
     if(name)nameplate(m,name,.684,.316,paint)
     return
   }
-  for(let i=0;i<4;i++)m.box(0,h-.029,-.189+.124*i,1.885,.058,.111,tint(wood,1-.06*(i%3)),M.iroko)
+  for(let i=0;i<4;i++)m.box(0,h-.029,-.189+.124*i,1.885,.058,.111,tint(wood,1-.06*(i%3)),fundicion?M.metal:M.iroko)
   m.at(pose(0,h,.199,0,.17),()=>{
-    for(let j=0;j<3;j++)m.box(0,.136+j*.137,0,1.885,.111,.048,sea&&j===1?cream:wood,M.iroko)
+    if(fundicion){
+      // Banco calado de los jardines de Santo Domingo.
+      for(let j=0;j<5;j++)m.box(0,.092+j*.083,0,1.875,.024,.041,paint,M.metal)
+      for(let j=-9;j<=9;j++)m.box(j*.103,.258,0,.02,.351,.036,paint,M.metal)
+      m.box(0,.463,0,1.088,.078,.047,paint,M.metal)
+    }else for(let j=0;j<3;j++)m.box(0,.136+j*.137,0,1.885,.111,.048,sea&&j===1?cream:wood,M.iroko)
     if(name)nameplate(m,name,.273,.035,paint)
   })
   for(const s of [-1,1]){

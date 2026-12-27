@@ -32,6 +32,7 @@ const comunes=[
 ]
 const incluidas=[
   ['Centro','Obelisco SantosZarate MercadoOrbera AguilarCampoo NaveMercado CirculoMercantil Canillo JuanLeal PabloCazard'],
+  ['Centro','VirgenMar Milagro Marimorena'],
   ['Centro','MendezNunez SanNicolas TaxiOrbera TaxiTamayo RelojPaseo CasaSindical CasaNavarro28 Almericentro CasaLangle GranAvenida'],
   ['Altamira','FuenteSalle CentenarioSalle PlazaRambla Artero Concordia PabellonSalle'],
   ['Barrio Alto','CascadaLateral'],

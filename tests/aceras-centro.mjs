@@ -944,6 +944,120 @@ export function checkAcerasCentro(check,city,plan){
     }
   })
 
+  check(plan+' · Santo Domingo enlaza la portada principal y la lateral con el claustro y el colegio',()=>{
+    const sim=new Simulation(city),desde=[-69.94,323.28],vista=nombre=>addressEntry(city,nombre,desde)
+    for(const [nombre,key] of [['Santo Domingo','VirgenMar'],['Virgen del Mar','VirgenMar'],
+      ['Plaza de la Virgen del Mar','JardinesMar'],['Padre Ballarín','JardinesMar'],['Monumento a la Madre','JardinesMar'],
+      ['Colegio del Milagro','Milagro'],['Kiosco Virgen del Mar','Marimorena']]){
+      const destino=vista(nombre)
+      assert.equal(destino?.key,key,nombre)
+      assert.ok(sim.visit(destino,true) && !carCollision(city,sim.car.x,sim.car.z,sim.car.yaw),nombre)
+      assert.ok(sim.visit(destino,false) && distance(at(sim.player),destino.access)<.06,nombre)
+      assert.ok(!city.net.surface(...destino.access,.334,true),nombre)
+    }
+    // Los destinos al oeste se alcanzan desde el paseo junto al
+    // santuario sin recortar por la fuente ni cruzar los veladores.
+    const salida=[-86.429,314.96]
+    for(const nombre of ['Plaza de la Virgen del Mar','Colegio del Milagro','La Marimorena','Martínez Almagro 12']){
+      const destino=vista(nombre)
+      sim.placeWalker(...salida,0)
+      sim.target(destino)
+      const ruta=sim.route.points
+      assert.ok(distance(ruta.at(-1),destino.access)<.02,nombre)
+      follow(sim,ruta.slice(1))
+    }
+    const santo=vista('Santo Domingo'),b=city.buildingAt(...santo.face,.148,4)
+    assert.equal(vista('Plaza Virgen del Mar 4')?.key,santo.key)
+    assert.equal(b?.name,'Parroquia Virgen del Mar')
+    idaYVuelta(city,sim,[-70.282,323.289],santo.access)
+    for(const [i,x] of [[0,2.697],[36,0]]){
+      const f=frente(contorno(b),i),p=v=>offset([f.x,f.z],x,v,f.yaw)
+      idaYVuelta(city,sim,p(.667),p(i?4.256:8.238))
+    }
+    // El último tramo a pie de cada acceso a la plaza cruza la calzada.
+    // Verificar el recorrido completo para que ninguna jardinera lo corte.
+    const pasos=city.net.names.get('Plaza Virgen del Mar').edges.filter(e=>e.road.foot)
+    assert.ok(pasos.length>=14)
+    for(const e of pasos)paso(city,e.a,e.b)
+    const colegio=vista('Colegio del Milagro')
+    const entrada=city.buildingAt(...colegio.face,.148,4)
+    assert.equal(entrada?.name,'Colegio Nuestra Señora del Milagro')
+    const {x,z,w,yaw}=frente(contorno(entrada),28),p=u=>offset([x,z],u,1.116,yaw)
+    idaYVuelta(city,sim,p(-w/2+.24),p(w/2-.24))
+    idaYVuelta(city,sim,colegio.access,p(3.067))
+  })
+
+  check(plan+' · Los ocho bancos de Santo Domingo y las sillas de La Marimorena dejan paso a la fuente',()=>{
+    const sim=new Simulation(city),centro=[-97.82,299.73],p=(u,v)=>offset(centro,u,v,.3626)
+    const bancos=city.streetProps.filter(o=>o.type==='bench' && distance(at(o),centro)<32)
+    assert.equal(bancos.length,8)
+    for(const banco of bancos){
+      const q=offset(at(banco),0,-1.13,banco.yaw)
+      sim.placeWalker(...q,banco.yaw)
+      const oferta=availableBench(sim)
+      assert.equal(oferta?.seat,banco)
+      paso(city,q,oferta.stand,true)
+    }
+    idaYVuelta(city,sim,p(2.859,-38.19),p(2.859,-2.31))
+    idaYVuelta(city,sim,p(0,2.4),p(0,8.85))
+    const terraza=addressEntry(city,'La Marimorena',centro)
+    assert.deepEqual(terraza.access,addressEntry(city,'Kiosco Virgen del Mar',centro).access)
+    const sillas=city.cafeSeats.filter(o=>distance(at(o),centro)<14)
+    assert.equal(sillas.length,8)
+    for(const seat of sillas){
+      const {stand}=seat.cafe
+      const u=offset([0,0],stand[0]-centro[0],stand[1]-centro[1],-.3626)[0]
+      paso(city,u>3?p(u,8.645):p(0,u>0?7.075:5.174),stand,true)
+      sim.placeWalker(...stand,seat.yaw)
+      assert.equal(availableBench(sim)?.seat,seat)
+      sim.interact()
+      advance(sim,3.2)
+      assert.equal(sim.walker.bench?.seat,seat)
+      assert.ok(sim.walker.bench.cafe)
+      sim.interact()
+      advance(sim,4.52)
+      assert.ok(!sim.walker.bench)
+      sim.resumeFrom(restorable(snapshot(sim),city.map))
+      assert.ok(distance(at(sim.player),stand)<.16)
+    }
+  })
+
+  check(plan+' · Las dos aceras comerciales de la Virgen del Mar comunican Séneca y Álvarez de Castro',()=>{
+    const sim=new Simulation(city),desde=[-97.82,299.73],local=nombre=>addressEntry(city,nombre,desde).premise
+    destinos(city,sim,desde,[['Álvarez de Castro 2','2'],['Antigua Papelería Santo Domingo','7'],
+      ['Plaza Virgen del Mar 8','8'],['Farmacia Santo Domingo','9'],['Ferretería Virgen del Mar','1'],
+      ['DivaS Centro Estético','11'],['Clínica Bellezone','11'],['Virgen del Mar 12','12'],
+      ['Instaladora Virgen del Mar','13'],['Virgen del Mar 14','14'],['La Marimorena','']])
+    assert.equal(local('Virgen del Mar 9'),local('Farmacia Santo Domingo'))
+    assert.equal(local('BLLZN'),local('Clínica Bellezone'))
+    assert.equal(local('Martínez Almagro 12'),local('Virgen del Mar 12'))
+    assert.ok(distance(local('BLLZN').wall,local('DivaS Centro Estético').wall)>8)
+    for(const [nombre,i] of [['Álvarez de Castro 2',3],['Álvarez de Castro 2',4],['Virgen del Mar 7',7],
+      ['Virgen del Mar 8',13],['Farmacia Santo Domingo',11],['Gravina 1',2],['BLLZN',12],
+      ['Virgen del Mar 12',9],['Virgen del Mar 13',19],['Virgen del Mar 14',11],['Virgen del Mar 14',12]]){
+      const t=local(nombre),b=city.buildingAt(...t.wall,.08)
+      assert.equal(city.frontage[t.id],t)
+      assert.equal(typeof b.frentesCentro?.[i],'function',nombre)
+      const {x,z,w,yaw}=frente(contorno(b),i),p=u=>offset([x,z],u,.746,yaw)
+      idaYVuelta(city,sim,p(-w/2+.054),p(w/2-.054))
+    }
+    // El tramo sin volumen edificado conserva la fachada del número 10.
+    const a=contorno(city.buildingAt(...local('Farmacia Santo Domingo').wall,.08))[12]
+    const b=contorno(city.buildingAt(...local('Gravina 1').wall,.08))[2]
+    assert.ok(city.collision(...along(a,b,.5),.33))
+    const giro=Math.atan2(b[1]-a[1],b[0]-a[0])
+    idaYVuelta(city,sim,offset(a,0,.891,giro),offset(b,0,.891,giro))
+    for(const nombre of ['Calle Álvarez de Castro','Plaza Virgen del Mar','Calle Martínez Almagro','Calle Séneca','Calle Gravina']){
+      for(const e of city.net.names.get(nombre).edges){
+        if(e.road.foot || e.a[0]>0 || e.a[1]>425)continue
+        for(const giro of e.road.oneway?[e.yaw]:[e.yaw,e.yaw+Math.PI])for(let i=0;i<=55;i++){
+          const p=offset(along(e.a,e.b,i/55),drivingLane(e.road),0,giro)
+          assert.ok(!carCollision(city,...p,giro),nombre+' '+p.join())
+        }
+      }
+    }
+  })
+
   check(plan+' · General Tamayo frente a Pablo Cazard deja ambas aceras, los dos pasos y los carriles de circulación',()=>{
     const sim=new Simulation(city),desde=[-12,341],locales=[['Instituto Andaluz de la Juventud','23'],['CABA Clínicas Dentales','25']]
     destinos(city,sim,desde,locales)

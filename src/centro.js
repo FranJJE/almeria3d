@@ -30,11 +30,13 @@ import { ulpianoDiaz } from './ulpiano-diaz.js'
 import { teatroApolo } from './apolo.js'
 import { casaPuche } from './casa-puche.js'
 import { plazaBendicho } from './bendicho.js'
+import { direccionHotelCatedral } from './catedral-hotel.js'
 import { fotografia } from './fotografia.js'
 import { refugios } from './refugios.js'
 import { santuario } from './virgen-del-mar.js'
 import { escuelaArte } from './escuela-arte.js'
 import { plazaVirgen } from './plaza-virgen.js'
+import { santoDomingo } from './santo-domingo.js'
 import { plazaCazard } from './plaza-cazard.js'
 import { fondoCazard } from './tamayo-cazard.js'
 import { sanAnton, sanJuan } from './almedina.js'
@@ -74,6 +76,7 @@ export function* centro(world){
     alto:5.72,dibuja:sanAnton,hora:14.42})
   yield
   if(casaPuche(world))plazaBendicho(world)
+  direccionHotelCatedral(city)
   yield
   fotografia(world)
   yield
@@ -125,6 +128,7 @@ export function* centro(world){
   }
   motosCentro(world)
   yield
+  if(city.survey && santuarioMar)yield* santoDomingo(world,santuarioMar)
   yield* frentesCentro(city)
   paseosCentro(city)
 }

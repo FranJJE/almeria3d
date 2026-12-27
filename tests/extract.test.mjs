@@ -1,6 +1,7 @@
 import { checkPlaza } from './plaza-espana.mjs'
 import { checkDistricts } from './recorridos-barrios.mjs'
 import { checkRooms } from './salas.mjs'
+import { checkCatedral } from './catedral.mjs'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { existsSync,readFileSync } from 'node:fs'
@@ -1683,6 +1684,7 @@ verify('La migración del GPS elimina únicamente las etiquetas obsoletas de la 
 checkDistricts(verify,city,world,'Mapa incluido')
 checkPlaza(verify,city,world)
 checkRooms(verify,city)
+checkCatedral(verify,city,world)
 
 verify('El claustro permite dar la vuelta por las cuatro galerías y regresar a la ronda',()=>{
   const sim=new Simulation(city)

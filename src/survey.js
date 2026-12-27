@@ -467,15 +467,43 @@ export function surveyRoads(map){
       const esquina=[-64.72,-162.65]
       return {...road,width:2.17,points:[esquina,[-31.53,-184.04],...road.points.slice(2,-1),esquina]}
     }
+    // Los dos cruces de las diagonales y el anillo de la Catedral se
+    // comparten entre cuatro caminos. Llevarlos a los pasos libres
+    // entre las cuatro filas de palmeras, sin mover las bocacalles.
+    if(road.foot && (road.name==='Plaza de la Catedral' || !road.name && road.hw==='footway') &&
+        distance(road.points[0],[-278,164])<35){
+      const points=road.points.map(p=>distance(p,[-302.18,160.51])<.034?offset([-300.67,196.61],-13.16,-36.55,.331):
+        distance(p,[-270.71,181.02])<.034?offset([-300.67,196.61],18.47,-24.48,.331):p)
+      if(points.some((p,i)=>p!==road.points[i]))return {...road,points}
+    }
     // El anillo de la plaza coincide con el borde de la nave y de la
     // Escuela de Arte. El eje peatonal discurre por delante de ambas
     // fachadas, enlazando Antonio Ledesma con General Tamayo y Gravina.
     if(road.name==='Plaza Virgen del Mar' && road.foot && road.points.length===40){
       return {...road,width:2.683,points:[[-74.79,338.43],[-72.62,333.68],[-68.94,319.368],
         [-78.29,317.21],[-86.448,315.055],[-84.881,307.068],[-80.3,287],[-74.192,251.81],
-        [-71.75,249.61],[-81.494,251.113],[-83.075,263.714],[-91.474,285.023],
-        [-102.111,299.831],[-109.728,312.759],[-119.76,316.74]]}
+        [-71.75,249.61],[-81.494,251.113],[-83.075,263.714],[-93.362,294.843],
+        [-101.586,297.999],[-109.728,312.759],[-119.76,316.74]]}
     }
+    // El giro desde Séneca cortaba la esquina del número 14. Separar
+    // el eje de la fachada y mantener los pasos de cebra de la plaza.
+    if(road.name==='Calle Martínez Almagro' && road.oneway && road.points.length===7 &&
+      distance(road.points[0],[-93.5,260.85])<.08 && distance(road.points[5],[-118.07,312.42])<.08){
+      const p=road.points
+      return {...road,width:3.376,kerbs:[-1,-1],enlosado:true,
+        points:[p[0],[-92.439,264.063],p[1],p[2],p[3],p[5],p[6]]}
+    }
+    if(road.name==='Calle Séneca' && road.oneway && road.points.length===4 &&
+      distance(road.points[3],[-93.5,260.85])<.08){
+      // En la casa de las rejas salientes sólo quedan 4,35 m de
+      // fachada a fachada. El eje pasa entre sus dos esquinas.
+      return {...road,width:2.484,lanes:1,kerbs:[-1,-1],
+        points:[road.points[0],[-114.884,255.593],[-112.246,255.976],road.points[3]]}
+    }
+    // El tramo bidireccional frente a la farmacia enlaza a la misma
+    // anchura con General Tamayo, dejando libre la acera de la papelería.
+    if(road.name==='Plaza Virgen del Mar' && !road.foot && !road.oneway && road.width===6.68)
+      return {...road,width:5.072,kerbs:[-1,-1]}
     // El ancho genérico de la vía ocupa la acera de Restoy. Conservar
     // ambos carriles de sentido único entre las fachadas y los pasos.
     if(road.name==='Calle Restoy' && road.oneway && road.width===6.68)
@@ -569,7 +597,22 @@ export function surveyRoads(map){
   salidasPurchena(roads)
   acerasSantiago(roads)
   juntoAlConvento(roads)
+  // Entrada desde Gerona. El eje pasaba a 2,56 m de las viviendas.
+  // Repartir el ancho libre entre las dos aceras sin mover los cruces.
+  const alvarez=roads.findIndex(r=>r.name==='Calle Álvarez de Castro' && r.oneway && r.width===6 &&
+    r.points.length===4 && distance(r.points[1],[-110.96,423.53])<.08 && distance(r.points[3],[-74.79,338.43])<.08)
+  if(alvarez>=0){
+    const r=roads[alvarez],p=r.points
+    roads.splice(alvarez,1,{...r,points:p.slice(0,2)},
+      {...r,points:[p[1],[-76.158,343.117],p[3]],width:3.249,kerbs:[-1,-1]})
+  }
   extendPromenade(roads)
+  // Entre el muro del Sol y Bendicho se abre un paso adoquinado.
+  // El eje de Cubo terminaba en la esquina de la casa del número 1,
+  // obligando a rodear la manzana para recorrer estos últimos metros.
+  if(roads.some(r=>r.name==='Calle Cubo' && r.foot && distance(r.points.at(-1),[-258.8,217.65])<.03))
+    roads.push({name:'Plaza Bendicho',hw:'footway',width:2.481,foot:true,
+      points:[[-258.8,217.65],[-259.026,222.02],[-256.909,227.174],[-253.83,232.64]]})
   // El paseo de Oliveros se detenía antes de la acera, dejando la
   // zona infantil sin salida en el GPS. Cruzar el carril bici por el
   // extremo del sendero, sin prolongar la calzada dentro del jardín.

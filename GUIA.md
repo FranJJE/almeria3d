@@ -120,6 +120,12 @@ Desde Reyes Católicos, gira por Minero hacia Javier Sanz. En la esquina con Gar
 
 Junto a la Compañía de María hay una [parada de taxis en Orberá](https://almeria3d.es/?real&offline&barrio=Centro&vista=TaxiOrbera). También puedes ir a la de [General Tamayo](https://almeria3d.es/?real&offline&barrio=Centro&vista=TaxiTamayo), cerca del Paseo. Acércate al primer coche y pulsa **F** para elegir destino o **Y** para conducir.
 
+### La Catedral y Santo Domingo
+
+Desde el [Palacio Episcopal](https://almeria3d.es/?real&offline&barrio=Casco%20hist%C3%B3rico&vista=Episcopal) cruza entre las palmeras hasta la [portada de la Catedral](https://almeria3d.es/?real&offline&lugar=3). En el lado de la torre puedes ver moverse las agujas del reloj. En el otro extremo de la plaza están las mesas de la [terraza del hotel](https://almeria3d.es/?real&offline&barrio=Casco%20hist%C3%B3rico&vista=TerrazaCatedral). Continúa por el Cubo, junto a los contrafuertes, y mira hacia arriba para encontrar el [Sol de Portocarrero](https://almeria3d.es/?real&offline&barrio=Casco%20hist%C3%B3rico&vista=SolPortocarrero). Si llegas [en coche desde Bendicho](https://almeria3d.es/?real&offline&barrio=Casco%20hist%C3%B3rico&vista=SolPortocarrero&coche), sigue los últimos 26 m a pie.
+
+En la [plaza de la Virgen del Mar](https://almeria3d.es/?real&offline&barrio=Centro&vista=VirgenMar) se puede rodear el atrio, seguir la reja hasta la portada lateral y volver a la Escuela de Arte. Entre el [colegio del Milagro](https://almeria3d.es/?real&offline&barrio=Centro&vista=Milagro) y [La Marimorena](https://almeria3d.es/?real&offline&barrio=Centro&vista=Marimorena) están [la fuente y los ocho bancos](https://almeria3d.es/?real&offline&barrio=Centro&vista=JardinesMar). Las dos terrazas aparecen en **Qué hacer → Café y descanso**.
+
 ### Más recorridos
 
 En el mapa incluido puedes probar estos recorridos desde la [galería de los barrios](docs/galeria.html#barrios).

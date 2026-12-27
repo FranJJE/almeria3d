@@ -1,4 +1,5 @@
 import { M, tint } from './mesh.js'
+import { hotelCatedral } from './catedral-hotel.js'
 import { pose } from './math.js'
 import { tramosCerrados } from './pasajes.js'
 import { contorno } from './levante-arquitectura.js'
@@ -113,31 +114,6 @@ function ciudad(o,inicio,plantas,y){
   }
 }
 
-function catedral(o,y,h){
-  const {m,panel,detalle,ancho:w,alto}=o
-  panel(0,w,y,alto,.012,0xdec7ab,M.ashlar,[0,0,w/4.5,h/4.5])
-  const n=Math.max(1,Math.round(w/3.382)),vano=Math.min(1.591,w*.61/n)
-  for(let i=0;i<n;i++){
-    const x=(i+.5)*w/n,a=y+h*.137,d=h*.608
-    if(detalle){
-      for(const s of [-1,1])m.box(x+s*(vano*.5+.111),a+d*.5,.087,.164,d+.293,.173,marfil,M.marble,false)
-      m.box(x,a+d+.143,.123,vano+.623,.209,.245,marfil,M.marble)
-      const ancho=vano*.5+.283,c=a+d+.227
-      m.tri([x-ancho,c,.135],[x+ancho,c,.135],[x,c+.521,.135],0xe9dcc9,M.marble)
-    }
-    ventana(o,x-vano/2,x+vano/2,a,d,blanco,true)
-  }
-  if(detalle){
-    for(let j=0;j<=n;j++){
-      const x=.273+(w-.546)*j/n
-      m.box(x,y+h*.5,.084,.269,h,.149,marfil,M.ashlar,false)
-      for(const v of [y+.161,alto-.658])m.box(x,v,.154,.436,.272,.281,0xddc4a0,M.ashlar,false)
-    }
-    m.box(w*.5,alto-.332,.144,w,.233,.385,marfil,M.marble)
-    m.box(w*.5,alto-.087,.177,w,.188,.456,0xe7d8c3,M.marble)
-  }
-}
-
 function elba(o,inicio,n,h){
   const {ancho:w,panel,m,detalle,alto}=o
   const bandas=Math.max(1,Math.round(w/3.236))
@@ -246,7 +222,8 @@ export function habitaciones(o){
   const inicio=elevada?base:nivel
   const pisos=elevada?plantas:plantas-1
   const h=(alto-inicio)/Math.max(1,pisos)
-  if(!detalle && estilo!=='fama' && estilo!=='catedral'){
+  if(estilo==='catedral')return hotelCatedral(o)
+  if(!detalle && estilo!=='fama'){
     if(!elevada && !o.filas)panel(.127,w-.127,base+.345,inicio-.137,.035,vidrio,M.window)
     if(estilo==='ciudad' && w<24)return ciudad(o,inicio,pisos,base)
     const lado=estilo==='avenida'?Math.min(w*.226,4.899):0
@@ -267,13 +244,12 @@ export function habitaciones(o){
     for(let j=0;j<n;j++){
       const x=w*(j+.5)/n,a=w*.31/n
       const y=o.ya+(o.yb-o.ya)*(j+.5)/n+.338
-      if(inicio-y>1.317)ventana(o,x-a,x+a,y,Math.min(2.309,inicio-y-.34),estilo==='catedral'?0x584734:gris)
+      if(inicio-y>1.317)ventana(o,x-a,x+a,y,Math.min(2.309,inicio-y-.34),gris)
     }
   }
   if(!elevada||b.passages)panel(0,w,inicio-.078,inicio+.123,.081,estilo==='embajador'?negro:gris,M.metal)
   if(!pisos || h<1.722)return
   if(estilo==='ciudad')return ciudad(o,inicio,pisos,base)
-  if(estilo==='catedral')return catedral(o,inicio,alto-inicio)
   if(estilo==='elba')return elba(o,inicio,pisos,h)
   if(estilo==='avenida')return avenida(o,inicio,pisos,h)
   if(estilo==='fama')return fama(o,inicio,pisos,h)
