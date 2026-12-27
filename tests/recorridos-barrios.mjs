@@ -40,6 +40,7 @@ import { checkBarcelona } from './barcelona.mjs'
 import { checkCortijoGrande } from './cortijo-grande.mjs'
 import { checkCasaCine } from './casa-cine.mjs'
 import { checkRefugios } from './refugios.mjs'
+import { checkPuras } from './puras.mjs'
 import { checkNorteEquipamientos } from './norte-equipamientos.mjs'
 import { checkCaridad } from './popular-caridad.mjs'
 import { checkCentroActual } from './centro-actual.mjs'
@@ -63,6 +64,7 @@ import { checkShore } from './litoral.mjs'
 import { checkRestoy } from './restoy.mjs'
 import { checkDepositos } from './depositos.mjs'
 import { checkCarAccess } from './accesos-coche.mjs'
+import { checkBiblioteca } from './biblioteca.mjs'
 import { checkFamilias } from './familias.mjs'
 import { checkVega } from './vega.mjs'
 import { checkPedro } from './san-pedro.mjs'
@@ -74,6 +76,7 @@ const close=(a,b,tol=.001)=>assert.ok(Math.abs(a-b)<tol,a+' frente a '+b)
 
 export function checkDistricts(check,city,world,plan){
   checkDepositos(check,city,plan)
+  checkBiblioteca(check,city,plan)
   checkCarAccess(check,city,plan)
   checkAthletes(check,city,plan)
   checkActivities(check,city,plan)
@@ -116,6 +119,7 @@ export function checkDistricts(check,city,world,plan){
   check(plan+' · El Zapillo y San Miguel conservan los accesos del paseo',()=>checkZapilloBarrio(city,city.map.source==='local'))
   checkCiudadJardin(check,city,plan)
   checkRefugios(check,city,plan)
+  checkPuras(check,city,plan)
   checkNorteUrbano(check,city,world,plan)
   checkNorteEquipamientos(check,city,world,plan)
   checkComerciosNorte(check,city,world,plan)

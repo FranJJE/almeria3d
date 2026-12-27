@@ -38,6 +38,8 @@ function allowed(city,p,yaw,anchors,margen=.557,desnivel=0){
 // Las distancias siguen el eje de la fila. Conservar la semilla del
 // nodo cartográfico, la orientación y el orden de los préstamos.
 function filaCentro(x,z){
+  // El nuevo solado de Villaespesa conserva la fila de Hermanos Machado.
+  if(len2(x-327.85,z-463.38)<.142)return {u:0,v:0,desnivel:.132}
   // Las dos filas existentes descansan en el pavimento de los nuevos
   // andenes. El borde del Parque Nuevo gana hasta 24 cm respecto a la
   // rasante de la manzana. Conservar los soportes y los préstamos.

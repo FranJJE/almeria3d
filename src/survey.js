@@ -407,6 +407,24 @@ function acerasSantiago(roads){
     {...oeste,...aceras,width:2.589,points:oeste.points.slice(-2)})
 }
 
+// Los seis metros de Valente incluyen las dos aceras. Centrar el
+// carril entre los dos salientes sin perder el cruce de Gutiérrez de
+// Cárdenas ni la continuidad de la calle al girar hacia Bailén.
+function calleValente(roads){
+  const calle='Calle José Angel Valente'
+  const primer=roads.find(t=>t.name===calle && t.oneway && t.points.length===6 &&
+    distance(t.points[0],[-408.63,68.81])<.08)
+  if(!primer)return
+  const inicio=primer.points[4],fin=primer.points[5]
+  for(const [i,t] of roads.entries()){
+    if(t.name!==calle && t.name!=='Calle Gutiérrez de Cárdenas')continue
+    const points=t.points.map(p=>distance(p,inicio)<.02?[-353.044,110.493]:
+      distance(p,fin)<.02?[-327.58,124.47]:p)
+    roads[i]=t.name===calle?{...t,points,lanes:1,kerbs:[-1,-1],enrasada:true,casco:true,
+      enlosado:true,width:t===primer?2.312:2.978}:{...t,points}
+  }
+}
+
 // En las calles estrechas de las Claras el ancho del extracto incluye
 // las dos aceras. Corregir el eje también en la boca de cada calle lateral
 // para mantener los nodos compartidos, incluido el pie de la escalera.
@@ -704,6 +722,7 @@ export function surveyRoads(map){
   salidasPurchena(roads)
   acerasSantiago(roads)
   juntoAlConvento(roads)
+  calleValente(roads)
   calzadaReal(roads)
   callesSebastian(roads)
   calleManuelLuque(roads)

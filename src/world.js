@@ -26,6 +26,7 @@ import { vegaLevante } from './vega-levante.js'
 import { cascoOeste } from './casco-oeste.js'
 import { paseoGuitarra } from './paseo-guitarra.js'
 import { paseoHospital } from './paseo-hospital.js'
+import { puras } from './puras.js'
 import { paseoApolo } from './paseo-apolo.js'
 import { centro } from './centro.js'
 import { paseoFama } from './paseo-fama.js'
@@ -62,6 +63,7 @@ import { fishMarket, quemadero } from './puestos.js'
 import { drawScale } from './fruteria.js'
 import { observatory } from './sismologica.js'
 import { santaIsabel } from './santa-isabel.js'
+import { bibliotecaProvincial } from './biblioteca-oliveros.js'
 import { molino } from './molino.js'
 import { sanIgnacio } from './san-ignacio.js'
 import { sanAntonio } from './san-antonio.js'
@@ -251,12 +253,14 @@ export class World {
       yield [76,'Abriendo las plazas del centro…']
       yield* centro(this)
       yield* paseoApolo(city)
+      yield* puras(this)
       yield* paseoFama(this)
       yield* parqueViejo(this)
       yield* accesosParque(city)
       yield* paseoHospital(city)
       yield* paseoGuitarra(city)
       yield* equipamientos(this)
+      yield* bibliotecaProvincial(this)
       yield* jardinesSanMiguel(this)
       parqueOliveros(this)
       yield
