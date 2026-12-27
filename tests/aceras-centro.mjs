@@ -227,6 +227,37 @@ export function checkAcerasCentro(check,city,plan){
     }
   })
 
+  function aparcarFlores(sim,key){
+    const vista=districtEntry('Centro',key),fin=sim.resolve(vista)
+    assert.equal(fin.key,key)
+    assert.ok(!city.net.surface(...fin.access,.334,true))
+    assert.ok(sim.visit(vista,true) && sim.drive && sim.walkPreview?.total<25)
+    advance(sim,.4)
+    sim.interact()
+    advance(sim,1.71)
+    assert.ok(!sim.drive && sim.route)
+    follow(sim,sim.route.points.slice(1))
+    assert.ok(distance(at(sim.player),fin.access)<.3)
+  }
+
+  check(plan+' · La marquesina y los balcones de la plaza de las Flores se alcanzan por Azara y Siloy',()=>{
+    for(const key of ['MarquesinaTorreluz','BalconesRoche'])aparcarFlores(new Simulation(city),key)
+  })
+
+  check(plan+' · Desde el coche hasta el café de la plaza de las Flores',()=>{
+    const sim=new Simulation(city),cafe=activityEntry(sim,'CafeFlores')
+    assert.equal(cafe.category,'cafe')
+    assert.ok(beginActivity(sim,cafe))
+    advance(sim,2)
+    assert.equal(sim.walker.bench?.seat,cafe.seat)
+    aparcarFlores(sim,'CafeFlores')
+    assert.ok(sim.interact())
+    advance(sim,2)
+    assert.equal(sim.walker.bench?.seat,cafe.seat)
+    sim.resumeFrom(restorable(snapshot(sim),city.map))
+    assert.ok(!sim.walker.bench && sim.nearbyBench?.seat===cafe.seat)
+  })
+
   check(plan+' · La plaza de las Flores comunica los alojamientos y las doce sillas de la taberna',()=>{
     const sim=new Simulation(city),desde=[-104,-85]
     const plaza=addressEntry(city,'Plaza de las Flores',desde)

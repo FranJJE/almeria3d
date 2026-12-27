@@ -39,9 +39,45 @@ function hotel({m,w,nivel,y,top,detalle}){
   letters(m,'HOTEL',[-7.042,nivel-.153,1.766],[1,0],1.787,.256,forja)
   if(detalle){
     letters(m,'EVENTOS Y GASTRONOMÍA',[5.145,nivel-.213,1.766],[1,0],6.956,.264,forja)
-    for(let k=-8;k<=8;k++)m.box(k*1.078,nivel-.502,1.012,.134,.03,.107,cal,M.lamp)
-    for(let i=0;i<4;i++)m.ellipsoid(-7.594+i*.361,nivel-.407,1.764,.072,.062,.025,forja,M.metal,6,3)
+    m.box(0,nivel-.542,1.694,w-.197,.056,.159,mate,M.metal)
+    for(let k=-8;k<=8;k++){
+      m.box(k*1.078,nivel-.502,1.012,.134,.03,.107,cal,M.lamp)
+      if(k<8)m.box(k*1.078+.539,nivel-.497,.827,.014,.017,1.623,forja,M.metal)
+    }
+    for(let i=0;i<4;i++){
+      const u=-7.583+i*.361
+      for(let j=0;j<8;j++){
+        const a=j*Math.PI/4,b=a+Math.PI/8
+        m.tri([u+.047*Math.cos(a),nivel-.41+.047*Math.sin(a),1.767],
+          [u+.105*Math.cos(b),nivel-.41+.105*Math.sin(b),1.767],
+          [u+.047*Math.cos(a+Math.PI/4),nivel-.41+.047*Math.sin(a+Math.PI/4),1.767],
+          forja,M.metal,[0,0,1])
+      }
+      m.ellipsoid(u,nivel-.41,1.767,.049,.049,.014,forja,M.metal,8,3)
+    }
     banderasFachada(m,-3.591,nivel+.217,.413,2.583)
+  }
+}
+
+// Las ramas de la entrada se recortan sobre el revestimiento violeta.
+// Se quedan dentro del umbral para poder andar bajo la marquesina.
+function ramas(m,x){
+  const madera=0x9b6b3f
+  for(const s of [-1,1]){
+    let p=[x,.12,.32]
+    for(let i=1;i<=8;i++){
+      const b=i*.31,u=x+s*(.163+.107*Math.sin(i*1.82))
+      const q=[u,b,.313+.053*Math.sin(i*1.51)]
+      m.tube(p,q,.055-.004*i,.051-.004*i,madera,M.iroko,6,false)
+      if(i%2===0)m.tube(q,[u+s*.163,b+.265,.29],.026,.009,bronce,M.iroko,5)
+      p=q
+    }
+  }
+  for(const [b,r] of [[.428,.181],[.953,.119],[1.51,.173],[2.014,.132]]){
+    const u=x+Math.sin(b*5)*.136
+    m.ellipsoid(u,b,.368,r,r,.093,bronce,M.iroko,9,5)
+    for(const s of [-1,1])m.tube([u-r*.67,b+s*r*.65,.431],[u+r*.67,b-s*r*.65,.431],
+      .014,.014,madera,M.iroko,5)
   }
 }
 
@@ -50,8 +86,10 @@ function recepcion(m,t,w,h,detalle){
   if(detalle){
     for(const s of [-1,1]){
       const x=s*2.479
-      m.box(x,h*.5,.109,.73,h,.225,forja,M.marble)
-      for(let i=0;i<7;i++)m.box(x,.201+i*.433,.221,.735,.016,.028,bronce,M.metal)
+      m.box(x,h*.5,.109,.73,h,.225,0x523559,M.marble)
+      for(let i=0;i<7;i++)m.box(x,.201+i*.433,.221,.735,.012,.013,0x402e46,M.metal)
+      m.box(x,.087,.194,.867,.174,.47,mate,M.marble)
+      if(s>0)ramas(m,x)
     }
     placaHotel(m,-2.481,2.038)
   }
@@ -62,7 +100,7 @@ function taberna(m,t,w,h,detalle){
   paño(m,0,h*.5-.24,.031,w,h+.48,forja,M.iroko)
   for(const s of [-1,1]){
     const x=s*w*.234
-    paño(m,x,1.424,.076,w*.449,2.729,cal,M.grocers,s<0?[.014,.01,.512,.242]:[.121,.261,.598,.492])
+    paño(m,x,1.424,.076,w*.449,2.729,cal,M.grocers,s<0?[.014,.01,.487,.242]:[.506,.01,.983,.242])
     m.box(x,.29,.145,w*.456,.406,.183,0x695447,M.iroko)
     if(detalle)m.box(x,1.527,.153,.053,2.416,.118,forja,M.metal)
   }

@@ -5,6 +5,7 @@ import { contorno, frente } from './levante-arquitectura.js'
 import { inside, pose } from './math.js'
 import { parasol, table } from './merenderos.js'
 import { M } from './mesh.js'
+import { connectStreet } from './paseos.js'
 import { paving, ribbon, surface } from './suelo.js'
 import { freeTable } from './terraza.js'
 import { vistaBarrio } from './vistas-barrio.js'
@@ -61,7 +62,9 @@ function terraza(site){
     })
     rect(u,v,.951,2.045,.977)
     prop(u+.724,v,.066,3.131)
-    freeTable(city,p(u,v),y+b,a)
+    const silla=freeTable(city,p(u,v),y+b,a)
+    // La mesa central del lado de Siloy deja sitio para entrar de frente.
+    if(u===7.112 && v===7.957)site.silla=silla
   }
   for(const v of [3.677,5.898,8.225])maceton(site,1.474,v)
   for(const x of [-6.186,.16])maceton(site,x,1.087)
@@ -103,7 +106,7 @@ export function* plazaFlores(world,finca){
   const {x,z,yaw}=frente(contorno(hotel),1)
   const {p}=forecourt(world,[x,z,yaw],baldosas,37,249)
   yield
-  forecourt(world,[x,z,yaw],terraza,18,168)
+  const {silla}=forecourt(world,[x,z,yaw],terraza,18,168)
   yield
   forecourt(world,[x,z,yaw],jardin,25,224)
   const carAccess=[-101.621,-83.887]
@@ -115,5 +118,20 @@ export function* plazaFlores(world,finca){
   vistaBarrio(city,'Centro',{key:'PlazaFlores',description:'Plaza de las Flores',aliases:['Plaza Flores'],
     nombres:['Plaza Flores','Plaza de las Flores'],access:p(-1.126,9.872),face:p(18.384,6.927),
     hour:13.163,pitch:-.281,carAccess})
+  // Desde Azara se ve la entrada sin el árbol delante. Los balcones
+  // se aprecian desde el otro extremo de la terraza, junto a Siloy.
+  const marquesina={key:'MarquesinaTorreluz',description:'Marquesina del Nuevo Torreluz',
+    access:p(-7.3,8.3),face:p(1.8,.24),hour:11.2,pitch:-.116,carAccess:[-114.667,-74.783],continueOnFoot:true}
+  const balcones={key:'BalconesRoche',description:'Miradores de la Casa de Facundo Roche',
+    access:[-102.31,-94.62],face:[-95.165,-106.245],hour:13.33,pitch:-.398,carAccess:[-99.62,-94.57],continueOnFoot:true}
+  const cafe={key:'CafeFlores',description:'Café en la plaza de las Flores',carAccess,seat:silla,
+    access:silla.cafe.stand,face:p(-2.741,0),hour:10.47,pitch:-.135,continueOnFoot:true,
+    activityInfo:{group:'cafe',icon:'cafe',title:'Un café en la plaza de las Flores',
+      venue:'Taberna Nuevo Torreluz · Centro',hint:'Siéntate bajo la sombrilla frente a la marquesina del hotel.',
+      aliases:'Torreluz Siloy terraza Plaza Flores Tiendas'}}
+  for(const vista of [marquesina,balcones,cafe]){
+    connectStreet(city,vista,vista.carAccess)
+    vistaBarrio(city,'Centro',vista)
+  }
   yield
 }
