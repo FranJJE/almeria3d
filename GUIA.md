@@ -516,6 +516,12 @@ En **Pausa**, ajusta la hora, el ciclo de día y noche, el tráfico, la calidad 
 
 ## Visitas interiores
 
+### Una parada en Casa Puga
+
+En el mapa incluido, desde la calle de las Tiendas gira a la izquierda en Jovellanos. Al pasar Lope de Vega busca las dos macetas y el [rótulo blanco de Casa Puga](https://almeria3d.es/?real&offline&barrio=Centro&vista=CasaPuga). Acércate a la puerta de la derecha y pulsa **F**, **A** en el mando o el botón de entrar en la pantalla.
+
+También puedes ir [directamente a la barra](https://almeria3d.es/?real&offline&plan=sala-1010) desde **M → Qué hacer → Café y descanso**. Sobre el grifo de porcelana, entre las baldas, está el año en que abrió la taberna. Avanza hasta el arco de ladrillo para ver el comedor. Reconocerás la puerta de vuelta a Jovellanos por el rótulo verde de salida.
+
 ### Escalada y CrossFit en Cortijo Grande
 
 En **M → Qué hacer → Juegos y deporte** elige [Climbbox](https://almeria3d.es/?real&offline&plan=Escalada) o [CrossFit O3](https://almeria3d.es/?real&offline&plan=CrossFit). **Empezar** te coloca en el primer puesto. Con **Ruta GPS** llegas a la calle, entras con **F** y recorres la nave a pie.

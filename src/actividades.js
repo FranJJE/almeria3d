@@ -41,6 +41,7 @@ const rooms={
   1007:['Visitar el rocódromo','Busca las cuatro vías de colores junto a las colchonetas.','door'],
   1008:['Visitar el box de O3','Entra en la sala y mira al grupo entrenar.','door'],
   1009:['Bajar a los Aljibes de Jayrán','Baja la escalera de Tenor Iribarne y cruza las tres naves bajo las bóvedas de ladrillo.','door'],
+  1010:['Entrar en Casa Puga','Sigue la barra de mármol hasta el arco de ladrillo. Busca el año de apertura entre las botellas.','cafe'],
   Tablao:['Ver el tablao de la Peña El Taranto','Busca el cartel entre las dos sillas de la última nave. Para salir, vuelve por los arcos hasta la escalera.','door'],
   Escalada:['Escalar en Climbbox','Sigue las flechas de la vía verde. Hay tres vías más y una zona de cuerda al fondo.','exercise'],
   CrossFit:['Hacer CrossFit en O3','Empieza con sentadillas. Prueba también el press, el salto al cajón y las dominadas.','exercise'],
@@ -70,7 +71,7 @@ function indoors(city,add){
       const [name,hint,icon]=rooms[key||id]||[key||room.title,'Visita el interior de '+room.name+'.','door']
       const music=['piano','guitar','music'].includes(icon)
       const place={...site,roomId:id,indoor:true,insideAt:key}
-      add(key||'sala-'+id,room.juego?'games':music?'music':'culture',name,room.name,icon,hint,place,
+      add(key||'sala-'+id,room.juego?'games':music?'music':icon==='cafe'?'cafe':'culture',name,room.name,icon,hint,place,
         {door,aliases:[district,room.title,room.label,room.aliases,key,id===49?'violín viola violonchelo':''].join(' ')})
     }
   }

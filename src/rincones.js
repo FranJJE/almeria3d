@@ -81,6 +81,7 @@ const rooms=[
   ['Centro','Despensa','Despensa de los Refugios','Refugios'],
   ['Centro','Quirofano','Quirófano de los Refugios','Refugios'],
   ['Centro','Tablao','Tablao de la Peña El Taranto','AljibesJayran'],
+  ['Centro','BarraPuga','Barra de Casa Puga','CasaPuga'],
   ['Nueva Andalucía','Ensayo','Ver el ensayo del cuarteto'],
   ['Nueva Andalucía','Batuta','Dirigir el cuarteto'],
   ['Nueva Almería','Piano','Tocar el piano de cola'],

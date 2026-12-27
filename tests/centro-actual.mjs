@@ -23,6 +23,7 @@ import { walkLevel } from '../src/suelo.js'
 import { Traffic } from '../src/traffic.js'
 import { follow } from './a-pie.mjs'
 import { checkAcerasCentro, paso } from './aceras-centro.mjs'
+import { checkJovellanos } from './jovellanos.mjs'
 import { checkPurchena } from './purchena.mjs'
 
 const comunes=[
@@ -846,6 +847,7 @@ export function checkCentroActual(check,city,world,plan){
   })
 
   checkPurchena(check,city,plan)
+  checkJovellanos(check,city,plan)
   checkAcerasCentro(check,city,plan)
 
   check(plan+' · Centro y Rambla dejan paso a ambos lados de los juegos y entre las pérgolas y la cascada',()=>{

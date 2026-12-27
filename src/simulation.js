@@ -435,7 +435,9 @@ export class Simulation {
     const [x,z]=open?dest:[this.outside.x,this.outside.z]
     const a=open?dest[3]:this.outside.approach??this.room.approach
     let pos=[x,z]
-    for(let d=.47;d<=4.32;d+=.47){
+    // En calles estrechas, la salida de una sala termina en la acera.
+    const limite=this.room.exitDistance??4.32
+    for(let d=.47;d<=limite;d+=.47){
       const p=offset([x,z],0,d,a)
       if(this.city.collision(...p,.35) || this.touchCar(...p) || !this.room.nearby(...p))break
       pos=p
