@@ -268,8 +268,7 @@ const centro=[
   ['Oliveros','Terraza de Gamberro','Gamberro'],
   ['Centro','Casa Sindical · Javier Sanz y Méndez Núñez','CasaSindical'],
   ['Oliveros','Celia Viñas · Javier Sanz','CeliaVinas'],
-  ['Oliveros','Jesuitinas · Stella Maris','Jesuitinas'],
-  ['Las Almadrabillas','Cascada de la plaza de las Velas','CascadaVelas']
+  ['Oliveros','Jesuitinas · Stella Maris','Jesuitinas']
 ]
 groups.push(['El Paseo, Reyes Católicos, Obispo Orberá y la Rambla','Centro y Rambla',centro])
 const poniente=[
@@ -290,6 +289,32 @@ const poniente=[
   ['La Chanca','Churros junto a los puestos','DesayunoPavia'],
 ]
 groups.push(['La Hoya, San Cristóbal y La Chanca','Casco occidental',poniente])
+const parque=[
+  ['La Chanca','Estanque de Chafarinas','Chafarinas'],
+  ['Casco histórico','Discóbolo del Parque Viejo','Discobolo'],
+  ['Casco histórico','Alameda del Parque Viejo','Alameda'],
+  [13,'Parque Nicolás Salmerón'],
+  ['Casco histórico','Escalinata del paseo de San Luis','SanLuis'],
+  ['Casco histórico','Busto de Navarro Rodrigo','BustoNavarro'],
+  ['Casco histórico','La Hormiguita bajo el ficus','Hormiguita'],
+  ['Casco histórico','Plaza de la Marina','PlazaMarina'],
+  [32,'Fuente de los Peces'],
+  ['Centro','Plaza del Templete','TempleteParque'],
+  ['Centro','Estanque de los Delfines','Delfines'],
+  ['Centro','Café en La Favorita','Favorita'],
+  ['Centro','Fuente del Remador','Remador'],
+  ['Centro','Letras de Almería','Jardinera'],
+  ['Oliveros','El tomate de las Velas','TomateVelas'],
+  [16,'Plaza de las Velas'],
+  ['Las Almadrabillas','Rosa de los vientos','MiradorVelas'],
+  ['Las Almadrabillas','Cascada de la plaza de las Velas','CascadaVelas'],
+  ['Las Almadrabillas','Fuente de los 103 pueblos','Pueblos'],
+  ['Las Almadrabillas','Monolito de los pueblos','MonolitoPueblos'],
+  ['Las Almadrabillas','El Indalo en el canal','IndaloPueblos'],
+  ['Puerto de Almería','Puerta del muelle de Levante','PuertaLevante'],
+  ['Puerto de Almería','Autoridad Portuaria','AutoridadPortuaria'],
+]
+groups.push(['Del parque Nicolás Salmerón al muelle de Levante','Parque y puerto',parque])
 // Los destinos numéricos conservan su número de lugar. Los demás son
 // accesos de barrio y no necesitan un número de descubrimiento.
 const walks=[
@@ -416,7 +441,7 @@ groups.push(['Paseos por los barrios','Barrios',walks])
 const el=s=>document.querySelector(s),viewer=el('dialog'),mode=el('#mode'),list=groups.flatMap(g=>g[2])
 const src=id=>'capturas/gal'+id+'.jpg'
 const walking=new Map(walks.map(([id,,name,angle])=>[name,{id,angle}]))
-for(const [id,,name] of [...centro,...poniente])walking.set(String(name??id),{id,angle:name,street:true})
+for(const [id,,name] of [...centro,...poniente,...parque])walking.set(String(name??id),{id,angle:name,street:true})
 // Visitas de barrio que comparten sección con lugares numerados, como
 // las dos casetas de La Goleta. El GPS sigue hasta la mesa al aparcar.
 for(const [id,,name] of list)if(typeof id==='string' && !walking.has(name))
@@ -440,7 +465,7 @@ function href(id,image=id){
 let current=0
 groups.forEach(([title,label,items],i)=>{
   const link=document.createElement('a')
-  const anchor=items===walks?'barrios':items===centro?'centro':items===poniente?'poniente':'grupo'+i
+  const anchor=items===walks?'barrios':items===centro?'centro':items===poniente?'poniente':items===parque?'parque':'grupo'+i
   link.textContent=label;link.href='#'+anchor
   el('nav').insertBefore(link,el('nav label'))
   const section=document.createElement('section')

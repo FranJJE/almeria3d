@@ -16,6 +16,8 @@ import { ramblaAlta } from './rambla-alta.js'
 import { miradorRambla } from './mirador-rambla.js'
 import { saludo } from './saludo.js'
 import { plazaVelas } from './plaza-velas.js'
+import { velasLocales } from './velas-locales.js'
+import { muelleLevante } from './muelle-levante.js'
 import { oliverosRambla } from './oliveros-rambla.js'
 import { plant } from './landscape.js'
 import { parcela, paño, volumen } from './levante-arquitectura.js'
@@ -279,7 +281,14 @@ function* ramblaLocal(world){
 
 export function* ramblaCentro(world){
   const {city}=world
-  if(!city.survey)return yield* ramblaLocal(world)
+  if(!city.survey){
+    yield* ramblaLocal(world)
+    if(city.map.source==='local'){
+      yield* velasLocales(world)
+      yield* muelleLevante(world)
+    }
+    return
+  }
   city.net.sueloRambla=sueloRambla
   alamedas(city)
   yield* ramblaAlta(world)
@@ -306,6 +315,7 @@ export function* ramblaCentro(world){
   yield* samfer(world)
   yield* acerasEstacion(world)
   yield* plazaVelas(world)
+  yield* muelleLevante(world)
   filas(city)
   paseantes(city)
   const carAccess=[356,75]

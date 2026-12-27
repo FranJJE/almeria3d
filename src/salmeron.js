@@ -36,44 +36,74 @@ function carving(m,y,z,s,stream){
   for(let i=0;i<20;i++)tube(lip(i),lip(i+1),.064,.065,white)
   spout(m,y,z+s*.47,stream,s*.055)
 }
-function sculpture(m){
+function sculpture(m,alza=0){
   m.post(0,-.64,0,1.071,10.64,edge,M.ashlar,72)
-  m.post(0,.426,0,.221,10.97,white,marble,72)
+  m.loft([[.379,10.631,10.631],[.494,10.724,10.724],[.685,10.933,10.933],
+    [.866,10.867,10.867],[.99,10.643,10.643],[1.023,10.326,10.326]],white,marble,72)
+  m.loft([[.676,10.267,10.267],[1.023,10.326,10.326]],edge,marble,72)
   m.post(0,.64,0,.079,10.53,0x48a1a5,M.water,72)
   m.post(0,.709,0,.168,4.05,edge,marble,48,3.98)
   m.post(0,.871,0,.115,3.576,white,marble,48,3.53)
   for(const [h,r,r2,d,c] of [[.98,3.45,3.1,.21,edge],[1.18,3.05,2.77,.25,white],[1.428,2.77,2.63,1.07,0xddcbb0],
     [2.478,2.71,2.94,.214,edge],[2.67,3.05,3.03,.187,white],[6.71,2.62,2.82,.38,edge],[7.08,2.81,3.03,.15,white],
     [7.21,3.054,3.09,.164,white],[7.359,2.84,2.71,.19,edge]]){
-    m.at(pose(0,0,0,Math.PI*.5),()=>m.post(0,h,0,d,r,c,marble,3,r2))
+    m.at(pose(0,0,0,Math.PI*.5),()=>m.post(0,h+(h>6?alza:0),0,d,r,c,marble,3,r2))
   }
   for(let i=0;i<3;i++)m.at(pose(0,0,0,i*TAU/3),()=>{
     for(const [level,h,r,s,c] of [[2.74,.244,.626,.626,edge],[2.965,.21,.603,.406,white],[3.16,3.07,.403,.35,white],
       [6.22,.136,.383,.438,edge],[6.35,.217,.437,.461,white],[6.53,.174,.47,.588,white],[6.68,.112,.594,.6,edge]])
-      m.post(0,level,1.618,h,r,c,marble,16,s)
+      m.post(0,level+(level>6?alza:0),1.618,h+(level===3.16?alza:0),r,c,marble,16,s)
     carving(m,1.762,3.127,1.055,5.492)
-    carving(m,7.927,1.711,.787,5.893)
-    m.post(0,7.53,1.573,.234,.604,white,marble,12,.64)
-    for(let j=0;j<4;j++)m.at(pose(0,0,0,(j+.5)*TAU/12),()=>{
+    carving(m,7.927+alza,1.711,.908,5.893)
+    m.post(0,7.53+alza,1.573,.234,.604,white,marble,12,.64)
+    m.at(pose(0,0,0,TAU/6),()=>concha(m))
+    for(const j of [0,3])m.at(pose(0,0,0,(j+.5)*TAU/12),()=>{
       m.post(0,.71,9.852,.221,.102,gold,M.metal,6)
-      const point=t=>[0,.881+7.82*t*(1-t),9.852-5.111*t]
+      const point=t=>[0,.881+4.628*t*(1-t),9.852-5.111*t]
       for(let k=0;k<11;k++)m.tube(point(k/11),point((k+1)/11),.034,.028,froth,M.jet,5,false)
     })
   })
-  m.post(0,7.4,0,1.114,.473,edge,marble,14,.32)
-  m.ellipsoid(0,8.666,0,.474,.447,.474,white,marble,16,8)
+  m.post(0,7.4+alza,0,1.114,.473,edge,marble,14,.32)
+  m.ellipsoid(0,8.666+alza,0,.474,.447,.474,white,marble,16,8)
 }
-function rotonda(m){
-  // El borde ajardinado queda dentro de la isleta, por detrás del bordillo.
-  m.post(0,-.469,0,.634,8.483,0xd4b68f,M.ashlar,56)
-  m.post(0,.162,0,.061,8.532,white,marble,56)
-  m.post(0,.221,0,.036,8.291,0x699554,M.grass,56)
-  for(let i=0;i<48;i++){
-    const a=TAU*i/48
-    const x=Math.cos(a)*7.685,z=Math.sin(a)*7.685
-    m.ellipsoid(x,.389,z,.625,.311,.613,i%3?0x4d7136:0x709646,M.grass,6,3)
-    if(i%3!==0)m.ellipsoid(x,.655,z,.236,.122,.266,i%4?0xdb5067:0xffe6a5,M.plain,6,3)
+function concha(m){
+  for(let i=-5;i<=5;i++){
+    const a=i*.202
+    const l=1.174-Math.abs(i)*.054
+    m.at(pose(0,.964,10.312,a),()=>{
+      m.tube([0,.045,0],[0,-.076,l],.081,.162,white,marble,7)
+      m.ellipsoid(0,-.074,l,.155,.137,.171,white,marble,7,4)
+    })
   }
+  m.post(0,.742,9.383,.29,.184,edge,marble,10)
+  m.post(0,1.008,9.383,2.669,.093,froth,M.jet,7,.053)
+  for(let i=0;i<6;i++){
+    const a=TAU*i/6
+    m.ellipsoid(.092*Math.sin(a),3.397+.194*Math.cos(a*2),9.383+.085*Math.cos(a),
+      .079,.274,.087,froth,M.jet,6,3)
+  }
+}
+
+function rotonda(m,city,x,z,y){
+  // La calzada no es horizontal. El brocal sí, y el césped enlaza
+  // su pie con la rasante del bordillo de la isleta.
+  const r=8.532,d=5.183,n=60
+  const nivel=(u,v)=>.185+(city.land.base(x+u,z+v)-y)*Math.max(0,Math.hypot(u,v)-d)/(r-d)
+  const punto=(i,a,h)=>{
+    const u=a*Math.cos(i*TAU/n),v=a*Math.sin(i*TAU/n)
+    return [u,nivel(u,v)+h,v]
+  }
+  for(let i=0;i<n;i++){
+    const j=i+1
+    m.quad(punto(i,r,-.503),punto(i,r,0),punto(j,r,0),punto(j,r,-.503),edge,M.ashlar)
+    m.quad(punto(i,r,0),punto(i,r-.181,0),punto(j,r-.181,0),punto(j,r,0),white,marble)
+    m.quad(punto(i,r-.181,0),punto(i,d,0),punto(j,d,0),punto(j,r-.181,0),0x6a8d42,M.grass)
+    const [u,h,v]=punto(i,r-.636,.08)
+    m.ellipsoid(u,h,v,.476,.164,.441,0x597733,M.grass,6,3)
+    m.ellipsoid(u,h+.127,v,.263,.093,.198,i%4?0xc84970:0xffe6c6,M.plain,6,3)
+    if(i%20===1)m.ellipsoid(...punto(i,r-1.773,.336),.499,.502,.521,0x385b2b,M.grass,9,5)
+  }
+  city.addStep(x,z,r*2,r*2,0,y,(u,v)=>Math.hypot(u,v)<r?nivel(u,v):null)
 }
 
 function fountain(world){
@@ -85,13 +115,14 @@ function fountain(world){
     const road=city.net.nearest(u,v,{drive:true,radius:23})
     if(road && road.d-road.e.road.width/2>r+.46 && !city.buildingAt(u,v,r)){
       const m=new LandmarkMesh(),s=.516
-      m.at(pose(u,y+.093,v,Math.PI-.316),()=>sculpture(m))
-      fitMesh(m,u,y+.093,v,s)
-      m.at(pose(u,y,v),()=>rotonda(m))
+      const alza=2.664
+      m.at(pose(u,y+.218,v,Math.PI-.316),()=>sculpture(m,alza))
+      fitMesh(m,u,y+.218,v,s)
+      m.at(pose(u,y,v),()=>rotonda(m,city,u,v,y))
       city.prop('wall',u,v,0,10.96*s,.513)
-      city.prop('wall',u,v,0,3.78*s,9.842*s)
+      city.prop('wall',u,v,0,3.78*s,(9.842+alza)*s)
       world.attachLandmark(u,v,m,12,465,.83)
-      city.entrances.set(32,{...places[32],p:[u,v],access:[-250.77,476.5],face:[u,v+2.06],pitch:-.025})
+      city.entrances.set(32,{...places[32],p:[u,v],access:[-250.77,476.5],face:[u,v+2.06],pitch:-.07})
       return
     }
   }
@@ -102,7 +133,7 @@ function fountain(world){
     const m=new LandmarkMesh()
     m.at(pose(u,y,v,Math.PI-.316),()=>sculpture(m))
     fitMesh(m,u,y,v,s)
-    city.prop('wall',u,v,0,10.83*s,.595)
+    city.prop('wall',u,v,0,10.933*s,1.023*s)
     city.prop('wall',u,v,0,3.78*s,8.92*s)
     world.attachLandmark(u,v,m,14,597,.95)
     break
@@ -135,7 +166,14 @@ function gardens(world){
         const [u,v]=offset(a,s*3.48,-d,yaw)
         if(city.net.surface(u,v,.551)||city.objectAt(u,v,1.1)||city.buildingAt(u,v,1))continue
         const large=rng()<.45
-        city.prop(large?'tree':'palm',u,v,0,large?.411:.26,(large?9.8:10.91)+rng()*2.68)
+        const planta=city.prop(large?'tree':'palm',u,v,0,large?.411:.26,(large?12.987:10.91)+rng()*2.68)
+        if(large){
+          planta.copa=Math.round(d/10.2)%5?'extendida':'centenario'
+          if(planta.copa==='centenario'){
+            planta.y=city.land.base(u,v)+.009
+            planta.radius=1.124
+          }
+        }
         const [x,z]=offset(a,s*3.49,-d-4.1,yaw)
         if(!city.net.surface(x,z,.85)&&!city.objectAt(x,z,1.28)){
           if(rng()<.38)city.prop('lamp',x,z,yaw,.108,4.79)

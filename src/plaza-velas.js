@@ -1,16 +1,21 @@
+import { aceraPueblos } from './acera-velas.js'
 import { places } from './almeria.js'
 import { caridad } from './caridad.js'
 import { cascadasVelas, pueblos } from './cascadas-velas.js'
 import { forecourt } from './forecourt.js'
 import { M } from './mesh.js'
-import { pose } from './math.js'
+import { offset, pose } from './math.js'
 import { promenade } from './paseantes.js'
+import { connectStreet } from './paseos.js'
+import { rebajePueblos } from './pueblos-velas.js'
+import { rotuloVelas } from './rotulo-velas.js'
 import { paving, ribbon, surface, walkLevel } from './suelo.js'
 import { vistaBarrio } from './vistas-barrio.js'
 
 // Al cruzar Canónigo Molina Alonso, el eje de Reina Regente gira
 // ligeramente respecto al de la Rambla. El obelisco es el origen local.
 const giro=Math.atan(.514),eje=[106.34,593.48,giro]
+export const puntoVelas=(u,v)=>offset(eje,u,v,giro)
 const acero=0x41494b,caliza=0xe6e1d7,granito=0x89857e,bronce=0x614931
 const rasante=.023
 
@@ -36,7 +41,7 @@ function plaza(site){
   }
 }
 
-function obelisco({m,rect,city,p,x,y,z}){
+export function obelisco({m,rect,city,p,x,y,z}){
   rect(0,0,9.574,9.574,1.169)
   m.box(0,-.196,0,9.594,1.336,9.594,granito,M.marble)
   m.box(0,.517,0,9.606,.131,9.606,caliza,M.marble)
@@ -88,7 +93,19 @@ function farola(m){
   }
 }
 
-function paseo({city,m,tree,at,p,prop}){
+export function sombra({prop,at,m,tree,city},s,u,v){
+  prop(u,v,.206,11.12)
+  at(u,v,0,()=>mastil(m))
+  for(const d of [-1,1]){
+    const t=tree(u-s*.64,v+d*1.965,'bench',.935,-s*Math.PI*.5)
+    if(!t)continue
+    t.finish={family:'acero',paint:acero}
+    t.y=city.land.base(t.x,t.z)+.058
+  }
+}
+
+function paseo(site){
+  const {city,m,tree,at,p,prop}=site
   // Segunda alineación de palmeras, al otro lado de la calzada. Los
   // escaparates y la marquesina de Reina Regente quedan separados.
   for(let i=0;i<10;i++){
@@ -99,15 +116,7 @@ function paseo({city,m,tree,at,p,prop}){
   for(const s of [-1,1]){
     for(const v of [-34.43,-24.12,-13.84,-3.56,6.73,17.01,27.29,37.57]){
       if(s<0 && v===-13.84)continue // Explanada de la Caridad.
-      const u=s*8.784
-      prop(u,v,.206,11.12)
-      at(u,v,0,()=>mastil(m))
-      for(const d of [-1,1]){
-        const t=tree(s*8.144,v+d*1.965,'bench',.935,-s*Math.PI*.5)
-        if(!t)continue
-        t.finish={family:'acero',paint:acero}
-        t.y=city.land.base(t.x,t.z)+.058
-      }
+      sombra(site,s,s*8.784,v)
     }
     for(const v of [-36.349,-26.173,-16.207,-6.038,4.131,14.302,24.471,34.642,44.813,54.984]){
       const t=tree(s*12.546,v,'palm',10.528+1.746*Math.sin(v))
@@ -120,7 +129,8 @@ function paseo({city,m,tree,at,p,prop}){
       city.fixture(p(u,v),city.land.base(...p(u,v))+5.793,.315)
     }
   }
-  for(const v of [-21.28,21.28]){
+  // El giro norte de los paseantes queda antes de las letras de piedra.
+  for(const v of [-26.087,21.28]){
     const [x,z]=p(0,v)
     promenade(city,x,(x,z)=>walkLevel(city,x,z),z,giro+Math.PI*.5,25.89,1.451,
       [[3.71,2,1.236],[13.783,5,1.148],[36.3,1,1.284],[48.71,6,1.347]])
@@ -128,22 +138,31 @@ function paseo({city,m,tree,at,p,prop}){
 }
 
 export function* plazaVelas(world){
-  const {city}=world,site=forecourt(world,eje,plaza,86,468)
+  const {city}=world,centro=puntoVelas(0,45.672)
+  city.land.platform(...centro,6.541,5.933,giro,2.879,city.land.base(...centro))
+  const site=forecourt(world,eje,plaza,86,468)
   const {p}=site
   yield
   forecourt(world,eje,obelisco,24,966)
+  rotuloVelas(world,[...p(.047,-10.153),giro])
   forecourt(world,eje,caridad,31,348)
   yield
   forecourt(world,eje,paseo,64,393)
   yield
   forecourt(world,eje,cascadasVelas,82,513)
   yield
-  const final=forecourt(world,[53.92,695.94,giro],pueblos,39,467)
-  city.entrances.set(16,{...places[16],access:p(.386,31.097),face:p(0,-2.61),pitch:-.173})
+  rebajePueblos(city,...p(-.234,133.15),giro)
+  const fuente=[53.92,695.94,giro]
+  const final=forecourt(world,fuente,pueblos,39,467)
+  yield
+  aceraPueblos(world,fuente)
+  const entrada={...places[16],description:places[16].name,access:p(.386,31.097),face:p(0,-2.61),pitch:-.173}
+  connectStreet(city,entrada,p(-21.71,78.84),p(-18.217,68.488),p(-13.39,68.488),p(-13.39,41.291),p(.386,41.291))
+  city.entrances.set(16,entrada)
   vistaBarrio(city,'Oliveros',{key:'CaridadUniversal',description:'Estatua de la Caridad · Plaza de las Velas',
     access:p(-6.57,-13.328),face:p(-15.101,-12.52),pitch:-.277,hour:11.18})
   vistaBarrio(city,'Las Almadrabillas',{key:'CascadaVelas',description:'Cascada de la plaza de las Velas',
-    access:p(2.731,68.743),face:p(.214,18.781),pitch:-.128,hour:15.677})
+    access:p(2.731,68.743),face:p(.214,18.781),pitch:-.044,hour:15.677})
   vistaBarrio(city,'Las Almadrabillas',{key:'Pueblos',description:'Fuente de los 103 pueblos · Reina Regente',
     access:final.p(-8.628,-13.213),face:final.p(0,.61),pitch:-.05,hour:14.277})
 }

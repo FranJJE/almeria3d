@@ -64,11 +64,18 @@ export function joinWalk(city,start,walk,reverse){
     join=[x,z]
     index=i
   }
-  if(!join && !reverse && walk.leadIn)return joinWalk(city,start,walk.leadIn,false)
-  if(!join)return
-  if(walk.canJoin){
-    if(!walk.canJoin(start,join))return
-  }else for(let d=.15;d<best;d+=.15)if(city.collision(...along(start,join,d/best),.32))return
+  // Al bajar del coche, la acera puede quedar a menos de cuatro
+  // metros y exigir un giro por el paso de peatones. Probar también en
+  // ese caso el acceso trazado desde la calzada, sin saltarse el bordillo.
+  if(join && walk.canJoin){
+    if(!walk.canJoin(start,join))join=null
+  }else if(join)for(let d=.15;d<best;d+=.15){
+    if(city.collision(...along(start,join,d/best),.32)){join=null;break}
+  }
+  if(!join){
+    if(!reverse && walk.leadIn)return joinWalk(city,start,walk.leadIn,false)
+    return
+  }
   const route=makeRoute([start,join,...points.slice(index+1)],false,[edges[index],...edges.slice(index)])
   route.guidedWalk=true
   return route

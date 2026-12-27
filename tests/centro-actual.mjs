@@ -25,6 +25,7 @@ import { follow } from './a-pie.mjs'
 import { checkAcerasCentro, paso } from './aceras-centro.mjs'
 import { checkJovellanos } from './jovellanos.mjs'
 import { checkPurchena } from './purchena.mjs'
+import { checkVelas } from './plaza-velas.mjs'
 
 const comunes=[
   ['Centro','CompaniaMaria Orbera Apolo EMMA FuentePurchena Amalia TenorIribarne Diputacion NavarroRodrigo ReyesCatolicos Educador Banesto Ficus Hacienda CasinoCultural FuenteCircular PaseoFama EstrellasCervantes'],
@@ -237,6 +238,7 @@ export function checkCentroActual(check,city,world,plan){
     }
   })
 
+  checkVelas(check,city,world,plan)
   if(!city.survey)return
   check(plan+' · Centro y Rambla apoyan las ocho pistas escolares y sus porterías sobre los patios',()=>{
     // Centros, orientaciones y longitudes de las pistas en la ortofoto,
@@ -1050,7 +1052,10 @@ export function checkCentroActual(check,city,world,plan){
 
   check(plan+' · Centro y Rambla dejan los pasos junto al obelisco y entre las cascadas de las Velas',()=>{
     const p=(u,v)=>offset([106.34,593.48],u,v,Math.atan(.514))
-    for(const v of [0,47,63,73,96,115])assert.ok(city.collision(...p(0,v),.33))
+    // La rosa sobre la cascada es piso de plaza hasta el pretil curvo.
+    paso(city,p(0,31.097),p(0,52.66),true)
+    for(const v of [0,53.319,63,73,96,115])assert.ok(city.collision(...p(0,v),.33))
+    for(const s of [-1,1])assert.ok(city.collision(...p(5.717*s,46.926),.33))
     for(const s of [-1,1]){
       paso(city,p(s*6.912,-38),p(s*6.912,39))
       paso(city,p(s*13.39,40),p(s*13.39,71))

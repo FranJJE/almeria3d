@@ -73,7 +73,7 @@ function sail(m,s){
 }
 
 export function velas(world){
-  if(world.city.survey)return
+  if(world.city.survey || world.city.map.source==='local')return
   const {city}=world,m=new LandmarkMesh(),angle=.332
   fountain(city,m,106,595,2.92,24,true)
   fountain(city,m,78,648,6.11,103)

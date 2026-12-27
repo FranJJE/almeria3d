@@ -23,6 +23,7 @@ import { centro } from './centro.js'
 import { paseoFama } from './paseo-fama.js'
 import { fotoActual } from './postales.js'
 import { equipamientos } from './equipamientos.js'
+import { accesosParque } from './accesos-parque.js'
 import { parqueViejo } from './parque-viejo.js'
 import { jardinesSanMiguel } from './san-miguel.js'
 import { parqueOliveros } from './oliveros.js'
@@ -228,6 +229,7 @@ export class World {
       yield* centro(this)
       yield* paseoFama(this)
       yield* parqueViejo(this)
+      yield* accesosParque(city)
       yield* equipamientos(this)
       yield* jardinesSanMiguel(this)
       parqueOliveros(this)

@@ -140,6 +140,16 @@ Para ver la ciudad al atardecer elige [la subida a San Cristóbal](https://almer
 
 En La Chanca, baja desde [Bergantín](https://almeria3d.es/?real&offline&lugar=20) para ver las rejas y balcones de [la calle Remo](https://almeria3d.es/?real&offline&barrio=La+Chanca&vista=Remo). En [el mercado de Pavía](https://almeria3d.es/?real&offline&plan=PaseoPavia) camina bajo las velas y gira a la derecha al salir. El GPS rodea los puestos y termina en una mesa. Pulsa **F**, **A** en el mando o el botón de sentarte. Para ir directamente al desayuno elige [Churros en la plaza de Pavía](https://almeria3d.es/?real&offline&plan=La+Chanca-DesayunoPavia).
 
+### Del parque al puerto
+
+En **Qué hacer → Paseos con GPS** puedes elegir entre tres distancias.
+
+- [Parque Nicolás Salmerón](https://almeria3d.es/?real&offline&plan=PaseoSalmeron) lleva desde Chafarinas a las letras de Almería. Son 989 m a la sombra de los ficus y las palmeras. En el mapa incluido puedes hacer un alto en [La Hormiguita](https://almeria3d.es/?real&offline&plan=Casco+histórico-Hormiguita) o en [La Favorita](https://almeria3d.es/?real&offline&plan=Centro-Favorita).
+- [Plaza de las Velas](https://almeria3d.es/?real&offline&plan=PaseoVelas) baja 245 m desde el tomate por las cascadas y los surtidores. Busca el Indalo junto al agua.
+- [Muelle de Levante](https://almeria3d.es/?real&offline&plan=PaseoLevante) empieza en la rosa de los vientos. Sigue la bandera del puerto hasta la sede de la Autoridad Portuaria, a 329 m.
+
+En la [galería del parque y del puerto](docs/galeria.html#parque) puedes elegir una foto y llegar en coche. Al bajar, sigue el GPS a pie hasta el lugar de la foto.
+
 ### Más recorridos
 
 En el mapa incluido puedes probar estos recorridos desde la [galería de los barrios](docs/galeria.html#barrios).

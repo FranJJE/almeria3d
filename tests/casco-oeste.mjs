@@ -10,6 +10,8 @@ import { contorno, frente } from '../src/levante-arquitectura.js'
 import { checkAlcazaba } from './alcazaba.mjs'
 import { checkAlmedina } from './almedina.mjs'
 import { checkPlazaVieja } from './plaza-vieja.mjs'
+import { checkPaseosParque } from './paseos-parque.mjs'
+import { checkParqueSalmeron } from './parque-salmeron.mjs'
 
 function paseo(city,a,b,max=.218){
   const n=Math.ceil(distance(a,b)/.073)
@@ -26,6 +28,8 @@ export function checkCascoOeste(check,city,world,plan){
   checkAlcazaba(check,city,plan,paseo)
   checkAlmedina(check,city,plan,paseo)
   checkPlazaVieja(check,city,plan,paseo)
+  checkParqueSalmeron(check,city,plan,paseo)
+  checkPaseosParque(check,city,plan)
   const real=city.survey
   const zona=plan+' · Casco occidental · '
   check(zona+'las nuevas fachadas del Parque y de la Almedina se visitan desde la acera',()=>{

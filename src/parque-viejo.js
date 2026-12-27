@@ -1,4 +1,10 @@
+import { fachadasParque } from './fachadas-parque.js'
 import { M, UP } from './mesh.js'
+import { fuenteChafarinas } from './estanques-parque.js'
+import { sanLuis } from './san-luis-parque.js'
+import { paseoSalmeron } from './paseo-parque.js'
+import { parqueNuevo } from './parque-nuevo.js'
+import { monumentosParque } from './monumentos-parque.js'
 import { pose, offset, TAU, random, distance } from './math.js'
 import { forecourt } from './forecourt.js'
 import { plant } from './landscape.js'
@@ -112,7 +118,19 @@ export function* parqueViejo(world){
   monumento(world)
   yield
   const {city}=world
-  if(!city.survey)return
+  yield* parqueNuevo(world)
+  if(city.survey || city.map.source==='local')fuenteChafarinas(world)
+  yield
+  if(!city.survey){
+    if(city.map.source==='local'){
+      yield* monumentosParque(world)
+      vistaBarrio(city,'Casco histórico',{key:'Alameda',description:'Paseo del Parque Viejo',
+        nombres:['Parque Viejo','Paseo del Malecón','Parque Nicolás Salmerón'],access:[-500.992,391.671],face:[-594.071,355.076],pitch:-.042,hour:11.13})
+      yield* paseoSalmeron(city)
+    }
+    return
+  }
+  yield* fachadasParque(world)
   // Tramos entre los pasos transversales de la alameda. Dividir cada
   // recta para que las pérgolas y el paseo desaparezcan juntos a distancia.
   const camino=[[-930.27,255.98],[-814.11,255.32],[-752.18,279.03],[-625.43,327.08],[-335.92,438.21]]
@@ -125,9 +143,12 @@ export function* parqueViejo(world){
       yield
     }
   }
+  yield* monumentosParque(world)
+  yield* sanLuis(world,porche)
   city.entrances.set(13,{...places[13],p:[-462,389.82],access:[-462,389.82],face:[-380,421.29],pitch:-.036})
   vistaBarrio(city,'Casco histórico',{key:'Alameda',description:'Paseo del Parque Viejo',
-    access:[-499.38,375.491],face:[-603.11,335.74],pitch:-.029,hour:11.13})
+    nombres:['Parque Viejo','Paseo del Malecón','Parque Nicolás Salmerón'],access:[-499.38,375.491],face:[-603.11,335.74],pitch:-.029,hour:11.13})
+  yield* paseoSalmeron(city)
 }
 
 const ladrillo=0xcc8357, madera=0x6a462f
@@ -158,7 +179,7 @@ function porche(site,u,v,signo,rng){
   // La banca se entrega al mismo sistema que las de las plazas.
   for(const s of [-1,1]){
     const x=u+s*1.831,z=v+.906*signo
-    const bank=plant(city,...p(x,z),'bench',.847,a+(signo>0?Math.PI:0))
+    const bank=plant(city,...p(x,z),'bench',.847,a+(signo<0?Math.PI:0))
     if(bank)bank.y=site.y+h(x,z)+.019
   }
   const pad=[[u-4.171,v-1.773],[u+4.171,v-1.773],[u+4.171,v+1.773],[u-4.171,v+1.773]]
@@ -181,6 +202,25 @@ function alameda(site,length,seed){
     const centre=side*length*.17
     const patio=withBench && porche(site,centre,side*5.87,side,rng)
     const n=Math.floor(length/7.419)
+    // La sombra llega desde las dos hileras exteriores. Dejar libres
+    // los cruces de la calle de la Reina y la bajada de San Luis.
+    for(let i=0;i<n;i++){
+      const u=length*((i+.147)/n-.5),v=side*7.741
+      if(patio && Math.abs(centre-u)<5.644)continue
+      const [x,z]=p(u,v)
+      const largo=(x+814.11)*Math.cos(.366)+(z-255.32)*Math.sin(.366)
+      if([362.23,365.274,366.692,395.483,443.74,503.47].some(a=>Math.abs(a-largo)<2.141))continue
+      if(city.objectAt(x,z,1.687) || city.net.surface(x,z,1.454))continue
+      if(i%3===0){
+        const o=tree(u,v,'tree',12.314+rng()*2.884)
+        if(o)o.copa='extendida'
+      }else if(i%3===1)tree(u,v,'palm',10.894)
+      for(let j=-1;j<=1;j++){
+        const w=u+j*.743,y=h(w,v)
+        m.ellipsoid(w,y+.205,v,.491,.301,.576,j%2?0x627f34:0x537528,M.grass,6,3)
+        if(i%3===2)m.ellipsoid(w,y+.426,v,.318,.138,.289,side<0?0xcf5275:0xe8c95d,M.plaster,6,3)
+      }
+    }
     for(let j=0;j<n;j++){
       const u=length*((j+.5)/n-.5)
       const v=side*(4.127+rng()*.245)
@@ -189,7 +229,17 @@ function alameda(site,length,seed){
       if(city.objectAt(x,z,2.073) || !city.site(x,z,1.437,1.437,a,0))continue
       const type=j%4===0?'palm':j%4===1?'lamp':'tree'
       const t=tree(u,v,type,type==='lamp'?4.619:8.754+rng()*3.784)
-      if(t && type==='tree')t.copa=j%7===0?'jacaranda':'extendida'
+      if(t && type==='tree'){
+        const ficus=j===2 && (seed%2?side<0:side>0)
+        t.copa=ficus?'centenario':j%7===0?'jacaranda':'extendida'
+        t.height=ficus?15.651:t.height+3.681
+        if(ficus){
+          // Las raíces se modelan respecto al pie del tronco, incluida
+          // la altura del alcorque en los tramos con pendiente.
+          t.y=city.land.base(x,z)+.009
+          t.radius=1.124
+        }
+      }
       if(!t || type==='lamp')continue
       const y=h(u,v)-.03
       for(const k of [-1,1]){
