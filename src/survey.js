@@ -417,6 +417,12 @@ function calzadaReal(roads){
   for(const [i,r] of roads.entries()){
     if(r.name==='Calle Gravina' && r.oneway && r.points.length===4 && distance(r.points[3],[-168.49,299.58])<.08)
       roads[i]={...r,...calzada,width:3.325}
+    // La plataforma enlosada se estrecha en Braulio Moreno hasta
+    // el arco de Real. El último tramo se cruza solo a pie.
+    if(r.name==='Calle Braulio Moreno' && r.hw==='living_street' && distance(r.points[0],[-188.19,315.99])<.04)
+      roads[i]={...r,enlosado:true,lanes:1,kerbs:[-1,-1]}
+    if(!r.name && r.foot && r.layer===-1 && distance(r.points[0],[-178.44,319.17])<.04 &&
+      distance(r.points.at(-1),[-188.19,315.99])<.04)roads[i]={...r,name:'Calle Braulio Moreno'}
     // El giro desde Murillo empezaba bajo la cornisa de Cisneros. Tomar
     // la curva un metro antes en las tres líneas que comparten el cruce.
     if(r.name!=='Calle Murillo' && r.name!=='Calle Cisneros' && r.name!=='Plaza Bendicho')continue

@@ -29,6 +29,7 @@ import { orberaCentro } from './orbera.js'
 import { ulpianoDiaz } from './ulpiano-diaz.js'
 import { teatroApolo } from './apolo.js'
 import { casaPuche } from './casa-puche.js'
+import { calleGravina } from './gravina.js'
 import { casasSolis } from './solis.js'
 import { casasCisneros } from './cisneros.js'
 import { espronceda } from './espronceda.js'
@@ -138,6 +139,7 @@ export function* centro(world){
     casasCisneros(city,finca)
     yield
     yield* casasSolis(world,finca)
+    yield* calleGravina(world,finca)
   }
   yield* frentesCentro(city)
   paseosCentro(city)

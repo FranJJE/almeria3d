@@ -66,7 +66,9 @@ El paseo se publicó en `e9bfa71` (web `97116aa`, 1.140 pruebas). La simulación
 
 Al salir de Cisneros, gira hacia poniente para ver la [Casa de los Leones en Solís 9](http://127.0.0.1:4173/?real&offline&barrio=Casco%20hist%C3%B3rico&vista=CasaLeones). Son 46 m desde [la llegada en coche](http://127.0.0.1:4173/?real&offline&barrio=Casco%20hist%C3%B3rico&vista=CasaLeones&coche). El mismo portal se encuentra por su nombre y su número. `src/casa-leones.js` une el salón con las contraventanas de la planta alta. `src/portales-solis.js`, `src/solis.js`, `src/real-solis.js` y `src/torre-bendicho.js` cubren las dos aceras, los extremos de la plaza y los quiebros hasta el estudio del 66 de Real. Se conservan el paso a la Casa de los Puche, el giro al garaje de Manuel Luque y el camino peatonal. Pruebas en `tests/solis.mjs`, `tests/catedral.mjs` y `tests/purchena.mjs`.
 
-Para retomar, completar el cruce de Real con Gravina, con la esquina redonda de La Bilbaína y la Papelería Valero. Después sigue por la Alcazaba y La Hoya, punto 12. En otra visita a la plaza de los Burros quedarán por contrastar el quiosco de los Refugios, las terrazas y los locales del 1, 6 y 7 antes de seguir por Martínez Campos.
+La ronda de Solís se publicó en `4244742` con las 1142 pruebas correctas. En el cruce de Real con Gravina se distinguen [La Bilbaína](http://127.0.0.1:4173/?real&offline&barrio=Centro&vista=Bilbaina), [Papelería Valero](http://127.0.0.1:4173/?real&offline&buscar=Papeler%C3%ADa+Valero), el solar de los números 75 a 79 y las dos filas de naranjos. `src/gravina.js` reúne las ocho fichas y la llegada desde el coche. El [arco de Braulio Moreno](http://127.0.0.1:4173/?real&offline&barrio=Casco%20hist%C3%B3rico&vista=ArcoBraulio) se atraviesa desde Real hasta la tapia del león. `tests/gravina.mjs` revisa los dos niveles de detalle, ambas aceras y la partida guardada bajo el arco. Con `&coche` quedan 15 m a pie hasta la esquina y 8 m hasta el arco.
+
+Para retomar, sigue por la Alcazaba y La Hoya, punto 12. En otra visita a la plaza de los Burros quedarán por contrastar el quiosco de los Refugios, las terrazas y los locales del 1, 6 y 7 antes de seguir por Martínez Campos.
 
 ## Gente de Almería · 26 de diciembre de 2026
 
@@ -211,7 +213,7 @@ Después de cada commit en `master`, publica las dos ramas juntas con `npm run p
 
 ## Qué ha quedado integrado
 
-- **M → Lugares → Rincones de barrio** ofrece 314 vistas en la cartografía incluida y 207 en el plano aproximado. Se ordenan desde la posición del jugador. La [guía de paseos](GUIA.md#paseos-por-los-34-barrios) incluye accesos directos a los Refugios, la Escuela de Arte, la ballena de La Goleta, Nube y el circuito de educación vial.
+- **M → Lugares → Rincones de barrio** ofrece 316 vistas en la cartografía incluida y 207 en el plano aproximado. Se ordenan desde la posición del jugador. La [guía de paseos](GUIA.md#paseos-por-los-34-barrios) incluye accesos directos a los Refugios, la Escuela de Arte, la ballena de La Goleta, Nube y el circuito de educación vial.
 - Los 34 barrios tienen llegada a pie o en coche y un banco disponible en ambos planos. Se mantienen los 79 lugares del recorrido, el guardado y los controles de teclado, mando y pantalla táctil.
 - Hay animaciones de descanso, lectura, conversación, café, pedaleo, columpios, bandadas, ropa al viento y navegación. Se revisaron las fachadas, las farolas, los bancos, los cruces con ciclistas y el menú en pantallas bajas.
 - Ambos planos incluyen el Teatro Cervantes. El mapa incluido incorpora además los museos de Almería y de la Guitarra, los depósitos de Santa Isabel y el Molino de la Torre. Se puede tocar la guitarra, manejar la compuerta del molino y ver la función desde el palco.
