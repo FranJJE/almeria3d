@@ -216,6 +216,10 @@ function kerbBend(city,mesh,node,e,q,material,stone,clip){
   }
   for(let i=0;i<n;i++){
     if(a.w<a.r || b.w<b.r)slab(i,'w',.005,'r',.005,0xebe8e3,M.road)
+    if(e.road.regocijos && q.road.regocijos){
+      slab(i,'r',.004,'outer',.004,0x999596,M.paving)
+      continue
+    }
     slab(i,'r',0,'r',.103,0x988f84,M.plaster)
     slab(i,'r',.091,'outer',.091,stone,material)
     slab(i,'outer',.091,'pie',-.111,0xb6ab99,M.plaster)
@@ -403,11 +407,12 @@ export function roadMesh(city,parts,detail,mesh) {
           if (hi-lo<.1) continue
           const pave=(l,r,u)=>{
             if(r-l<.001)return
-            if(e.sanLeonardo){
+            if(e.sanLeonardo || road.regocijos){
               // Rigola y loseta a ras del asfalto, sin resalto vertical.
-              plane(s*u,s*(u+.163),l,r,.004,0x928e86,M.tile,3)
-              if(s>0)plane(u+.163,u+1.411,l,r,.004,0xe5d9c6,M.paving,4.234)
-              plane(s*(u+(s>0?1.411:.163)),s*extent(s),l,r,.004,0x999596,M.paving,4.234)
+              plane(s*u,s*(u+.163),l,r,.004,road.regocijos?0xd4c4ac:0x928e86,M.tile,3)
+              const banda=s>0 && e.sanLeonardo
+              if(banda)plane(u+.163,u+1.411,l,r,.004,0xe5d9c6,M.paving,4.234)
+              plane(s*(u+(banda?1.411:.163)),s*extent(s),l,r,.004,0x999596,M.paving,4.234)
               return
             }
             const a=p(l,s*u,.004), b=p(r,s*u,.004)

@@ -305,6 +305,56 @@ function plataformaLeonardo(roads){
   }
 }
 
+// Desde Purchena las dos salidas de sentido único traían dos carriles
+// de ancho. En Regocijos el eje rozaba las jambas de la antigua botica.
+// Centrarlo entre fachadas hasta el primer recodo, manteniendo los
+// cruces, el número de tramos y el resto de la calle intactos.
+function salidasPurchena(roads){
+  const tramo=(nombre,a,b,n)=>roads.findIndex(r=>r.name===nombre && r.oneway && r.width===6.68 &&
+    r.points.length>n && distance(r.points[0],a)<.08 && distance(r.points[n],b)<.08)
+  const i=tramo('Plaza del Carmen',[-42.25,-191.81],[-79.48,-219.08],6)
+  if(i>=0 && roads[i].points.length===7)roads[i]={...roads[i],lanes:1,width:3.47,kerbs:[-1,-1]}
+  const j=tramo('Calle Regocijos',[-36.11,-193.36],[-41.98,-246.6],4)
+  if(j<0 || roads[j].points.length<6)return
+  const r=roads[j],points=[r.points[0],[-37.652,-198.371],[-38.607,-205.113],[-40.998,-224.509],r.points[4]]
+  roads.splice(j,1,{...r,points,lanes:1,width:3.325,kerbs:[-1,-1],regocijos:true},
+    {...r,points:r.points.slice(4)})
+}
+
+// Entre la plaza de las Flores y la torre de Santiago sólo cabe un
+// carril. El ancho genérico de 6,68 m llegaba a cubrir los dos portales.
+// Conservar la conexión ciclista, los cruces y el sentido hacia Tiendas.
+function acerasSantiago(roads){
+  const i=roads.findIndex(r=>r.name==='Calle Siloy' && r.oneway && r.width===6.68 &&
+    r.points.length===14 && distance(r.points.at(-1),[-101.66,-105.72])<.1)
+  const calle=roads.find(r=>r.name==='Calle de Hernán Cortés' && r.oneway &&
+    r.points.length===4 && distance(r.points[0],[-101.66,-105.72])<.1)
+  if(i<0 || !calle)return
+  const sur=roads[i],j=sur.points.findIndex(p=>distance(p,[-103.9,-72.47])<.1)
+  if(j<1)return
+  const aceras={lanes:1,kerbs:[-1,-1],santiago:true}
+  roads[roads.indexOf(calle)]={...calle,...aceras,width:3.076}
+  roads.splice(i,1,{...sur,points:sur.points.slice(0,j+1)},
+    {...sur,...aceras,width:3.877,points:sur.points.slice(j)})
+  // Quedan 2,34 m desde el eje hasta el testero de Santiago. Reservar
+  // 83 cm para pasar por la acera hasta la boca de Tenor Iribarne.
+  const t=roads.findIndex(r=>r.name==='Calle de las Tiendas' && r.oneway && r.width===3.29 &&
+    distance(r.points[0],calle.points.at(-1))<.1 && distance(r.points[1],[-94.53,-157.28])<.1)
+  if(t>=0){
+    const tiendas=roads[t]
+    roads.splice(t,1,{...tiendas,points:tiendas.points.slice(0,2),width:3.021},
+      {...tiendas,points:tiendas.points.slice(1)})
+  }
+  // Enfrente, al entrar por Hernán Cortés desde el noroeste, hay
+  // dos metros desde el eje hasta los huecos del lado de Amorino.
+  const k=roads.findIndex(r=>r.name===calle.name && r.oneway && r.points.length===4 &&
+    distance(r.points.at(-1),calle.points.at(-1))<.1 && distance(r.points.at(-2),[-155.51,-155.66])<.1)
+  if(k<0)return
+  const oeste=roads[k]
+  roads.splice(k,1,{...oeste,points:oeste.points.slice(0,-1)},
+    {...oeste,...aceras,width:2.589,points:oeste.points.slice(-2)})
+}
+
 // Preserve the original point IDs at both ends of each section. The two
 // cycle tracks turn around the Trivium plinths, clear of the façades.
 export function surveyRoads(map){
@@ -464,6 +514,8 @@ export function surveyRoads(map){
   salidaDiputacion(roads)
   salidaRueda(roads)
   plataformaLeonardo(roads)
+  salidasPurchena(roads)
+  acerasSantiago(roads)
   extendPromenade(roads)
   // El paseo de Oliveros se detenía antes de la acera, dejando la
   // zona infantil sin salida en el GPS. Cruzar el carril bici por el

@@ -2,6 +2,7 @@ import { M, tint } from './mesh.js'
 import { pose } from './math.js'
 import { volumen, paño, cuarterones, reja } from './levante-arquitectura.js'
 import { aEscala } from './fincas.js'
+import { arcoTorre, bajoCampanario, huecosTiendas, relieveSantiago, testero } from './portico-santiago.js'
 import { acceso, campanario, columna, cruz, fronton, oculo, tejado } from './portadas.js'
 
 const crema=0xf5dfbd,paja=0xe1bb90,sombra=0xa98868,rosa=0xd8af8b,arena=0xdeb281,tierra=0xc89971
@@ -148,7 +149,7 @@ export function sanPedro(m,b,city,detalle,puerta,s){
 
 // La portada de las Tiendas se lee en escorzo. Cada nivel del retablo
 // sobresale un poco más que el anterior y la torre gira hacia Hernán Cortés.
-function tiendas(m,detalle){
+function tiendas(m,detalle,real){
   m.box(0,5.291,.075,8.314,10.761,.218,tierra,M.ashlar)
   cuarterones(m,0,-.117,.197,3.421,5.281,0x56332a,detalle)
   for(const d of [-1,1]){
@@ -161,7 +162,8 @@ function tiendas(m,detalle){
   }
   for(const v of [5.348,6.251,6.59,10.516])m.box(0,v,.286,v<6?4.472:8.766,.245,.643,paja,M.marble)
   m.box(0,8.558,.243,4.163,3.372,.202,sombra,M.ashlar)
-  hornacina(m,0,8.538,.373,detalle)
+  if(real && detalle)relieveSantiago(m)
+  else hornacina(m,0,8.538,.373,detalle)
   fronton(m,0,10.834,.28,5.463,1.76,crema,tierra,detalle)
 }
 
@@ -181,16 +183,22 @@ function torreSantiago(m,x,y,z,w,detalle){
 
 export function santiago(m,b,city,detalle,puerta){
   const s=city.survey?1:b.height/14.24
-  return volumen(m,b,city,arena,({i,w,wall,base,low})=>{
-    wall(-w/2,w/2,low,b.height,arena,M.ashlar)
-    if(w>2.66){
+  if(b.porticoSantiago)bajoCampanario(m,b,city,detalle)
+  return volumen(m,b,city,arena,f=>{
+    const {i,w,wall,base,low}=f
+    const portico=b.porticoSantiago && i>=1 && i<=3
+    if(portico)arcoTorre(m,b,f)
+    else wall(-w/2,w/2,low,b.height,arena,M.ashlar)
+    if(w>2.66 && !portico){
       m.box(0,b.height-.233,.019,w,.37,.377,paja,M.marble)
       paño(m,0,(low+1.317)*.5,.028,w,1.317-low,tierra,M.ashlar)
     }
     if(i===puerta){
-      aEscala(m,0,base,0,s,()=>tiendas(m,detalle))
+      aEscala(m,0,base,0,s,()=>{
+        tiendas(m,detalle,city.survey)
+        if(city.survey)huecosTiendas(m,detalle)
+      })
       if(city.survey){
-        for(const x of [-14.04,-8.858,8.514,13.708])oculo(m,x,9.428,.053,.445,paja,0x624533,detalle)
         m.at(pose(0,b.height,-8.76,Math.PI*.5),()=>tejado(m,0,0,0,17.119,30.77,4.735,detalle))
       }else{
         aEscala(m,0,b.height,0,s,()=>{
@@ -201,10 +209,10 @@ export function santiago(m,b,city,detalle,puerta){
     }
     if(city.survey && i===2){
       cornisa(m,w,9.468,paja,false)
-      acceso(m,0,base,.021,1.566,4.185,tierra,detalle)
+      if(!portico)acceso(m,0,base,.021,1.566,4.185,tierra,detalle)
       torreSantiago(m,0,b.height,-2.945,5.8,detalle)
     }
     if(city.survey && i===4)acceso(m,0,base,.034,1.28,3.882,paja,detalle)
-    if(city.survey && i===15)cornisa(m,w,b.height,paja,detalle)
+    if(city.survey && i===15)testero(m,w,base,b.height,detalle)
   })
 }

@@ -8,26 +8,43 @@ import { vistaBarrio } from './vistas-barrio.js'
 
 const piedra=0xc9ae99,clara=0xe0c7ac,bronce=0x49534c,oscuro=0x313c38
 
-// Pilar ochavado con dos pilas laterales y dos pequeños caños.
-function canillo(m){
-  m.at(pose(0,0,0,Math.PI/8),()=>{
-    for(const [y,h,r,t,c] of [[-.08,.343,.337,.337,piedra],[.255,.039,.334,.302,clara],
-      [.294,.815,.299,.299,piedra],[1.107,.046,.319,.313,clara],[1.152,.251,.304,.304,piedra],
-      [1.399,.047,.343,.343,clara],[1.444,.074,.334,.18,piedra]])
-      m.post(0,y,0,h,r,c,M.marble,8,t)
-  })
+// De frente sólo se ven dos piletas. La tercera queda tras el pilar
+// hexagonal. Cada pieza tiene un borde moldurado y su surtidor de latón.
+const giroCanillo=.917,radioPila=.405,anchoPila=.282,fondoPila=.324
+function pileta(m){
+  m.box(0,.944,.314,.144,.062,.157,piedra,M.marble)
+  m.box(0,.999,.358,.206,.068,.241,clara,M.marble)
+  m.box(0,1.052,.389,.24,.055,.299,piedra,M.marble)
+  m.box(0,1.088,radioPila,anchoPila,.046,fondoPila,clara,M.marble)
+  m.box(0,1.109,radioPila,.224,.011,.255,0x927c66,M.marble)
   for(const s of [-1,1]){
-    m.box(0,1.271,s*.283,.205,.168,.029,clara,M.marble)
-    m.box(0,1.271,s*.297,.163,.128,.018,piedra,M.marble)
-    const x=s*.367
-    m.post(x,.892,0,.101,.148,piedra,M.marble,8,.198)
-    m.post(x,.981,0,.115,.214,piedra,M.marble,8,.237)
-    m.post(x,1.091,0,.057,.261,clara,M.marble,8)
-    m.post(x,1.143,0,.015,.176,0x697666,M.metal,12)
-    m.post(x,1.149,0,.047,.041,0xc49b59,M.metal,8,.029)
-    const p=t=>[x+s*.131*t,1.191+t*(1-t)*.423,.025*t]
-    for(let i=0;i<5;i++)m.tube(p(i/5),p((i+1)/5),.01,.009,0xc1def0,M.glass,5,false)
+    m.box(s*.119,1.121,radioPila,.031,.034,.31,clara,M.marble)
+    m.box(0,1.121,radioPila+s*.14,.215,.034,.03,clara,M.marble)
   }
+  m.post(0,1.114,.397,.068,.028,0xa37e51,M.metal,8)
+  m.post(0,1.181,.397,.014,.032,0xd4ae72,M.metal,8,.014)
+  m.post(0,1.194,.397,.039,.012,0xc49b59,M.metal,8)
+  const p=t=>[0,1.231+.225*t-.341*t*t,.397+.082*t]
+  for(let i=0;i<6;i++)m.tube(p(i/6),p((i+1)/6),.007,.006,0xc1def0,M.glass,4,false)
+}
+
+function canillo(m){
+  m.at(pose(0,0,0,Math.PI/6),()=>{
+    for(const [y,h,r,t,c] of [[-.08,.309,.332,.332,piedra],[.226,.036,.332,.314,clara],
+      [.261,.837,.314,.314,piedra],[1.097,.05,.314,.299,clara],[1.146,.279,.299,.299,piedra],
+      [1.423,.042,.343,.341,clara],[1.463,.029,.317,.302,piedra],[1.491,.067,.221,.154,clara]])
+      m.post(0,y,0,h,r,c,M.marble,6,t)
+  })
+  for(let j=0;j<6;j++)m.at(pose(0,0,0,j*Math.PI/3),()=>{
+    // Dos recercados concéntricos bajo la tapa de piedra.
+    for(const [r,z,c] of [[.132,.26,piedra],[.108,.254,clara]]){
+      for(const s of [-1,1]){
+        m.box(s*r,1.286,z,.024,r*2+.024,.036,c,M.marble)
+        m.box(0,1.286+s*r,z,r*2-.024,.024,.036,c,M.marble)
+      }
+    }
+    if(j%2===0)pileta(m)
+  })
 }
 
 // Bronce sobre el propio enlosado, con levita y cartera bajo el brazo.
@@ -81,7 +98,9 @@ export function puertaPurchena(site,nivel){
   const uv=([u,v])=>offset([0,0],u-x,v-z,-a)
   // Llegar hasta la alineación de los escaparates sin cubrir las dos
   // rampas de garaje, ni la calzada que viene de Pablo Iglesias.
-  const limite=[[-30.877,-180.38],[-15.426,-180.827],[-14.241,-177.57],[-9.934,-175.912],
+  const oeste=city.survey?[[-30.701,-182.71],[-30.214,-182.772],[-27.601,-182.732],[-20.312,-183.062]]:
+    [[-30.877,-180.38]]
+  const limite=[...oeste,[-15.426,-180.827],[-14.241,-177.57],[-9.934,-175.912],
     [-6.005,-175.682],[.745,-176.741],[6.649,-177.707],[8.576,-181.87],
     [16.61,-187.592],[28.794,-178.413],[23.029,-174.748],[32.47,-167.298],
     [29.156,-159.145],[44.936,-147.692],[41.032,-139.497],[28.316,-138.443],
@@ -95,7 +114,15 @@ export function puertaPurchena(site,nivel){
     m.at(pose(u,h(u,v)+nivel,v,giro-a),()=>modelo(m))
   }
   colocar([-8.26,-159.14],-1.024,.582,1.006,2.05,escultura)
-  colocar([-3.286,-152.829],.917,1.133,.517,1.621,canillo)
+  const fuente=[-3.286,-152.829]
+  colocar(fuente,giroCanillo,.589,.566,1.621,canillo)
+  for(let i=0;i<3;i++){
+    const ang=giroCanillo+i*2*Math.PI/3
+    rect(...uv(offset(fuente,0,radioPila,ang)),anchoPila,fondoPila,1.233,ang-a)
+    const [u,v]=uv(offset(fuente,0,.837,ang)),y=h(u,v)+nivel
+    m.box(u,y+.005,v,.174,.017,.174,bronce,M.metal)
+    m.post(u,y+.014,v,.009,.067,0xdedbc8,M.lamp,8)
+  }
   for(const pos of [[3.217,-167.101],[5.024,-145.412],[24.264,-155.852]]){
     colocar(pos,.994,.191,.191,8.35,luminaria)
     city.fixture(pos,city.land.base(...pos)+7.594,1.23)

@@ -12,6 +12,7 @@ import { along, distance, heading, offset } from '../src/math.js'
 import { M, Mesh, STRIDE } from '../src/mesh.js'
 import { drivingLane } from '../src/network.js'
 import { restorable, snapshot } from '../src/partida.js'
+import { districtEntry } from '../src/rincones.js'
 import { districtRooms } from '../src/rooms.js'
 import { availableBench } from '../src/sentarse.js'
 import { at, Simulation } from '../src/simulation.js'
@@ -132,6 +133,124 @@ export function checkAcerasCentro(check,city,plan){
       assert.ok(sim.interact())
       advance(sim,2)
       assert.equal(sim.walker.bench?.seat,seat)
+      sim.resumeFrom(restorable(snapshot(sim),city.map))
+      assert.ok(!sim.walker.bench && distance(stand,at(sim.player))<.023)
+    }
+  })
+
+  check(plan+' · Santiago deja cruzar bajo los tres arcos y recorrer las dos aceras hasta Tenor Iribarne',()=>{
+    const sim=new Simulation(city),desde=[-124.16,-128.03],parroquia=city.buildings.find(b=>b.porticoSantiago)
+    for(const texto of ['Iglesia de Santiago','Santiago Apóstol','Calle de las Tiendas'])
+      assert.equal(addressEntry(city,texto,desde)?.key,'Santiago')
+    const {x,z,yaw}=parroquia.porticoSantiago,q=(u,v)=>offset([x,z],u,v,yaw)
+    idaYVuelta(city,sim,q(-5,-1.882),q(4.5,-1.882))
+    idaYVuelta(city,sim,q(0,.761),q(0,-1.882))
+    idaYVuelta(city,sim,[-91.317,-163.83],[-121.637,-133.669])
+    idaYVuelta(city,sim,[-126.278,-126.051],[-144.637,-108.834])
+    paso(city,[-144.637,-108.834],[-147.35,-106.27])
+    paso(city,[-147.35,-106.27],[-158.502,-116.337])
+    for(const e of city.net.edges){
+      const tiendas=distance(e.a,desde)<.1 && distance(e.b,[-94.53,-157.28])<.1
+      if(!tiendas && !e.road.santiago)continue
+      if(e.road.cycle?.[1])assert.ok(e.ciclocalle)
+      for(let j=0;j<=40;j++)assert.ok(!carCollision(city,...along(e.a,e.b,j/40),e.yaw))
+      if(tiendas || e.len>16)for(const lado of [-1,1]){
+        const p=t=>offset(along(e.a,e.b,t),(e.road.width/2+.366)*lado,0,e.yaw)
+        idaYVuelta(city,sim,p(.15),p(.91))
+      }
+    }
+    destinos(city,sim,desde,[['Juguettos','2'],['Amorino','8'],['Chambao','8'],['Zapatero Benavente','3'],
+      ['Calle de las Tiendas 12','12'],['El Chaflán','13'],['Modas Mena','15'],['Azabache Arte Floral','18'],['La Tiendecilla','23']])
+    assert.equal(addressEntry(city,'El Chaflán',desde)?.premise.kind,'door')
+  })
+
+  check(plan+' · Los Aljibes de Jayrán permiten visitar las tres naves y pasar por encima desde Tenor Iribarne',()=>{
+    const sim=new Simulation(city),r=city.rooms.get(districtRooms.jayran),desde=[-91.42,-154.271]
+    const q=(u,v)=>r.point(u,v)
+    idaYVuelta(city,sim,desde,[-68.26,-131.96])
+    idaYVuelta(city,sim,q(5.347,5.864),q(5.347,-4.718))
+    idaYVuelta(city,sim,q(4.912,3.546),q(7.546,3.546))
+    assert.ok(!sim.room && walkLevel(city,...q(5.347,3.546))>r.y+r.h)
+    destinos(city,sim,desde,[['Torreluz Senior','15'],['Crisol Almería','15'],['Restaurante Valentín','19'],
+      ['Pena El Taranto','20'],['Peña Flamenca El Taranto','20']])
+    for(const nombre of ['Aljibes de Jayrán','Aljibes árabes de Jairán','Peña El Taranto','Tenor Iribarne 20']){
+      const ficha=addressEntry(city,nombre,desde)
+      assert.ok(sim.visit(ficha,false) && sim.doorway===r,nombre)
+      assert.ok(sim.interact() && sim.room===r && r.deck>1,nombre)
+      if(nombre!=='Peña El Taranto'){
+        assert.ok(sim.interact() && !sim.room)
+        continue
+      }
+      const coche=at(sim.car),pasos=[q(3.482,2.12),q(0,2.12),q(0,.12),q(-4.138,.12)]
+      follow(sim,[...pasos,q(-4.138,-4.839)])
+      assert.equal(r.deck,0)
+      const partida=restorable(snapshot(sim),city.map)
+      follow(sim,[...pasos.reverse(),q(3.482,6.826)])
+      assert.ok(r.deck>1.3 && sim.exitDoor===0 && sim.interact() && !sim.room)
+      assert.ok(!city.collision(...at(sim.player),.346))
+      assert.deepEqual(at(sim.car),coche)
+      sim.resumeFrom(partida)
+      assert.ok(!sim.room && sim.doorway===r && !city.collision(...at(sim.player),.346))
+    }
+  })
+
+  check(plan+' · El tablao de la Peña El Taranto tiene acceso directo y GPS desde Tiendas',()=>{
+    const visita=key=>districtEntry('Centro',key),sala=city.rooms.get(districtRooms.jayran)
+    for(const key of ['AljibesJayran','Tablao']){
+      const sim=new Simulation(city)
+      assert.ok(sim.visit(visita(key),false))
+      if(key==='Tablao'){
+        const [u,v]=sala.arrivals.Tablao
+        assert.equal(sim.room,sala)
+        assert.ok(distance(at(sim.player),sala.point(u,v))<.04)
+      }else assert.equal(sim.doorway,sala)
+      assert.ok(sim.visit(visita(key),true) && sim.drive)
+      assert.equal(sim.goal.corner,'AljibesJayran')
+      const meta=activityEntry(sim,key==='Tablao'?key:'sala-1009')
+      assert.equal(meta.carAccess,sala.carAccess)
+      sim.target(meta)
+      advance(sim,.32)
+      assert.ok(sim.walkPreview.total>25 && sim.walkPreview.total<32)
+      sim.interact()
+      advance(sim,1.56)
+      const copia=new Simulation(city)
+      copia.resumeFrom(restorable(snapshot(sim),city.map))
+      assert.ok(!copia.drive && copia.goal?.activity===meta.activity)
+      const ruta=copia.route.points
+      for(let j=1;j<ruta.length;j++)paso(city,ruta[j-1],ruta[j])
+      follow(copia,ruta.slice(1))
+      advance(copia,.32)
+      assert.ok(!copia.goal && copia.doorway===sala)
+      assert.ok(copia.interact() && copia.room===sala)
+      const [x,z]=sala.arrivals.Tablao
+      assert.equal(distance(at(copia.player),sala.point(x,z))<.1,key==='Tablao')
+    }
+  })
+
+  check(plan+' · La plaza de las Flores comunica los alojamientos y las doce sillas de la taberna',()=>{
+    const sim=new Simulation(city),desde=[-104,-85]
+    const plaza=addressEntry(city,'Plaza de las Flores',desde)
+    assert.equal(plaza?.key,'PlazaFlores')
+    assert.ok(sim.visit(plaza,false))
+    const ruta=accessWalk(city,plaza).points
+    for(let i=1;i<ruta.length;i++)paso(city,ruta[i-1],ruta[i])
+    destinos(city,sim,desde,[['Casa de Facundo Roche','1'],['Stanley & de Marco','1'],['AC Almería','5'],
+      ['Exe Almería Centro','5'],['Apartamentos Torreluz','6'],['Torreluz Centro','8'],
+      ['Hotel Nuevo Torreluz','10'],['Taberna Torreluz','11']])
+    const p=(u,v)=>offset([-118.915,-86.8],u,v,-1.031898895)
+    idaYVuelta(city,sim,p(-8.144,2.185),p(22.478,2.185))
+    idaYVuelta(city,sim,p(-1.831,2.721),p(-1.831,14.119))
+    idaYVuelta(city,sim,p(2.222,21.955),p(21.817,20.248))
+    const sillas=city.cafeSeats.filter(t=>distance(at(t),[-111,-91])<10)
+    assert.equal(sillas.length,12)
+    for(const asiento of sillas){
+      const {stand}=asiento.cafe
+      assert.ok(!city.collision(...stand,.346) && !city.net.surface(...stand,.334,true))
+      assert.ok(Math.abs(walkLevel(city,...stand)-asiento.y)<.105)
+      sim.placeWalker(...stand,asiento.yaw)
+      assert.ok(sim.nearbyBench?.seat===asiento && sim.interact())
+      advance(sim,2)
+      assert.ok(sim.walker.bench?.seat===asiento)
       sim.resumeFrom(restorable(snapshot(sim),city.map))
       assert.ok(!sim.walker.bench && distance(stand,at(sim.player))<.023)
     }

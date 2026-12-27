@@ -40,6 +40,8 @@ const rooms={
   1006:['Bajar a los Refugios','Cruza la pasarela del pabellón y baja a la galería del Paseo.','door'],
   1007:['Visitar el rocódromo','Busca las cuatro vías de colores junto a las colchonetas.','door'],
   1008:['Visitar el box de O3','Entra en la sala y mira al grupo entrenar.','door'],
+  1009:['Bajar a los Aljibes de Jayrán','Baja la escalera de Tenor Iribarne y cruza las tres naves bajo las bóvedas de ladrillo.','door'],
+  Tablao:['Ver el tablao de la Peña El Taranto','Busca el cartel entre las dos sillas de la última nave. Para salir, vuelve por los arcos hasta la escalera.','door'],
   Escalada:['Escalar en Climbbox','Sigue las flechas de la vía verde. Hay tres vías más y una zona de cuerda al fondo.','exercise'],
   CrossFit:['Hacer CrossFit en O3','Empieza con sentadillas. Prueba también el press, el salto al cajón y las dominadas.','exercise'],
   GaleriaRefugios:['Recorrer la galería de los Refugios','Sigue las luces hasta las escaleras de General Tamayo.','door'],
@@ -62,7 +64,8 @@ function indoors(city,add){
     const district=Array.from(city.districtViews||[]).find(([,v])=>v.roomId===id)?.[0]
     const access=room.doors[0].slice(0,2)
     const site=places[id]||district && districtEntry(district)||{roomId:id,name:room.name,p:access,carAccess:room.carAccess}
-    const door={access,carAccess:room.carAccess||city.entrances?.get(id)?.carAccess,streetWalk:room.streetWalk}
+    const door={access,carAccess:room.carAccess||city.entrances?.get(id)?.carAccess,
+      streetWalk:room.streetWalk,continueOnFoot:room.continueOnFoot}
     for(const key of [null,...Object.keys(room.arrivals||{})]){
       const [name,hint,icon]=rooms[key||id]||[key||room.title,'Visita el interior de '+room.name+'.','door']
       const music=['piano','guitar','music'].includes(icon)

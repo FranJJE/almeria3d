@@ -155,7 +155,8 @@ export function pathLevel(net,x,z){
       }
       const off=p.d-outerKerb(e,side)
       if(off>=bisel)continue
-      const h=mix(e.sanLeonardo?.013:.102,-.1,Math.max(0,off/bisel))
+      const rasa=e.sanLeonardo || e.road.regocijos
+      const h=mix(rasa?.013:.102,-.1,Math.max(0,off/bisel))
       kerb=kerb==null?h:Math.max(kerb,h)
     }
   }

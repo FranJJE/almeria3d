@@ -11,6 +11,7 @@ import { ramblaCentro } from './rambla-centro.js'
 import { mobiliarioPaseo } from './mobiliario-paseo.js'
 import { plazasPaseo } from './plazas-paseo.js'
 import { amalia } from './amalia.js'
+import { ponientePurchena } from './purchena.js'
 import { paseosCentro } from './paseos-centro.js'
 import { frentesCentro } from './frentes-centro.js'
 import { edificiosPaseo } from './edificios-paseo.js'
@@ -36,6 +37,10 @@ import { plazaCazard } from './plaza-cazard.js'
 import { fondoCazard } from './tamayo-cazard.js'
 import { sanAnton, sanJuan } from './almedina.js'
 import { sebastian, sanPedro, santiago } from './templos-centro.js'
+import { lasTiendas } from './las-tiendas.js'
+import { plazaFlores } from './plaza-flores.js'
+import { tenorIribarne } from './tenor-iribarne.js'
+import { porticoSantiago } from './portico-santiago.js'
 
 export function* centro(world){
   const {city}=world
@@ -53,9 +58,10 @@ export function* centro(world){
   edificio(city,{barrio:'Centro',key:'SanPedro',nombre:'Parroquia San Pedro',descripcion:'Iglesia de San Pedro · Plaza',
     real:[-54.7,27.97,25,[-7,25.22,-.325]],local:[-57.05,10.29,1,[-7.87,15.72,-.338]],
     ancho:13.33,alto:15.849,dibuja:sanPedro,hora:16.22})
-  edificio(city,{barrio:'Centro',key:'Santiago',nombre:'Parroquia de Santiago Apóstol',descripcion:'Iglesia de Santiago · Calle de las Tiendas',
+  const parroquia=edificio(city,{barrio:'Centro',key:'Santiago',nombre:'Parroquia de Santiago Apóstol',descripcion:'Iglesia de Santiago · Calle de las Tiendas',
     real:[-99.92,-136.16,16,[-3.975,4.79,-.56]],local:[-89.56,-129.01,1,[-.1,16.86,-.339]],
-    alto:city.survey?14.24:9.529,dibuja:santiago,hora:17.02})
+    alto:city.survey?14.24:9.529,dibuja:santiago,hora:17.02,aliases:['Parroquia de Santiago Apóstol','Santiago Apóstol']})
+  porticoSantiago(city,parroquia)
   yield
   edificio(city,{barrio:'Casco histórico',key:'Almedina',nombre:'Iglesia San Juan Evangelista',
     descripcion:'San Juan de la Almedina',aliases:['Mezquita Mayor','San Juan Evangelista'],
@@ -100,12 +106,19 @@ export function* centro(world){
   yield* amalia(world)
   yield* mobiliarioPaseo(city)
   yield* edificiosPaseo(world)
+  if(city.survey)yield* ponientePurchena(world)
   yield* edificiosOrbera(city)
   yield* orberaCentro(world)
   yield* ulpianoDiaz(world)
   yield* diputacion(world)
   yield* reyesCatolicos(world)
   if(city.survey)yield* fondoCazard(city)
+  if(city.survey){
+    const finca=fincasCentro(city)
+    yield* tenorIribarne(world,finca)
+    yield* lasTiendas(world,finca)
+    yield* plazaFlores(world,finca)
+  }
   motosCentro(world)
   yield
   yield* frentesCentro(city)

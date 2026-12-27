@@ -10,6 +10,7 @@ export const frontage=(f,u,d=0)=>[f.a[0]+u*f.dx-d*f.dz,f.a[1]+u*f.dz+d*f.dx]
 // contorno, el nombre y el número siguen siendo los del plano incluido.
 const posiciones=[
   // Centro y casco histórico
+  [-36.21,-225.52,'Bordados Almería',-37.47,-221.718],
   [-290.44,339.94,'9',-308.44,337.32],[-523.39,324.77,'62',-520.44,336.89],
   [197.1,-246.66,'11',202.19,-237.53],[340.55,-313.6,'2',345.37,-313.91],
   [281.73,-451.95,'26',275.01,-449.68],[401.65,-594.25,'118',385.4,-614.68],

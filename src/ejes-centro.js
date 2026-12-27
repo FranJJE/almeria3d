@@ -157,6 +157,13 @@ export function aceraCentro(e,real){
     e.margenSenal=.318
     return
   }
+  if(real && e.road.santiago){
+    e.ciclocalle=!!e.road.cycle?.[1]
+    e.pavement=name==='Calle Siloy'?[4.419,4.217]:[2.376,3.985]
+    e.terrazo=0xca9a82
+    e.luzEnFachada=true
+    return
+  }
   if(real && name==='Calle Murcia' && e.road.oneway && e.road.cycle?.[1]){
     // Las bicicletas comparten la calzada en sentido a la Rambla.
     // El bajo de la farmacia queda a 7,7 m del eje junto al chaflán.
