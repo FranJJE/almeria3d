@@ -20,6 +20,7 @@ import { levante } from './levante.js'
 import { huertas, dibujarHuertas } from './huertas.js'
 import { vegaLevante } from './vega-levante.js'
 import { cascoOeste } from './casco-oeste.js'
+import { paseoHospital } from './paseo-hospital.js'
 import { centro } from './centro.js'
 import { paseoFama } from './paseo-fama.js'
 import { fotoActual } from './postales.js'
@@ -239,6 +240,7 @@ export class World {
       yield* paseoFama(this)
       yield* parqueViejo(this)
       yield* accesosParque(city)
+      yield* paseoHospital(city)
       yield* equipamientos(this)
       yield* jardinesSanMiguel(this)
       parqueOliveros(this)

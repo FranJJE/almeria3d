@@ -55,6 +55,16 @@ export function sueloRambla(x,z,margen=0){
 // La acera interior termina antes del carril bici y de los jardines.
 export function aceraCentro(e,real){
   if(real && e.road.sebastian)return aceraSebastian(e)
+  if(real && e.road.hospital){
+    // La línea de farolas ocupaba el centro de la acera, incluso
+    // delante del arco. Los apliques se apoyan en la propia fachada.
+    e.luzEnFachada=true
+    const estrecha=e.road.name==='Calle Hospital'
+    e.pavement=estrecha?[1.276,1.622]:[1.615,1.763]
+    e.terrazo=0xcdbca6
+    if(estrecha)e.margenSenal=1.293
+    return
+  }
   const {name}=e.road
   if(real && e.road.foot){
     if(name==='Calle de las Tiendas'){

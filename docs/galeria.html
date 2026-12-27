@@ -547,6 +547,35 @@ const campus=[
   ['Centro','Al caer la tarde en San Pedro','TardePedro','SanPedro'],
 ]
 groups.push(['Universidad de Almería y plaza de San Pedro','Campus y San Pedro',campus])
+const hospital=[
+  ['Casco histórico','La portada del MUREC','Murec'],
+  ['Casco histórico','El balcón de Santa María Magdalena','BalconHospital','Murec'],
+  ['Casco histórico','Entrada al museo desde la calle Hospital','ArcoMurec','Murec'],
+  ['Casco histórico','El zaguán','ZaguanMurec','PatioHospital'],
+  ['Casco histórico','Patio de las galerías','PatioHospital'],
+  ['Casco histórico','El atril bajo el arco','PanelMurec'],
+  ['Casco histórico','Iluminación del patio','LucesMurec','PatioHospital'],
+  ['Casco histórico','Cubiertas del Hospital y del Hospicio','VueloMurec','PatioHospital'],
+  ['Casco histórico','La calle de la Reina','ReinaSur','Jardinero'],
+  ['Casco histórico','El Hospicio junto al parque','Hospicio'],
+  ['Casco histórico','La Casa del Jardinero y la escalinata','Jardinero'],
+  ['Casco histórico','Fachada del enclave arqueológico','PuertaAlmeria'],
+  ['Casco histórico','El número 27 y el banco de la entrada','PortonEnclave'],
+  ['Casco histórico','Bajo el dintel','VestibuloPuerta','PortonEnclave'],
+  ['Casco histórico','Entre las dos torres de la muralla','ArcoEnclave','Salazones'],
+  ['Casco histórico','La pasarela sobre la factoría','PasarelaEnclave','Salazones'],
+  ['Casco histórico','Las seis balsas de salazón','Salazones'],
+]
+groups.push(['Del Hospital Provincial a la Puerta de Almería','Hospital y muralla',hospital])
+const quinientas=[
+  ['Ciudad Jardín','Kiosko Matías · 500 Viviendas','Matias'],
+  ['Ciudad Jardín','La plaza del Niño Jesús desde Darrícal','DarricalMatias','Matias'],
+  ['Ciudad Jardín','Barra y cafetera','BarraMatias','Matias'],
+  ['Ciudad Jardín','La farmacia de las 500 Viviendas','FarmaciaMatias','Matias'],
+  ['Ciudad Jardín','Un café bajo el toldo rojo','CafeMatias'],
+  ['Ciudad Jardín','La primera taza del día','TazaMatias','CafeMatias'],
+]
+groups.push(['Kiosko Matías y las 500 Viviendas','500 Viviendas',quinientas])
 // Los destinos numéricos conservan su número de lugar. Los demás son
 // accesos de barrio y no necesitan un número de descubrimiento.
 const walks=[
@@ -655,7 +684,7 @@ groups.push(['Paseos por los barrios','Barrios',walks])
 const el=s=>document.querySelector(s),viewer=el('dialog'),mode=el('#mode'),list=groups.flatMap(g=>g[2])
 const src=id=>'capturas/gal'+id+'.jpg'
 const walking=new Map(walks.map(([id,,name,angle])=>[name,{id,angle}]))
-for(const [id,,name,angle=name] of [...centro,...poniente,...parque,...ferrocarril,...cine,...litoral,...calles,...abastos,...toros,...infantil,...parques,...campus])walking.set(String(name??id),{id,angle,street:true})
+for(const [id,,name,angle=name] of [...centro,...poniente,...parque,...ferrocarril,...cine,...litoral,...calles,...abastos,...toros,...infantil,...parques,...campus,...hospital,...quinientas])walking.set(String(name??id),{id,angle,street:true})
 // Visitas de barrio que comparten sección con lugares numerados, como
 // las dos casetas de La Goleta. El GPS sigue hasta la mesa al aparcar.
 for(const angle of ['Aulario','Biblioteca'])walking.set(angle,{id:19,angle,street:true})
@@ -745,7 +774,7 @@ function href(id,image=id){
 let current=0
 groups.forEach(([title,label,items],i)=>{
   const link=document.createElement('a')
-  const anchor=items===walks?'barrios':items===centro?'centro':items===poniente?'poniente':items===parque?'parque':items===ferrocarril?'ferrocarril':items===cine?'cine':items===litoral?'litoral':items===calles?'calles':items===abastos?'abastos':items===toros?'toros':items===infantil?'infantil':items===parques?'parques':items===campus?'campus':'grupo'+i
+  const anchor=items===walks?'barrios':items===centro?'centro':items===poniente?'poniente':items===parque?'parque':items===ferrocarril?'ferrocarril':items===cine?'cine':items===litoral?'litoral':items===calles?'calles':items===abastos?'abastos':items===toros?'toros':items===infantil?'infantil':items===parques?'parques':items===campus?'campus':items===hospital?'hospital':items===quinientas?'quinientas':'grupo'+i
   link.textContent=label;link.href='#'+anchor
   el('nav').insertBefore(link,el('nav label'))
   const section=document.createElement('section')

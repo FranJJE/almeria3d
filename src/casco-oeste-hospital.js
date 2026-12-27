@@ -4,6 +4,7 @@ import { arcadeTop } from './architecture.js'
 import { arco, contorno, cuarterones, frente, paño, parcela, volumen } from './levante-arquitectura.js'
 import { volumenConPaso } from './porticos.js'
 import { edificio } from './fincas.js'
+import { aplique, coronacion } from './murec.js'
 import { letters } from './lettering.js'
 import { vistaBarrio } from './vistas-barrio.js'
 import { abrirPatio, accesoMuseo, huecosHospital, patiosHospital, radioMuseo } from './casco-oeste-patio.js'
@@ -46,6 +47,7 @@ function escudo(m,detalle){
   m.ellipsoid(0,y-.136,.688,.296,.369,.109,crema,M.marble,11,7)
   m.box(0,y-.124,.791,.043,.477,.042,piedra,M.marble)
   m.box(0,y-.153,.801,.421,.042,.034,piedra,M.marble)
+  coronacion(m,y+.294)
   m.box(0,y+.254,.614,.519,.071,.168,hierro,M.metal)
   for(let i=-2;i<3;i++){
     const x=i*.108
@@ -127,7 +129,8 @@ function verja(m,x,y,w,h){
 }
 
 function rotulo(m,x,z){
-  m.box(x,2.549,z,1.968,.664,.061,0x383531,M.metal)
+  m.box(x,2.549,z,1.968,.744,.061,0x383531,M.metal)
+  letters(m,'MUSEO DEL REALISMO',[x,2.291,z+.039],[1,0],1.548,.122,0xe7d2ab)
   letters(m,'MUREC',[x,2.598,z+.037],[1,0],1.649,.336,cal)
   m.box(x,2.349,z+.047,1.622,.022,.021,crema,M.metal)
 }
@@ -139,6 +142,23 @@ function entradaMuseo(m,base,techo,detalle){
   for(const s of [-1,1])m.box(x+s*(r+.09),y-1.134,.148,.175,2.274,.136,crema,M.ashlar)
   m.box(x,y+r+.132,.223,.201,.272,.114,crema,M.ashlar)
   rotulo(m,x+2.619,.174)
+  if(detalle){
+    // Juntas de las dovelas y hojas recogidas en los dos laterales.
+    for(let i=1;i<12;i++){
+      const a=i*Math.PI/12
+      const p=d=>[x+Math.cos(a)*d,y+Math.sin(a)*d,.266]
+      m.tube(p(r+.011),p(r+.151),.007,.008,0x9c8261,M.ashlar,4)
+    }
+    for(const s of [-1,1]){
+      m.box(x+s*(r-.024),base+1.114,-.417,.075,2.203,.922,caoba,M.iroko)
+      m.box(x+s*(r-.027),base+1.189,-.946,.103,2.427,.059,madera,M.iroko)
+      aplique(m,x+s*2.319,base+3.516)
+    }
+    for(const d of [1.737,4.52,7.303,10.086]){
+      m.box(x,techo-.102,-d,.917,.156,.223,hierro,M.metal)
+      m.box(x,techo-.186,-d,.864,.024,.191,0xffdb9f,M.lamp)
+    }
+  }
 }
 
 function zocalo(m,l,r,bajo,alto){
@@ -204,6 +224,14 @@ function hospital(m,b,city,detalle){
     if(i===14){
       m.at(pose(0,base,0),()=>portada(m,detalle))
       entradaMuseo(m,base-.047,paso,detalle)
+      if(detalle){
+        for(const x of [-11.494,4.727,13.745])aplique(m,x,base+3.616)
+        for(const x of [-2.841,2.841]){
+          m.post(x,base+.075,.266,height-base-.286,.062,0x846b51,M.metal,8)
+          for(const h of [.853,3.456,6.925])m.post(x,base+h,.266,.057,.091,hierro,M.metal,8)
+        }
+        m.box(0,height-.014,.151,w,.157,.327,piedra,M.ashlar)
+      }
       for(const x of [-14.013,-7.343,7.315,14.043]){
         vano(m,x,5.379,1.279,1.827,detalle)
         m.box(x,4.928,.109,1.419,.763,.156,crema,M.ashlar)
@@ -274,6 +302,7 @@ export function hospitalProvincial(world){
   const {city}=world
   const b=edificio(city,{barrio:'Casco histórico',key:'Murec',nombre:'Hospital de Santa María Magdalena',
     descripcion:'MUREC · portada de Santa María Magdalena',dibuja:hospital,alto,pasaje:true,hora:8.893,
+    aliases:['Hospital Provincial','Museo del Realismo Español Contemporáneo','MUREC','Hospital de Santa María Magdalena'],
     real:[-412.59,318.88,14,[-4.12,10.58,-.203]],local:[-423.99,363.07,3,[-3.95,13.314,-.166]]})
   if(!b)return
   if(city.survey){

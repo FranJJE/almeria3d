@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { along, distance, offset } from '../src/math.js'
 import { walkLevel } from '../src/suelo.js'
 import { huellasJayran } from '../src/casco-oeste-jayran.js'
+import { checkHospital } from './paseo-hospital.mjs'
 import { checkCerro } from './cerro-san-cristobal.mjs'
 import { accessWalk } from '../src/acceso-pie.js'
 import { footAccess } from '../src/enlaces-pie.js'
@@ -9,6 +10,7 @@ import { addressEntry } from '../src/map-fronts.js'
 import { contorno, frente } from '../src/levante-arquitectura.js'
 import { checkAlcazaba } from './alcazaba.mjs'
 import { checkAlmedina } from './almedina.mjs'
+import { checkPuertaAlmeria } from './puerta-almeria.mjs'
 import { checkPlazaVieja } from './plaza-vieja.mjs'
 import { checkPaseosParque } from './paseos-parque.mjs'
 import { checkParqueSalmeron } from './parque-salmeron.mjs'
@@ -25,8 +27,10 @@ function paseo(city,a,b,max=.218){
 }
 
 export function checkCascoOeste(check,city,world,plan){
+  checkHospital(check,city,plan,paseo)
   checkAlcazaba(check,city,plan,paseo)
   checkAlmedina(check,city,plan,paseo)
+  checkPuertaAlmeria(check,city,plan,paseo)
   checkPlazaVieja(check,city,plan,paseo)
   checkParqueSalmeron(check,city,plan,paseo)
   checkPaseosParque(check,city,plan)
@@ -79,7 +83,7 @@ export function checkCascoOeste(check,city,world,plan){
     for(const u of [-17.16,-14.12,-12.47,-10.07])paseo(city,p(u,-10),p(u,4.821))
     for(const v of [1.579,3.892])paseo(city,p(-21.776,v),p(9.114,v))
   })
-  if(real)check(zona+'el portal 62 se alcanza por los peldaños de Puerta de Almería',()=>{
+  if(real)check(zona+'el portal 62 de Puerta de Almería comunica a nivel con la acera',()=>{
     const puerta=addressEntry(city,'Parque Nicolás Salmerón 62',[-353,353])
     assert.ok(distance(puerta.premise.wall,[-520.43,336.86])<.09)
     const tramo=accessWalk(city,puerta)
@@ -88,7 +92,7 @@ export function checkCascoOeste(check,city,world,plan){
     const b=city.buildings.find(b=>b.name==='Enclave Arqueológico Puerta de Almería')
     const {x,z,yaw}=frente(contorno(b),4),p=(u,v)=>offset([x,z],u,v,yaw)
     for(const u of [1.029,3.193,5.531])paseo(city,p(u,7.416),p(u,.46))
-    assert.ok(walkLevel(city,...p(3.193,.46))>walkLevel(city,...p(3.193,7.416))+1.9)
+    assert.ok(Math.abs(walkLevel(city,...p(3.193,.46))-walkLevel(city,...p(3.193,7.416)))<.121)
   })
   check(zona+'el GPS llega a los jardines, al mirador y a los dos recintos altos de la Alcazaba',()=>{
     const castillo=['Homenaje','Ermita','Alberca','CasasArabes','Odalisca']

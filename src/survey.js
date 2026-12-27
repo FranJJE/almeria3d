@@ -703,6 +703,22 @@ export function surveyRoads(map){
   callesSebastian(roads)
   calleManuelLuque(roads)
   callesAlmanzor(roads)
+  // Los seis metros genéricos de Hospital llegan a cubrir el zócalo
+  // del museo. Respetar su único carril y el paso por la acera de enfrente.
+  for(const [i,t] of roads.entries()){
+    if(t.name==='Calle Hospital' && t.oneway && t.lanes===1 && t.points.length===11 &&
+      distance(t.points.at(-1),[-453.41,282.45])<.08)
+      roads[i]={...t,width:3.376,kerbs:[-1,-1],hospital:true}
+  }
+  // Al sur de Pedro Jover, la acera de poniente de la Reina baja
+  // hasta el pie del paseo de San Luis. Se mantienen los dos carriles.
+  const reina=roads.findIndex(t=>t.name==='Calle de la Reina' && t.oneway && t.lanes===2 &&
+    t.points.length===21 && distance(t.points[9],[-453.41,282.45])<.08)
+  if(reina!==-1){
+    const t=roads[reina]
+    roads.splice(reina,1,{...t,width:5.52,kerbs:[-1,-1],hospital:true,points:t.points.slice(0,10)},
+      {...t,points:t.points.slice(9)})
+  }
   // Entrada desde Gerona. El eje pasaba a 2,56 m de las viviendas.
   // Repartir el ancho libre entre las dos aceras sin mover los cruces.
   const alvarez=roads.findIndex(r=>r.name==='Calle Álvarez de Castro' && r.oneway && r.width===6 &&

@@ -1,5 +1,6 @@
 import { offset, pose, TAU } from './math.js'
 import { M, UP, tint } from './mesh.js'
+import { aplique, atril, panelPatio } from './murec.js'
 import { arcadeTop } from './architecture.js'
 import { contorno, frente, paño } from './levante-arquitectura.js'
 import { connectStreet } from './paseos.js'
@@ -60,6 +61,20 @@ export function abrirPatio(city,b){
     access:museo.p(-.703,-3.143),face:museo.p(1.936,5.935),pitch:-.218}
   connectStreet(city,vista,p(2.127),p(-fondoPaso),museo.p(6.323,-6.223))
   vistaBarrio(city,'Casco histórico',vista)
+  // Focos interiores en los cuatro lados del patio y el zaguán.
+  for(const s of [-1,1]){
+    for(const d of [-1,1]){
+      city.fixture(museo.p(s*9.342,d*3.213),y+b.clearance-.331,1.352)
+      city.fixture(museo.p(s*3.14,d*8.985),y+b.clearance-.331,1.352)
+    }
+  }
+  for(const v of [-2.143,-8.163])city.fixture(p(v),y+b.clearance-.353,1.212)
+  const [u,v]=atril
+  city.solid(...museo.p(u,v),1.218,.453,a,1.346)
+  const panel={key:'PanelMurec',description:'MUREC · panel de las galerías',hour:12.48,carAccess:vista.access,
+    aliases:['Atril del Hospital','Panel del MUREC'],access:museo.p(u,v-1.428),face:museo.p(u,v),pitch:.31}
+  if(vista.streetWalk)connectStreet(city,panel,...vista.streetWalk.points.slice(1))
+  vistaBarrio(city,'Casco histórico',panel)
 }
 
 // La segunda abertura, sobre el hospicio de poniente, es visible en la
@@ -94,13 +109,14 @@ function columna(m,x,h,detalle){
   m.box(x,h-.218,.054,.612,.092,.464,crema,M.marble)
 }
 
-function ventanaAlta(m,x,h,detalle){
+function ventanaAlta(m,x,h,detalle,museo){
   const b=h+.946,y=b+1.316,r=.448
-  paño(m,x,(b+y)/2,.043,2*r,y-b,cristal,M.window)
+  const vidrio=museo?0x655643:cristal,material=museo?M.lamp:M.window
+  paño(m,x,(b+y)/2,.043,2*r,y-b,vidrio,material)
   const n=detalle?8:4
   for(let i=0;i<n;i++){
     const p=j=>[x+Math.cos(j*Math.PI/n)*r,y+Math.sin(j*Math.PI/n)*r,.042]
-    m.tri([x,y,.042],p(i),p(i+1),cristal,M.window,[0,0,1])
+    m.tri([x,y,.042],p(i),p(i+1),vidrio,material,[0,0,1])
   }
   if(!detalle)return
   m.box(x,b-.05,.057,1.076,.105,.17,crema,M.marble)
@@ -119,7 +135,14 @@ function corredor(m,patio,i,paso,l,fondo,h,detalle){
     if(detalle)m.at(pose(x,0,-.664,Math.PI),()=>{
       arcadeTop(m,0,inicio,0,r,h,.012,0,cal,crema,10)
     })
-    ventanaAlta(m,x,h,detalle)
+    ventanaAlta(m,x,h,detalle,patio===museo)
+    if(detalle && patio===museo){
+      if(k===1 || k===4)aplique(m,x-paso/2,h+.048)
+      // Luminarias empotradas al fondo de cada vano.
+      m.post(x,h-.087,-fondo*.58,.078,.184,0x644d34,M.metal,10)
+      m.post(x,h-.098,-fondo*.58,.026,.148,0xffdb94,M.lamp,10)
+      m.box(x,h-.235,-fondo+.129,paso-.394,.05,.084,0xd4ad72,M.lamp)
+    }
     if(patio===museo && i===0 && k===n-1)continue
     const puerta=k===Math.floor(n/2)
     const y=puerta?1.539:1.878,width=puerta?1.726:.947,alto=puerta?3.081:1.718
@@ -188,7 +211,21 @@ export function patiosHospital(m,b,city,detalle){
         const [u,v]=offset([0,0],0,-r,a)
         m.at(pose(u,0,v,a),()=>corredor(m,patio,i,paso,l,fondoGaleria,b.clearance-nivel,ver))
       })
-      if(patio===museo)bronces(m)
+      if(patio===museo){
+        bronces(m)
+        panelPatio(m,detalle)
+        // Registro enrasado de la solería y bajantes en los rincones.
+        m.floor(0,.01,0,1.363,1.349,hierro,M.metal)
+        m.floor(0,.013,0,1.302,1.294,0xd7cbb4,M.marble)
+        if(detalle)for(const s of [-1,1]){
+          m.floor(.511*s,.017,0,.088,.035,hierro,M.metal)
+          for(const d of [-1,1]){
+            const u=s*(patio.ancho/2-.138),v=d*(patio.fondo/2-.153)
+            m.post(u,0,v,b.clearance-nivel+3.803,.057,0x665342,M.metal,7)
+            for(const h of [.481,3.519,6.761])m.post(u,h,v,.061,.079,hierro,M.metal,7)
+          }
+        }
+      }
     })
   }
 }
