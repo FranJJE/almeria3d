@@ -144,5 +144,5 @@ export function* heritage(world) {
   butterflies(world)
   yield
   yield* laConstitucion(world)
-  villa(world)
+  yield* villa(world)
 }

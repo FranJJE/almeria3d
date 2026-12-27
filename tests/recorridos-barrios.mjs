@@ -31,6 +31,7 @@ import { checkComerciosNorte } from './comercios-norte.mjs'
 import { checkPuertoSur } from './puerto-sur.mjs'
 import { checkIntermodal } from './intermodal.mjs'
 import { checkCortijoGrande } from './cortijo-grande.mjs'
+import { checkCasaCine } from './casa-cine.mjs'
 import { checkRefugios } from './refugios.mjs'
 import { checkNorteEquipamientos } from './norte-equipamientos.mjs'
 import { checkCaridad } from './popular-caridad.mjs'
@@ -88,6 +89,7 @@ export function checkDistricts(check,city,world,plan){
   checkPuertoSur(check,city,world,plan)
   checkIntermodal(check,city,world,plan)
   checkCortijoGrande(check,city,world,plan)
+  checkCasaCine(check,city,world,plan)
   check(plan+' · El Zapillo y San Miguel conservan los accesos del paseo',()=>checkZapilloBarrio(city,city.map.source==='local'))
   checkRefugios(check,city,plan)
   checkNorteUrbano(check,city,world,plan)

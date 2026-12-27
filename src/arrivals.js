@@ -114,7 +114,8 @@ export function galleryEntry(options){
   if(p.id===9 && name==='Penaltis')return {...p,variant:name}
   if(p.id===64 && name==='Noria')return {...p,variant:name}
   if(p.id===64 && name==='Cabina')return cabin()
-  if(name==='Interior' && [3,8,15,23,30,49].includes(p.id))return {...p,indoor:true}
+  if(name==='Interior' && [3,8,15,18,23,30,49].includes(p.id))return {...p,indoor:true}
+  if(p.id===18 && ['Postales','ChimeneaCine','MiradorCine'].includes(name))return {...p,indoor:true,insideAt:name}
   if(p.id===8 && name==='Maqueta' || p.id===15 && name==='Piano' || p.id===49 && (name==='Batuta' || name==='Ensayo'))return {...p,indoor:true,insideAt:name}
   if(p.id===48 && nuevaCorners.includes(name))return districtEntry('Nueva Andalucía',name)
   const shore=coast[p.id]
@@ -314,6 +315,9 @@ export function otherViews(item,city,traffic){
     choices.push({name:view.description,place:pick(key)})
   if(id===8 && city.rooms?.has(8))choices.push({name:'Tren en miniatura',place:pick('Maqueta')})
   if(id===15 && city.rooms?.get(15)?.arrivals?.Piano)choices.push({name:'Tocar el piano de cola',place:pick('Piano')})
+  if(id===18 && city.rooms?.has(18))for(const [key,name] of [
+    ['ChimeneaCine','Chimenea y fotografías'],['MiradorCine','Mirador del Cortijo Romero'],['Postales','Proyectar postales de Almería']
+  ])choices.push({name,place:pick(key)})
   if(id===49 && city.rooms?.get(49)?.arrivals?.Ensayo)choices.push({name:'Ver el ensayo del cuarteto',place:pick('Ensayo')})
   if(id===49 && city.rooms?.get(49)?.arrivals?.Batuta)choices.push({name:'Dirigir el cuarteto',place:pick('Batuta')})
   if(id===48 && city.nueva?.main){

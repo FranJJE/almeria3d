@@ -552,6 +552,14 @@ En **Pausa**, ajusta la hora, el ciclo de día y noche, el tráfico, la calidad 
 
 ## Visitas interiores
 
+### Del jardín de la Casa del Cine al proyector
+
+En **M → Qué hacer → Paseos con GPS**, elige [Pérgolas del Cortijo Romero → Casa del Cine](https://almeria3d.es/?real&offline&plan=PaseoRomero). Cruza las pérgolas rojas, rodea la fuente y sube al porche. También puedes [aparcar en Camino Romero](https://almeria3d.es/?real&offline&lugar=18&coche) y continuar a pie por la verja junto al cartel del museo.
+
+En el porche, pulsa **F**, **A** en el mando o el botón de interacción para entrar. Sube la escalera de mármol para ver el [jardín desde el mirador](https://almeria3d.es/?real&offline&plan=MiradorCine). Abajo, junto a la [chimenea](https://almeria3d.es/?real&offline&plan=ChimeneaCine), busca el paso a la sala de proyección.
+
+En **Qué hacer → Cultura y miradores** puedes ir directamente a [Proyectar postales de Almería](https://almeria3d.es/?real&offline&plan=Postales). Cuando aparezca **Siguiente postal**, usa el mismo botón para cambiar de vista. Hay ocho. Cada una lleva el nombre del lugar y se queda en pantalla hasta que la pases. Para salir, aléjate del proyector y vuelve a pulsar el botón de interacción.
+
 ### Una parada en Casa Puga
 
 En el mapa incluido, desde la calle de las Tiendas gira a la izquierda en Jovellanos. Al pasar Lope de Vega busca las dos macetas y el [rótulo blanco de Casa Puga](https://almeria3d.es/?real&offline&barrio=Centro&vista=CasaPuga). Acércate a la puerta de la derecha y pulsa **F**, **A** en el mando o el botón de entrar en la pantalla.

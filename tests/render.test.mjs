@@ -267,6 +267,22 @@ test('All destinations generate complete near and distant scenery with valid ver
       // Dos hojas del telón, el sol, el pesquero y tres filas de olas.
       assert.equal(moving.length,2+1+1+3)
       assert.ok(moving.every(piece=>piece.model.every(Number.isFinite)))
+    }else if(id===18){
+      // Solo se envía la postal elegida. La siguiente reutiliza la
+      // posición de la pantalla y cambia las coordenadas del atlas.
+      assert.equal(moving.length,1)
+      assert.ok(moving[0].model.every(Number.isFinite))
+      assert.ok(sim.visit({...places[id],indoor:true,insideAt:'Postales'},false))
+      const postales=new Set()
+      for(let i=0;i<8;i++){
+        const proyeccion=world.visible(sim.viewpoint(.5),Infinity).filter(o=>o.model)
+        assert.equal(proyeccion.length,1)
+        assert.deepEqual(proyeccion[0].model,moving[0].model)
+        postales.add(proyeccion[0].mesh)
+        assert.ok(sim.interact())
+      }
+      assert.equal(postales.size,8)
+      sim.placeWalker(...room.point(...room.entry),room.yaw)
     }else if(room.playAt==='Piano'){
       // En reposo se envía el teclado en una pieza. Al tocar, todas las
       // blancas comparten una malla y todas las negras, otra.

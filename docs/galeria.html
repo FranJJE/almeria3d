@@ -92,7 +92,7 @@ const groups=[
  ['Los Juegos Mediterráneos','Estadio',[[9,'Estadio de los Juegos Mediterráneos'],[36,'Pista de atletismo del Anexo'],[37,'Palacio de los Juegos Mediterráneos'],[38,'Glorieta del Estadio'],[39,'Espacio ALMA']]],
  ['Nueva Andalucía y Padre Méndez','Nueva Andalucía',[[46,'IES Azcona'],[47,'Avenida Padre Méndez'],[49,'Conservatorio Julián Arcas'],[48,'Plaza de Nueva Andalucía'],[44,'Rafael Florido'],[57,'Frontón Andarax']]],
  ['De Regiones a la Bola Azul','Regiones',[[56,'Virgen de la Luz'],[50,'Plaza de San Isidro'],[55,'San Isidro Labrador'],[50,'Patio del mercado','Patio'],[51,'Pabellón Moisés Ruiz'],[51,'Pista de voleibol','Volley'],[52,'Bola Azul']]],
- ['El Diezmo y Los Molinos','Los Molinos',[[59,'Castillo del Diezmo'],[54,'Molino de los Díaz'],[53,'Plaza de Fátima'],[53,'Antigua escuela','Escuela'],[60,'Puerta del Ingenio'],[61,'Constantino Cortés'],[61,'Campo de fútbol','Futbol'],[62,'Tenis de Los Molinos'],[62,'Pistas de tenis','Pista'],[18,'Casa del Cine']]],
+ ['El Diezmo y Los Molinos','Los Molinos',[[59,'Castillo del Diezmo'],[54,'Molino de los Díaz'],[53,'Plaza de Fátima'],[53,'Antigua escuela','Escuela'],[60,'Puerta del Ingenio'],[61,'Constantino Cortés'],[61,'Campo de fútbol','Futbol'],[62,'Tenis de Los Molinos'],[62,'Pistas de tenis','Pista']]],
  ['La Goleta y el recinto ferial','La Goleta',[[63,'Portada de la Feria'],[63,'Iluminación de la portada','Feria'],['La Goleta','Caseta La Pita','Caseta'],['La Goleta','Caseta Municipal','CasetaMunicipal'],[64,'Noria de la Feria'],[64,'Noria al anochecer','Noria'],['La Goleta','Taquilla de la noria','Taquilla'],[64,'Subir a la noria','Cabina'],
   ['La Goleta','Cacharros de la Feria','Cacharros'],['La Goleta','Látigo Macareno','Latigo'],
   ['La Goleta','Coches de choque','AutosFeria'],['La Goleta','Barca vikinga','BarcaFeria'],
@@ -339,6 +339,20 @@ const ferrocarril=[
   ['Oliveros','Andén de embarque','PatioIntermodal'],
 ]
 groups.push(['Del Cable Inglés a las dos estaciones','Cable y estaciones',ferrocarril])
+const cine=[
+  ['La Loma','Camino Romero y la cancela','PortadaCine'],
+  [18,'Casa del Cine'],
+  ['La Loma','Pérgolas del Cortijo Romero','PergolaCine'],
+  ['La Loma','El surtidor del jardín','FuenteCine'],
+  ['La Loma','El estanque','EstanqueCine'],
+  ['La Loma','Columnas del porche','PorcheCine'],
+  [18,'La escalera de mármol','Interior18','Interior'],
+  [18,'Fotos de la chimenea','ChimeneaCine'],
+  [18,'Mirador de la planta alta','MiradorCine'],
+  [18,'Ocho postales de Almería','Postales'],
+  ['La Loma','La Casa del Cine al anochecer','JardinCine'],
+]
+groups.push(['Casa del Cine y jardines del Cortijo Romero','Casa del Cine',cine])
 // Los destinos numéricos conservan su número de lugar. Los demás son
 // accesos de barrio y no necesitan un número de descubrimiento.
 const walks=[
@@ -459,7 +473,7 @@ groups.push(['Paseos por los barrios','Barrios',walks])
 const el=s=>document.querySelector(s),viewer=el('dialog'),mode=el('#mode'),list=groups.flatMap(g=>g[2])
 const src=id=>'capturas/gal'+id+'.jpg'
 const walking=new Map(walks.map(([id,,name,angle])=>[name,{id,angle}]))
-for(const [id,,name,angle=name] of [...centro,...poniente,...parque,...ferrocarril])walking.set(String(name??id),{id,angle,street:true})
+for(const [id,,name,angle=name] of [...centro,...poniente,...parque,...ferrocarril,...cine])walking.set(String(name??id),{id,angle,street:true})
 // Visitas de barrio que comparten sección con lugares numerados, como
 // las dos casetas de La Goleta. El GPS sigue hasta la mesa al aparcar.
 for(const [id,,name] of list)if(typeof id==='string' && !walking.has(name))
@@ -483,7 +497,7 @@ function href(id,image=id){
 let current=0
 groups.forEach(([title,label,items],i)=>{
   const link=document.createElement('a')
-  const anchor=items===walks?'barrios':items===centro?'centro':items===poniente?'poniente':items===parque?'parque':items===ferrocarril?'ferrocarril':'grupo'+i
+  const anchor=items===walks?'barrios':items===centro?'centro':items===poniente?'poniente':items===parque?'parque':items===ferrocarril?'ferrocarril':items===cine?'cine':'grupo'+i
   link.textContent=label;link.href='#'+anchor
   el('nav').insertBefore(link,el('nav label'))
   const section=document.createElement('section')

@@ -1045,7 +1045,7 @@ import { otherView } from '../src/arrivals.js'
 
 test('Entrar desde la calle y volver al exterior mantiene el coche y el GPS',()=>{
   const sim=new Simulation(city)
-  const lugares=[3,8,15,30,49]
+  const lugares=[3,8,15,18,30,49]
   assert.deepEqual([...city.rooms.keys()].sort((a,b)=>a-b),[...lugares,districtRooms.theatre,districtRooms.refugio,districtRooms.climbbox,districtRooms.o3])
   for(const id of lugares){
     const r=city.rooms.get(id)
@@ -1072,7 +1072,7 @@ test('Entrar desde la calle y volver al exterior mantiene el coche y el GPS',()=
       }
     }
     const progress=distance(entry,at(sim.walker))
-    assert.ok(progress>({3:8,8:5.51,15:31,30:55,49:11})[id],r.name+' '+progress)
+    assert.ok(progress>({3:8,8:5.51,15:31,18:6.5,30:55,49:11})[id],r.name+' '+progress)
     if(id===15)close(sim.walker.y,r.y+1.148,.07)
     assert.equal(sim.visited.size,streetCount)
     assert.equal(sim.goal.id,9)
@@ -1096,7 +1096,7 @@ test('Entrar desde la calle y volver al exterior mantiene el coche y el GPS',()=
 })
 test('Las vistas de interior se abren a pie y respetan el regreso al coche',()=>{
   const sim=new Simulation(city)
-  for(const id of [3,8,15,30,49]){
+  for(const id of [3,8,15,18,30,49]){
     const direct=otherView(places[id],city)
     const link='lugar='+id+'&vista=Interior'
     assert.deepEqual(galleryEntry(new URLSearchParams(link)),direct.place)

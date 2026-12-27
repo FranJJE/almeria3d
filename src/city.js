@@ -63,7 +63,8 @@ export const landmarks = [
   {id:'velas',x:92,z:614,rx:24,rz:63},
   {id:'purchena',x:6,z:-220,rx:19,rz:19},
   {id:'consistorio',x:-294,z:-30,rx:42,rz:43},
-  {id:'cine',x:2063,z:-1310,rx:24,rz:25}
+  // La crujía del jardín es una terraza pisable sobre el anexo.
+  {id:'cine',x:2063,z:-1305,rx:24,rz:30}
 ]
 export function special(x,z,r=0) {
   if(x>-50-r && x<407+r && z>701-r && z<1031+r) {
