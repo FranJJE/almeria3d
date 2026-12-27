@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { Agenda,claveAgenda,diaAlmeria,misionDelDia,rotuloDia } from '../src/agenda.js'
-import { distintivos,misiones } from '../src/misiones.js'
+import { distintivos,laminas,misiones,porLamina } from '../src/misiones.js'
 
 const inicio=diaAlmeria(Date.UTC(2026,11,28,12))
 const memoria=()=>({
@@ -24,15 +24,16 @@ test('Hoy en Almería cambia a medianoche peninsular incluso al adelantar y atra
   assert.match(rotuloDia(dia('2026-12-31T23:00')),/1 de enero/)
 })
 
-test('Cada ciclo ofrece las 30 postales sin repeticiones, también antes del estreno',()=>{
+test('La selección diaria recorre las 60 postales, también antes del estreno',()=>{
   const ids=new Set(misiones.map(m=>m.id))
-  assert.equal(misiones.length,30)
-  assert.equal(ids.size,30)
-  assert.equal(new Set(misiones.map(m=>m.imagen)).size,30)
+  assert.equal(misiones.length,60)
+  assert.equal(ids.size,misiones.length)
+  assert.equal(misiones.length,laminas.length*porLamina)
+  assert.equal(new Set(misiones.map(m=>m.imagen)).size,misiones.length)
   for(const desde of [inicio-107,inicio,inicio+201]){
     const ciclo=misiones.map((_,i)=>misionDelDia(desde+i).id)
     assert.deepEqual(new Set(ciclo),ids)
-    assert.equal(misionDelDia(desde+30).id,ciclo[0])
+    assert.equal(misionDelDia(desde+misiones.length).id,ciclo[0])
   }
   for(const m of misiones){
     assert.ok(m.dato && m.titulo && m.postal && m.historia && m.min<=7)
@@ -64,15 +65,90 @@ test('Al retomar se conservan el paso y la salida, una segunda pestaña no rebob
   assert.ok(d.postales.has(misionDelDia(inicio).id))
 })
 
-test('Los días sueltos suman para los distintivos y repetir un encargo no duplica la postal',()=>{
+test('Los días sueltos suman y saltarse un ciclo nunca ofrece un encargo superado',()=>{
   const store=memoria()
   for(let i=0;i<50;i++){
-    const a=new Agenda(inicio+7*i,store)
+    const a=new Agenda(inicio+misiones.length*i,store)
+    assert.ok(!a.completa)
     a.guardar({},true)
     assert.equal(a.dias.size,i+1)
-    assert.equal(a.postales.size,Math.min(i+1,30))
+    assert.equal(a.postales.size,i+1)
   }
   assert.deepEqual(distintivos.map(([meta])=>meta),[7,15,30,50])
+})
+
+test('Una destacada y tantas opcionales como se quiera, incluso después de cerrar el juego',()=>{
+  const store=memoria()
+  let a=new Agenda(inicio,store)
+  assert.equal(a.destacada,'americano')
+  assert.equal(a.siguiente().id,'taxi')
+  a.avisos(false)
+  for(let n=0;n<misiones.length;n++){
+    const id=a.hoy.id
+    assert.ok(!a.postales.has(id))
+    assert.ok(a.guardar({},true))
+    a=new Agenda(inicio,store)
+    assert.equal(a.destacada,'americano')
+    assert.equal(a.dias.size,1)
+    assert.equal(a.logros,n+1)
+    assert.ok(!a.sugerencias && a.completa && !a.elegir('americano'))
+    assert.equal(a.hoy.id,id)
+    if(n+1<misiones.length)assert.ok(a.elegir(a.siguiente().id))
+  }
+  assert.ok(a.agotada && !a.siguiente())
+  a.cambiar(inicio+1)
+  assert.ok(a.completa && !a.siguiente() && !a.guardar({},true))
+  assert.equal(a.dias.size,1)
+  a.avisos(true)
+  assert.ok(new Agenda(inicio+1,store).sugerencias)
+})
+
+test('Las opcionales no se repiten al llegar su fecha y las pausas guardan cada paso por separado',()=>{
+  const store=memoria()
+  const a=new Agenda(inicio,store)
+  a.guardar({activa:true,paso:1})
+  assert.ok(!a.elegir('taxi'))
+  a.guardar({activa:false})
+  assert.ok(a.elegir('taxi'))
+  assert.equal(a.hoy.paso,0)
+  a.guardar({paso:1})
+  a.guardar({},true)
+  const b=new Agenda(inicio,store)
+  assert.ok(b.completa && b.elegir(b.destacada))
+  assert.equal(b.hoy.paso,1)
+  b.guardar({},true)
+  const c=new Agenda(inicio+1,store)
+  assert.ok(!c.completa && !c.postales.has(c.hoy.id))
+  assert.equal(c.pausadas.size,0)
+  assert.ok(!c.elegir('taxi'))
+  assert.equal(c.destacada,c.hoy.id)
+})
+
+test('Una pestaña desactualizada no completa la siguiente misión y los avisos se comparten',()=>{
+  const store=memoria(),a=new Agenda(inicio,store),b=new Agenda(inicio,store)
+  a.guardar({},true)
+  a.elegir('piano')
+  a.avisos(false)
+  assert.ok(!b.guardar({},true))
+  assert.ok(!b.sugerencias && !b.completa)
+  assert.equal(b.hoy.id,'piano')
+  assert.equal(b.postales.size,1)
+  assert.equal(new Agenda(inicio,store).hoy.id,'piano')
+})
+
+test('Las partidas de 30 postales conservan premios, sombrilla y misión en curso',()=>{
+  const store=memoria()
+  const dias=Array.from({length:50},(_,i)=>[inicio-49+i,'sombrilla'])
+  store.valor=JSON.stringify({dias,hoy:{dia:inicio,id:'sombrilla',paso:1,color:2}})
+  const a=new Agenda(inicio,store)
+  assert.ok(a.completa && a.sugerencias)
+  assert.deepEqual(a.sombra,{dia:inicio,color:2})
+  assert.equal(a.logros,50)
+  assert.equal(a.postales.size,1)
+  store.valor=JSON.stringify({dias,hoy:{dia:inicio+1,id:'indalo',paso:1,activa:true}})
+  const b=new Agenda(inicio+1,store)
+  assert.equal(b.hoy.id,'indalo')
+  assert.ok(b.hoy.activa && !b.completa && !b.sombra)
 })
 
 test('Las entradas dañadas se ignoran y es posible jugar con el almacenamiento bloqueado',()=>{

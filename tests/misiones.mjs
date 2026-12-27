@@ -6,7 +6,8 @@ import { stopChoices } from '../src/choices.js'
 import { cue,signalDog } from '../src/circuito-canino.js'
 import { playGuitar } from '../src/cuerdas.js'
 import { Diaria } from '../src/diaria.js'
-import { misiones } from '../src/misiones.js'
+import { misiones,turnos } from '../src/misiones.js'
+import { jugarActividad } from './descubrir.mjs'
 import { snapshot } from '../src/partida.js'
 import { penaltyPress } from '../src/penaltis.js'
 import { colocarSombrilla } from '../src/playas.js'
@@ -15,7 +16,7 @@ import { toggleHelm } from '../src/travesia.js'
 import { advance,follow } from './a-pie.mjs'
 
 const inicio=diaAlmeria(Date.UTC(2026,11,28,12))
-const diaDe=id=>inicio+misiones.findIndex(m=>m.id===id)
+const diaDe=id=>inicio+turnos.findIndex(m=>m.id===id)
 const memoria=()=>({getItem(){return this.valor??null},setItem(k,v){this.valor=v}})
 
 // Recorre las rutas con los controles a pie y usa la interacción normal.
@@ -24,7 +25,7 @@ function jugar(city,dia,store){
   const agenda=new Agenda(dia,store)
   const d=new Diaria(agenda)
   const sim=new Simulation(city,{event:e=>{
-    if(['pluck','door','whistle'].includes(e))d.actualizar(e)
+    if(['pluck','door','whistle','click'].includes(e))d.actualizar(e)
   }})
   const update=sim.update.bind(sim)
   sim.update=(dt,keys)=>{update(dt,keys);d.actualizar()}
@@ -37,8 +38,15 @@ function jugar(city,dia,store){
     esperar(.32)
   }
   d.vincular(sim)
+  const m=misionDelDia(dia)
+  if(m.callejero && !city.survey){
+    assert.ok(!d.mision.callejero && d.preparar())
+    return d
+  }
+  assert.equal(d.mision.id,m.id)
   assert.ok(d.iniciar(true))
   esperar(.3)
+  if(m.directa)jugarActividad(sim,d)
   for(let n=0;n<12 && !agenda.completa;n++){
     if(sim.walker.bench){interactuar();esperar(2.5)}
     if(sim.camera.scope)interactuar()
@@ -122,6 +130,7 @@ export function checkMisiones(check,city,world,plan){
     check(titulo+m.titulo,()=>{
       const store=memoria()
       const d=jugar(city,dia,store)
+      if(m.callejero && !city.survey)return
       assert.deepEqual([...d.agenda.postales],[m.id])
       if(m.id!=='sombrilla')return
       const {p,color}=d.sombrilla,n=world.landmarks.length
@@ -130,6 +139,9 @@ export function checkMisiones(check,city,world,plan){
       try{
         colocarSombrilla(world,d.sombrilla)
         colocarSombrilla(world,d.sombrilla)
+        assert.ok(d.elegir(d.propuesta.id))
+        assert.deepEqual(d.sombrilla,{p,color})
+        assert.deepEqual(new Agenda(dia,store).sombra,{dia,color})
         assert.equal(world.landmarks.length,n+1)
         assert.ok(city.collision(...p,.35))
         d.sincronizar(dia+1)

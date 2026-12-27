@@ -10,7 +10,7 @@ const tones={
 
 export function startMusic(tone){
   return {tone,time:0,close:true,mode:'free',cursor:0,select:false,round:0,count:0,miss:false,
-    struck:Array(8).fill(-Infinity),last:[null,null],queue:[],until:0}
+    struck:Array(8).fill(-Infinity),tocadas:new Set(),last:[null,null],queue:[],until:0}
 }
 
 export const phrase=s=>tones[s.tone][s.round]
@@ -73,6 +73,7 @@ export function musicStep(s,dt,event){
   while(s.queue.length && s.queue[0].at<=s.time+1e-8){
     const hit=s.queue.shift()
     const {key,at,side}=hit
+    if(s.mode==='free' || s.mode==='answer' || s.mode==='done')s.tocadas.add(key)
     s.struck[key]=at
     s.last[side]=hit
     event('bar',{tone:s.tone,hz:pitch(s.tone,key)})

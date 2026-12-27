@@ -5,6 +5,7 @@ import { Album } from './album.js'
 import { Agenda,claveAgenda,diaAlmeria } from './agenda.js'
 import { Diaria } from './diaria.js'
 import { Hoy } from './hoy.js'
+import { laminas } from './misiones.js'
 import { colocarSombrilla } from './playas.js'
 import { albumKey,leerAlbum } from './gente.js'
 import { takeBike } from './bicicleta.js'
@@ -147,10 +148,12 @@ function revisarDia(otraPestana=false){
   diaria.sincronizar(dia)
   colocarSombrilla(world,diaria.sombrilla)
   if(panel==='today')hoy.ficha()
+  if(panel==='tutorial')byId('introMission').textContent=hoy.resumen
   if(panel==='map' && big.tab==='activities')big.results()
 }
 const tutorial=new Tutorial(byId('tutorial'),{
   plans:()=>starterPlans(sim),
+  today:()=>hoy.resumen,
   openMap:item=>show('map',item),
   play:item=>{
     if(beginActivity(sim,item))closeMap()
@@ -293,7 +296,8 @@ async function chooseCity(data) {
   const game=new Simulation(city,{traffic,announce:(message,duration)=>hud.note(message,duration),event:(name,value)=>{
     sound.effect(name,value)
     input.rumble(name,value)
-    if((name==='pluck' || name==='door' || name==='whistle') && game===sim)diaria.actualizar(name)
+    if((name==='pluck' || name==='door' || name==='whistle' || name==='click' && game.room?.id===1004) &&
+      game===sim)diaria.actualizar(name)
     if(name==='finishSkate')syncSkate(game)
     if(name==='finishRayuela')syncRayuela(game)
     if(name==='finishPenalties')syncPenalties(game)
@@ -443,8 +447,9 @@ function show(name,place=null) {
   document.activeElement?.blur()
   if(panel==='air')air.close()
   if(from==='map' && (!name || name==='album' || name==='today'))atlas.tiles.clear()
-  if(from==='tutorial' && name!==from){
-    if(!name && !tutorial.replay && !diaria.agenda.completa)hoy.aviso('bienvenida')
+  const desdeTutorial=from==='today' && hoy.origen==='tutorial'
+  if((from==='tutorial' && name!=='today' || desdeTutorial) && name!=='tutorial'){
+    if(from==='tutorial' && !name && !tutorial.replay && !diaria.agenda.completa)hoy.aviso('bienvenida')
     tutorial.close()
     if(!prefs.tutorial){prefs.tutorial=true;save()}
   }
@@ -470,7 +475,10 @@ function show(name,place=null) {
   }
   if(name==='album')album.open(sim,place,from)
   if(name==='today')hoy.abrir(from)
-  if(name==='tutorial')tutorial.open(from==='pause')
+  if(name==='tutorial'){
+    if(desdeTutorial)tutorial.resume()
+    else tutorial.open(from==='pause')
+  }
   if(name==='pause') {
     byId('albumButton').hidden=!sim.city.encuentros?.length
     byId('albumProgress').textContent=album.progress(sim.city.encuentros||[])
@@ -1299,7 +1307,7 @@ async function start(){
       prefs.quality==='auto' && (!gl || autoQ===0 || navigator.deviceMemory<=4))
     const path=name=>(light && globalThis.ALMERIA_LIGHT?.[name])||globalThis.ALMERIA_FILES?.[name]||'assets/'+name+'.webp'
     byId('album').style.setProperty('--album-image','url("'+new URL(path('gente'),document.baseURI).href+'")')
-    byId('today').style.setProperty('--postcards','url("'+new URL(path('recuerdos'),document.baseURI).href+'")')
+    for(const nombre of laminas)byId('today').style.setProperty('--'+nombre,'url("'+new URL(path(nombre),document.baseURI).href+'")')
     const result=await loadSurfaces(path,light?512:1024,(i,n)=>loading(13+18*i/n,'Preparando las texturas · '+i+' / '+n),gl,retrying)
     loading(33,'Iluminando la ciudad…')
     return result

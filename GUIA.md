@@ -45,17 +45,21 @@ En la [galería de El Puche, Alcampo, plaza Galeno y La Voz](docs/galeria.html#v
 
 ### Hoy en Almería
 
-¿Tienes cinco minutos? Abre [**Hoy en Almería**](https://almeria3d.es/?hoy) desde el aviso al entrar, **Pausa** o **M → Qué hacer**. Cada día hay una misión para todos. Un día te esperan en el Kiosco Amalia para tomar un americano, otro tienes que encontrar sitio para la sombrilla en el Zapillo.
+¿Tienes cinco minutos? Abre [**Hoy en Almería**](https://almeria3d.es/?hoy) desde **Encuentra un plan** al final del tutorial, el aviso al entrar, **Pausa** o **M → Qué hacer**. Cada día hay una **misión destacada**. Puedes elegirla o abrir **Más misiones** y filtrar las pendientes por actividad. Todas son opcionales.
 
-- **Empezar misión** te deja en el punto de partida. La duración que ves en la tarjeta se cuenta desde allí. Con **Ir por mi cuenta** el GPS te guía desde donde estás.
+- **Empezar misión** te lleva al punto de partida. En algunas actividades ya empiezas al volante, en el escenario o sobre la tabla. El tiempo de la ficha es orientativo. Con **Ir por mi cuenta** puedes seguir el GPS desde donde estás.
 - Sigue el paso que aparece en pantalla. Usa **F**, **A** en el mando o el botón de interacción del móvil. Si te piden una foto, también puedes pulsar **K** en el lugar indicado.
-- Si te pierdes, abre la tarjeta y pulsa **Ir al paso**. **Dejar para luego** guarda tu avance hasta la medianoche de Almería. Puedes volver a intentarlo sin penalización.
+- Si te pierdes, abre la tarjeta y pulsa **Ir al paso**. **Dejar para luego** conserva los pasos terminados hasta la medianoche de Almería. Puedes probar otra misión y volver a la anterior desde **Más misiones**.
 
-Al terminar consigues una **postal** con una curiosidad del lugar. En **Hoy en Almería → Postales** puedes releer las que hayas ganado. El ciclo dura 30 días. Si repites una misión otro día, ese día también suma para los distintivos de **7, 15, 30 y 50 días**. No hace falta jugar días seguidos.
+Lleva a **dos pasajeros en taxi** hasta sus destinos o conduce la **L11** y atiende tres paradas. En **El Ocho** aterriza un salto puntuable. En el **Maestro Padilla** toca tres teclas distintas del piano. En el jardín del Cortijo Romero prueba tres láminas del xilófono. También puedes tocar la guitarra, hacer la compra en Alcampo, dirigir un cuarteto, escalar o subir al tren turístico.
 
-La misión cambia con la fecha de Almería, aunque cambies la hora dentro del juego. Funciona sin conexión y el progreso se guarda en este navegador.
+Cada misión te da una **postal** con una curiosidad del lugar. Al terminar puedes seguir jugando o abrir la postal y ver la siguiente propuesta. **Ocultar sugerencias** desactiva tanto el aviso de bienvenida como las recomendaciones. Puedes volver a activarlos con **Mostrar sugerencias** o elegir una misión por tu cuenta en cualquier momento.
 
-El juego ya incluye el callejero de OpenStreetMap. Si usas el **plano aproximado**, una versión más ligera y con menos calles, cinco misiones adaptan su recorrido. Puedes cambiar de plano sin perder tus postales ni el paso en el que ibas.
+En **Hoy en Almería → Postales** puedes releer las que hayas ganado. Los distintivos se consiguen al completar **7, 15, 30 y 50 misiones**. Puedes hacer varias en un día. El álbum también indica cuántos días has jugado y conserva los distintivos que ya tenías.
+
+La destacada cambia a medianoche en Almería, aunque cambies la hora del juego. Las misiones completadas desaparecen de las propuestas, también en días posteriores. Al conseguir las **60 postales** se cierra la colección. Puedes volver a las actividades desde **Qué hacer**. El progreso funciona sin conexión y se guarda en el navegador de este dispositivo.
+
+El juego incluye el callejero de OpenStreetMap. Si usas el **plano aproximado**, una versión más ligera y con menos calles, cinco misiones adaptan su recorrido y hay 56 disponibles. Para la L11, el túnel de lavado, el Molino de la Torre y los Aljibes de Jayrán elige el mapa incluido en **Cartografía**. Puedes cambiar de plano sin perder las postales.
 
 ### Gente de Almería
 

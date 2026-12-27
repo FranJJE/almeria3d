@@ -1,3 +1,5 @@
+import { descubrir } from './descubrir.js'
+
 // Cada encargo tiene un identificador permanente para el álbum y la agenda.
 // Los pasos apuntan a los mismos accesos y acciones que «Qué hacer».
 // Un paso sin plan continúa en el lugar del anterior.
@@ -17,7 +19,7 @@ const bravas=plan=>elegir(plan,'Pide unas patatas con un toque picante','¿Qué 
 const rey=paso('Jayran','ficha','Lee la ficha de Jayrán junto a la alberca')
 const santaClara='El Zapillo-TerrazaSantaClara'
 
-export const misiones=[
+const originales=[
   {
     id:'americano',titulo:'Un americano, por favor',barrio:'Centro',min:5,hora:10.4,
     historia:'«Voy con retraso. Pídete algo en el Amalia y nos vemos en el Pingurucho».',
@@ -234,8 +236,12 @@ export const misiones=[
   }
 ]
 
+export const misiones=[...originales,...descubrir]
+export const turnos=originales.flatMap((m,i)=>[m,descubrir[i]].filter(Boolean)).concat(descubrir.slice(originales.length))
 export const distintivos=[
   [7,'Almeriense de adopción'],[15,'De aquí de toda la vida'],
   [30,'Más de Almería que el Indalo'],[50,'Pita de oro']
 ]
 export const columnas=5
+export const laminas=['recuerdos','descubrir']
+export const porLamina=30

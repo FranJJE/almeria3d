@@ -2,9 +2,9 @@
 
 Las texturas se empaquetan en WebP para su uso local. Las imágenes generadas con la herramienta integrada se documentan a continuación con sus indicaciones originales.
 
-### recuerdos.webp
+### recuerdos.webp y descubrir.webp
 
-El álbum de **Hoy en Almería** reúne treinta capturas de [la galería del juego](galeria.html). [El generador](../tools/recuerdos.mjs) las distribuye en cinco columnas y seis filas según el orden de [las misiones](../src/misiones.js). Cada postal mide 480 × 270 píxeles. La interfaz carga la lámina al abrir la tarjeta y la conserva sin reducir en la versión ligera.
+El álbum de **Hoy en Almería** reúne sesenta [capturas del juego](capturas/). [El generador](../tools/recuerdos.mjs) las reparte en dos láminas de cinco columnas y seis filas según el orden de [las misiones](../src/misiones.js). Cada postal mide 480 × 270 píxeles. La interfaz carga cada lámina cuando necesita mostrar una de sus postales y la conserva sin reducir en la versión ligera.
 
 ### gente.webp
 

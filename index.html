@@ -281,7 +281,9 @@
         <time><span id="dayIcon" data-icon="sun"></span><span id="clock">17:10</span></time>
         <button id="audio" data-icon="sound" title="Sonido (N)" aria-label="Sonido"></button>
         <button id="screen" data-icon="full" title="Pantalla completa" aria-label="Pantalla completa"></button>
-        <button id="todayMedal" data-action="today" aria-label="Misión cumplida · Ver postal" title="Misión cumplida · Ver postal" data-icon="postcard" hidden></button>
+        <button id="todayMedal" data-action="today" aria-controls="today" hidden>
+          <span data-icon="postcard"></span><span aria-live="polite"></span>
+        </button>
         <button id="pauseBtn" data-icon="pause" title="Pausa (Esc)" aria-label="Pausa"></button>
       </div>
       <button id="todayChip" class="glass" data-action="today" aria-controls="today" hidden>
@@ -588,7 +590,22 @@
               <p id="todayHint"></p>
               <button id="todayLater" hidden>Dejar para luego</button>
             </div>
+            <button id="todayNext" hidden>
+              <span data-icon="today"></span><span><small>¿Te apetece otra?</small><b></b></span><span data-icon="right"></span>
+            </button>
+            <div id="todayOptions">
+              <button id="todayMore"><span data-icon="plans"></span>Más misiones</button>
+              <button id="todaySuggestions"></button>
+            </div>
           </article>
+          <div id="todayPending" hidden>
+            <div class="todayTotal">
+              <h2 tabindex="-1" id="todayChoose">Elige una misión</h2>
+              <select id="todayFilter" aria-label="Tipo de misión"></select>
+            </div>
+            <p id="todayLeft" role="status"></p>
+            <div id="todayList" data-pad-list data-pad-grid></div>
+          </div>
           <div id="todayAlbum" hidden>
             <div class="todayTotal">
               <h2 id="todayCount" tabindex="-1"></h2>
@@ -719,6 +736,10 @@
           </div>
           <div class="lesson" id="introPlans" hidden>
             <h2>Encuentra un plan</h2>
+            <button id="introToday" data-action="today" aria-controls="today">
+              <span data-icon="today"></span><span><b>Hoy en Almería</b><strong id="introMission"></strong></span><span data-icon="right"></span>
+            </button>
+            <p id="introDaily">Cada día destacamos una misión. Gana una postal y elige otra si te apetece. Puedes ocultar las sugerencias.</p>
             <p class="forKeys">Abre <b>Pausa</b> con <b>Esc</b> o el <b>Mapa</b> con <b>M</b> y elige <b>Qué hacer</b>.</p>
             <p class="forTouch">Toca <b>Pausa</b> o abre el <b>Mapa</b> tocando el radar. Después elige <b>Qué hacer</b>.</p>
             <p class="forPad">Abre <b>Pausa</b> con el botón de menú y elige <b>Qué hacer</b>. También está en el <b>Mapa</b>.</p>

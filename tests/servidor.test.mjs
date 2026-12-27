@@ -77,9 +77,11 @@ test('El paquete de alojamiento solo necesita el índice y recursos con rutas re
       assert.ok(JSON.stringify(map)===JSON.stringify(original),'El plano completo es idéntico al de la versión portátil')
       const images=[...files.keys()].filter(k=>k.endsWith('.webp'))
         .map(k=>k.replace(/^recursos\/|-[a-f0-9]+\.webp$/g,''))
-      assert.deepEqual(images.sort(),['cielo','recuerdos',...textures,...textures.map(k=>'movil-'+k)].sort())
-      // La interfaz usa una lámina rectangular, común a ambas resoluciones.
-      assert.deepEqual(resource('recuerdos'),await readFile(new URL('../assets/recuerdos.webp',import.meta.url)))
+      assert.deepEqual(images.sort(),['cielo','recuerdos','descubrir',...textures,...textures.map(k=>'movil-'+k)].sort())
+      // La interfaz usa dos láminas rectangulares, comunes a ambas resoluciones.
+      for(const nombre of ['recuerdos','descubrir']){
+        assert.deepEqual(resource(nombre),await readFile(new URL('../assets/'+nombre+'.webp',import.meta.url)))
+      }
       assert.ok(html.includes('rel="preload" as="fetch"'))
     }
     assert.ok(!html.includes('noindex'))

@@ -1,18 +1,18 @@
-import { activities } from './actividades.js'
-import { Agenda, diaAlmeria, misionDelDia } from './agenda.js'
+import { activities, beginActivity } from './actividades.js'
+import { Agenda, diaAlmeria } from './agenda.js'
 import { destination } from './almeria.js'
 import { alongBeach, beachU } from './carmen-plan.js'
 import { heading } from './math.js'
 import { puntoBano } from './paseo-mar.js'
 import { faceWalk, walkingPath } from './paseos.js'
 import { districtEntry } from './rincones.js'
+import { enSala, enVisita, inicioReto, progresoReto, reto } from './retos.js'
 
 const cerca=(p,q,r)=>Math.hypot(p.x-q[0],p.z-q[1])<r
 const ocupado=s=>s.passenger || s.ride || s.car.work || s.voyage || s.penalties || s.agility ||
   s.weighing || s.skate || s.rayuela || s.training || s.scooter?.lane?.practica
 const aPie=s=>!s.drive && !s.room && !s.rider && !s.transfer && !s.walker.bench && !ocupado(s)
-const enSala=(s,plan)=>!!s.room && s.room.id===plan.start.roomId
-const alFinal=(s,plan)=>aPie(s) && (plan.start.id!==1 || s.walker.onDeck) && cerca(s.walker,destination(s.resolve(plan.goal),false),3.2)
+const alFinal=(s,plan)=>plan.goal && aPie(s) && (plan.start.id!==1 || s.walker.onDeck) && cerca(s.walker,destination(s.resolve(plan.goal),false),3.2)
 const sitioSombrilla=lugar=>alongBeach(beachU(...lugar.p)+2.4,25)
 
 // La orilla no está a la misma distancia de la tarima en ambos planos.
@@ -38,6 +38,7 @@ function ribera(city,desde,visor){
 }
 
 export function pasosDelDia(sim,mision,planes){
+  if(mision.callejero && !sim.city.survey)return
   let plan
   const pasos=mision.pasos.map(p=>{
     if(p.plan)plan=planes.get(p.plan)
@@ -62,10 +63,11 @@ export function pasosDelDia(sim,mision,planes){
   return {pasos,salida}
 }
 
-// El viaje rápido deja al jugador de pie. Pedir el café, abrir la ficha,
-// entrar o iniciar la prueba siguen siendo acciones del jugador.
-function viajar(sim,paso,salida){
+// En las pruebas de conducción y los juegos se usa el mismo acceso que
+// en «Qué hacer». En los recorridos se comienza a pie, junto al acceso.
+function viajar(sim,paso,salida,directa){
   const {lugar,tipo}=paso
+  if(directa)return beginActivity(sim,lugar)
   if(salida){
     if(!sim.visit(salida,tipo==='aparcar'))return false
     if(sim.drive)sim.resetCamera()
@@ -92,7 +94,7 @@ function enMesa(b,lugar){
     !!b.seat.cafe.churro===!!seat.cafe.churro && !!b.seat.cafe.americano===!!seat.cafe.americano
 }
 
-function cumplido(s,paso,evento){
+function cumplido(s,paso,evento,marca){
   const {tipo,lugar,destino}=paso
   const b=s.walker.bench
   switch(tipo){
@@ -122,18 +124,19 @@ function cumplido(s,paso,evento){
     case 'meta':return s.agility?.course===lugar.start.course && s.agility.finish
     case 'estrella':return !!s.camera.scope?.lens.placa
     case 'prismaticos':return s.camera.scope && !s.camera.scope.lens.placa && cerca(s.walker,lugar.p,4)
+    default:return reto(s,paso,evento,marca)
   }
 }
 
 function accionCercana(sim,paso){
   const {tipo,lugar}=paso
-  if(tipo==='elegir'){
-    const aqui=lugar.start.indoor?enSala(sim,lugar):!paso.plan?alFinal(sim,lugar):
+  if(tipo==='elegir' || tipo==='foto'){
+    const aqui=lugar.start.indoor?(tipo==='foto'?enVisita(sim,lugar):enSala(sim,lugar)):
+      !paso.plan && lugar.goal?alFinal(sim,lugar):
       (aPie(sim) || sim.walker.bench) && cerca(sim.walker,lugar.p,3)
-    if(aqui)return paso.respuesta==null?'Elegir sombrilla':'Responder'
+    if(aqui)return tipo==='foto'?'Guardar foto':paso.respuesta==null?'Elegir sombrilla':'Responder'
   }
   if(tipo==='plantar' && aPie(sim) && cerca(sim.walker,lugar.p,2.2))return 'Plantar sombrilla'
-  if(tipo==='foto' && alFinal(sim,lugar))return 'Guardar foto'
   return ''
 }
 
@@ -147,8 +150,24 @@ export class Diaria {
   get paso(){return this.itinerario?.pasos[this.indice]}
   get activa(){return this.seguir && this.hoy.activa && !this.agenda.completa && !!this.paso}
   get sombrilla(){
-    if(!this.agenda.completa || this.mision.id!=='sombrilla' || !this.preparar())return
-    return {p:sitioSombrilla(this.itinerario.pasos.at(-1).lugar),color:this.hoy.color??0}
+    if(!this.agenda.sombra)return
+    const playa=this.catalogo.get('PaseoZapillo')
+    if(playa)return {p:sitioSombrilla(playa),color:this.agenda.sombra.color}
+  }
+  get catalogo(){
+    return this.planes??=new Map(activities(this.sim).map(plan=>[plan.activity,plan]))
+  }
+  disponible(m){
+    return !m.callejero || !!this.sim.city.survey
+  }
+  get propuesta(){
+    return this.agenda.siguiente(m=>this.disponible(m))
+  }
+  elegir(id){
+    const ok=this.agenda.elegir(id)
+    this.cargar()
+    this.avisar(ok?'eleccion':'sincro')
+    return ok
   }
   vincular(sim,continuar=true){
     this.sim=sim
@@ -157,17 +176,24 @@ export class Diaria {
     this.cargar()
   }
   cargar(){
-    const m=misionDelDia(this.hoy.dia)
+    // Un plano sin líneas de autobús, por ejemplo, no debe anunciar la
+    // L11. Si ya hay avances se conservan para volver al mapa completo.
+    const a=this.agenda
+    if(!a.completa && !this.disponible(a.actual) && !this.hoy.activa && !this.hoy.paso && !this.hoy.salida){
+      const otra=this.propuesta
+      if(otra)a.elegir(otra.id,true)
+    }
+    const m=a.actual
     this.mision=!this.sim.city.survey && m.local?{...m,...m.local}:m
     this.itinerario=null
     this.accion=''
     this.espera=''
     this.pendiente=false
+    this.marca=inicioReto(this.sim)
     if(this.seguir && this.hoy.activa && this.preparar() && !this.sim.goal)this.guiar()
   }
   preparar(){
-    this.planes??=new Map(activities(this.sim).map(plan=>[plan.activity,plan]))
-    this.itinerario??=pasosDelDia(this.sim,this.mision,this.planes)
+    this.itinerario??=pasosDelDia(this.sim,this.mision,this.catalogo)
     return !!this.itinerario
   }
   sincronizar(dia=diaAlmeria()){
@@ -181,22 +207,36 @@ export class Diaria {
   iniciar(ir){
     if(this.agenda.completa || !this.preparar())return false
     const {sim,paso}=this
+    const antes=this.hoy
+    this.agenda.leer()
+    if(this.agenda.completa || antes.turno!==this.hoy.turno || antes.id!==this.hoy.id || antes.paso!==this.hoy.paso){
+      this.cargar()
+      this.avisar('sincro')
+      return false
+    }
     if(ir){
-      if(!viajar(sim,paso,!this.indice && !this.activa && this.itinerario.salida))return false
+      if(!viajar(sim,paso,!this.indice && !this.activa && this.itinerario.salida,this.mision.directa))return false
       sim.hour=this.mision.hora
     }
+    if(!this.activa || ir)this.marca=inicioReto(sim)
     this.seguir=true
-    this.agenda.guardar({activa:true,salida:ir?false:this.hoy.salida})
+    if(!this.guardar({activa:true,salida:ir?false:this.hoy.salida}))return false
     this.guiar(true)
     this.avisar('inicio')
     return true
   }
   aplazar(){
     this.soltarGPS()
-    this.agenda.guardar({activa:false})
+    if(!this.guardar({activa:false}))return
     this.accion=''
     this.espera=''
     this.avisar('pausa')
+  }
+  guardar(cambios,fin){
+    if(this.agenda.guardar(cambios,fin))return true
+    this.cargar()
+    this.avisar('sincro')
+    return false
   }
   soltarGPS(){
     const s=this.sim
@@ -214,16 +254,24 @@ export class Diaria {
     return aPie(sim) && (paso.lugar.start.id===1?sim.walker.onDeck && cerca(sim.walker,paso.lugar.p,7):
       cerca(sim.walker,paso.lugar.p,2.75))
   }
+  esperarGPS(){
+    const {sim:s,mision:m}=this
+    if(ocupado(s))return true
+    if(!m.directa)return false
+    if(s.walker.bench || enSala(s,this.paso.lugar) || s.bike && m.id==='bici')return true
+    const t=s.city.tunnel
+    return !!(s.drive && m.id==='lavado' && t && Math.hypot(s.car.x-t.x,s.car.z-t.z)<22)
+  }
   guiar(mirar=false){
     if(!this.activa)return
     const {sim:s,paso}=this
     this.accion=accionCercana(s,paso)
     // Marcar un destino durante una partida de penaltis, por ejemplo,
     // cerraría el minijuego. Esperar a que el jugador salga por su cuenta.
-    this.pendiente=!!ocupado(s)
+    this.pendiente=this.esperarGPS()
     if(this.pendiente || this.accion || enSala(s,paso.lugar))return
     const paseo=paso.tipo==='paseo' || paso.tipo==='estrella'
-    if(paseo && !this.hoy.salida && this.salida())this.agenda.guardar({salida:true})
+    if(paseo && !this.hoy.salida && this.salida() && !this.guardar({salida:true}))return
     if(paseo && this.hoy.salida)this.marcar(paso.lugar.goal,mirar)
     else this.marcar(paso.destino,mirar)
   }
@@ -232,14 +280,14 @@ export class Diaria {
     this.soltarGPS()
     this.accion=''
     this.espera=''
-    this.agenda.guardar({paso:this.indice+1,salida:false,...cambios},fin)
+    if(!this.guardar({paso:this.indice+1,salida:false,...cambios},fin))return
     if(!fin)this.guiar()
     this.avisar(fin?'fin':'paso')
   }
   actualizar(evento){
     if(!this.activa)return
     const {sim,paso}=this
-    if(this.pendiente && !ocupado(sim)){
+    if(this.pendiente && !this.esperarGPS()){
       this.pendiente=false
       if(!sim.goal)this.guiar()
     }
@@ -247,10 +295,10 @@ export class Diaria {
       this.guiar(true)
       this.avisar('salida')
     }
-    if((paso.tipo!=='paseo' || this.hoy.salida) && cumplido(sim,paso,evento))return this.avanzar()
+    if((paso.tipo!=='paseo' || this.hoy.salida) && cumplido(sim,paso,evento,this.marca))return this.avanzar()
     const accion=accionCercana(sim,paso)
     const espera=paso.tipo==='cafe' && enMesa(sim.walker.bench,paso.lugar)?
-      paso.lugar.seat.cafe.churro?'Espera al primer bocado':'Espera al primer sorbo':''
+      paso.lugar.seat.cafe.churro?'Espera al primer bocado':'Espera al primer sorbo':progresoReto(sim,paso.tipo,this.marca)
     if(this.accion!==accion || this.espera!==espera){
       this.accion=accion
       this.espera=espera

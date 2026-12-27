@@ -26,6 +26,10 @@ Juego de exploración 3D en JavaScript con módulos ES. La documentación y la i
 - Para revisar personajes y vehículos abre `?lugar=36&vista=Cien`, `?garaje` y `?lugar=4&vista=PatineteMar`. Usa `V` para cambiar de vista y `K` para capturar. Prueba WebGL 2 y la alternativa por software con `&webgl` o `&cpu`.
 - Para transporte, `npm run conduccion` comprueba el paso de los autobuses, `npm run conduccion -- --trafico` prueba salidas con tráfico y `npm run trayectos` simula viajes en autobús y taxi.
 
+## Promoción en Twitter e Instagram
+
+Genera y guarda los vídeos y los textos para Twitter (X) o Instagram en el proyecto de promoción, `../almeria3d-promo/` respecto al repositorio principal del juego (`/home/manu/projects/almeria3d-promo/` en este equipo). Agrupa los materiales de cada publicación en una carpeta `AAAAMMDD-nombre`, con la fecha de creación y un nombre corto en minúsculas separado por guiones. Por ejemplo, `20261227-misiones-diarias/`. Guarda las revisiones en la misma carpeta junto con las portadas y los subtítulos que correspondan.
+
 ## Compilar y entregar
 
 `npm run build` genera `Almeria.html` para abrirlo directamente. `npm run servidor` genera también `dist/`, el ZIP y `para-subir/`. Estos resultados locales están en `.gitignore`.
