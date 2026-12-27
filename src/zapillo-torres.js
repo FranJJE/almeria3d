@@ -147,9 +147,13 @@ export function tresTorres(city){
     return {x,z,pisos,caja}
   })
   if(torres.some(t=>!t.caja || t.pisos.filter(Boolean).length!==11))return
+  // Las cajas de escalera llegan al casetón sobre la última planta.
+  // El zócalo de los comercios es también su cota de referencia.
+  b.plinth=true
   for(const [i,{x,z,pisos,caja}] of torres.entries()){
     for(const [j,t] of pisos.entries())t.modelo=(m,b,c,detalle)=>planta(m,y,x,z,j+1,i,detalle)
     caja.datum=[b.cx,b.cz]
+    caja.levels=Math.round((caja.height-caja.minHeight)/paso)
     caja.modelo=escalera
   }
   bajosTorres(city,b)

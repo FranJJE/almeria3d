@@ -138,6 +138,15 @@ export function paseoZapillo(check,city,plan){
       .some(u=>distance([b.cx,b.cz],p(u,-23.31))<1.135))
     const playmar=city.buildings.filter(b=>/^Playmar (Poniente|Levante|Centro)$/.test(b.name))
     assert.equal(torres.length,33)
+    const base=city.buildings.find(b=>Math.hypot(b.cx-1365.3,b.cz-1597.96)<.31 && b.plinth)
+    assert.ok(base)
+    const escaleras=city.buildings.filter(b=>b.datum?.[0]===base.cx && b.datum[1]===base.cz)
+    assert.equal(escaleras.length,3)
+    for(const caja of escaleras){
+      assert.ok(caja.modelo)
+      assert.equal(caja.minHeight,base.height)
+      assert.equal(caja.levels,12)
+    }
     assert.equal(playmar.length,3)
     const inicial=[city.buildings.length,city.cafeSeats.length,city.streetProps.length]
     for(const b of [...torres,...playmar]){

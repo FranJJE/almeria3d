@@ -134,6 +134,8 @@ La Casa del Cine se publicó en `0561d63` y `d12ce0d` (web `df35af9`, 1.240 prue
 - [Subida al faro](http://127.0.0.1:4173/?real&offline&plan=PaseoSanTelmo) recorre 216 y 195 m. En `src/san-telmo.js` el camino termina tras 22 peldaños junto a la reja. El acceso a los [prismáticos](http://127.0.0.1:4173/?real&offline&lugar=17&vista=Prismaticos) se desvía antes de subir. Comprueba también [la llegada en coche](http://127.0.0.1:4173/?real&offline&lugar=17&vista=Reja&coche) y la [vista aérea](http://127.0.0.1:4173/?real&offline&lugar=17&vuelo). El interior de la batería queda cerrado.
 - Las pruebas de `tests/zapillo-paseo.mjs`, `tests/san-telmo.mjs` y `tests/poniente.mjs` cubren las visitas y los enlaces. En las comprobaciones a pie entre los puntos de cada zona pasaron 100 combinaciones en la cartografía incluida y 82 en la aproximada.
 
+El litoral quedó en `7b855a5`. Las tres cajas de escalera de las Tres Torres comparten cota con el zócalo de los comercios. Sobre las once plantas, el duodécimo tramo da al casetón. Al cambiar las alturas, revisa `src/zapillo-torres.js` y la comprobación de los cuerpos retranqueados en `tests/extract.test.mjs`. También pasaron 582 tramos de autobús, 87 con tráfico y 660 viajes.
+
 Los puntos 22 y 23 vuelven al centro, desde la [plaza de los Burros](http://127.0.0.1:4173/?real&offline&buscar=Marques+de+Heredia+8) hasta [Azara, Real y Jovellanos](http://127.0.0.1:4173/?real&offline&plan=PaseoTiendas). En otra visita a la plaza de los Burros quedarán por contrastar el quiosco de los Refugios, las terrazas y los locales del 1, 6 y 7 antes de seguir por Martínez Campos.
 
 ## Gente de Almería · 26 de diciembre de 2026
