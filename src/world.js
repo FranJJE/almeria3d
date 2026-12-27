@@ -8,6 +8,7 @@ import { intermodal } from './intermodal.js'
 import { zapilloBarrio } from './zapillo-barrio.js'
 import { cortijoGrande } from './cortijo-grande.js'
 import { barriosNorte } from './barrios-norte.js'
+import { accesosBarcelona, aparcabicisBarcelona } from './barcelona-calles.js'
 import { interiorNorte } from './interior-norte.js'
 import { molinosBarrio } from './molinos-barrio.js'
 import { diezmoBarrio } from './diezmo-barrio.js'
@@ -60,12 +61,14 @@ import { sanAntonio } from './san-antonio.js'
 import { libertySquare } from './plaza-libertad.js'
 import { greekPark } from './la-loma.js'
 import { parkTrails } from './andarax-sur.js'
+import { parqueAndarax } from './parque-andarax.js'
 import { connectVega } from './paseo-vega.js'
 import { connectParks } from './paseo-pajaros.js'
 import { connectRestoy } from './paseo-restoy.js'
 import { walkingSigns, senalesFeria } from './senales-paseos.js'
 import { dogPark } from './pista-canina.js'
 import { bizet } from './bizet.js'
+import { paseoFamilias } from './paseo-familias.js'
 import { connectShore } from './paseo-litoral.js'
 import { nuevaParks } from './san-isidro.js'
 import { elOcho } from './el-ocho.js'
@@ -198,6 +201,7 @@ export class World {
     if(city.vega?.avenue)yield* vegaGardens(this,city.vega)
     yield* connectVega(city)
     yield* parkTrails(this)
+    if(city.vega?.andarax)yield* parqueAndarax(this)
     yield* zapilloSquares(this)
     yield* padillaGardens(this)
     linkHarbours(this)
@@ -206,11 +210,13 @@ export class World {
     yield* shoreTrails(this)
     if(city.survey || city.map.source==='local'){
       yield
+      yield* paseoFamilias(this)
       yield [74,'Levantando los barrios…']
       yield* poniente(this)
       if(!city.survey)yield* ponienteLocal(this)
       yield* puertoSur(this)
       yield* intermodal(this)
+      yield* accesosBarcelona(this)
       yield* zapilloBarrio(this)
       yield* cortijoGrande(this)
       yield* barriosNorte(this)
@@ -275,6 +281,7 @@ export class World {
     yield
     yield* walkingSigns(this)
     yield* prepareBikeVisits(city)
+    aparcabicisBarcelona(city)
     yield* encuentros(this)
     yield* paseoFeria(city)
     yield* senalesFeria(this)

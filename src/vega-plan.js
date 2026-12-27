@@ -1,6 +1,7 @@
-import { along, inside, len2, offset } from './math.js'
+import { along, inside, len2, nearest, offset } from './math.js'
 import { reserveCrossings, reservePavement } from './cruces.js'
 import { dogCourse } from './circuito-canino.js'
+import { templeteLocal, trazadoAndarax } from './andarax-plan.js'
 
 // Los jardines se dividen en tres manzanas. Conservar el hueco de las
 // calles transversales para que los pasos lleguen a ambas aceras.
@@ -53,14 +54,22 @@ export function vegaPlan(city){
     else crossings.push([2131.34,762.22],[2138.52,847.16],[2143.11,948.5],[2097.18,1098.06])
   }
   if(crossings.length)reserveCrossings(plan,city.net,crossings)
-  if(south)plan.andarax=course(local?[3054,1932,.04]:[3030.86,2499,.092],true)
+  if(south){
+    plan.andarax=course(local?[3054,1932,.04]:[3030.86,2499,.092],true)
+    if(local)land.platform(...templeteLocal,19.016,18.994,0,9.3)
+    plan.parqueLocal=local
+    if(!local)plan.senderos=city.net.grid
+  }
   return plan
 }
 
 // Las alineaciones de los senderos se plantan a mano. Se dejan intactos
 // los árboles del resto del Andarax y las fachadas de las calles vecinas.
 export function gardenPlot(plan,x,z){
-  if(!plan || x<1800 || z<529 || x>3100 || z>2610)return false
+  if(!plan || x<1800 || z<529 || x>3130 || z>2610)return false
+  if(plan.andarax && trazadoAndarax(plan.parqueLocal,x,z))return true
+  if(plan.senderos && x>2935 && x<3093 && z>1376 && z<1728 &&
+    plan.senderos.cell(x,z).some(e=>e.road.name==='Camino del Sauce' && nearest(x,z,e.a,e.b).d<6.45))return true
   if(z<800)return plan.square && inside(x,z,plan.square.points)
   if(z>1040 && z<1190 && x<2329 && plan.avenue){
     for(const [[a,b],[u,v]] of plan.avenue)if(x>a-2.1 && x<u+2.1 &&

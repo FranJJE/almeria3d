@@ -1,6 +1,7 @@
 import { M } from './mesh.js'
 import { LandmarkMesh } from './landmark-mesh.js'
 import { offset, pose, TAU } from './math.js'
+import { templeteLocal, templeteReal } from './andarax-plan.js'
 
 const iron=0x744b3f,stone=0xbcb099,grey=0x979994
 function lattice(m,w,y,h,z,n,r,paint,double=false){
@@ -13,7 +14,7 @@ function lattice(m,w,y,h,z,n,r,paint,double=false){
   }
 }
 function shade(city,m,x,z,y,i){
-  const a=-1.477+i*.275,depth=16.78,w=4.656
+  const a=-1.477+i*.275,depth=17.346,w=4.656
   m.at(pose(x,y,z,a),()=>{
     for(const v of [15.614,18.42]){
       m.box(0,.132,v,w+.15,.245,.21,stone,M.ashlar)
@@ -24,10 +25,20 @@ function shade(city,m,x,z,y,i){
     for(let k=0;k<14;k++)m.box((k-6.5)*.331,3.29,17.04,.146,.152,3.55,0x966b4b,M.iroko)
   })
   for(const v of [15.614,18.42])city.solid(...offset([x,z],0,v,a),w,.204,a,.252)
-  if(i%2===0)city.prop('bench',...offset([x,z],0,depth,a),a,.549)
+  // El antepecho bajo deja el paso por los extremos de la pérgola.
+  // Retrasar el banco permite ponerse de pie entre asiento y antepecho.
+  if(i%2===0){
+    const seat=city.prop('bench',...offset([x,z],0,depth,a),a,.549)
+    if(i===22 && city.vega?.andarax){
+      const p=(u,v)=>offset([x,z],u,v,a)
+      seat.neighbourhood='Vega de Acá'
+      city.vega.andarax.banco={seat,entrada:[p(-3.23,13.933),p(-3.23,16.276),p(0,16.276)]}
+    }
+  }
 }
 export function bandstand(world){
-  const {city}=world,m=new LandmarkMesh(),x=3021.63,z=1659.76,y=city.land.base(x,z),r=6.159
+  const {city}=world,m=new LandmarkMesh(),[x,z]=city.survey?templeteReal:templeteLocal
+  const y=city.land.base(x,z),r=6.159
   const side=r*Math.sqrt(3)/2,step=TAU/6,deck=1.31
   const point=(i,h)=>[Math.sin(i*step)*r,h,Math.cos(i*step)*r]
   const stoneFoot=[]
@@ -41,6 +52,7 @@ export function bandstand(world){
       m.tri(point(i,6.854),point(i+1,6.854),[0,8.48,0],0xab694b,M.iroko)
       m.tri(point(i+1,6.72),point(i,6.72),[0,8.26,0],0x8e6248,M.iroko)
       m.tube(point(i,6.68),[0,8.08,0],.092,.092,iron,M.metal,6)
+      m.tube(point(i,6.863),[0,8.497,0],.079,.057,iron,M.metal,5,false)
       const [px,pz]=offset([x,z],r/2,side,a)
       city.solid(px,pz,.213,.213,a,6.91)
       m.at(pose(0,0,0,a),()=>{
@@ -75,15 +87,17 @@ export function bandstand(world){
     m.ellipsoid(0,7.21,0,.392,.182,.392,0xffefc6,M.lamp)
   })
   const within=(u,v)=>Math.max(Math.abs(u),.5*Math.abs(u)+.866025*Math.abs(v))<=side+.047
+  city.addStep(x,z,37.58,37.58,0,y+.021,(u,v)=>Math.hypot(u,v)<=18.79?0:null)
   city.addStep(x,z,11,12.746,0,y+deck,(u,v)=>within(u,v)?0:null)
   for(let i=0;i<6;i++)if(i!==0){
     const a=-(i+.5)*step
     city.solid(...offset([x,z],0,side-.1,a),r+.052,.273,a,deck)
   }
   for(const i of [14,15,19,20,21,22])shade(city,m,x,z,y,i)
-  for(const [u,v] of [[-.83,10.36],[5.41,12.18],[9.32,9.7],[13.46,6.02],[-9.57,9.74],[-13.06,5.12]]){
+  for(const [u,v] of [[-.83,10.36],[5.41,12.18],[9.32,9.7],[13.46,city.survey?6.02:-6.02],[-9.57,9.74],[-13.06,5.12]]){
     const pos=[x+u,z+v]
     if(!city.collision(...pos,.79)&&!city.net.surface(...pos,.874))city.prop('bench',...pos,Math.atan2(-u,v),.52)
   }
+  city.fixture([x,z],y+6.948,1.14)
   world.attachLandmark(x,z,m,26,504,.11)
 }

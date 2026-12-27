@@ -463,7 +463,7 @@ export class Simulation {
   resolve(place){
     if(place?.variant==='Bicicleta'){
       const site=this.city.entrances?.get(place.id)||place
-      return nearestBike(this.city,site.access||site.p)||site
+      return site.views?.Bicicleta||nearestBike(this.city,site.access||site.p)||site
     }
     if(place?.district)return place.access?place:districtVisit(this.city,place)
     if(place?.variant==='Penaltis'){

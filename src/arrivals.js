@@ -1,4 +1,5 @@
 import { miradoresCable } from './cable-plan.js'
+import { vistasBarcelona } from './barcelona-plan.js'
 import { places } from './almeria.js'
 import { distanciaEmbarque } from './goleta-plan.js'
 import { nearestBike } from './bicicleta.js'
@@ -7,7 +8,7 @@ import { districtEntry, districtOptions } from './rincones.js'
 // The gallery can point to an additional view in a square or a sports hall.
 // Each one is tied to a known destination. Cars still use the public road.
 export const views={
-  Faro:[12,[1776.14,1066.91],[1760,1035],-.115],
+  Faro:[12,[1775.084,1053.459],[1760,1031.94],-.132],
   Ruedo:[11,[92,-697.34],[95,-750],-.057],
   Articulado:[73,[1506.11,-149.328],[1496.8,-140.15],-.03],
   CentroBus:[74,[2681,-169],[2691,-160],-.055],
@@ -112,7 +113,7 @@ export function galleryEntry(options){
   if(p.id===33 && Object.hasOwn(miradoresCable,name))return {...p,...miradoresCable[name],variant:name}
   if(options.has('coche') && !(p.id===9 && ['Barrera','ParkingEstadio'].includes(name)))return p
   if((p.id===36 || p.id===70) && (name==='Cien' || name==='Vuelta'))return {...p,trial:name==='Vuelta'?400:100}
-  if(name==='Bicicleta' && [4,8,15,19,30,49].includes(p.id))return {...p,variant:name}
+  if(name==='Bicicleta' && [4,8,15,19,27,30,49].includes(p.id))return {...p,variant:name}
   if(p.id===30 && name==='Recogida')return {...p,variant:name}
   if(p.id===9 && name==='Penaltis')return {...p,variant:name}
   if(p.id===64 && name==='Noria')return {...p,variant:name}
@@ -126,7 +127,10 @@ export function galleryEntry(options){
   if(p.id===23 && ['Cines','PlantaAlta','Tiendas'].includes(name))return {...p,indoor:true,insideAt:name}
   if(Object.hasOwn(angles,name)){
     const [where,,access,face,pitch,survey]=angles[name]
-    return p.id===where?{...p,access,face,pitch,variant:name,surveyView:!!survey}:p
+    // Las visitas a los dos parques y la Plaza de Barcelona comparten
+    // el GPS con las entradas que se construyen en cada plano.
+    const surveyView=!!survey && ![12,21,27].includes(where)
+    return p.id===where?{...p,access,face,pitch,variant:name,surveyView}:p
   }
   if(!Object.hasOwn(views,name))return quickEntry(p.id,name)||p
   const [id,access,face,pitch]=views[name]
@@ -194,7 +198,7 @@ const angles={
   SirenaLuz:[15,'La Sirena de noche',[1704.25,1844.74],[1699.55,1850.47],-.132,true],
   AlfredoKraus:[15,'Vista desde la avenida de Cabo de Gata',[1681.612,1862.089],[1699.55,1850.47],-.123,true],
   GlorietaFamilias:[12,'Fuentes de la avenida del Mediterráneo',[1547.723,912.223],[1575.726,918.313],-.049,true],
-  MunozZamora:[12,'Desde Antonio Muñoz Zamora',[1620.171,914.121],[1598.767,915.644],-.083,true],
+  MunozZamora:[12,'Desde Antonio Muñoz Zamora',[1620.171,912.32],[1598.767,915.644],-.083,true],
   AdolfoSuarez:[4,'Glorieta de Adolfo Suárez',[1628.076,1432.474],[1641.879,1435.957],-.058,true],
   PaseoCine:[25,'Entrada desde la plaza',[2595.737,-2439.829],[2625.744,-2443.103],-.173,true],
   CinePlaza:[25,'De noche junto a las fuentes',[2568.513,-2432.757],[2607.169,-2424.5],-.185,true],
@@ -219,8 +223,7 @@ const angles={
   PaseoComercial:[23,'Paseo de palmeras',[1563,-1489.755],[1566.484,-1601.065],-.148,true],
   Ascensor:[23,'Ascensores del aparcamiento',[1517.619,-1460.321],[1518.376,-1467.039],.036,true],
   PaseoNorte:[23,'Puerta norte',[1568.728,-1587.931],[1571.051,-1602.563],-.13,true],
-  Langle:[27,'Antigua estación de autobuses',[663,382],[675.14,363.572],-.218,true],
-  Mercadona:[27,'Bajo la marquesina',[683.53,366.05],[674.73,363.244],-.243,true],
+  ...vistasBarcelona,
   PistaGrada:[36,'Entrar a la grada del Anexo',[2346.329,129.493],[2331.822,134.817],-0.116,true],
   AnexoGrada:[36,'Vista del Estadio desde la grada',[2334.551,133.815],[2385.138,109.926],0.083,true],
   Saltos:[36,'Zona de saltos frente al Estadio',[2368.15,51.681],[2387.662,40.637],-0.082,true],
@@ -243,14 +246,14 @@ const angles={
   Preferencia:[9,'Puerta de Preferencia',[2667,-4],[2545,-4],-.085],
   Norte:[9,'Fondo norte',[2545,-148],[2545,-4],-.082],
   Sur:[9,'Fondo sur',[2545,140],[2545,-4],-.077],
-  Templete:[21,'Templete de Música',[3030.343,1674.853],[3021.63,1659.76],-.102,true],
+  Templete:[21,'Templete de Música',[3030.343,1674.853],[3021.63,1659.76],-.102],
   Isla:[21,'En la isla del lago',[3024.658,1485.66],[2992.52,1482.4],.078,true],
   Patos:[21,'Patos y surtidores',[3023.597,1487.198],[3018.9,1498.14],.398,true],
-  Orilla:[21,'Mirador de la orilla sur',[3010,1556],[3014.9,1483.63],.036,true],
-  Colina:[12,'Subir a la Alcazaba',[1745.063,1097.366],[1742.174,1073.283],-.138,true],
-  Cine:[12,'Almería Tierra de Cine',[1736.61,1002.17],[1731.861,979.242],-.078,true],
-  Reciclaje:[12,'Zona de reciclaje',[1686.271,1055.211],[1676.28,1063.84],.01,true],
-  Agua:[12,'Fuente iluminada',[1700.179,1072.848],[1695.38,995.6],.023,true],
+  Orilla:[21,'Mirador de la orilla sur',[3010,1556],[3014.9,1483.63],.036],
+  Colina:[12,'Subir a la Alcazaba',[1745.063,1097.366],[1742.174,1073.283],-.138],
+  Cine:[12,'Almería Tierra de Cine',[1736.61,1002.17],[1731.861,979.242],-.078],
+  Reciclaje:[12,'Zona de reciclaje',[1678.391,1079.44],[1676.28,1063.84],.025],
+  Agua:[12,'Fuente iluminada',[1700.179,1072.848],[1695.38,995.6],.023],
   Siete:[61,'Campo de fútbol 7',[1794.5,-985.63],[1800.9,-1027],.047,true],
   Escalera:[61,'Acceso a las pistas',[1836.119,-1015.839],[1825.315,-1013.83],-.033,true]
 }
@@ -288,6 +291,9 @@ function quickEntry(id,key){
 // incluido. En el plano aproximado los dos parques cambian de posición.
 export function parkView(key,local){
   const [,description,access,face,pitch]=angles[key]
+  if(local && key==='Colina')return {key,description,access:[1688.889,1068.083],face:[1686,1044],pitch}
+  if(local && key==='Agua')return {key,description,access:[1713.992,1047.26],face:[1717.26,972.32],pitch}
+  if(local && key==='Reciclaje')return {key,description,access:[1764.93,1124.51],face:[1763,1109],pitch}
   if(local && key==='Cine')return {key,description,access:[1694,1112],face:[1691,1133],pitch}
   if(local && key==='Orilla')return {key,description,access:[3054.58,1693],face:[3058,1640],pitch}
   return {key,description,access,face,pitch}
@@ -306,7 +312,7 @@ export function otherViews(item,city,traffic){
       {name:'100 m · Recta con cronómetro',place:pick('Cien')},
       {name:'400 m · Vuelta con cronómetro',place:pick('Vuelta')})
   }
-  if([4,8,15,19,30,49].includes(id) && city.bicycles?.length){
+  if([4,8,15,19,27,30,49].includes(id) && city.bicycles?.length){
     const site=city.entrances?.get(id)||item
     const place=nearestBike(city,site.access||site.p)
     if(place)choices.push({name:'Coger una bicicleta',place})
@@ -316,6 +322,9 @@ export function otherViews(item,city,traffic){
     for(const key of ['Sombra','Sol'])choices.push({name:'Puerta de '+key,place:pick(key)})
   if(id===33)for(const [key,view] of Object.entries(miradoresCable))
     choices.push({name:view.description,place:pick(key)})
+  if(id===12)for(const view of city.vistasBarrio?.get('Cortijo Grande')?.values()||[]){
+    if(view.key.endsWith('Familias'))choices.push({name:view.description,place:districtEntry('Cortijo Grande',view.key)})
+  }
   if(id===17)for(const view of city.districtViews?.get('Barranco Caballar')?.angles||[])
     choices.push({name:view.description,place:pick(view.key)})
   if(id===8)for(const [key,view] of Object.entries(city.entrances?.get(id)?.views||{}))

@@ -117,7 +117,7 @@ const groups=[
   [8,'Monovolumen','Garaje10',5],
   [7,'Furgoneta de reparto','Garaje11',2]
  ]],
- ["Mediterráneo y plaza de Barcelona","Comercios",[
+ ["Centro Comercial Mediterráneo y Kinépolis","Comercios",[
   [23,"Centro Comercial Mediterráneo"],
   [23,"Alcampo y la gasolinera","Alcampo"],
   [23,"Paseo de palmeras","PaseoComercial"],
@@ -126,10 +126,7 @@ const groups=[
   [23,"Cintas mecánicas","Interior23"],
   [23,"Galería comercial","Tiendas"],
   [23,"Cafés en la primera planta","PlantaAlta"],
-  [23,"Taquillas de Kinépolis","Cines"],
-  [27,"Plaza de Barcelona"],
-  [27,"Antigua estación de autobuses","Langle"],
-  [27,"Reloj de la marquesina","Mercadona"]
+  [23,"Taquillas de Kinépolis","Cines"]
  ]],
  ["El Juan Rojas y Torrecárdenas","Zona norte",[
   [26,"Estadio Juan Rojas"],
@@ -166,7 +163,6 @@ const groups=[
   [4,"Ipanema","Ipanema"],
   [4,"Tío Pepe","TioPepe"],
   [4,"Atardecer en la playa","Atardecer"],
-  [12,"Fuentes de la avenida","GlorietaFamilias"],
   [15,"Fuente de la Sirena","Sirena"],
   [15,"La Sirena de noche","SirenaLuz"]
  ]],
@@ -494,6 +490,45 @@ const infantil=[
   ['La Goleta','El acceso de la Goleta','PasoGoleta','FeriaInfantil'],
 ]
 groups.push(['Desde el aparcamiento hasta la calle infantil','Feria infantil',infantil])
+const parques=[
+  [27,'Plaza de Barcelona'],
+  [27,'Antigua estación de autobuses de Guillermo Langle','Langle'],
+  [27,'El reloj y la torre de la Junta','RelojLangle','Langle'],
+  [27,'Bajo la marquesina al anochecer','Mercadona'],
+  [27,'Aparcabicis de la antigua estación','BiciLangle','Bicicleta'],
+  [27,'Galerías de la plaza','Galerias'],
+  [27,'Los soportales desde la puerta de la estación','CurvaBarcelona','Galerias'],
+  [27,'Plaza Juan del Águila Molina · Junta de Andalucía','TorreJunta',''],
+  [27,'Las tiendas de la galería','SegurosMeridiano','Galerias'],
+  [12,'Fuentes de la avenida del Mediterráneo','GlorietaFamilias'],
+  [12,'La glorieta desde Antonio Muñoz Zamora','CruceMunoz','MunozZamora'],
+  ['Cortijo Grande','Parque de las Familias desde la avenida','PuertaFamilias'],
+  [12,'El barco y el faro','FaroFamilias','Faro'],
+  [12,'El camión y los contenedores de reciclaje','ReciclajeFamilias','Reciclaje'],
+  [12,'El rollo de película','CineFamilias','Cine'],
+  ['Cortijo Grande','Columpios junto al cine','ColumpioFamilias'],
+  ['Cortijo Grande','El túnel bajo el rocódromo','RocaFamilias'],
+  [12,'La colina de los toboganes','CostadoAlcazaba','Colina'],
+  [12,'La red de la Alcazaba','SubidaAlcazaba','Colina'],
+  ['Cortijo Grande','El parque desde las torres','AlcazabaFamilias'],
+  [12,'Las fuentes de colores','FuenteNocturnaFamilias','Agua'],
+  ['Cortijo Grande','Terraza de La Marquesina · Argentinita','MarquesinaFamilias'],
+  ['Cortijo Grande','Salida hacia la playa','SalidaFamilias'],
+  ['El Zapillo','Bajada a la arena de El Palmeral','PlayaFamilias'],
+  ['Vega de Acá','Entrada al parque del Andarax por Jaúl Bajo','NorteAndarax'],
+  [21,'Puente sobre el lago'],
+  [21,'El mirador de los patos','OrillaAndarax','Orilla'],
+  [21,'La isla','IslaAndarax','Isla'],
+  [21,'Junto a las barandillas','PatosAndarax','Patos'],
+  ['Vega de Acá','El camino del puente','PuenteAndarax'],
+  ['Vega de Acá','La pérgola de las buganvillas','Buganvillas'],
+  ['Vega de Acá','Jardín de cactus','CactusAndarax','Cactus'],
+  ['Vega de Acá','Las mesas del merendero','MerenderoAndarax','Merendero'],
+  [21,'Escalinata del templete','TempleteAndarax','Templete'],
+  ['Vega de Acá','Dentro del quiosco de música','QuioscoMusica'],
+  ['Vega de Acá','A la sombra del templete','BancoTemplete'],
+]
+groups.push(['Plaza de Barcelona, Parque de las Familias y Andarax','Barcelona y parques',parques])
 // Los destinos numéricos conservan su número de lugar. Los demás son
 // accesos de barrio y no necesitan un número de descubrimiento.
 const walks=[
@@ -563,15 +598,12 @@ const walks=[
   ['Cortijo Grande','Dominadas al aire libre','DominadasBizet','Dominadas'],
   ['Cortijo Grande','Canela espera en la puerta','Canela','Canino'],
   ['Cortijo Grande','Canela salta por el aro','AroBizet','Agility'],
-  ['Cortijo Grande','Almería de cine en el Parque de las Familias','CineFamilias','Cine'],
   ['Vega de Acá','Jardines de la Legión Española','JardinesVega'],
   ['Vega de Acá','Paseo de Adolfo Marsillach','PaseoVega','Paseo'],
   ['Vega de Acá','Pérgola de las buganvillas','PergolaVega','Pergola'],
   ['Vega de Acá','Entrada sur del parque del Andarax','SurAndarax','Sur'],
   ['Vega de Acá','Zigzag con Trufa','PistaAndarax','Agility'],
   ['Vega de Acá','Trufa cruza la meta','Trufa','Agility'],
-  ['Vega de Acá','Templete de Música','TempleteAndarax','Templete'],
-  ['Vega de Acá','Patos junto al mirador de la orilla sur','OrillaAndarax','Orilla'],
   ['El Diezmo','Columpios frente a la pérgola','Columpio','Columpio'],
   ['La Chanca','Cuevas del Mesón Gitano','Meson'],
   ['Pescadería','Pesqueros junto a la lonja','Flota','Flota'],
@@ -605,13 +637,15 @@ groups.push(['Paseos por los barrios','Barrios',walks])
 const el=s=>document.querySelector(s),viewer=el('dialog'),mode=el('#mode'),list=groups.flatMap(g=>g[2])
 const src=id=>'capturas/gal'+id+'.jpg'
 const walking=new Map(walks.map(([id,,name,angle])=>[name,{id,angle}]))
-for(const [id,,name,angle=name] of [...centro,...poniente,...parque,...ferrocarril,...cine,...litoral,...calles,...abastos,...toros,...infantil])walking.set(String(name??id),{id,angle,street:true})
+for(const [id,,name,angle=name] of [...centro,...poniente,...parque,...ferrocarril,...cine,...litoral,...calles,...abastos,...toros,...infantil,...parques])walking.set(String(name??id),{id,angle,street:true})
 // Visitas de barrio que comparten sección con lugares numerados, como
 // las dos casetas de La Goleta. El GPS sigue hasta la mesa al aparcar.
 for(const [id,,name] of list)if(typeof id==='string' && !walking.has(name))
   walking.set(name,{id,angle:name,street:true})
 const garageImages=new Map(list.filter(v=>Number.isInteger(v[3])).map(([id,,name,c])=>[name,'../Almeria.html?garaje='+id+'&color='+c]))
 const shops=new Map([
+  ['TorreJunta','Junta de Andalucía 5'],
+  ['SegurosMeridiano','Seguros Meridiano'],
   ['SantaMatilde','Portal Restoy 72'],
   ['Ygabsa','Ygabsa'],
   ['Saez','Carnicería Sáez'],
@@ -692,7 +726,7 @@ function href(id,image=id){
 let current=0
 groups.forEach(([title,label,items],i)=>{
   const link=document.createElement('a')
-  const anchor=items===walks?'barrios':items===centro?'centro':items===poniente?'poniente':items===parque?'parque':items===ferrocarril?'ferrocarril':items===cine?'cine':items===litoral?'litoral':items===calles?'calles':items===abastos?'abastos':items===toros?'toros':items===infantil?'infantil':'grupo'+i
+  const anchor=items===walks?'barrios':items===centro?'centro':items===poniente?'poniente':items===parque?'parque':items===ferrocarril?'ferrocarril':items===cine?'cine':items===litoral?'litoral':items===calles?'calles':items===abastos?'abastos':items===toros?'toros':items===infantil?'infantil':items===parques?'parques':'grupo'+i
   link.textContent=label;link.href='#'+anchor
   el('nav').insertBefore(link,el('nav label'))
   const section=document.createElement('section')

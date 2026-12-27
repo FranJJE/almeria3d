@@ -128,7 +128,7 @@ function fountain(world){
   world.attachLandmark(x,z,m,13,408,.86)
 }
 export function barcelona(world){
-  if(world.city.survey)return antiguaEstacion(world)
+  if(world.city.survey || world.city.map.source==='local')return antiguaEstacion(world)
   station(world)
   fountain(world)
 }

@@ -6,6 +6,8 @@ import { arcadeTop,masonry } from './architecture.js'
 import { letters } from './lettering.js'
 import { promenade } from './paseantes.js'
 import { fountain } from './rambla.js'
+import { parkView } from './arrivals.js'
+import { parqueCine } from './cine-familias.js'
 
 const white=0xf5f2e7,red=0xc03126,green=0x217052,orange=0xe47a29
 const silver=0xd4d8d1,iron=0x4f6169,steel=0x9ca5a1
@@ -33,7 +35,7 @@ export function nozzle(m,x,y,z,h,index,ground){
   m.post(x,y-.018,z,.054,.147,0xace2f5,M.jet,7)
 }
 function waterway(city,m){
-  const base=[1694.15,1008.28],a=-.14261
+  const base=city.survey?[1694.15,1008.28]:[1717.218,984.202],a=city.survey?-.14261:.051
   const p=(u,v)=>offset(base,u,v,a)
   const [x,z]=p(0,49.12)
   const y=city.land.platform(x,z,9.578,55.55,a,9.75)
@@ -81,23 +83,30 @@ function waterway(city,m){
   const mid=p(0,40.78)
   promenade(city,mid[0],y-.021,mid[1],a+Math.PI*.5,36.865,3.944,
     [[3.48,1,1.26],[4.82,5,1.28],[25.81,7,1.75],[38.47,6,1.386],[56,2,1.172],[71.12,4,1.81],[84,3,1.265]])
-  fountain(city,m,1695.385,995.545,6.39,28)
+  fountain(city,m,...(city.survey?[1695.385,995.545]:[1717.262,972.32]),6.39,28)
   return p
 }
 
-export function playPark(world,{cinema,sign,slide}){
-  const {city}=world,m=new LandmarkMesh()
+export function* playPark(world,slide){
+  const {city}=world,local=!city.survey,m=new LandmarkMesh()
   const p=waterway(city,m)
+  yield
   lighthouse(city,m)
+  yield
   fort(city,m,slide)
-  cinema(city,m)
+  yield
   recycling(city,m,slide)
-  planting(city,m)
-  sign(city,m,1632.94,1088.84,Math.PI*.5,'PARQUE DE LAS FAMILIAS')
-  city.entrances.set(12,{...places[12],p:p(0,49),access:p(-4.29,104.73),face:p(-3.59,54.463),
-    carAccess:[1613,1114],roadside:[1688,1072,-.034],pitch:.046,
-    views:{Faro:{access:[1674.16,1019.46],face:[1656.5,1009.38],pitch:-.112}}})
+  if(!local)planting(city,m)
+  const views={Faro:local?{access:[1775.084,1053.459],face:[1760,1031.94],pitch:-.132}:
+    {access:[1674.16,1019.46],face:[1656.5,1009.38],pitch:-.112}}
+  for(const key of ['Colina','Cine','Reciclaje','Agua'])views[key]=parkView(key,local)
+  const entrada=local?{carAccess:[1613,1091]}:
+    {p:p(0,49),access:p(-4.29,104.73),face:p(-3.59,54.463),pitch:.046,
+      carAccess:[1613,1114],roadside:[1688,1072,-.034]}
+  city.entrances.set(12,{...places[12],...entrada,views})
   world.attachLandmark(1702,1034,m,150,684,.285)
+  yield
+  yield* parqueCine(world)
 }
 
 function curvedSlide(city,m,x,z){
@@ -128,7 +137,7 @@ function curvedSlide(city,m,x,z){
 }
 
 function lighthouse(city,m){
-  const x=1655.94,z=1012.61,y=city.land.platform(x,z-5.3,15.2,16.627,0,6.113)
+  const [x,z]=city.survey?[1655.94,1012.61]:[1760,1035],y=city.land.platform(x,z-5.3,15.2,16.627,0,6.113)
   city.prop('wall',x,z,0,2.215,10.431)
   city.addStep(x,z-5.3,23.21,23.2,0,y+.016)
   m.at(pose(x,y,z),()=>{
@@ -143,13 +152,13 @@ function lighthouse(city,m){
       const a=i*TAU/12
       const u=p(a,0)
       m.post(u[0],.67,u[2],8.394,i%2?.054:.117,white,M.metal,8)
-      for(let j=0;j<3;j++){
-        const b=a+j*TAU/36,o=p(b,0,2.096)
+      for(let j=0;j<2;j++){
+        const b=a+j*TAU/24,o=p(b,0,2.096)
         m.post(o[0],.86,o[2],8.086,.026,steel,M.metal,4)
-        for(let k=0;k<26;k++){
-          const h=1+k*.305
+        for(let k=0;k<18;k++){
+          const h=1+k*.445
           if(i===6 || (h>4.78&&h<6.73))continue
-          m.tube(p(b,h,2.096),p(b+TAU/36,h,2.096),.018,.018,steel,M.metal,4,false)
+          m.tube(p(b,h,2.096),p(b+TAU/24,h,2.096),.018,.018,steel,M.metal,4,false)
         }
       }
     }
@@ -170,7 +179,7 @@ function lighthouse(city,m){
     }
   })
   // Open stern. White slats are separated by the red ribs of the play hull.
-  const ha=.392,hx=1656.511,hz=1003.678
+  const ha=.392,hx=x+.571,hz=z-8.932
   city.solid(hx,hz,11.86,3.978,ha,4.712)
   m.at(pose(hx,y,hz,ha),()=>{
     for(const s of [-1,1]){
@@ -194,14 +203,90 @@ function lighthouse(city,m){
   })
 }
 
+// Las dos bocas de los toboganes miran al frente. Entre ellas hay una
+// trepa de cuerda. Los travesaños son también las huellas de la subida.
+function portada(city,m,p,a,s,h,slope){
+  const u=s*3.052,v=4.225,c=0xbe8556,stone=0xd6a16c
+  const torre=(x,z,w,d,top)=>{
+    masonry(m,x,h-.47,z,w,top+.47,d,c,M.plaster)
+    city.solid(...p(x,z),w,d,a,h+top)
+  }
+  for(const k of [-1,1])torre(u+k*1.065,v,.526,1.312,3.015)
+  for(const k of [-1,1])m.at(pose(u,h,v,k===1?0:Math.PI),()=>{
+    arcadeTop(m,0,1.784,.661,.808,3.022,.658,.079,c,stone,13)
+  })
+  if(s<0){
+    // Torre con una tronera, al oeste de la red.
+    for(const k of [-1,1])masonry(m,u+k*.791,h+2.993,v,1.084,1.188,1.312,c,M.plaster)
+    for(const k of [-1,1])m.at(pose(u,h,v,k>0?0:Math.PI),()=>{
+      arcadeTop(m,0,3.491,.661,.248,4.181,.658,.04,c,stone,9)
+    })
+    m.box(u,h+3.33,v-.53,.499,.651,.081,0x563e39,M.plaster)
+  }else{
+    // Espadaña sobre el arco y torre a su derecha.
+    for(const k of [-1,1]){
+      m.box(u+k*.385,h+3.404,v,.14,.822,.357,c,M.plaster)
+      m.box(u+k*.996,h+3.147,v,.512,.326,1.194,c,M.plaster)
+    }
+    m.box(u,h+3.822,v,1.055,.141,.503,c,M.plaster)
+    m.ellipsoid(u,h+3.869,v,.505,.413,.225,stone,M.plaster,11,4)
+    torre(u+2.21,v-.756,1.92,2.52,3.859)
+    m.box(u+2.214,h+2.619,v+.526,.336,.76,.063,0x4e3632,M.plaster)
+    m.box(u+2.214,h+3.021,v+.589,.49,.134,.21,stone,M.plaster)
+  }
+  // Muralla escalonada en cada falda, con un postigo practicable.
+  const part=(x,w,top)=>{
+    const y=slope(Math.hypot(x,1.81))
+    const z=1.81
+    masonry(m,s*x,y-.942,z,w,top+.942,.78,c,M.plaster)
+    city.solid(...p(s*x,z),w,.78,a,y+top)
+    m.box(s*x,y+top+.249,z,.648,.531,.803,c,M.plaster)
+    for(const j of [-1,1])m.tri([s*x-.323,y+top+.494,z+j*.407],[s*x+.323,y+top+.494,z+j*.407],
+      [s*x,y+top+.738,z+j*.407],stone,M.plaster)
+  }
+  for(let i=0;i<8;i++){
+    if(i===5)continue
+    part(5.41+1.348*i,1.351,2.263)
+  }
+  for(const k of [-1,1])m.at(pose(s*12.15,slope(12.15),1.81,k>0?0:Math.PI),()=>{
+    arcadeTop(m,0,1.698,.397,.673,2.569,.406,.053,c,stone,11)
+  })
+  m.box(s*12.15,slope(12.15)+2.574,1.81,1.367,.071,.795,c,M.plaster)
+}
+
+function redTrepa(city,m,p,a,r,slope){
+  const n=48,paso=11.924/n
+  const at=i=>r-.296-(i+.5)*paso
+  const level=i=>slope(at(i))+.122
+  const lado=i=>1.392-.006*i
+  for(let j=0;j<n;j++){
+    const v=at(j),y=level(j),w=lado(j)
+    city.addStep(...p(0,v),w*2+.1,paso+.002,a,y+.034)
+    m.box(0,y-.167,v,2*w,.283,paso+.007,0x779c3f,M.grass)
+    const rope=0xb53529
+    m.box(0,y+.004,v,2*w,.047,.048,rope,M.cloth)
+    if(j%8===0)for(const s of [-1,1]){
+      m.post(w*s,y-.248,v,1.115,.067,white,M.metal,7)
+      city.prop('wall',...p(w*s,v),0,.063,y+.949)
+    }
+    if(!j)continue
+    const pt=(i,t,rail=0)=>[lado(i)*t,level(i)+.026+rail,at(i)]
+    for(let i=-4;i<=4;i++)m.tube(pt(j,i/4),pt(j-1,i/4),.022,.022,rope,M.cloth,4,false)
+    for(const s of [-1,1]){
+      const tension=i=>.822-.166*Math.sin(Math.PI*(i%8)/8)
+      m.tube(pt(j,s,tension(j)),pt(j-1,s,tension(j-1)),.029,.029,rope,M.cloth,5,false)
+      if(j%4===0)m.tube(pt(j,s),pt(j,s,tension(j)),.022,.022,rope,M.cloth,4,false)
+    }
+  }
+}
+
 function fort(city,m,slide){
-  const x=1742.174,z=1073.283,a=-.119
+  const [x,z]=city.survey?[1742.174,1073.283]:[1686,1044],a=-.119
   const p=(u,v)=>offset([x,z],u,v,a)
   const y=city.land.platform(x,z,20.2,20.375,a,6.508)
   const r=17.313,inner=5.427,h=5.511
   const slope=d=>d<inner?h:d>=r?0:h*(.5+.5*Math.cos(Math.PI*(d-inner)/(r-inner)))
   city.addStep(x,z,r*2,r*2,a,y+.012,(u,v)=>slope(Math.hypot(u,v)))
-  const clay=0xd49d78
   m.at(pose(x,y,z,a),()=>{
     m.post(0,-.418,0,.411,19.81,0xded7c1,M.sand,64)
     const ring=(i,d)=>[Math.cos(i*TAU/72)*d,slope(d),Math.sin(i*TAU/72)*d]
@@ -210,52 +295,20 @@ function fort(city,m,slide){
       m.quad(ring(i,d),ring(i+1,d),ring(i+1,l),ring(i,l),i%3?0x73a744:0x669842,M.grass,[i/3,j/4,(i+1)/3,(j+1)/4])
     }
     m.post(0,h-.19,0,.19,inner+.024,0x699647,M.grass,44)
-    for(const angle of [-1.813,-.974,-.531,.587,1.128]){
+    for(const s of [-1,1]){
+      portada(city,m,p,a,s,h,slope)
+      const angle=-s*.587
       const [u,v]=offset([0,0],0,5.088,angle)
       slide(m,u,h+.312,v,12.499,angle,0xe3e5e3)
       const [cx,cz]=p(...offset([0,0],0,11.337,angle))
       city.addStep(cx,cz,1.29,12.498,a+angle,y+.409,(u,d)=>(h-.086)*(.5-.5*Math.sin(d*Math.PI/12.499)))
     }
-    // A wide stepped path from the park to the terrace on the hill.
-    for(let j=0;j<36;j++){
-      const v=r-.3-(j+.5)*.331
-      const level=slope(v)+.129
-      m.box(0,level-.243,v,3.073,.486,.338,0x967659,M.plaster)
-      m.box(0,level+.029,v+.124,3.133,.054,.081,0xdaaa6b,M.plaster)
-      city.addStep(...p(0,v),3.12,.333,a,y+level+.033)
-      if(j%3===0)for(const s of [-1,1]){
-        m.post(1.47*s,level-.12,v,1.029,.069,red,M.metal,6)
-        const b=v-.993
-        m.tube([1.47*s,level+.813,v],[1.47*s,slope(b)+.942,b],.043,.044,red,M.metal,7)
-      }
-    }
-    for(const u of [-3.165,3.165]){
-      city.solid(...p(u,1.126),2.735,3.183,a,h+3.625)
-      masonry(m,u,h-.286,1.126,2.733,3.561,3.157,clay,M.brick)
-      for(const s of [-1,1])for(let i=-1;i<=1;i++){
-        m.box(u+i*1.04,h+3.518,1.126+1.283*s,.611,.587,.58,clay,M.brick)
-        m.box(u+s*1.123,h+3.518,1.126,.516,.587,.691,clay,M.brick)
-      }
-      for(const j of [-.54,0,.54])m.box(u+j,h+2.037,2.724,.167,.732,.095,0x3e3132,M.plaster)
-    }
-    for(const s of [-1,1])m.at(pose(0,h,1.206,s===1?0:Math.PI),()=>{
-      arcadeTop(m,0,1.653,.497,1.811,3.653,.514,.142,clay,0xeed4b4,21)
-      for(let j=-1;j<=1;j++)m.box(j*1.318,3.834,.18,.63,.528,.681,clay,M.brick)
-    })
-    for(const s of [-1,1]){
-      const pos=p(s*5.58,-1.401)
-      city.prop('wall',...pos,0,1.78,h+2.71)
-      m.post(s*5.58,h-1.11,-1.401,3.441,1.781,0xc98d65,M.brick,16)
-      for(let j=0;j<11;j++){
-        const [u,v]=offset([s*5.58,-1.401],0,1.427,j*TAU/11)
-        m.at(pose(u,h+2.476,v,j*TAU/11),()=>m.box(0,0,0,.547,.578,.672,clay,M.brick))
-      }
-    }
+    redTrepa(city,m,p,a,r,slope)
   })
 }
 
 function recycling(city,m,slide){
-  const x=1676.28,z=1063.84,a=-.529,y=city.land.platform(x,z,10.39,12.08,a,6.51)
+  const [x,z]=city.survey?[1676.28,1063.84]:[1763,1109],a=-.529,y=city.land.platform(x,z,10.39,12.08,a,6.51)
   const lime=0x94b340
   city.solid(x,z,6.662,2.44,a,3.349)
   city.addStep(x,z,15.92,16.76,a,y+.012)
@@ -285,25 +338,50 @@ function recycling(city,m,slide){
     slide(m,.599,1.628,1.371,3.372,0,white)
     city.solid(...offset([x,z],.597,3,a),1.186,2.837,a,1.566)
     for(let i=0;i<4;i++){
-      const u=(i-1.5)*2.378,c=[lime,orange,0x1e6baf,red][i]
+      const u=(i-1.5)*2.378,c=[lime,0xf2bc2d,0x288bc1,red][i]
       const b=offset([x,z],u,-6.221,a)
-      city.solid(...b,1.662,1.3,a,1.51)
+      city.solid(...b,1.662,1.3,a,3.54)
       m.box(u,.717,-6.221,1.662,1.451,1.31,c,M.metal)
       m.box(u,1.47,-6.221,1.832,.139,1.365,c,M.metal)
       m.box(u,1.098,-5.535,.996,.351,.091,iron,M.plaster)
       m.box(u,.621,-5.547,.769,.476,.075,white,M.plaster)
       letters(m,['VIDRIO','ENVASES','PAPEL','PILAS'][i],[u,.621,-5.494],[1,0],.683,.188,green)
+      for(const s of [-1,1]){
+        m.box(u+s*.797,2.214,-6.218,.108,1.522,1.324,c,M.metal)
+        m.box(u+s*.707,2.68,-5.529,.243,.552,.129,c,M.metal)
+      }
+      m.box(u,3.001,-6.223,2.137,.234,1.611,c,M.metal)
+      m.box(u,3.253,-6.223,1.748,.38,1.396,c,M.metal)
+      m.box(u,3.22,-5.503,1.226,.112,.049,iron,M.plaster)
+      if(i===1 || i===2){
+        slide(m,u,1.531,-6.906,3.091,Math.PI,silver)
+        city.solid(...offset([x,z],u,-8.445,a),1.196,3.111,a,1.53)
+      }else for(let j=0;j<5;j++)m.box(u,.184+.258*j,-6.91,.924,.073,.156,silver,M.metal)
+    }
+    // Balancines de botella. La espiral queda sujeta al caucho.
+    for(const s of [-1,1]){
+      const u=5.766*s,v=3.478
+      city.prop('wall',...offset([x,z],u,v,a),0,.682,1.236)
+      m.at(pose(u,0,v,-.632*s),()=>{
+        const resorte=t=>[.142*Math.sin(t*TAU),.122*t,.142*Math.cos(t*TAU)]
+        for(let i=0;i<30;i++)m.tube(resorte(i/8),resorte((i+1)/8),.042,.042,lime,M.metal,5,false)
+        const color=s===1?0x2d8abb:lime
+        m.box(0,.614,0,.752,.126,.408,color,M.plaster)
+        for(const lado of [-1,1]){
+          const z=.244*lado
+          m.box(0,.751,z,1.094,.609,.082,white,M.plaster)
+          m.box(.568,.758,z,.153,.379,.082,white,M.plaster)
+          m.box(.678,.756,z,.161,.289,.086,color,M.plaster)
+          for(const d of [-.411,-.267,.101,.253])m.box(d,.751,z+.044*lado,.037,.459,.021,color,M.plaster)
+        }
+        m.tube([.378,.926,-.396],[.378,.926,.396],.034,.034,iron,M.metal,8)
+      })
     }
   })
 }
 
 function planting(city,m){
   const rng=random(827)
-  for(const [x,z,r,paint] of [[1730.31,979.876,19.829,0xb5b7bc],[1729,960,14.352,0xdfd5c9]]){
-    const y=city.land.base(x,z)
-    m.post(x,y-.446,z,.461,r,paint,M.plaster,56)
-    city.addStep(x,z,r*2,r*2,0,y+.016,(u,v)=>Math.hypot(u,v)<r?0:null)
-  }
   for(const [x,z,a] of [[1699,1089,-.146],[1713.17,1088,-.143],[1690.52,1038,-.144],[1704.89,1035,-.153]]){
     const y=city.land.base(x,z)
     m.at(pose(x,y,z,a),()=>{

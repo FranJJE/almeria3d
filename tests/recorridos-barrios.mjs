@@ -30,6 +30,7 @@ import { checkPonienteLocal } from './poniente-local.mjs'
 import { checkComerciosNorte } from './comercios-norte.mjs'
 import { checkPuertoSur } from './puerto-sur.mjs'
 import { checkIntermodal } from './intermodal.mjs'
+import { checkBarcelona } from './barcelona.mjs'
 import { checkCortijoGrande } from './cortijo-grande.mjs'
 import { checkCasaCine } from './casa-cine.mjs'
 import { checkRefugios } from './refugios.mjs'
@@ -48,12 +49,14 @@ import { checkPaseoFeria } from './paseo-feria.mjs'
 import { checkPuestosFeria } from './puestos-feria.mjs'
 import { checkAutoescuela } from './autoescuela.mjs'
 import { checkAndarax } from './andarax.mjs'
+import { checkParqueAndarax } from './parque-andarax.mjs'
 import { checkAthletes } from './paso-pista.mjs'
 import { checkNueva } from './nueva-andalucia.mjs'
 import { checkPadre } from './padre-mendez.mjs'
 import { checkShore } from './litoral.mjs'
 import { checkRestoy } from './restoy.mjs'
 import { checkCarAccess } from './accesos-coche.mjs'
+import { checkFamilias } from './familias.mjs'
 import { checkVega } from './vega.mjs'
 
 const tick=(sim,s,keys={},hz=30)=>{
@@ -71,10 +74,12 @@ export function checkDistricts(check,city,world,plan){
   checkPuestosFeria(check,city,world,plan)
   checkAutoescuela(check,city,plan)
   checkAndarax(check,city,plan)
+  checkParqueAndarax(check,city,plan)
   checkNueva(check,city,plan)
   checkPadre(check,city,world,plan)
   checkBirds(check,city,plan)
   checkVega(check,city,plan)
+  checkFamilias(check,city,plan)
   checkShore(check,city,world,plan)
   checkRestoy(check,city,plan)
   checkNorte(check,plan,city,world)
@@ -90,6 +95,7 @@ export function checkDistricts(check,city,world,plan){
   checkPonienteLocal(check,city,world,plan)
   checkPuertoSur(check,city,world,plan)
   checkIntermodal(check,city,world,plan)
+  checkBarcelona(check,city,world,plan)
   checkCortijoGrande(check,city,world,plan)
   checkCasaCine(check,city,world,plan)
   check(plan+' · El Zapillo y San Miguel conservan los accesos del paseo',()=>checkZapilloBarrio(city,city.map.source==='local'))
@@ -467,7 +473,7 @@ export function checkDistricts(check,city,world,plan){
   check(plan+' · Cada columpio mantiene las manos en las cadenas, los pies libres y el encuadre estable',()=>{
     const sim=new Simulation(city)
     const seats=city.swings.filter(o=>o.swingHeight)
-    assert.equal(seats.length,city.survey?40:36)
+    assert.equal(seats.length,city.survey?42:38)
     assert.equal(city.swingStops.get('Nueva Andalucía').seat.swingPark,'San Isidro')
     assert.equal(city.swingStops.size,city.survey?16:14)
     if(city.survey)assert.equal(city.swingStops.get('Altamira').seat.swingPark,'la Plaza de los Niños')

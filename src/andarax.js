@@ -58,10 +58,10 @@ function footbridge(city,m,y){
   city.addStep(x,z,2*half+2.42,3.21,a,y,t=>Math.max(.123,height(t)))
 }
 
-function apron(m,y,ring,outer){
-  const top=bank(ring,outer?-4.38:0)
+function apron(city,m,y,ring,outer){
+  const top=bank(ring,outer?-8.66:0)
   const bottom=bank(ring,outer?3.93:-3.24)
-  const at=([x,z],v)=>[x,y+v,z]
+  const at=([x,z],v)=>[x,(outer?city.land.base(x,z):y)+v,z]
   const edge=(a,b,h,c,mat)=>{
     for(let i=0;i<a.length;i++){
       const next=(i+1)%a.length
@@ -69,8 +69,19 @@ function apron(m,y,ring,outer){
       m.quad(at(a[i],.023),at(b[i],h),at(b[next],h),at(a[next],.023),c,mat,[0,0,w/3.5,1.4],[0,1,0])
     }
   }
-  if(outer)edge(ring,top,.008,0xe3d6c3,M.paving)
-  else m.polygon(island,y+.092,0xe2d6c0,M.paving,3.5)
+  if(outer){
+    // Mantener la banda pavimentada hasta la línea de palmeras. La curva
+    // occidental rebasa un poco la plataforma plana del lago.
+    edge(ring,top,.023,0xe3d6c3,M.paving)
+    for(let i=0;i<ring.length;i++){
+      const prev=top.at(i-1),q=top[i]
+      m.quad(at(prev,-.19),at(prev,.023),at(q,.023),at(q,-.19),limestone,M.plaster)
+    }
+    city.addStep(3016,1490,112,150,0,0,(u,v)=>{
+      const x=u+3016,z=v+1490
+      return inside(x,z,top) && !inside(x,z,ring)?city.land.base(x,z)+.023:null
+    })
+  }else m.polygon(island,y+.092,0xe2d6c0,M.paving,3.5)
   edge(ring,bottom,-1.34,0xbfb5aa,M.plaster)
   // Place stone piers and iron railings at equal intervals along the
   // curve, leaving an actual gap in both railings for the boardwalk.
@@ -201,8 +212,8 @@ export function andarax(world,waterBird){
     city.solid(...offset([3010.76,1548.23],s*7.724,-.8,.1314),1.11,6.598,.1314,.496)
     city.solid(...offset([3010.76,1548.23],s*10.79,0,.1314),.25,10.981,.1314,.92)
   }
-  apron(m,y,shore,true)
-  apron(m,y,island,false)
+  apron(city,m,y,shore,true)
+  apron(city,m,y,island,false)
   city.addStep(3022,1479,18,24,0,y,(u,v)=>inside(u+3022,v+1479,island)?.092:null)
   footbridge(city,m,y)
   fountain(m,3005.75,water,1454.93,1)

@@ -1,3 +1,4 @@
+import { parqueLocal } from './andarax-plan.js'
 import { along, distance, offset } from './math.js'
 import { districtEntry } from './rincones.js'
 import { aceraBizet } from './vega-plan.js'
@@ -36,8 +37,11 @@ function toLake({leg,trails,points},city,temple,end){
   if(city.map.source==='local'){
     const gate=[points[0],[3046.59,1979]]
     trails.push(gate)
-    leg('Parque del Andarax',gate[1],[3014,1979],[2990,1858],[2959,1757])
-    leg('Orilla sur',[3021,1720],[3052,1712],end)
+    // La entrada sur enlaza también aquí. Mantener un punto intermedio
+    // en las dos rectas de más de cien metros hasta las buganvillas.
+    const [a,b,c,d,e]=parqueLocal
+    leg('Parque del Andarax',gate[1],a,along(a,b,.5),b,along(b,c,.5),c)
+    leg('Orilla sur',d,e,end)
     return true
   }
   if(!temple)return false
