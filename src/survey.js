@@ -1,6 +1,7 @@
 // Fine adjustments for the complete OSM extract. The separate, simplified
 // street plan uses its own control points. Keep imported data immutable.
 import { northPavement } from './azana-via.js'
+import { pasosBendicho } from './bendicho-plan.js'
 import { beachWalk, extendPromenade } from './carmen-plan.js'
 import { academicPlot, campusPaving } from './ual-plan.js'
 import { generalifePlot } from './generalife-plan.js'
@@ -407,6 +408,34 @@ function juntoAlConvento(roads){
     {...p,...calzada,enlosado:true,width:2.545,points:p.points.slice(-2)})
 }
 
+// Desde Gerona la calle Real pasa entre hileras de casas que en algún
+// punto distan menos de cinco metros. Una sola fila, incluida la bici,
+// respeta ambas esquinas de Gravina y el quiebro del cruce con Infanta.
+function calzadaReal(roads){
+  const calzada={lanes:1,kerbs:[-1,-1],realSur:true}
+  const giro=[-222.06,252.722]
+  for(const [i,r] of roads.entries()){
+    if(r.name==='Calle Gravina' && r.oneway && r.points.length===4 && distance(r.points[3],[-168.49,299.58])<.08)
+      roads[i]={...r,...calzada,width:3.325}
+    // El giro desde Murillo empezaba bajo la cornisa de Cisneros. Tomar
+    // la curva un metro antes en las tres líneas que comparten el cruce.
+    if(r.name!=='Calle Murillo' && r.name!=='Calle Cisneros' && r.name!=='Plaza Bendicho')continue
+    const j=r.name==='Plaza Bendicho'?0:r.points.length-1
+    if(distance(r.points[j],[-223.02,253.24])>.08)continue
+    const points=r.points.slice()
+    points[j]=giro
+    roads[i]=r.name==='Calle Murillo' && r.oneway?{...r,...calzada,points,width:3.186}:{...r,points}
+  }
+  const i=roads.findIndex(r=>r.name==='Calle Real' && r.oneway && r.points.length===42 &&
+    distance(r.points[7],[-212.26,375.62])<.08 && distance(r.points.at(-1),[-132.25,88.22])<.08)
+  if(i<0)return
+  const r=roads[i],p=r.points
+  roads.splice(i,1,{...r,points:p.slice(0,8)},
+    {...r,...calzada,width:2.798,points:p.slice(7,18)},
+    {...r,...calzada,width:2.545,points:p.slice(17,36)},
+    {...r,...calzada,width:3.397,points:p.slice(35)})
+}
+
 // Preserve the original point IDs at both ends of each section. The two
 // cycle tracks turn around the Trivium plinths, clear of the façades.
 export function surveyRoads(map){
@@ -597,6 +626,7 @@ export function surveyRoads(map){
   salidasPurchena(roads)
   acerasSantiago(roads)
   juntoAlConvento(roads)
+  calzadaReal(roads)
   // Entrada desde Gerona. El eje pasaba a 2,56 m de las viviendas.
   // Repartir el ancho libre entre las dos aceras sin mover los cruces.
   const alvarez=roads.findIndex(r=>r.name==='Calle Álvarez de Castro' && r.oneway && r.width===6 &&
@@ -607,12 +637,7 @@ export function surveyRoads(map){
       {...r,points:[p[1],[-76.158,343.117],p[3]],width:3.249,kerbs:[-1,-1]})
   }
   extendPromenade(roads)
-  // Entre el muro del Sol y Bendicho se abre un paso adoquinado.
-  // El eje de Cubo terminaba en la esquina de la casa del número 1,
-  // obligando a rodear la manzana para recorrer estos últimos metros.
-  if(roads.some(r=>r.name==='Calle Cubo' && r.foot && distance(r.points.at(-1),[-258.8,217.65])<.03))
-    roads.push({name:'Plaza Bendicho',hw:'footway',width:2.481,foot:true,
-      points:[[-258.8,217.65],[-259.026,222.02],[-256.909,227.174],[-253.83,232.64]]})
+  pasosBendicho(roads)
   // El paseo de Oliveros se detenía antes de la acera, dejando la
   // zona infantil sin salida en el GPS. Cruzar el carril bici por el
   // extremo del sendero, sin prolongar la calzada dentro del jardín.

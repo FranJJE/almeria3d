@@ -22,7 +22,7 @@ export function checkCatedral(check,city,world){
 
   check(titulo+'El GPS termina en la acera de cada templo y en las dos terrazas tras aparcar',()=>{
     for(const [zona,k,d] of [[barrio,'Episcopal',14],[barrio,'TerrazaCatedral',14],[barrio,'SolPortocarrero',26],
-      ['Centro','Milagro',17],['Centro','JardinesMar',12],['Centro','VirgenMar',8],['Centro','Marimorena',18]]){
+      [barrio,'Espronceda',27],['Centro','Milagro',17],['Centro','JardinesMar',12],['Centro','VirgenMar',8],['Centro','Marimorena',18]]){
       const sim=new Simulation(city),v=city.vistasBarrio.get(zona).get(k)
       assert.ok(sim.visit(districtEntry(zona,k),true) && sim.drive,k)
       advance(sim,.32)
@@ -50,6 +50,56 @@ export function checkCatedral(check,city,world){
       advance(otra,2.1)
       assert.equal(otra.walker.bench?.seat,v.seat)
     }
+  })
+
+  check(titulo+'El Rincón de Espronceda y la Casa de los Puche quedan unidos a los dos brazos de Bendicho',()=>{
+    const sede=vistas.get('Espronceda'),busto=vistas.get('Bendicho'),puche=vistas.get('Puche')
+    const ficha=addressEntry(city,'Agrupación de Cofradías',puche.access)
+    assert.equal(ficha.premise,addressEntry(city,'Rincón de Espronceda 1',busto.access).premise)
+    assert.ok(distance(ficha.access,sede.access)<.01)
+    assert.equal(ficha.premise,addressEntry(city,'Cisneros 8',puche.access).premise)
+    const dos=addressEntry(city,'Cisneros 2',sede.access),seis=addressEntry(city,'Cisneros 6',sede.access)
+    assert.equal(seis.premise,addressEntry(city,'Plaza Bendicho 6',sede.access).premise)
+    for(const puerta of [dos,seis]){
+      const {wall}=puerta.premise
+      assert.equal(city.frontage[puerta.premise.id],puerta.premise)
+      assert.ok(distance(wall,puerta.access)<7)
+      assert.equal(typeof puerta.premise.modelo,'function')
+      const b=city.buildingAt(...wall,.075)
+      for(const detalle of [true,false]){
+        const m=new Mesh()
+        drawBuilding(m,b,city,detalle)
+        assert.ok(m.count>300 && m.count/3<(detalle?19800:3600))
+        for(let i=0;i<m.n;i++)assert.ok(Number.isFinite(m.floats[i*7+1]))
+      }
+    }
+    const s=new Simulation(city)
+    for(const [a,b,d] of [[puche,busto,31.54],[busto,sede,60.41],[sede,puche,67]]){
+      const camino=city.net.route(a.access,b.access,false)
+      assert.ok(Math.abs(camino.total-d)<.35)
+      assert.ok(distance(camino.points[0],a.access)<.02 && distance(camino.points.at(-1),b.access)<.02)
+      for(let j=1;j<camino.points.length;j++)paso(city,camino.points[j-1],camino.points[j])
+      assert.ok(s.visit(districtEntry(barrio,a.key),false))
+      follow(s,camino.points.slice(1))
+      assert.ok(distance(at(s.player),b.access)<.17)
+    }
+    const tramos=city.net.names.get('Rincón de Espronceda').edges
+    assert.ok(tramos[0].from.edges.some(e=>e.road.name==='Calle Cisneros'))
+    for(const e of tramos)paso(city,e.a,e.b,true)
+    // Cruzar la cancela abierta, pisar cada huella y volver a los adoquines.
+    const q=d=>offset([-198.61,261.685],-1.195,d,.680872)
+    const huellas=[3.348,3.002,2.658,2.343,1.956,1.617,.681].map(q)
+    for(let i=1;i<huellas.length;i++){
+      const subida=walkLevel(city,...huellas[i])-walkLevel(city,...huellas[i-1])
+      assert.ok(subida>.16 && subida<.17)
+    }
+    const tramo=[sede.access,q(4.84),q(3.892),...huellas]
+    for(let i=1;i<tramo.length;i++)paso(city,tramo[i-1],tramo[i],true)
+    assert.ok(s.visit(districtEntry(barrio,'Espronceda'),false))
+    follow(s,tramo.slice(1))
+    assert.ok(Math.abs(s.walker.y-walkLevel(city,...tramo.at(-1)))<.017)
+    follow(s,tramo.reverse().slice(1))
+    assert.ok(distance(at(s.player),sede.access)<.167)
   })
 
   check(titulo+'El crucero de mármol conserva 24 palmeras y el GPS elude sus alcorques',()=>{
@@ -129,14 +179,16 @@ export function checkCatedral(check,city,world){
     }
     const sol=vistas.get('SolPortocarrero'),bendicho=vistas.get('Bendicho')
     const llegada=city.net.route(sol.access,bendicho.access,false)
-    assert.ok(llegada.total<54 && llegada.edges.some(e=>e.road?.foot && e.road.name==='Plaza Bendicho'))
+    // Antes el GPS terminaba en la calzada, a 16 m de la visita.
+    assert.ok(distance(llegada.points.at(-1),bendicho.access)<.012)
+    assert.ok(Math.abs(llegada.total-62.68)<.25 && llegada.edges.some(e=>e.road?.foot && e.road.name==='Plaza Bendicho'))
     const coche=city.net.route([-251.98,168.13],[-253.83,232.64],true)
     assert.ok(coche && coche.edges.every(e=>!e.road.foot))
     const enlace=city.net.names.get('Plaza Bendicho').edges
     assert.ok(enlace.filter(e=>!e.road.foot).every(e=>e.road.oneway && e.road.width===3.21))
     const a=city.net.route(catedral.access,sol.access,false)
     assert.ok(a.total<92)
-    const puntos=[catedral.access,...a.points,sol.access,...llegada.points,bendicho.access]
+    const puntos=[catedral.access,...a.points,sol.access,...llegada.points]
     for(let i=1;i<puntos.length;i++)paso(city,puntos[i-1],puntos[i])
     assert.ok(s.visit(places[3],false))
     follow(s,puntos.slice(1))

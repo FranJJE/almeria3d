@@ -162,6 +162,13 @@ export function aceraCentro(e,real){
     e.margenSenal=.318
     return
   }
+  if(real && e.road.realSur){
+    e.ciclocalle=!!e.road.cycle?.[1]
+    e.pavement=name==='Calle Gravina'?[3.827,4.282]:[3.377,3.763]
+    e.terrazo=name==='Calle Gravina'?0xc2ae98:0xcabda6
+    e.luzEnFachada=true
+    return
+  }
   if(real && e.road.casco){
     e.ciclocalle=!!e.road.cycle?.[1]
     e.pavement=e.road.enlosado?[2.268,4.663]:[4.656,4.93]

@@ -1,6 +1,6 @@
 import { M } from './mesh.js'
 import { pose, TAU } from './math.js'
-import { flag } from './brisa.js'
+import { banderaAlmeria, flag } from './brisa.js'
 import { sheet } from './precinct.js'
 
 const piedra=0xf1d3b1,arena=0xd4b191,crema=0xf9e4ca,salmon=0xe7a888
@@ -25,17 +25,6 @@ function medallon(m,x,y,z,r){
   m.box(x,y,z+.107,r*1.954,.075,.069,hierro,M.metal)
 }
 
-// La cruz de San Jorge de la bandera local atraviesa las dos costuras.
-// Las UV se miden desde el asta, como en las otras banderas con brisa.
-function almeria(m,x,y,z,w,h,pendiente){
-  const u=[0,w*.418,w*.582,w],v=[0,h/2-.082*w,h/2+.082*w,h]
-  const p=(a,b)=>[x+a,y-b-a*.073,z-b*pendiente+Math.sin(4*a)*a*.07]
-  for(let i=0;i<3;i++)for(let j=0;j<3;j++){
-    const a=u[i],b=u[i+1],f=v[j],g=v[j+1]
-    m.quad(p(a,g),p(b,g),p(b,f),p(a,f),i===1||j===1?0xbc2033:0xfffdfb,M.pennant,[a,f,b,g],[0,0,1])
-  }
-}
-
 function bandera(d,x,i){
   const colores=[
     null,
@@ -45,7 +34,7 @@ function bandera(d,x,i){
   ][i]
   d.tube([x,5.34,2.796],[x,8.527,3.763],.032,.023,hierro,M.metal,6)
   // Los cuatro mástiles se inclinan sobre los balcones laterales.
-  if(i===0)almeria(d,x,8.485,3.748,1.191,1.873,.303)
+  if(i===0)banderaAlmeria(d,x,8.485,3.748,1.191,1.873,.303)
   else flag(d,x,8.485,3.748,1.335,1.764,colores,{slope:.303,stripe:i===1?.25:1/3,stars:i===3})
 }
 
@@ -185,7 +174,7 @@ function torre({world,y},e,m,d){
   }
   m.post(0,19.494,.906,1.547,.031,hierro,M.metal,6,.019)
   m.post(0,19.41,.906,.173,.181,arena,M.metal,9,.096)
-  almeria(m,0,20.996,.906,1.087,.634,0)
+  banderaAlmeria(m,0,20.996,.906,1.087,.634,0)
 }
 
 export function consistorio(sitio,e,m,d,arco){

@@ -165,13 +165,16 @@ export function checkPurchena(check,city,plan){
     }
   })
 
-  check(titulo+'Las calles junto a las Claras permiten los giros hasta Floridablanca',()=>{
-    const tramos=city.net.edges.filter(e=>e.road.casco)
+  for(const [marca,prueba,tope,calles] of [
+    ['casco','Las calles junto a las Claras permiten los giros hasta Floridablanca',3.3,{Mariana:6,Jovellanos:5}],
+    ['realSur','Giros de coche y furgoneta entre Gerona y Real por Gravina y Murillo',3.4,{Real:34,Gravina:3,Murillo:3}]
+  ])check(titulo+prueba,()=>{
+    const tramos=city.net.edges.filter(e=>e.road[marca])
     const furgoneta=bodySpec(7)
-    assert.equal(tramos.filter(e=>e.road.name==='Calle Mariana').length,6)
-    assert.equal(tramos.filter(e=>e.road.name==='Calle Jovellanos').length,5)
+    for(const [nombre,n] of Object.entries(calles))
+      assert.equal(tramos.filter(e=>e.road.name==='Calle '+nombre).length,n)
     for(const e of tramos){
-      assert.ok(e.road.lanes===1 && e.road.width<3.3 && !e.road.foot)
+      assert.ok(e.road.lanes===1 && e.road.width<tope && !e.road.foot)
       if(e.road.cycle?.[1])assert.ok(e.ciclocalle)
       for(let i=0;i<=60;i++)assert.ok(!carCollision(city,...along(e.a,e.b,i/60),e.yaw,null,furgoneta),e.road.name)
     }

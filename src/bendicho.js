@@ -1,3 +1,4 @@
+import { bustoBendicho } from './bendicho-plan.js'
 import { M } from './mesh.js'
 import { letters } from './lettering.js'
 import { agave } from './nature.js'
@@ -73,7 +74,7 @@ function jardines(site,borde){
   tree(-6.772,22.017,'lamp',4.14)
   tree(10.992,7.634,'lamp',4.1)
   tree(16.457,30.971,'lamp',4.306)
-  visita(site,'Casco histórico','Bendicho','Plaza Bendicho · Celia Viñas',[8.043,18.547],[2.944,10.674],
+  visita(site,'Casco histórico','Bendicho','Plaza Bendicho · Celia Viñas',bustoBendicho,[2.944,10.674],
     .045,10.35,['Celia Viñas','La Musalla'])
 }
 

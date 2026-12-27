@@ -47,6 +47,17 @@ export function flag(m,x,y,z,width,height,colors,{stripe=1/3,slope=0,pointed=fal
   }
 }
 
+// La cruz de San Jorge de la bandera local atraviesa las dos costuras.
+// Las UV se miden desde el asta, como en las otras banderas con brisa.
+export function banderaAlmeria(m,x,y,z,w,h,pendiente){
+  const u=[0,w*.418,w*.582,w],v=[0,h/2-.082*w,h/2+.082*w,h]
+  const p=(a,b)=>[x+a,y-b-a*.073,z-b*pendiente+Math.sin(4*a)*a*.07]
+  for(let i=0;i<3;i++)for(let j=0;j<3;j++){
+    const a=u[i],b=u[i+1],f=v[j],g=v[j+1]
+    m.quad(p(a,g),p(b,g),p(b,f),p(a,f),i===1||j===1?0xbc2033:0xfffdfb,M.pennant,[a,f,b,g],[0,0,1])
+  }
+}
+
 export function linen(m,a,b,height,color){
   const dx=b[0]-a[0],dz=b[2]-a[2],w=Math.hypot(dx,dz)
   const n=[-dz/w,0,dx/w]

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { activityEntry, beginActivity, starterPlans } from '../src/actividades.js'
 import { rambla } from '../src/ejes-centro.js'
-import { distance, nearest } from '../src/math.js'
+import { along, distance, nearest } from '../src/math.js'
 import { nextTurn } from '../src/network.js'
 import { restorable, snapshot } from '../src/partida.js'
 import { fuentesPaseo } from '../src/plazas-paseo.js'
@@ -17,7 +17,8 @@ export function checkPaseosCentro(check,city,plan){
     ['PaseoReyes','Diputacion',real?'SanNicolas':'ReyesCatolicos'],
     ['PaseoColegios','Orbera','Jesuitinas'],
     ['PaseoFama','PaseoFama','EstrellasCervantes'],
-    ...(real?[['PaseoClaustro','PabloCazard','VirgenMar'],['PaseoTiendas','Amalia','Coloraos']]:[]),
+    ...(real?[['PaseoClaustro','PabloCazard','VirgenMar'],['PaseoTiendas','Amalia','Coloraos'],
+      ['PaseoCatedral','Episcopal','JardinesMar']]:[]),
     ['PaseoJavierSanz','CompaniaMaria','CeliaVinas']
   ])check(plan+' · Paseos del centro · '+key+' admite ida, vuelta y reanudación a mitad del GPS',()=>{
     const sim=new Simulation(city),item=activityEntry(sim,key)
@@ -51,6 +52,30 @@ export function checkPaseosCentro(check,city,plan){
       for(const q of [patio.pasoCazard.a,patio.pasoCazard.b,patio.access,patio.streetWalk.points[1]])
         assert.ok(points.some(p=>distance(p,q)<.04))
       for(let j=1;j<points.length;j++)paso(city,points[j-1],points[j],true)
+    }else if(key==='PaseoCatedral'){
+      assert.ok(Math.abs(total-364.75)<.24)
+      const casco=city.vistasBarrio.get('Casco histórico')
+      for(const q of [city.entrances.get(3),casco.get('SolPortocarrero'),casco.get('Bendicho'),casco.get('Espronceda')])
+        assert.ok(points.some(p=>distance(p,q.access)<.01))
+      // Al dejar el jardín se cruza hacia la acera de Murillo para
+      // girar a Cisneros. En Real y Martínez Almagro hay pasos pintados.
+      const cruces=[[-253.83,232.64],[-227.91,248.94],[-222.64,251.71],[-165.43,293.37],[-118.07,312.42]]
+      let anterior=-1
+      for(let j=1;j<points.length;j++){
+        const a=points[j-1],b=points[j],n=Math.ceil(distance(a,b)/.119)
+        for(let i=0;i<=n;i++){
+          const p=along(a,b,i/n)
+          if(!city.net.surface(...p,.334,true))continue
+          const k=cruces.findIndex(c=>distance(c,p)<3.454)
+          assert.ok(k>=0 && (k===anterior || k===anterior+1),'Cruce fuera del paso en '+p)
+          anterior=k
+        }
+      }
+      assert.equal(anterior,cruces.length-1)
+      for(const c of cruces.slice(-2)){
+        assert.ok(city.map.crossings.some(p=>distance(p,c)<.01))
+        assert.ok(points.some((p,i)=>i && nearest(...c,points[i-1],p).d<.8))
+      }
     }else if(key==='PaseoTiendas'){
       const vistas=city.vistasBarrio.get('Centro')
       const refugios=vistas.get('Refugios'),flores=vistas.get('PlazaFlores')
@@ -101,7 +126,7 @@ export function checkPaseosCentro(check,city,plan){
     assert.equal(partida.goal.corner,fin)
     follow(partida,partida.route.points.slice(1))
     assert.ok(distance(at(partida.player),item.goal.access)<.16 && !partida.goal)
-    partida.target(districtEntry('Centro',inicio))
+    partida.target(districtEntry(item.start.name,inicio))
     assert.ok(partida.route.guidedWalk && Math.abs(partida.route.total-total)<.32)
     if(key==='PaseoJavierSanz'){
       const aviso=nextTurn(partida.route)

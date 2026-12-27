@@ -29,6 +29,8 @@ import { orberaCentro } from './orbera.js'
 import { ulpianoDiaz } from './ulpiano-diaz.js'
 import { teatroApolo } from './apolo.js'
 import { casaPuche } from './casa-puche.js'
+import { casasCisneros } from './cisneros.js'
+import { espronceda } from './espronceda.js'
 import { plazaBendicho } from './bendicho.js'
 import { direccionHotelCatedral } from './catedral-hotel.js'
 import { fotografia } from './fotografia.js'
@@ -129,6 +131,12 @@ export function* centro(world){
   motosCentro(world)
   yield
   if(city.survey && santuarioMar)yield* santoDomingo(world,santuarioMar)
+  if(city.survey){
+    const finca=fincasCentro(city)
+    espronceda(world,finca)
+    casasCisneros(city,finca)
+    yield
+  }
   yield* frentesCentro(city)
   paseosCentro(city)
 }
