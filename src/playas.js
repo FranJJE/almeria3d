@@ -1,4 +1,4 @@
-import { M, UP } from './mesh.js'
+import { M, Mesh, UP } from './mesh.js'
 import { offset, pose, TAU } from './math.js'
 import { parasol } from './merenderos.js'
 import { accesses, beachBlock } from './paseo-mar.js'
@@ -8,6 +8,27 @@ import { bikeRack } from './bicycle.js'
 
 const ivory=0xf5ebd8,pale=0xfffff1,navy=0x20385a,metal=0xa7a6a4,red=0xc3412e
 const fabric=[0x14798a,0xe64639,0x3663a4,0xe69d31,0xcfc1a6,0xc6604a,0x429057,0x994984]
+
+// Solo se construye al ganar la postal. La malla y la colisión del
+// mástil se retiran juntas al cambiar de día.
+export function colocarSombrilla(world,datos){
+  const anterior=world.sombrilla,{city,landmarks}=world
+  if(anterior){
+    if(anterior.color===datos?.color)return
+    city.obstacles.remove(anterior.poste,anterior.box,anterior.poste.radius+4)
+    landmarks.splice(landmarks.indexOf(anterior.modelo),1)
+    world.renderer.free(anterior.modelo.mesh)
+    world.sombrilla=world.local=null
+  }
+  if(!datos)return
+  const {p:[x,z],color}=datos
+  const m=new Mesh(),y=city.land.height(x,z)-.094
+  parasol(m,x,y,z,1.33,2.52,[0xed5745,0x12bbbc,0xffcb37][color])
+  const poste={type:'wall',x,z,radius:.055,height:2.52},box={x0:x,z0:z,x1:x,z1:z}
+  city.obstacles.insert(poste,box,poste.radius+4)
+  world.sombrilla={color,poste,box,modelo:world.attachLandmark(x,z,m,3,242,.12)}
+  world.local=null
+}
 
 // Draped towels follow the same triangles that are visible on the beach.
 function towel(zone,u,v,a,c){

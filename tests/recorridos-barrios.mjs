@@ -53,6 +53,7 @@ import { checkAmalia } from './amalia.mjs'
 import { checkNorteUrbano } from './norte-urbano.mjs'
 import { checkBirds } from './pajaros.mjs'
 import { checkActivities } from './actividades.mjs'
+import { checkMisiones } from './misiones.mjs'
 import { checkGente } from './gente.mjs'
 import { checkCasetas } from './casetas-feria.mjs'
 import { checkPaseoFeria } from './paseo-feria.mjs'
@@ -83,6 +84,7 @@ export function checkDistricts(check,city,world,plan){
   checkCarAccess(check,city,plan)
   checkAthletes(check,city,plan)
   checkActivities(check,city,plan)
+  checkMisiones(check,city,world,plan)
   checkGente(check,city,plan)
   checkCasetas(check,city,world,plan)
   checkPaseoFeria(check,city,world,plan)

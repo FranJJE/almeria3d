@@ -603,7 +603,7 @@ export class Simulation {
       Object.assign(this.camera,{yaw:camera.yaw,pitch:camera.pitch})
       moveCabin(this)
     }
-    if(goal){
+    if(goal && goal!==previous.destinoDiario){
       this.tour=previous.tour
       if(goal.parked)this.goal={...goal,p:at(this.car)}
       else if(goal.district)this.goal=districtVisit(this.city,goal)

@@ -125,7 +125,9 @@ export function snapshot(sim){
     ride?kerb:sim.room || sim.ride?sim.outside||walker:walker
   if(![car.x,car.z,car.yaw,foot.x,foot.z,foot.yaw].every(Number.isFinite))return null
   // The GPS keeps a guided route, a listed place or a named street.
-  const goal=sim.goal,p=goal?.p
+  // La agenda reconstruye su propio GPS. Al día siguiente la partida
+  // no debe llevar al último encargo ni confundirlo con una ruta libre.
+  const goal=sim.goal===sim.destinoDiario?null:sim.goal,p=goal?.p
   const gps=service?null:sim.tour?{tour:sim.tour.id,stop:sim.tour.index}:
     !goal || goal.parked?null:
     Number.isInteger(goal.id)?{place:goal.id,...(goal.variant && {variant:goal.variant})}:

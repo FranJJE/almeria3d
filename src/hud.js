@@ -432,8 +432,8 @@ export class Hud {
       const harbour=sim.nearbyHarbour
       const plan=sim.nearbyPlan
       const portrait=plan?.start.person?plan.start:!plan && free && !scope && !bench && !walk && sim.nearbyEncounter
-      byId('enterTouch').dataset.action=cycle && !plan?'bike':'enter'
-      const use=portrait?'Ver ficha · '+portrait.name:plan?plan.goal?'Empezar paseo':plan.name:school?'Practicar en patinete':penalty?'Jugar a los penaltis':rayuela?'Jugar a la rayuela':scale?'Pesar fruta':rink?'Patinar en El Ocho':harbour?'Navegar en la faluca':course?'Jugar con '+course.dog:walk?.label||scope||bench||lever
+      byId('enterTouch').dataset.action=cycle && !plan && !this.accionDiaria?'bike':'enter'
+      const use=this.accionDiaria || (portrait?'Ver ficha · '+portrait.name:plan?plan.goal?'Empezar paseo':plan.name:school?'Practicar en patinete':penalty?'Jugar a los penaltis':rayuela?'Jugar a la rayuela':scale?'Pesar fruta':rink?'Patinar en El Ocho':harbour?'Navegar en la faluca':course?'Jugar con '+course.dog:walk?.label||scope||bench||lever)
       const light=byId('riderLight')
       const lamp=rider||(sim.drive?car:null)
       light.hidden=!lamp
@@ -479,7 +479,7 @@ export class Hud {
       else if(cycle && sim.nearCar)write(door.lastElementChild,'Subir al vehículo')
       else if(exit)write(door.lastElementChild,exit)
       else if(pickup)write(door.lastElementChild,pickName)
-      if(walking)htmlIcon(byId('enterTouch'),portrait?'album':plan?plan.icon:school?'scooter':penalty?'football':rayuela?'rayuela':scale?'scale':rink?'skate':harbour?'sail':course?'paw':walk?'nav':star?'star':scope?'scope':bench?seatIcon:lever?sim.room.actionIcon||'valve':passenger?.bus||offer?.stop?'bus':cycle?'bike':pickup?'scooter':sim.room||doorway||ride?'door':'car')
+      if(walking)htmlIcon(byId('enterTouch'),this.accionDiaria?'today':portrait?'album':plan?plan.icon:school?'scooter':penalty?'football':rayuela?'rayuela':scale?'scale':rink?'skate':harbour?'sail':course?'paw':walk?'nav':star?'star':scope?'scope':bench?seatIcon:lever?sim.room.actionIcon||'valve':passenger?.bus||offer?.stop?'bus':cycle?'bike':pickup?'scooter':sim.room||doorway||ride?'door':'car')
       if(walking)htmlIcon(byId('footStatus').firstElementChild,passenger?passenger.bus?'bus':'car':reading?'star':looking?'scope':activity?seatIcon:'walk')
       byId('enterTouch').setAttribute('aria-label',use||(pickup?pickName:'Subir o bajar'))
       const main=rider?(rider.exit?'Cancelar':'Bajar'):ride?sim.ride?'Bajar':'Subir a la noria':walking?sim.room?'Salir':doorway?'Entrar':sim.canBoard?'Subir al mirador':sim.canLeaveDeck?'Bajar del mirador':pickup?pickName:sim.nearCar?'Subir':'Recuperar coche':sim.exitRequested?'Cancelar':'Bajar'

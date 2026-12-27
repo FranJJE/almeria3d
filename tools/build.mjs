@@ -13,7 +13,7 @@ const js='globalThis.ALMERIA_READER='+JSON.stringify(worker)+';\n'+app
 const css=await readFile(root+'src/style.css','utf8')
 let html=await gamePage()
 const files={}
-for(const name of textures.concat('cielo')){
+for(const name of textures.concat('cielo','recuerdos')){
   const img=await readFile(root+'assets/'+name+'.webp')
   files[name]='data:image/webp;base64,'+img.toString('base64')
 }

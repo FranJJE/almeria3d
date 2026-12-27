@@ -712,6 +712,8 @@ export class BigMap {
       empty.textContent='No hay planes con ese filtro. Prueba otra categoría o busca por barrio.'
       this.list.append(empty)
     }
+    if(!term.length && this.filter.value==='all' && this.handlers.hoy)
+      this.list.append(this.handlers.hoy.enMapa())
     const album=this.handlers.album
     if(album && this.filter.value==='people' && this.sim.city.encuentros?.length){
       const albumButton=document.createElement('button')

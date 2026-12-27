@@ -63,6 +63,25 @@ test('A abre la lista, la cruceta cruza su borde y A confirma solo una acción v
   assert.deepEqual(calls,['ver primero','ver último','ver primero','pulsar ir'])
 })
 
+test('La cruceta atraviesa el borde del álbum por la misma columna de postales',()=>{
+  const menu=new PadMenu(),doc={body:{classList:{add(){}}}}
+  const grid={hasAttribute:key=>key==='data-pad-list' || key==='data-pad-grid'}
+  const fotos=Array.from({length:6},(_,i)=>({
+    ownerDocument:doc,offsetLeft:i%3*200,parentElement:grid,tabIndex:0,
+    getClientRects:()=>[box(0,0)],closest:()=>null,focus(){doc.activeElement=this}
+  }))
+  fotos.forEach((foto,i)=>{
+    foto.previousElementSibling=fotos[i-1]
+    foto.nextElementSibling=fotos[i+1]
+  })
+  const root={ownerDocument:doc,contains:()=>true}
+  fotos[1].focus()
+  menu.move({buttons:[],axes:[0,1]},root,0)
+  assert.equal(doc.activeElement,fotos[4])
+  menu.move({buttons:[],axes:[0,-1]},root,0)
+  assert.equal(doc.activeElement,fotos[1])
+})
+
 test('A en la propuesta del tutorial entrega el foco a la ficha aunque la cruceta siga quieta',()=>{
   const classes=new Set()
   const doc={body:{classList:classes}}

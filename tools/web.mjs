@@ -47,7 +47,7 @@ export async function makeImages(root,files){
     normal[name]=Buffer.from(uri.slice(uri.indexOf(',')+1),'base64')
   }
   // Preserve manifest order even if the image encoders finish out of order.
-  for(const name of names)if(name!=='avisos' && name!=='cielo')light[name]=null
+  for(const name of names)if(!['avisos','cielo','recuerdos'].includes(name))light[name]=null
   let next=0
   async function encode(){
     while(next<names.length){

@@ -43,6 +43,20 @@ Los planes disponibles dependen del plano y del tráfico. Para viajar como pasaj
 
 En la [galería de El Puche, Alcampo, plaza Galeno y La Voz](docs/galeria.html#visitas) puedes empezar en cualquiera de las cuatro visitas. Las tres primeras también aparecen como noticias en [la redacción de La Voz](#de-la-portada-de-la-voz-al-estudio-de-radio).
 
+### Hoy en Almería
+
+¿Tienes cinco minutos? Abre [**Hoy en Almería**](https://almeria3d.es/?hoy) desde el aviso al entrar, **Pausa** o **M → Qué hacer**. Cada día hay una misión para todos. Un día te esperan en el Kiosco Amalia para tomar un americano, otro tienes que encontrar sitio para la sombrilla en el Zapillo.
+
+- **Empezar misión** te deja en el punto de partida. La duración que ves en la tarjeta se cuenta desde allí. Con **Ir por mi cuenta** el GPS te guía desde donde estás.
+- Sigue el paso que aparece en pantalla. Usa **F**, **A** en el mando o el botón de interacción del móvil. Si te piden una foto, también puedes pulsar **K** en el lugar indicado.
+- Si te pierdes, abre la tarjeta y pulsa **Ir al paso**. **Dejar para luego** guarda tu avance hasta la medianoche de Almería. Puedes volver a intentarlo sin penalización.
+
+Al terminar consigues una **postal** con una curiosidad del lugar. En **Hoy en Almería → Postales** puedes releer las que hayas ganado. El ciclo dura 30 días. Si repites una misión otro día, ese día también suma para los distintivos de **7, 15, 30 y 50 días**. No hace falta jugar días seguidos.
+
+La misión cambia con la fecha de Almería, aunque cambies la hora dentro del juego. Funciona sin conexión y el progreso se guarda en este navegador.
+
+El juego ya incluye el callejero de OpenStreetMap. Si usas el **plano aproximado**, una versión más ligera y con menos calles, cinco misiones adaptan su recorrido. Puedes cambiar de plano sin perder tus postales ni el paso en el que ibas.
+
 ### Gente de Almería
 
 En **M → Qué hacer → Gente de Almería** hay siete encuentros. Si te apetece buscarlos, abre **Ver álbum** y elige una ficha con interrogación para leer su pista. **Ruta GPS** te guía desde donde estás. **Ir** te deja junto al retrato y abre la ficha.

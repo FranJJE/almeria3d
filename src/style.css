@@ -2206,3 +2206,159 @@ body:not(.keyNav):not(.padNav) #tutorial button:focus {outline:none}
 @media (max-height:550px) {
   #gear {font-size:11px;padding:2px 5px;min-width:21px}
 }
+
+/* Hoy en Almería. El aviso inicial no tapa la ruta ni abre un menú. */
+#todayProgress {margin-left:auto;font-size:12px;color:var(--accent);white-space:nowrap}
+#matches .openToday {
+  grid-column:1/-1;min-width:0;justify-content:start;padding:11px 9px;
+  background:#ffcb5515;border-radius:10px;text-align:left;color:var(--accent);font-size:14px
+}
+#matches .openToday:hover {background:#ffcb5525}
+.openToday span {display:grid;gap:3px;min-width:0;flex:1}
+.openToday small {font-size:12px;color:var(--paper);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#todayChip {
+  position:absolute;left:var(--edge);top:var(--edge);padding:10px 12px;border-radius:13px;
+  width:max-content;max-width:min(305px,29%);text-align:left;color:var(--accent);background:#0b1c29ed
+}
+#todayChip>span:nth-child(2) {display:grid;gap:3px;font-size:13px;color:var(--paper);line-height:1.23}
+#todayChip small {color:var(--accent);font-weight:750;font-size:11px;letter-spacing:.045em}
+#todayChip.earned,#todayChip.earned small {color:#81ecc6}
+#hud:has(#todayChip:not([hidden]))>.brand,#hud.placa #todayChip {display:none}
+#todayMedal {background:#0b725e;color:#fff4de;box-shadow:0 0 0 2px #82f4c9}
+body:not(.playing,.sailing,.canine,.skating) #todayMedal {display:none}
+@media (max-width:750px) and (min-width:601px){
+  #todayChip {max-width:40%;padding:7px 10px}
+  #hud:has(#todayChip:not([hidden])) #navigation {top:96px}
+}
+@media (pointer:coarse),(max-width:600px){
+  #todayChip {left:auto;right:var(--edge);top:calc(var(--edge) + 52px);max-width:52%;padding:8px 10px;gap:6px}
+  #todayChip>span:nth-child(2) {font-size:12px}
+  #todayChip>span:last-child {display:none}
+  #hud:has(#todayChip:not([hidden])) #navigation {top:calc(var(--edge) + 142px);max-width:52%}
+  body:has(#todayChip:not([hidden])):has(#navigation:not([hidden])) #toast {top:max(25%,242px)}
+}
+@media (max-height:550px) and (min-width:580px){
+  #todayChip {top:64px;left:auto;right:var(--edge);max-width:30%;padding:7px 9px}
+  #todayChip>span:first-child {display:none}
+  #hud:has(#todayChip:not([hidden])) #navigation {top:14px;max-width:32%}
+  body:has(#todayChip:not([hidden])):has(#navigation:not([hidden])) #toast {top:96px}
+}
+/* Las postales se imprimen sobre el mismo papel del álbum de retratos. */
+#today {
+  grid-template:100% / minmax(0,1fr);background:#04131f69;backdrop-filter:blur(3px);
+  padding:max(10px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left))
+}
+.todayBook {
+  --side:clamp(16px,3vw,28px);--ink:#152f3b;--green:#066958;--rule:#d8cab1;
+  width:min(770px,100%);max-height:100%;display:flex;flex-direction:column;overflow:hidden;background:#10232dfc
+}
+.todayBook header,.todayBook footer {flex:none;padding:11px var(--side);gap:10px}
+.todayBook h1 {font-size:clamp(16px,2.4vw,20px)}
+#todayDate {margin-left:auto;font-size:14px;font-weight:650;letter-spacing:.01em;color:var(--accent)}
+#todayClose {margin:0 -4px 0 2px;color:var(--paper);width:38px;height:38px}
+#todayPages {
+  width:100%;min-height:0;padding:var(--side);background:#fff4de;color:var(--ink);
+  scrollbar-color:#a28b72 #e2d4b8;font-size:15px;line-height:1.4
+}
+.todayScene {display:grid;grid-template-columns:40% 1fr;gap:var(--side);align-items:center}
+.todayScene figure {
+  margin:2px 0 3px;padding:7px 7px 0;background:#fffdf5;box-shadow:0 3px 10px #4c311d2b,0 0 0 1px #64442021;transform:rotate(-2deg)
+}
+.postcardArt {width:100%;aspect-ratio:16/9;display:block;background:var(--postcards) no-repeat #bfdfdf}
+.todayScene figcaption {
+  display:flex;align-items:center;justify-content:center;gap:7px;min-height:33px;padding:4px;
+  color:#894020;font:italic 600 15px/1.1 Georgia,serif;text-align:center
+}
+.todayScene figcaption svg {width:17px;height:17px;color:#c3612d}
+#todayMeta {color:var(--green);font-size:12px;letter-spacing:.085em;text-transform:uppercase;font-weight:800}
+#todayName {font-size:clamp(25px,3.8vw,35px);line-height:1.04;letter-spacing:-.04em;margin:7px 0 12px;text-wrap:balance}
+#todayStory {font-size:clamp(15px,1.8vw,17px);line-height:1.41}
+#todaySteps,#todayChallenge {padding:16px 0 0;margin:22px 0 0;border-top:1px dashed #b6a384}
+#todaySteps {display:grid;list-style:none;gap:10px}
+#todaySteps li {display:flex;align-items:center;gap:11px;font-weight:600;line-height:1.26}
+#todaySteps span {
+  flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;
+  font-size:13px;color:#215561;background:#e4e6d9;border:1px solid #cad4c8
+}
+#todaySteps [aria-current] {color:var(--green);font-weight:800}
+#todaySteps [aria-current] span,#todaySteps .done span {color:white;background:var(--green);border-color:transparent}
+#todaySteps .done {color:#5d645e}
+#todayInfo {
+  margin-top:17px;background:#eee7d2;color:#43554f;display:flex;align-items:center;
+  gap:15px;padding:11px 14px;border-radius:10px;font-size:14px
+}
+#todayInfo p {flex:1}
+#todayInfo:has(p[hidden]) {padding:0;background:none;margin-top:8px;justify-content:center}
+#todayLater {min-height:32px;font-size:13px;text-decoration:underline;text-underline-offset:3px;color:#80441e;font-weight:700}
+#todayCard.earned .todayScene {grid-template-columns:minmax(0,1.18fr) minmax(0,1fr)}
+#todayCard.earned #todayInfo {background:#dce9d9;color:#095949;font-weight:650}
+#todayQuestion {font-size:18px;font-weight:750}
+#todayAnswers {display:flex;gap:9px;margin-top:12px;flex-wrap:wrap}
+#todayAnswers button {flex:1;font-weight:700;background:#0a655f;color:#fff;min-height:45px;padding:9px 13px;border-radius:10px}
+#todayAnswers button:hover {background:#004840}
+#todayClue:not(:empty),#todayWarning {font-weight:650;color:#943919;margin-top:13px}
+.todayBook footer {display:flex;justify-content:end;font-size:14px;font-weight:700}
+.todayBook footer button {min-height:45px;padding:7px 15px;border-radius:10px}
+.todayBook footer button:not(.primary) {background:#ffffff12}
+#todayBook {margin-right:auto;white-space:nowrap}
+.todayTotal {display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:5px}
+#todayCount {font-size:23px;letter-spacing:-.035em}
+#todayDays {font-weight:750;color:var(--green)}
+#todayIntro {font-size:14px;margin:6px 0 14px}
+#todayBadges,#todayGrid {display:grid;gap:12px}
+#todayBadges {padding:0;margin:0 0 19px;list-style:none;grid-template-columns:repeat(4,1fr)}
+#todayBadges li {border-radius:8px;border:1px dashed #bfa78b;line-height:1.25;color:#6b563f;font-size:13px;padding:10px}
+#todayBadges strong {display:block;margin-bottom:3px}
+#todayBadges .earned {color:white;background:var(--green);border-color:transparent}
+#todayBadges svg {margin-right:5px}
+#todayGrid {grid-template-columns:repeat(3,minmax(0,1fr))}
+#todayGrid>* {min-width:0;border-radius:5px}
+#todayGrid>div {aspect-ratio:1.45;width:100%;align-self:center}
+#todayGrid>div {display:grid;place-content:center;justify-items:center;gap:5px;border:1px dashed #99887285;color:#91806b;font-weight:700;font-size:12px;background:#eadcc373}
+#todayGrid button {
+  display:flex;flex-direction:column;gap:4px;background:#fffdf5;box-shadow:0 2px 5px #54341221,0 0 0 1px #54341221;
+  font-size:13px;color:var(--ink);font-weight:700;line-height:1.14;padding:5px
+}
+#todayGrid .postcardArt {flex:none}
+#todayPages button:focus-visible,body.padNav #todayPages button:focus,#todayGrid button:hover {
+  outline:3px solid #09776e;outline-offset:2px
+}
+@media (max-width:615px) {
+  .todayBook {--side:16px}
+  .todayScene,#todayCard.earned .todayScene {display:flex;flex-direction:column;gap:14px;text-align:center}
+  .todayScene figure {width:min(74%,32vh);max-width:290px;padding:5px 5px 0}
+  .todayScene figcaption {min-height:26px;font-size:13px}
+  #todayName {margin:5px 0 8px;font-size:24px}
+  #todayStory,#todayPages {font-size:14px}
+  #todaySteps,#todayChallenge {padding-top:12px;margin-top:14px}
+  #todayInfo {padding:9px 10px;display:block;font-size:13px;margin-top:12px}
+  #todayLater {margin-top:5px}
+  #todayBadges,#todayGrid {grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .todayBook footer {display:grid;grid-template-columns:1fr 1fr;padding:9px 12px;gap:7px;font-size:13px}
+  .todayBook footer button {min-height:42px;width:100%;padding:7px;gap:6px}
+  #todayMain {grid-column:1/-1;font-size:15px}
+  #todayHere[hidden]~#todayMain {grid-column:auto}
+  #todayBook[hidden]~#todayMain {grid-column:1/-1}
+  #todayDate {font-size:12px}
+  .todayBook header {gap:6px;padding-block:6px}
+  #todayQuestion {font-size:16px}
+  #todayAnswers button {font-size:14px}
+}
+@media (max-width:385px) {
+  .todayBook header>span[data-icon],#todayBook span[data-icon] {display:none}
+  #todayDate {font-size:11px}
+  .todayBook h1 {font-size:15px}
+  .todayBook {--side:12px}
+}
+@media (max-height:540px) and (min-width:510px) {
+  .todayBook {--side:13px}
+  .todayBook footer,.todayBook header {padding-block:5px}
+  .todayBook footer button {min-height:40px;padding-inline:10px}
+  .todayScene,#todayCard.earned .todayScene {display:grid;text-align:left;grid-template-columns:30% 1fr}
+  .todayScene figure {width:100%;padding:4px 4px 0}
+  .todayScene figcaption {min-height:22px;font-size:12px}
+  #todayName {font-size:22px;margin:4px 0 6px}
+  #todayPages,#todayStory {font-size:14px}
+  #todaySteps,#todayChallenge {margin-top:11px;padding-top:10px;gap:7px}
+  #todayInfo {margin-top:10px}
+}
