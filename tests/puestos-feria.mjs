@@ -67,7 +67,7 @@ export function checkPuestosFeria(check,city,world,plano){
     assert.equal(puestos.length,city.survey?66:101)
     assert.equal(objects.filter(o=>o.far===685).length,city.survey?21:40)
     const tipos=[...meshes.keys()].filter(k=>k.startsWith('puestoFeria'))
-    assert.ok(tipos.length>=7 && tipos.length<puestos.length/4)
+    assert.equal(tipos.length,8)
     for(const k of tipos)assert.ok(meshes.has(k.replace('puesto','mostrador')))
     for(const {x,y,z,yaw} of puestos){
       assert.ok(objects.some(o=>o.far<60 && o.x===x && o.y===y && o.z===z && o.yaw===yaw))

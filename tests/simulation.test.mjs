@@ -211,7 +211,11 @@ test('Moving to another district refreshes a bounded tile cache',()=>{
     assert.ok(world.bytes>0)
     assert.ok(world.bytes<205*1048576)
   }
-  world.dispose();assert.equal(world.bytes,0)
+})
+// Las pruebas de barrio también consultan las mallas de este mundo.
+test.after(()=>{
+  world.dispose()
+  assert.equal(world.bytes,0)
 })
 
 test('An imported passage keeps the sides of the building and an overhead slab',async()=>{
