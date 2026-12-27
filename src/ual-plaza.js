@@ -1,7 +1,7 @@
 import { M, UP, tint } from './mesh.js'
 import { TAU, pose } from './math.js'
 import { letters } from './lettering.js'
-import { nozzle } from './familias.js'
+import { paradaUniversidad } from './ual-sur.js'
 import { forecourt } from './forecourt.js'
 import { campusPoint,campusFrame } from './ual-plan.js'
 import { promenade } from './paseantes.js'
@@ -93,23 +93,6 @@ function south(site){
   rect(8.82,5.352,1.5,.354,6.56,-.28)
 }
 
-function waterCircle(site){
-  const {m,rng,tree,rect,y}=site
-  m.post(0,-.73,0,1.041,9.12,0xe9e3ce,M.plaster,60)
-  m.post(0,.308,0,.04,8.813,0x415853,M.water,60)
-  m.post(0,.332,0,.31,4.94,0x796944,M.plaster,48)
-  m.post(0,.64,0,.06,4.783,0x6a8b3a,M.grass,48)
-  for(let i=0;i<18;i++){
-    const a=i*TAU/18,x=Math.sin(a),z=Math.cos(a)
-    nozzle(m,x*6.124,.35,z*6.124,1.839+(i%3)*.637,i,y)
-    m.ellipsoid(3.55*x,.694,3.55*z,1.05,.654+rng()*.32,.98,i%3?0x527039:0x8a8841,M.plaster,6,4)
-  }
-  tree(0,0,'palm',6.73)
-  for(let i=0;i<16;i++){
-    const a=i*TAU/16
-    rect(8.93*Math.sin(a),8.93*Math.cos(a),3.64,.52,.368,-a)
-  }
-}
 function crossing(site){
   const {m,tree}=site
   m.post(0,-.119,0,.128,10.631,0xeee7d7,M.plaster,84)
@@ -159,14 +142,18 @@ function walkways(world){
       if(width<23 && length>64){
         const people=[]
         for(let i=0;i<Math.floor(length/31)+1;i++)people.push([(39.919*i+14.726)%(length*2),1+i%7,1.044+i%3*.174])
-        promenade(city,x,(x,z)=>city.land.base(x,z),z,yaw,length-13.66,Math.min(2.623,width*.193),people)
+        // En el paseo de la Biblioteca se pasa entre el pie de la
+        // rampa y la línea de bancos de la acera sur.
+        const biblioteca=u===216.248
+        const [cx,cz]=biblioteca?p(0,2.964):[x,z]
+        promenade(city,cx,(x,z)=>city.land.base(x,z),cz,yaw,length-13.66,biblioteca?.963:Math.min(2.623,width*.193),people)
       }
     },.52*length+10,311)
   }
 }
 export function universityPlaza(world){
   forecourt(world,campusFrame(-16.43,189.03,.389),south,15,392)
-  forecourt(world,campusFrame(7.747,141.493),waterCircle,12,399)
+  paradaUniversidad(world)
   forecourt(world,campusFrame(1.34,3.43),crossing,24,290)
   walkways(world)
 }

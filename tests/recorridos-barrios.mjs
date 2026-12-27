@@ -28,6 +28,7 @@ import { checkCascoOeste } from './casco-oeste.mjs'
 import { checkPoniente } from './poniente.mjs'
 import { checkPonienteLocal } from './poniente-local.mjs'
 import { checkComerciosNorte } from './comercios-norte.mjs'
+import { checkCampus } from './campus-ual.mjs'
 import { checkPuertoSur } from './puerto-sur.mjs'
 import { checkIntermodal } from './intermodal.mjs'
 import { checkBarcelona } from './barcelona.mjs'
@@ -58,6 +59,7 @@ import { checkRestoy } from './restoy.mjs'
 import { checkCarAccess } from './accesos-coche.mjs'
 import { checkFamilias } from './familias.mjs'
 import { checkVega } from './vega.mjs'
+import { checkPedro } from './san-pedro.mjs'
 
 const tick=(sim,s,keys={},hz=30)=>{
   for(let i=0;i<Math.round(s*hz);i++)sim.update(1/hz,keys)
@@ -79,6 +81,7 @@ export function checkDistricts(check,city,world,plan){
   checkPadre(check,city,world,plan)
   checkBirds(check,city,plan)
   checkVega(check,city,plan)
+  checkPedro(check,city,plan)
   checkFamilias(check,city,plan)
   checkShore(check,city,world,plan)
   checkRestoy(check,city,plan)
@@ -93,6 +96,7 @@ export function checkDistricts(check,city,world,plan){
   checkCascoOeste(check,city,world,plan)
   checkPoniente(check,city,plan)
   checkPonienteLocal(check,city,world,plan)
+  checkCampus(check,city,plan)
   checkPuertoSur(check,city,world,plan)
   checkIntermodal(check,city,world,plan)
   checkBarcelona(check,city,world,plan)

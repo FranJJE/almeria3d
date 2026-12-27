@@ -200,6 +200,7 @@ function* alcazaba(world) {
 function fountains(world) {
   const m=new LandmarkMesh(),land=world.city.land
   for(const [x,z,r] of [[558,-420,8.3],[-93,7,3.11]]) {
+    if(x===-93 && world.city.survey)continue // La fuente de San Pedro se dibuja con la plaza.
     if(world.city.net.surface(x,z,r) || world.city.buildingAt(x,z,r))continue
     const y=land.base(x,z)
     m.post(x,y-.22,z,.79,r,0xeee2ca,M.plaster,24)

@@ -3,9 +3,9 @@ import { pose } from './math.js'
 import { volumen, paño, cuarterones, reja } from './levante-arquitectura.js'
 import { aEscala } from './fincas.js'
 import { arcoTorre, bajoCampanario, huecosTiendas, relieveSantiago, testero } from './portico-santiago.js'
-import { acceso, campanario, columna, cruz, fronton, oculo, tejado } from './portadas.js'
+import { acceso, campanario, columna, fronton, oculo, tejado } from './portadas.js'
 
-const crema=0xf5dfbd,paja=0xe1bb90,sombra=0xa98868,rosa=0xd8af8b,arena=0xdeb281,tierra=0xc89971
+const crema=0xf5dfbd,paja=0xe1bb90,sombra=0xa98868,arena=0xdeb281,tierra=0xc89971
 
 function vano(m,x,y,w,h,detalle){
   paño(m,x,y,.067,w+.397,h+.416,crema,M.ashlar)
@@ -41,53 +41,6 @@ function cornisa(m,w,h,c,detalle){
     const n=Math.floor(w/.452)
     for(let i=0;i<n;i++)m.box(w*((i+.5)/n-.5),h-.246,.24,.199,.139,.114,paja,M.ashlar)
   }
-}
-
-export function sanPedro(m,b,city,detalle,puerta,s){
-  return volumen(m,b,city,rosa,({i,w,wall,base,low})=>{
-    wall(-w/2,w/2,low,b.height,rosa,M.ashlar)
-    if(w<2.8)return
-    cornisa(m,w,b.height,rosa,false)
-    if(i!==puerta){
-      if(w>6)for(let k=0,n=Math.ceil(w/6);k<n;k++){
-        const u=w*((k+.5)/n-.5)
-        paño(m,u,b.height-3.795,.083,1.362,2.661,0x705349,M.window)
-        if(detalle)m.box(u,b.height-5.137,.129,1.94,.189,.281,paja,M.marble)
-      }
-      if(city.survey && i===2){
-        acceso(m,0,base,.083,1.544,3.673,crema,detalle)
-        fronton(m,0,base+6.247,.139,5.12,1.256,crema,rosa,detalle)
-      }
-      return
-    }
-    aEscala(m,0,b.height,0,s,()=>{
-      const u=city.survey?8.151:4.554,ancho=city.survey?4.961:3.708
-      for(const d of [-1,1])campanario(m,u*d,0,-5.041,ancho,rosa,detalle,'gemela')
-      if(city.survey){
-        tejado(m,0,-.009,-17.01,12.433,33.781,2.909,detalle,0xbf7957)
-        m.post(0,-.04,-31.711,3.712,6.383,paja,M.ashlar,12)
-        m.ellipsoid(0,3.614,-31.711,6.523,5.588,6.523,0x997d67,M.tile,16,8)
-        m.post(0,8.811,-31.711,1.821,1.04,crema,M.marble,8)
-        cruz(m,0,10.456,-31.711,1.521)
-      }
-      m.box(0,-1.36,-.036,13.366,1.474,.81,paja,M.ashlar)
-      fronton(m,0,-.416,.51,13.678,3.59,crema,rosa,detalle)
-      oculo(m,0,.839,.547,.826,paja,0x432d24,detalle)
-      cornisa(m,13.347,-.464,paja,detalle)
-      cruz(m,0,3.145,.427,1.421)
-      for(const x of [-5.773,-3.937,3.937,5.773])columna(m,x,-13.603,.213,11.735,.434,crema,detalle)
-    })
-    aEscala(m,0,base,0,s,()=>{
-      acceso(m,0,-.156,.027,1.874,4.524,paja,detalle)
-      m.box(0,7.126,.21,6.161,.481,.712,crema,M.marble)
-      fronton(m,0,7.395,.299,5.864,1.306,paja,rosa,detalle)
-      vano(m,0,10.428,2.236,2.12,detalle)
-      for(const d of [-1,1]){
-        columna(m,d*2.659,0,.34,7.151,.21,paja,detalle)
-        for(const x of [3.937,5.773])m.box(x*d,1.051,.193,1.49,2.549,.819,paja,M.ashlar)
-      }
-    })
-  })
 }
 
 // La portada de las Tiendas se lee en escorzo. Cada nivel del retablo

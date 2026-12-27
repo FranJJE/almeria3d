@@ -49,7 +49,9 @@ import { plazaSebastian } from './plaza-sebastian.js'
 import { frenteNorte } from './sebastian-murcia.js'
 import { casasAntiguas } from './sebastian-posada.js'
 import { portalesPlaza } from './sebastian-portales.js'
-import { sanPedro, santiago } from './templos-centro.js'
+import { santiago } from './templos-centro.js'
+import { sanPedro, porticoPedro } from './san-pedro.js'
+import { plazaSanPedro } from './plaza-san-pedro.js'
 import { lasTiendas } from './las-tiendas.js'
 import { plazaFlores } from './plaza-flores.js'
 import { tenorIribarne } from './tenor-iribarne.js'
@@ -61,9 +63,12 @@ export function* centro(world){
   yield
   const sebastian=sanSebastian(world)
   yield
-  edificio(city,{barrio:'Centro',key:'SanPedro',nombre:'Parroquia San Pedro',descripcion:'Iglesia de San Pedro · Plaza',
+  const pedro=edificio(city,{barrio:'Centro',key:'SanPedro',nombre:'Parroquia San Pedro',descripcion:'Iglesia de San Pedro · Plaza',
     real:[-54.7,27.97,25,[-7,25.22,-.325]],local:[-57.05,10.29,1,[-7.87,15.72,-.338]],
-    ancho:13.33,alto:15.849,dibuja:sanPedro,hora:16.22})
+    ancho:13.33,alto:15.849,dibuja:sanPedro,hora:16.22,
+    aliases:['Plaza de San Pedro','Iglesia de San Pedro','Parroquia de San Pedro Apóstol']})
+  if(pedro)porticoPedro(city,pedro)
+  yield
   const parroquia=edificio(city,{barrio:'Centro',key:'Santiago',nombre:'Parroquia de Santiago Apóstol',descripcion:'Iglesia de Santiago · Calle de las Tiendas',
     real:[-99.92,-136.16,16,[-3.975,4.79,-.56]],local:[-89.56,-129.01,1,[-.1,16.86,-.339]],
     alto:city.survey?14.24:9.529,dibuja:santiago,hora:17.02,aliases:['Parroquia de Santiago Apóstol','Santiago Apóstol']})
@@ -147,6 +152,7 @@ export function* centro(world){
     yield* casasAntiguas(city,finca)
     yield* portalesPlaza(city,finca)
   }
+  if(city.survey && pedro)yield* plazaSanPedro(world,fincasCentro(city))
   yield* frentesCentro(city)
   paseosCentro(city)
   if(city.survey)yield* paseoMercado(city)

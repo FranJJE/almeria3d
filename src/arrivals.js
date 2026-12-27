@@ -115,7 +115,8 @@ export function galleryEntry(options){
   if(p.id===11 && (name==='Sol' || name==='Sombra' || name==='Ruedo' && options.has('coche')))
     return districtEntry('Plaza de Toros',name==='Sombra'?undefined:name)
   if(p.id===33 && Object.hasOwn(miradoresCable,name))return {...p,...miradoresCable[name],variant:name}
-  if(options.has('coche') && !accesoPorVista.has(p.id) &&
+  const campus=p.id===19 && (name==='Biblioteca' || name==='Aulario')
+  if(options.has('coche') && !accesoPorVista.has(p.id) && !campus &&
     !(p.id===9 && ['Barrera','ParkingEstadio'].includes(name)))return p
   if((p.id===36 || p.id===70) && (name==='Cien' || name==='Vuelta'))return {...p,trial:name==='Vuelta'?400:100}
   if(name==='Bicicleta' && [4,8,15,19,27,30,49].includes(p.id))return {...p,variant:name}
@@ -169,11 +170,11 @@ const angles={
   LetrasUAL:[19,'Humanidades',[5418.096,1149.574],[5403.432,1138.472],-0.128,true],
   Juridicas:[19,'Ciencias Jurídicas',[5362.614,1067.49],[5375.36,1065.9],-0.136,true],
   Economicas:[19,'Ciencias Económicas',[5333.777,1132.307],[5348.535,1137.467],-0.149,true],
-  Aulario:[19,'Aulario III',[5256.265,1217.037],[5250.323,1195.761],-0.146,true],
+  Aulario:[19,'Aulario III',[5256.265,1217.037],[5250.323,1195.761],-0.146],
   AularioI:[19,'Aulario I',[5271.383,1265.85],[5280.429,1284.878],-0.173,true],
   SaludUAL:[19,'Ciencias de la Salud',[5590.676,1083.599],[5587.053,1057.163],-0.104,true],
   SolarUAL:[19,'Cubiertas solares',[5522.366,947.549],[5511.533,922.183],-0.05,true],
-  Biblioteca:[19,'Biblioteca Nicolás Salmerón',[5334.878,1040.139],[5328.517,1023.725],-0.19,true],
+  Biblioteca:[19,'Biblioteca Nicolás Salmerón',[5334.878,1040.139],[5328.517,1023.725],-0.19],
   VestibuloUAL:[19,'Vestíbulo de la biblioteca',[5324.553,1012.559],[5317.85,1002.12],0.061,true],
   PatioUAL:[19,'Patio de la biblioteca',[5315.983,993.819],[5311.008,982.25],-0.106,true],
   CentralUAL:[19,'Acceso del Edificio Central',[5443.97,1222.73],[5444.011,1220.148],-0.416,true],

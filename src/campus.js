@@ -11,6 +11,9 @@ import { LandmarkMesh } from './landmark-mesh.js'
 import { pose, random, TAU, offset } from './math.js'
 import { masonry } from './architecture.js'
 import { letters } from './lettering.js'
+import { aularioIII } from './ual-aulario-iii.js'
+import { places } from './almeria.js'
+import { paseosCampus } from './ual-caminos.js'
 
 // Approximate envelopes around the georeferenced campus buildings. Imported
 // data keeps the actual ground plans and uses the institutional façade in buildings.js.
@@ -102,10 +105,12 @@ export function* campus(world){
       build(world)
       yield
     }
+    yield* paseosCampus(city)
     return
   }
   if(city.map.source!=='local')return
   const rng=random(826)
+  const views={}
   for(const [x0,z0,w0,d0,l,name,v] of sites){
     const yaw=-.069
     for(const scale of [1,.92,.78,.62]){
@@ -113,6 +118,15 @@ export function* campus(world){
       const site=city.site(x0,z0,w+1,d+3,yaw,19)
       if(!site)continue
       const [x,z]=site,m=new LandmarkMesh()
+      if(name==='Biblioteca Nicolás Salmerón' || name==='Aulario III'){
+        const sala=name==='Aulario III',key=sala?'Aulario':'Biblioteca'
+        if(sala)aularioIII(world,[x,z,yaw],w,d)
+        else library(world,[x,z,yaw])
+        views[key]={access:offset(site,sala?-1.625:0,sala?35.277:38.392,yaw),
+          face:offset(site,0,sala?20.62:17.1,yaw),pitch:sala?-.185:-.19,description:name}
+        yield
+        break
+      }
       city.solid(x,z,w,d,yaw,l*4+.56)
       const y=city.land.base(x,z)
       m.at(pose(x,y,z,yaw),()=>building(m,w,d,l,name,v,rng))
@@ -124,11 +138,13 @@ export function* campus(world){
       break
     }
   }
+  city.entrances.set(19,{...places[19],views})
   for(const [x,z] of [[5430,1255],[5326,1241],[5217,1151],[5109,1153]]){
     const nearFront=x===5430
     for(const s of [-1,1])for(let i=-3;i<=3;i++){
       const [u,v]=offset([x,z],(i+(s<0?.45:0))*9.59,nearFront?s*10.83:s*7.28,-.056)
       if(nearFront && Math.abs(u-5433)<11)continue
+      if(x===5326 && u>5331 && u<5366)continue
       if(city.net.surface(u,v,.63)||city.collision(u,v,1.137))continue
       if(nearFront || i%2)city.prop('palm',u,v,0,.25,7.63+rng()*3.92)
       else city.prop('tree',u,v,0,.265,5.5+rng()*1.28)
@@ -136,4 +152,5 @@ export function* campus(world){
       if(city.site(a,b,1.94,.69,-.056,0))city.prop('bench',a,b,s>0?0:Math.PI,.574,.8)
     }
   }
+  yield* paseosCampus(city)
 }

@@ -118,7 +118,9 @@ function collegeBuilding(site){
     for(const dx of [-5.7,5.7])site.tree(u+dx,21.938,'palm',5.857)
   }
   patio(site)
-  city.entrances.set(19,{...places[19],p:[x,z],access:p(-4.732,43.32),face:p(-4.732,0),pitch:-.023})
+  city.entrances.set(19,{...places[19],p:[x,z],access:p(-4.732,43.32),face:p(-4.732,0),pitch:-.023,
+    views:{Aulario:{access:[5256.265,1217.037],face:[5250.323,1195.761],pitch:-.146},
+      Biblioteca:{access:[5334.878,1040.139],face:[5328.517,1023.725],pitch:-.19}}})
 }
 
 export function mainCollege(world){

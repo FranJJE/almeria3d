@@ -529,6 +529,24 @@ const parques=[
   ['Vega de Acá','A la sombra del templete','BancoTemplete'],
 ]
 groups.push(['Plaza de Barcelona, Parque de las Familias y Andarax','Barcelona y parques',parques])
+const campus=[
+  [19,'Acceso sur de la UAL desde el mar','AccesoSurUAL','GlorietaUAL'],
+  [19,'Parada 144 y cubiertas de sombra','ParadaUAL','GlorietaUAL'],
+  [19,'Fuente del acceso sur','FuenteUAL'],
+  [19,'Paseo de la Universidad','PaseoUAL'],
+  [19,'Aulario I','AularioI'],
+  ['Universidad','Aulario III · Comienzo del paseo','AularioIII'],
+  [19,'Escalinata y rampa de la Biblioteca','EscaleraUAL','Biblioteca'],
+  ['Universidad','Al terminar el paseo, bajo las velas del patio','PatioBiblioteca'],
+  [19,'Puerta norte del campus','NorteUAL'],
+  ['Centro','La plaza de San Pedro desde la fuente','PilonPedro','SanPedro'],
+  ['Centro','La iglesia de San Pedro y sus dos torres','SanPedro'],
+  ['Centro','Las cuatro columnas del pórtico','AtrioPedro','SanPedro'],
+  ['Centro','Juegos y bancos de la plaza','JuegosPedro','SanPedro'],
+  ['Centro','La esquina de Ricardos','RicardosPedro','SanPedro'],
+  ['Centro','Al caer la tarde en San Pedro','TardePedro','SanPedro'],
+]
+groups.push(['Universidad de Almería y plaza de San Pedro','Campus y San Pedro',campus])
 // Los destinos numéricos conservan su número de lugar. Los demás son
 // accesos de barrio y no necesitan un número de descubrimiento.
 const walks=[
@@ -637,9 +655,10 @@ groups.push(['Paseos por los barrios','Barrios',walks])
 const el=s=>document.querySelector(s),viewer=el('dialog'),mode=el('#mode'),list=groups.flatMap(g=>g[2])
 const src=id=>'capturas/gal'+id+'.jpg'
 const walking=new Map(walks.map(([id,,name,angle])=>[name,{id,angle}]))
-for(const [id,,name,angle=name] of [...centro,...poniente,...parque,...ferrocarril,...cine,...litoral,...calles,...abastos,...toros,...infantil,...parques])walking.set(String(name??id),{id,angle,street:true})
+for(const [id,,name,angle=name] of [...centro,...poniente,...parque,...ferrocarril,...cine,...litoral,...calles,...abastos,...toros,...infantil,...parques,...campus])walking.set(String(name??id),{id,angle,street:true})
 // Visitas de barrio que comparten sección con lugares numerados, como
 // las dos casetas de La Goleta. El GPS sigue hasta la mesa al aparcar.
+for(const angle of ['Aulario','Biblioteca'])walking.set(angle,{id:19,angle,street:true})
 for(const [id,,name] of list)if(typeof id==='string' && !walking.has(name))
   walking.set(name,{id,angle:name,street:true})
 const garageImages=new Map(list.filter(v=>Number.isInteger(v[3])).map(([id,,name,c])=>[name,'../Almeria.html?garaje='+id+'&color='+c]))
@@ -726,7 +745,7 @@ function href(id,image=id){
 let current=0
 groups.forEach(([title,label,items],i)=>{
   const link=document.createElement('a')
-  const anchor=items===walks?'barrios':items===centro?'centro':items===poniente?'poniente':items===parque?'parque':items===ferrocarril?'ferrocarril':items===cine?'cine':items===litoral?'litoral':items===calles?'calles':items===abastos?'abastos':items===toros?'toros':items===infantil?'infantil':items===parques?'parques':'grupo'+i
+  const anchor=items===walks?'barrios':items===centro?'centro':items===poniente?'poniente':items===parque?'parque':items===ferrocarril?'ferrocarril':items===cine?'cine':items===litoral?'litoral':items===calles?'calles':items===abastos?'abastos':items===toros?'toros':items===infantil?'infantil':items===parques?'parques':items===campus?'campus':'grupo'+i
   link.textContent=label;link.href='#'+anchor
   el('nav').insertBefore(link,el('nav label'))
   const section=document.createElement('section')

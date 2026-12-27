@@ -4,6 +4,7 @@ import { forecourt } from './forecourt.js'
 import { campusFrame } from './ual-plan.js'
 import { blue,grey,chalk,institute,glazing,nameplate,entryFrame } from './academic.js'
 import { letters } from './lettering.js'
+import { aularioIII } from './ual-aulario-iii.js'
 
 const brick=0xc99b78,iron=0x46525b
 
@@ -13,7 +14,7 @@ function lectureHall(site,id,w,d,facing){
   const color=id===4?0xf9eed5:brick
   const h=institute(site,0,0,w,d,3,{wall:color,mat:id===4?M.plaster:M.buffBrick,
     frame:iron,storey:3.691,ratio:.696,pitch:4.063,style:id===4?3:0,
-    blank:(s,x)=>s===side && Math.abs(x)<(id===3?9.3:5.66)})
+    blank:(s,x)=>s===side && Math.abs(x)<5.66})
   const s=facing===0?1:-1
   const roman=['','I','II','III','IV'][id],label='AULARIO '+roman
   m.at(pose(0,0,s*d/2,facing),()=>{
@@ -29,12 +30,6 @@ function lectureHall(site,id,w,d,facing){
         m.box(0,h+3.379,.679,1.978,1.36,.157,blue,M.metal)
         letters(m,'UAL',[0,h+3.421,.826],[1,0],1.813,.911,chalk)
       }
-    }else if(id===3){
-      m.box(0,h+.191,.507,w+2.846,.636,4.291,0x855640,M.metal)
-      m.at(pose(0,h-4.207,.083),()=>glazing(m,w-2,3.648,19,.44,0x453533))
-      m.box(0,4.457,.197,15.777,7.757,.534,brick,M.buffBrick)
-      m.at(pose(0,0,.463),()=>entryFrame(m,8.35,3.57))
-      for(let x=-5;x<=5;x+=2)m.box(x,6.481,.471,1.727,1.073,.164,0x423e32,M.window)
     }else{
       m.box(0,6.717,.349,w+.44,8.351,1.011,0xede6d9,M.plaster)
       for(let i=0;i<2;i++)m.box(0,6.684+i*2.489,.856,w-6.55,.47,.145,0x281e17,M.window)
@@ -111,10 +106,10 @@ function pavilion(site,w,d,levels,style,name,color,turn){
 // Individual entrances, footprints, heights and exterior finishes. The
 // dimensions are metres in the axes of the two main campus walks.
 export function classrooms(world){
+  aularioIII(world,campusFrame(-53.592,-26.595,.005),50.613,32.194)
   for(const [id,u,v,w,d,orientation,a=0] of [
     [1,-59.71,102.287,69.31,29.883,Math.PI,.0078],
     [2,-67.591,40.186,73.004,29.17,Math.PI,.006],
-    [3,-53.592,-26.595,50.613,32.194,0,.005],
     [4,-204.526,-65.518,73.323,37.109,0,-.0317]
   ])forecourt(world,campusFrame(u,v,a),site=>lectureHall(site,id,w,d,orientation),w*.61+8,476)
   forecourt(world,campusFrame(-36.814,66.014,-.448),auditorium,21,393)
