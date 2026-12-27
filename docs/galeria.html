@@ -231,12 +231,6 @@ const centro=[
   ['Casco histórico','Arco de Braulio Moreno','ArcoBraulio'],
   ['Casco histórico','Almanzor y la calle de la Reina','Almanzor'],
   ['La Hoya','Hércules · Baluarte del Saliente','Hercules'],
-  [29,'Jardines de la Hoya · Escaleras entre los balates'],
-  ['La Hoya','Balcón de la Hoya · Calle Luna','BalconHoya'],
-  ['La Hoya','Jardines Mediterráneos · La explanada','Explanada'],
-  ['La Hoya','La Hoya · Alberca baja','AlbercaBaja'],
-  ['La Hoya','La Hoya · El gran partidor','Partidor'],
-  ['La Hoya','Jayrán junto a la alberca alta','AlbercaAlta'],
   ['Centro','Santuario de la Virgen del Mar','VirgenMar'],
   ['Centro','Terraza del quiosco La Marimorena','Marimorena'],
   ['Centro','Jardines de la Virgen del Mar','JardinesMar'],
@@ -278,6 +272,24 @@ const centro=[
   ['Las Almadrabillas','Cascada de la plaza de las Velas','CascadaVelas']
 ]
 groups.push(['El Paseo, Reyes Católicos, Obispo Orberá y la Rambla','Centro y Rambla',centro])
+const poniente=[
+  [29,'Jardines de la Hoya · Escaleras entre los balates'],
+  ['La Hoya','Balcón de la Hoya · Calle Luna','BalconHoya'],
+  ['La Hoya','Jardines Mediterráneos · La explanada','Explanada'],
+  ['La Hoya','La Hoya · Alberca baja','AlbercaBaja'],
+  ['La Hoya','La Hoya · El gran partidor','Partidor'],
+  ['La Hoya','Jayrán junto a la alberca alta','AlbercaAlta'],
+  [10,'Cerro de San Cristóbal · Plaza de Ángela Fornovi'],
+  ['La Hoya','Jardines de Pósito y escalinata','JardinesCerro'],
+  ['La Hoya','Sagrado Corazón al anochecer','SanCristobal'],
+  ['La Hoya','La bahía desde el mirador de San Cristóbal','MiradorCerro'],
+  [20,'La Chanca · Calle Bergantín'],
+  ['La Chanca','La cuesta de la calle Remo','Remo'],
+  [28,'Plaza de Pavía'],
+  ['La Chanca','Las barracas bajo las velas','Barracas'],
+  ['La Chanca','Churros junto a los puestos','DesayunoPavia'],
+]
+groups.push(['La Hoya, San Cristóbal y La Chanca','Casco occidental',poniente])
 // Los destinos numéricos conservan su número de lugar. Los demás son
 // accesos de barrio y no necesitan un número de descubrimiento.
 const walks=[
@@ -404,7 +416,7 @@ groups.push(['Paseos por los barrios','Barrios',walks])
 const el=s=>document.querySelector(s),viewer=el('dialog'),mode=el('#mode'),list=groups.flatMap(g=>g[2])
 const src=id=>'capturas/gal'+id+'.jpg'
 const walking=new Map(walks.map(([id,,name,angle])=>[name,{id,angle}]))
-for(const [id,,name] of centro)walking.set(String(name??id),{id,angle:name,street:true})
+for(const [id,,name] of [...centro,...poniente])walking.set(String(name??id),{id,angle:name,street:true})
 // Visitas de barrio que comparten sección con lugares numerados, como
 // las dos casetas de La Goleta. El GPS sigue hasta la mesa al aparcar.
 for(const [id,,name] of list)if(typeof id==='string' && !walking.has(name))
@@ -428,7 +440,7 @@ function href(id,image=id){
 let current=0
 groups.forEach(([title,label,items],i)=>{
   const link=document.createElement('a')
-  const anchor=items===walks?'barrios':items===centro?'centro':'grupo'+i
+  const anchor=items===walks?'barrios':items===centro?'centro':items===poniente?'poniente':'grupo'+i
   link.textContent=label;link.href='#'+anchor
   el('nav').insertBefore(link,el('nav label'))
   const section=document.createElement('section')

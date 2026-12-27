@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { along, distance, offset } from '../src/math.js'
 import { walkLevel } from '../src/suelo.js'
 import { huellasJayran } from '../src/casco-oeste-jayran.js'
+import { checkCerro } from './cerro-san-cristobal.mjs'
 import { accessWalk } from '../src/acceso-pie.js'
 import { footAccess } from '../src/enlaces-pie.js'
 import { addressEntry } from '../src/map-fronts.js'
@@ -138,6 +139,7 @@ export function checkCascoOeste(check,city,world,plan){
     paseo(city,patio(-7.926,14.964),patio(7.926,14.964))
     assert.equal(city.collision(...patio(0,-1.036),.345),'wall')
   })
+  checkCerro(check,city,plan,paseo)
   check(zona+'las escaleras del cerro conducen al mirador sin invadir el camino',()=>{
     const [x,z,a]=real?[-410.99,-273.62,-.7325]:[-404.67,-270.31,-.052]
     const p=(u,v)=>offset([x,z],u,v,a)

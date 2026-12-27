@@ -13,6 +13,8 @@ import { setLake,shore,bank } from './lago-plan.js'
 import { SURFACE } from './terrain.js'
 import { caveTerrace } from './meson-plan.js'
 import { mallPaving } from './mall-plan.js'
+import { pasoPavia } from './pavia-plan.js'
+import { callesChanca } from './chanca-plan.js'
 import { along, distance, len2, offset, nearest, smooth } from './math.js'
 
 export const inAlmeria=map=>map.source==='osm' && map.roads.length>2000 &&
@@ -636,6 +638,8 @@ export function surveyRoads(map){
   bocacallesPaseo(roads)
   salidaDiputacion(roads)
   salidaRueda(roads)
+  pasoPavia(roads)
+  callesChanca(roads)
   plataformaLeonardo(roads)
   salidasPurchena(roads)
   acerasSantiago(roads)

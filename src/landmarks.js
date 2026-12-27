@@ -175,6 +175,8 @@ function* alcazaba(world) {
     if(city.survey && (x===-533 || x===-519))continue
     // Los bancales del primer recinto ya contienen su arbolado.
     if((land.ascent || city.map.source==='local') && (x===-628 || x===-581))continue
+    // La última fila ocupaba la nueva plaza mirador de San Cristóbal.
+    if(x===-373 && (city.survey || city.map.source==='local'))continue
     for(let i=0;i<count;i++){
       // Despejar el eje de la ermita y el paso bajo la campana.
       const retiro=city.survey && x===-695 && i===6?-4.94:0
@@ -191,7 +193,7 @@ function* alcazaba(world) {
     wall(path[i-1],path[i],!city.survey && i===path.length-1?6.75:5.3)
     tower(...path[i],7.2,8.05,true)
   }
-  sagradoCorazon(city,m)
+  sagradoCorazon(world)
   world.attachLandmark(-652,-99,m,363,2950,.85)
 }
 

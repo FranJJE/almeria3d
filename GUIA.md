@@ -136,6 +136,10 @@ En el mapa incluido, abre [Almanzor y la calle de la Reina](https://almeria3d.es
 
 En **Qué hacer → Paseos con GPS** busca **La Hoya**. [Sube por la calle Viña](https://almeria3d.es/?real&offline&plan=PaseoHoya) y entra por Luna. Desde el balcón se ve la muralla. Baja por la rampa que cruza el mirador y sigue el GPS entre las islas de vegetación. En la explanada circular gira hacia los naranjos y sube las escaleras. En el [gran partidor](https://almeria3d.es/?real&offline&barrio=La%20Hoya&vista=Partidor) gira a la izquierda hacia la alberca alta. Allí está la pista de Jayrán. Para volver, marca **Hércules** desde la alberca.
 
+Para ver la ciudad al atardecer elige [la subida a San Cristóbal](https://almeria3d.es/?real&offline&plan=PaseoCerro). Desde los jardines de Pósito el GPS te guía por los seis tramos de escalera. Al llegar a la plaza de Ángela Fornovi, sube junto a la barandilla y mira hacia el puerto. También puedes abrir [el mirador](https://almeria3d.es/?real&offline&barrio=La%20Hoya&vista=MiradorCerro) directamente.
+
+En La Chanca, baja desde [Bergantín](https://almeria3d.es/?real&offline&lugar=20) para ver las rejas y balcones de [la calle Remo](https://almeria3d.es/?real&offline&barrio=La+Chanca&vista=Remo). En [el mercado de Pavía](https://almeria3d.es/?real&offline&plan=PaseoPavia) camina bajo las velas y gira a la derecha al salir. El GPS rodea los puestos y termina en una mesa. Pulsa **F**, **A** en el mando o el botón de sentarte. Para ir directamente al desayuno elige [Churros en la plaza de Pavía](https://almeria3d.es/?real&offline&plan=La+Chanca-DesayunoPavia).
+
 ### Más recorridos
 
 En el mapa incluido puedes probar estos recorridos desde la [galería de los barrios](docs/galeria.html#barrios).

@@ -22,7 +22,7 @@ import { solarAlmanzor } from './solar-almanzor.js'
 // Accesos de la Alcazaba, la Almedina y La Hoya.
 export function* cascoOeste(world){
   if(!world.city.survey && world.city.map.source!=='local')return
-  cerro(world)
+  yield* cerro(world)
   yield
   yield* murallaJayran(world)
   yield

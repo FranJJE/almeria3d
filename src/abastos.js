@@ -5,6 +5,7 @@ import { letters } from './lettering.js'
 import { fitPlot,entrance } from './plots.js'
 import { fitMesh, masonry, arcadeTop } from './architecture.js'
 import { mercadoCentral } from './mercado-central.js'
+export { pavia } from './pavia.js'
 
 const block=0xeed4a9,pale=0xf6e6c6,iron=0x304846,zinc=0x788b86,red=0xc0754d
 function abundance(m){
@@ -154,20 +155,15 @@ function hall(m){
   }
 }
 
-function stalls(m,street=null,gap=5.04,fila=[-2.5,-1.5,-.5,.5,1.5,2.5].map(i=>i*6.13)){
-  const products=street?[
-    ['Aceitunas',0x5e8034,0x646631,0x815b39],['Naranjas',0xbe562a,0xff9632,0xfe7830],
-    ['Tomates',0x267563,0xb31f17,0xe9451a],['Limones',0xb49334,0xedc839,0xefd44b],
-    ['Pimientos',0x256746,0x569b38,0xce3320],['Higos',0x784c56,0x89627a,0x989d62]
-  ]:[
+function stalls(m,gap=5.04,fila=[-2.5,-1.5,-.5,.5,1.5,2.5].map(i=>i*6.13)){
+  const products=[
     ['Frutas',0x375844,0xfd802f,0xe6b039],['Verduras',0x596d36,0x62833c,0x75af57],
     ['Encurtidos',0x8c4c28,0x655932,0xc6a93c],['Hortalizas',0xab3536,0xc22327,0xd94721],
     ['Uvas',0x725172,0x60546e,0xabb641],['Pan',0xbe7948,0xbd6e35,0xd08b4f]
   ]
   const rng=random(33)
   for(const s of [-1,1])for(let i=0;i<fila.length;i++){
-    const level=street?street(s,i):0
-    m.at(pose(s*gap,level,fila[i],s===1?Math.PI/2:-Math.PI/2),()=>{
+    m.at(pose(s*gap,0,fila[i],s===1?Math.PI/2:-Math.PI/2),()=>{
     const [label,color,c1,c2]=products[(i+(s===1?0:2))%6]
     m.box(0,.39,0,5.56,1.05,3.12,0xdbd6ce,M.plaster)
     m.box(0,.99,0,5.59,.18,3.21,0xc0c4c4,M.metal)
@@ -179,17 +175,6 @@ function stalls(m,street=null,gap=5.04,fila=[-2.5,-1.5,-.5,.5,1.5,2.5].map(i=>i*
       m.box(0,2.426,1.49*dir,4.85,.098,.091,0xffe6bb,M.lamp)
     }
     m.box(0,3.44,0,5.77,.146,3.62,iron,M.metal)
-    if(street){
-      m.box(0,3.61,-1.47,6.12,.362,5.92,pale,M.plaster)
-      m.box(0,1.66,-3.3,6.03,4.27,1.57,0xfff6df,M.plaster)
-      m.box(0,1.21,-4.13,5.26,3.19,.12,0x53756b,M.metal)
-      m.box(0,.14,-2.36,5.69,.583,1.14,0xb59475,M.brick)
-      for(const dir of [-1,1]) {
-        m.box(dir*2.83,1.79,-.67,.164,4.108,4.38,pale,M.plaster)
-        m.box(dir*2.84,.58,1.551,.32,1.26,.32,0xad6a4c,M.brick)
-      }
-      for(let j=0;j<12;j++)m.box(0,.158+j*.229,-4.21,5.25,.04,.05,0x405e56,M.metal)
-    }
     for(let j=0;j<9;j++){
       const x=(j-4)*.626,t=j%2?pale:color
       m.quad([x-.314,3.47,1.87],[x+.314,3.47,1.87],[x+.314,4.1,-.38],[x-.314,4.1,-.38],t,M.cloth)
@@ -209,74 +194,6 @@ function stalls(m,street=null,gap=5.04,fila=[-2.5,-1.5,-.5,.5,1.5,2.5].map(i=>i*
   }
 }
 
-export function pavia(world){
-  const {city}=world,{survey}=city
-  if(city.map.source!=='local'&&!survey)return
-  const x=survey?-896.13:-896,z=survey?121.91:114,y=city.land.base(x,z),m=new LandmarkMesh()
-  const yaw=survey?-1.8345:0,gap=survey?5.59:5.04,pt=(u,v)=>offset([x,z],u,v,yaw)
-  if(survey){
-    entrance(city,28,[-896,114,0],[x,z,1,yaw])
-    Object.assign(city.entrances.get(28),{p:[x,z],access:pt(0,29),face:pt(0,-6),carAccess:[-862.9,95.58],roadside:[x,z,-.022]})
-  }
-  city.halls.push({name:'Mercado de Pavía',x,y,z,cos:Math.cos(yaw),sin:Math.sin(yaw),w:8.7,d:18,h:4.85})
-  m.at(pose(x,y,z,yaw),()=>{
-    stalls(m,(s,i)=>{
-      const v=(i-2.5)*6.13,level=city.land.base(...pt(s*gap,v))
-      const [a,b]=pt(s*(gap+.62),v+Math.sin(i*3+s)*1.46)
-      city.solid(...pt(s*(gap+(survey?3.26:1.3)),v),survey?9.73:5.82,5.69,yaw,4)
-      if(survey){
-        m.box(s*11.54,level-y+1.49,v,4.479,4.29,6.141,0xffefd7,M.plaster)
-        m.box(s*10.36,level-y+3.374,v,7.42,.675,6.153,0xd4cabb,M.plaster)
-        m.box(s*13.837,level-y+.515,v,.21,1.52,6.159,0x964a34,M.brick)
-        m.box(s*13.817,level-y+2.55,v,.11,1.251,4.01,0x31564f,M.window)
-        for(let k=-6;k<=6;k++)m.box(s*13.91,level-y+2.54,v+k*.308,.087,1.28,.043,zinc,M.metal)
-      }
-      city.vendors.push({x:a,z:b,y:level+.176,yaw:yaw-s*TAU*.25,
-        style:1+(i+(s===1?1:4))%7,phase:s+i,gait:0,speed:0})
-      return level-y
-    },gap)
-    for(let i=0;i<6;i++){
-      const v=(i-2.5)*6.13
-      const p=(u,t)=>[u,4.18+.86*(u/6.78)**2-v*.014,v+t]
-      for(let j=-9;j<9;j++){
-        const u=j*.74,c=(i+j)%2?0xf9edce:0xf0dda8
-        m.quad(p(u,-2.185),p(u+.74,-2.185),p(u+.74,2.185),p(u,2.185),c,M.cloth)
-        for(const s of [-1,1])m.tube(p(u,2.18*s),p(u+.74,2.18*s),.052,.049,zinc,M.metal,5,false)
-      }
-      for(const s of [-1,1])for(const t of [-1,1])m.post(s*6.66,3.1,v+t*2.18,2.39,.077,iron,M.metal,7)
-      m.post(0,3.91-v*.014,v,.097,.241,0xffe6bf,M.lamp,8)
-    }
-    for(const dir of [-1,1]){
-      for(const s of [-1,1]){
-        const u=s*5.72,v=dir*18.49
-        m.post(u,-.76,v,5.62,.091,iron,M.metal,10)
-        city.prop('wall',...pt(u,v),0,.115,5)
-        const h=city.land.base(...pt(u,v))-y
-        m.box(s*5.04,1.12+h*.5,v,5.68,5.61-h,.244,0xffecc9,M.plaster)
-        m.box(s*5.04,h-.19,v,5.69,2.38,.31,0xb87753,M.brick)
-        m.box(s*5.04,h+1.905,v,1.713,1.095,.481,0x235556,M.metal)
-        letters(m,s===dir?'FRUTAS':'VERDURAS',[s*5.04,h+2.036,v+dir*.256],[dir,0],1.61,.378,0xfffaeb)
-        for(let i=0;i<6;i++)m.ellipsoid(s*5.04+(i-2.5)*.212,h+1.744,v+dir*.26,.088,.092,.03,
-          i%2?0xf3b22d:0xc34d33,M.plaster,8,5)
-        for(const t of [-1,1]) {
-          m.box(s*5.04+t*2.7,1.133+h*.5,v,.348,5.73-h,.462,0xad6a4c,M.brick)
-          m.box(s*5.04+t*1.599,h+2.38,v+dir*.197,.134,.451,.15,zinc,M.metal)
-          m.box(s*5.04+t*1.599,h+2.368,v+dir*.283,.082,.376,.064,0xffe6bf,M.lamp)
-        }
-        city.solid(...pt(s*5.04,v),5.67,.35,yaw,4.08)
-      }
-      m.box(0,4.286,dir*18.59,12.76,1.295,.24,0x215d50,M.metal)
-      for(const h of [3.7,4.86])m.box(0,h,dir*18.67,12.54,.05,.22,0xe2c181,M.metal)
-      letters(m,'MERCADO DE PAVÍA',[0,4.29,dir*18.756],[dir,0],11.66,1.254,0xfff4d0)
-    }
-  })
-  for(const s of [-1,1])for(let i=0;i<4;i++){
-    const [a,b]=pt((survey?16.65:14.25)*s,-14+i*10.88)
-    if(!city.collision(a,b,.93)&&!city.net.surface(a,b,.69))city.prop(i%2?'palm':'tree',a,b,0,.26,i%2?7.63:6.62)
-  }
-  world.attachLandmark(x,z,m,29,235,.81)
-}
-
 export function* abastos(world){
   const city=world.city, rotation=.114+Math.PI
   const sidesFit=s=>[-1,1].every(d=>city.site(...offset([122,-38],9.45*d*s,0,rotation),13.1*s,48.9*s,rotation,0))
@@ -288,7 +205,7 @@ export function* abastos(world){
   // Conservar la transformación del antiguo aparcamiento para recuperar
   // partidas. La nave real gira hacia Aguilar de Campoo en esta parcela.
   if(city.survey && city.net.names.has('Calle Circunvalación Ulpiano Díaz'))
-    return yield* mercadoCentral(world,front,stalls)
+    return yield* mercadoCentral(world,front,(m,_,gap,fila)=>stalls(m,gap,fila))
   const [x,z,s,yaw]=site,y=city.land.base(x,z),outer=new LandmarkMesh(),inside=new LandmarkMesh()
   city.halls.push({name:'Mercado Central',x,y,z,cos:Math.cos(yaw),sin:Math.sin(yaw),w:16*s,d:23*s,h:9*s})
   const solid=(u,v,w,d,h)=>{

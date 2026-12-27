@@ -7,6 +7,8 @@ import { caminoViejo } from './poniente-camino.js'
 import { villas } from './poniente-villas.js'
 import { entradaCastell, jardinCastell } from './poniente-castell.js'
 import { ponientePescaderia } from './poniente-pescaderia.js'
+import { portalesPavia } from './pavia-portales.js'
+import { calleRemo } from './chanca-remo.js'
 
 export function* poniente(world){
   const {city}=world
@@ -28,4 +30,7 @@ export function* poniente(world){
     yield
   }
   yield* ponientePescaderia(world)
+  portalesPavia(city)
+  yield
+  yield* calleRemo(world)
 }
