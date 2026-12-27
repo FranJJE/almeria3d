@@ -584,6 +584,37 @@ const luteria=[
   ['Casco histórico','El interior de la caja','CajaGuitarra'],
 ]
 groups.push(['Del claustro al Museo de la Guitarra','Guitarra',luteria])
+const refugios=[
+  ['Centro','El portón junto a las Tiendas','PabellonRefugios'],
+  ['Centro','El voladizo por la noche','RefugiosNoche','PabellonRefugios'],
+  ['Centro','El suelo de vidrio sobre la muralla','VestibuloRefugios'],
+  ['Centro','Por la galería del Paseo','GaleriaRefugios'],
+  ['Centro','La despensa','RefugiosDespensa','Despensa'],
+  ['Centro','El quirófano','RefugiosQuirofano','Quirofano'],
+  ['Centro','El lucernario de General Tamayo','SalidaRefugios'],
+]
+groups.push(['De Manuel Pérez García a la salida de los Refugios','Refugios',refugios])
+const santaisabel=[
+  ['Barrio Alto','El parque desde Orquídea','Orquidea'],
+  ['Barrio Alto','Centro municipal de Los Pinares','LosPinares'],
+  ['Barrio Alto','Santa Isabel al anochecer','Tapia'],
+  ['Barrio Alto','El Servicio de Aguas','PuertaAzul'],
+  ['Barrio Alto','Los respiraderos','DepositosCaseta','PuertaAzul'],
+  ['Barrio Alto','A pie de bóveda','DepositosBovedas','Interior'],
+  ['Barrio Alto','La escalera del depósito','DepositosEscalinata','SegundoVaso'],
+  ['Barrio Alto','El reflejo en el segundo vaso','SegundoVaso'],
+]
+groups.push(['Los Depósitos de Santa Isabel','Santa Isabel',santaisabel])
+const ciudadjardin=[
+  ['Ciudad Jardín','El Lengüetas al caer la tarde','QuioscoOcaso','Quiosco'],
+  ['Ciudad Jardín','Las buganvillas de la plaza de España','BuganvillasSur','Pergola'],
+  ['Ciudad Jardín','Las fuentes de noche','OcasoJardin','Plaza'],
+  ['Ciudad Jardín','Casas bajas en la calle Lérida','CasasJardin'],
+  ['Ciudad Jardín','Patios y tapias','PatiosJardin','CasasJardin'],
+  ['Ciudad Jardín','El cruce de Aragón','LeridaAragon','CasasJardin'],
+  ['Ciudad Jardín','Centro de Salud Ciudad Jardín','CentroSalud'],
+]
+groups.push(['Ciudad Jardín, de la plaza de España a Lérida','Casas de Ciudad Jardín',ciudadjardin])
 // Los destinos numéricos conservan su número de lugar. Los demás son
 // accesos de barrio y no necesitan un número de descubrimiento.
 const walks=[
@@ -692,7 +723,7 @@ groups.push(['Paseos por los barrios','Barrios',walks])
 const el=s=>document.querySelector(s),viewer=el('dialog'),mode=el('#mode'),list=groups.flatMap(g=>g[2])
 const src=id=>'capturas/gal'+id+'.jpg'
 const walking=new Map(walks.map(([id,,name,angle])=>[name,{id,angle}]))
-for(const [id,,name,angle=name] of [...centro,...poniente,...parque,...ferrocarril,...cine,...litoral,...calles,...abastos,...toros,...infantil,...parques,...campus,...hospital,...quinientas,...luteria])walking.set(String(name??id),{id,angle,street:true})
+for(const [id,,name,angle=name] of [...centro,...poniente,...parque,...ferrocarril,...cine,...litoral,...calles,...abastos,...toros,...infantil,...parques,...campus,...hospital,...quinientas,...luteria,...refugios,...santaisabel,...ciudadjardin])walking.set(String(name??id),{id,angle,street:true})
 // Visitas de barrio que comparten sección con lugares numerados, como
 // las dos casetas de La Goleta. El GPS sigue hasta la mesa al aparcar.
 for(const angle of ['Aulario','Biblioteca'])walking.set(angle,{id:19,angle,street:true})
@@ -782,7 +813,7 @@ function href(id,image=id){
 let current=0
 groups.forEach(([title,label,items],i)=>{
   const link=document.createElement('a')
-  const anchor=items===walks?'barrios':items===centro?'centro':items===poniente?'poniente':items===parque?'parque':items===ferrocarril?'ferrocarril':items===cine?'cine':items===litoral?'litoral':items===calles?'calles':items===abastos?'abastos':items===toros?'toros':items===infantil?'infantil':items===parques?'parques':items===campus?'campus':items===hospital?'hospital':items===quinientas?'quinientas':items===luteria?'luteria':'grupo'+i
+  const anchor=items===walks?'barrios':items===centro?'centro':items===poniente?'poniente':items===parque?'parque':items===ferrocarril?'ferrocarril':items===cine?'cine':items===litoral?'litoral':items===calles?'calles':items===abastos?'abastos':items===toros?'toros':items===infantil?'infantil':items===parques?'parques':items===campus?'campus':items===hospital?'hospital':items===quinientas?'quinientas':items===luteria?'luteria':items===refugios?'refugios':items===santaisabel?'santaisabel':items===ciudadjardin?'ciudadjardin':'grupo'+i
   link.textContent=label;link.href='#'+anchor
   el('nav').insertBefore(link,el('nav label'))
   const section=document.createElement('section')

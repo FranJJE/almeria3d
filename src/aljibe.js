@@ -1,126 +1,122 @@
 import { M, tint } from './mesh.js'
-import { pose } from './math.js'
+import { pose, random } from './math.js'
 import { letters } from './lettering.js'
 import { districtRooms, registerRoom } from './rooms.js'
+import { arquerias, eje, fila, fondo, luz, tramo } from './aljibe-bovedas.js'
 
-// Dos vasos longitudinales separados por un paseo de inspección. La
-// retícula de pilares fija también el borde del agua y de las pasarelas.
-const span=5.2,pitch=5.06,w=4.5*span,d=3*pitch,water=-.242
-const ashlar=0xc49b72,brick=0xb46943,cream=0xeccba3,iron=0x323d38,lantern=0xffd184
-const spring=2.415,ceiling=4.976
+const agua=-.242,alto=5.301,hierro=0x323d38,cal=0xddd2bb,ocre=0x9d6949
+const escalon=.164,huella=.316,primero=fondo-3.497,centro=-1.146
 
-function arch(m,length){
-  const radius=(length-.737)/2
-  const p=(j,r,z)=>[Math.cos(j*Math.PI/14)*r,spring+Math.sin(j*Math.PI/14)*r,z]
-  for(let i=0;i<14;i++){
-    const color=tint(i===6||i===7?cream:i%2?brick:0xdc9465,.938+.033*((i+2)%3))
-    for(const s of [-1,1]){
-      const z=s*.327
-      const a=p(i,radius+.279,z),b=p(i+1,radius+.279,z)
-      m.quad(p(i+.015,radius,z),p(i+.985,radius,z),b,a,color,M.plaster)
-      m.quad(a,b,[b[0],ceiling,z],[a[0],ceiling,z],0xfde5cb,M.brick,[i*.1,0,(i+1)*.1,.38])
-    }
-    m.quad(p(i,radius,-.327),p(i,radius,.327),p(i+1,radius,.327),p(i+1,radius,-.327),color,M.plaster)
+function muro(m,largo){
+  for(const [a,b,c,u,v] of [[-.681,.581,0x966141,.57,1.08],[.581,2.526,0x675449,1.27,.91],
+    [2.526,3.325,0xa58b77,.694,1.281],[3.325,alto+.097,0x815e47,1.055,.51]]){
+    const l=largo/2
+    m.quad([-l,a,0],[l,a,0],[l,b,0],[-l,b,0],c,M.granito,[0,a,largo,b],null,[u,u,v,v])
   }
 }
 
-function vault(m){
-  const a=span/2,b=pitch/2
-  // Cuatro paños curvos que ascienden hasta el respiradero.
-  const corner=(s,t,k)=>[s*a*k,ceiling+.738*(1-k*k),t*b*k]
-  for(const s of [-1,1])for(let i=1;i<=5;i++){
-    const p=i/5,q=(i-1)/5
-    for(const x of [true,false]){
-      const edge=(t,k)=>x?corner(s,t,k):corner(t,s,k)
-      if(i===1)m.tri(edge(-1,p),edge(1,p),edge(0,0),0xeed4b7,M.plaster)
-      else m.quad(edge(-1,p),edge(1,p),edge(1,q),edge(-1,q),0xeed4b7,M.plaster)
-    }
+function fondoVaso(m){
+  // Solera sin baldosas. El agua deja cercos de hierro y cal al retirarse.
+  const rng=random(2024),paso=6
+  const p=(u,v)=>[eje+tramo*u,0,fila*v]
+  const tono=(u,v)=>{
+    const a=1-Math.abs(Math.cos(u*Math.PI)),b=1-Math.abs(Math.cos(v*Math.PI))
+    const foco=Math.max(0,-Math.cos(u*Math.PI))*Math.max(0,Math.cos((v-.49)*Math.PI))
+    return .779+.133*(a+b)+.362*foco+.058*Math.sin(u*6+v*13)
   }
-  m.post(0,5.522,0,.19,.376,iron,M.metal,10)
-  m.post(0,5.514,0,.024,.274,0xacc7c2,M.light,10)
-  for(const v of [-.114,0,.114])m.box(v,5.507,0,.024,.036,.506,iron,M.metal)
+  for(let i=-6*paso;i<0;i++)for(let j=-4*paso;j<4*paso;j++){
+    const l=i/paso,r=l+1/paso,u=j/paso,v=u+1/paso
+    m.quad(p(l,v),p(r,v),p(r,u),p(l,u),0xb7835e,M.plaster,[l,u,r,v],null,
+      [tono(l,v),tono(r,v),tono(r,u),tono(l,u)])
+  }
+  for(let i=0;i<165;i++){
+    const x=eje-rng()*luz,z=(rng()*2-1)*fondo
+    const a=.063+rng()*.382,b=a*(.21+.227*rng()),c=tint(ocre,.84+.45*rng())
+    m.quad([x-a,.004,z],[x-a*.13,.004,z+b],[x+a,.004,z+.22*b],[x,.004,z-b],c,M.plaster)
+  }
 }
 
-function structure(m,r){
+// Corte didáctico en el tabique. La sección permite ver el segundo
+// vaso sin ocupar su superficie ni dividir en pasarelas el que se visita.
+function separacion(m,r,glazing){
+  const corte=2*fila
+  r.block(eje+luz/2,0,luz+.241,fondo*2,alto)
+  glazing.floor(eje+luz/2,agua,0,luz,fondo*2,0x40685f,M.balustrade,[0,0,luz,2*fondo])
+  m.box(eje-.13,-.229,0,.259,.462,2*fondo,ocre,M.plaster)
   for(const s of [-1,1]){
-    m.box(s*w,2.569,0,.518,6.239,d*2,0xe5c098,M.ashlar)
-    m.box(0,2.569,s*d,w*2,6.239,.518,0xe5c098,M.ashlar)
+    m.box(eje,2.304,s*(corte+fila),.389,5.786,2*fila,0x705543,M.granito)
+    m.box(eje,2.64,s*(fondo+.048),2*luz,.1,.152,cal,M.plaster)
   }
-  for(let i=0;i<=9;i++)for(let j=0;j<=6;j++){
-    const x=i*span-w,z=j*pitch-d
-    if(r)r.block(x,z,.923,.923,ceiling)
-    m.at(pose(x,0,z),()=>{
-      m.box(0,.981,0,.751,2.792,.751,0xebc19c,M.ashlar)
-      m.box(0,.031,0,.931,.752,.931,0x926b4b,M.stone)
-      m.box(0,.437,0,.872,.13,.872,ashlar,M.plaster)
-      m.box(0,spring-.092,0,.942,.221,.942,cream,M.plaster)
-      m.box(0,spring+.071,0,1.036,.135,1.036,ashlar,M.plaster)
-      if(i===4 || i===5 || j===1 || j===5){
-        const s=i<5?1:-1
-        m.box(.412*s,1.677,0,.138,.652,.263,iron,M.metal)
-        m.box(.499*s,1.657,0,.065,.51,.174,lantern,M.light)
-      }
-    })
-    if(i<9)m.at(pose(x+span/2,0,z),()=>arch(m,span))
-    if(j<6)m.at(pose(x,0,z+pitch/2,Math.PI/2),()=>arch(m,pitch))
-    if(i<9 && j<6)m.at(pose(x+span/2,0,z+pitch/2),()=>vault(m))
-  }
+  const u=eje-.159
+  m.box(u,.122,0,.292,.244,2*corte,0x8e715a,M.granito)
+  for(const y of [.358,.722,1.048])m.box(u,y,0,.057,.046,2*corte,hierro,M.metal)
+  for(let i=-4;i<=4;i++)m.post(u,.176,i*fila/2,.894,.04,hierro,M.metal,6)
 }
 
-function paving(m,x,z,width,depth){
-  m.floor(x,0,z,width,depth,0xbda288,M.ashlar,[0,0,width/3.25,depth/3.25])
-  m.box(x,-.351,z,width,.675,depth,0x866548,M.stone)
-}
-
-function handrail(m,x,z,length,angle=0){
-  m.at(pose(x,0,z,angle),()=>{
-    m.box(0,.055,0,length,.11,.214,cream,M.marble)
-    const n=Math.round(length/1.26)
-    for(let i=0;i<=n;i++)m.post(length*(i/n-.5),0,0,1.104,.031,iron,M.metal,6)
-    for(const y of [.292,.662,1.095])m.box(0,y,0,length,y>1?.079:.031,.058,iron,M.metal)
+function escalera(m,r){
+  const y=10*escalon
+  m.at(pose(centro,0,primero),()=>{
+    for(let i=0;i<10;i++){
+      const v=huella*(i+.5),h=(i+1)*escalon
+      m.box(0,h/2-.022,v,1.877,h+.044,huella+.002,0xb4977b,M.granito)
+      m.box(0,h-.016,v-.151,1.878,.03,.021,cal,M.metal)
+    }
+    m.box(0,y/2,3.301,1.872,y,.381,0xab8767)
+    for(const s of [-1,1]){
+      const x=s*.948
+      m.box(x,1.491,1.794,.127,2.983,3.521,0x88694e,M.granito)
+      m.tube([s*.84,.907,.014],[s*.84,y+.907,3.181],.049,.049,hierro,M.metal,8)
+      r.block(centro+x,primero+1.794,.207,3.521,3.027)
+    }
+    m.box(0,y+1.168,3.391,1.816,2.378,.125,0x303136)
+    m.box(0,y+1.171,3.311,1.447,2.359,.051,0x1d4778,M.metal)
+    m.box(0,y+2.01,3.264,.923,.304,.033,0x296858)
+    letters(m,'SALIDA',[0,y+2.014,3.237],[-1,0],.861,.262,0xfffaeb)
+    m.box(0,y+2.416,3.271,.613,.063,.133,0xffddb4,M.light)
   })
 }
 
 function draw(m,r,roof,tiles,glazing){
-  structure(roof,r)
-  paving(m,0,0,span,pitch*4)
+  r.block(eje-luz-.946,0,2.079,2*fondo,alto)
   for(const s of [-1,1]){
-    paving(m,0,s*pitch*2.5,w*2,pitch)
-    paving(m,s*span*4,0,span,pitch*4)
-    const x=s*2*span
-    r.block(x,0,3*span+.094,4*pitch+.1,1.133)
-    glazing.floor(x,water,0,span*3,pitch*4,0x468f89,M.balustrade,[0,0,span*3,pitch*4])
-    for(const t of [-1,1]){
-      handrail(m,x,t*pitch*2,3*span)
-      handrail(m,x+t*1.5*span,0,4*pitch,Math.PI/2)
-    }
-    for(let i=1;i<5;i++){
-      const u=i*span*s
-      m.box(u,.145,s*2.182*pitch,1.11,.293,.916,0x927c60,M.stone)
-      m.post(u,.281,s*2.182*pitch,.367,.064,iron,M.metal,8)
-      m.tube([u-.174,.646,s*2.182*pitch],[u+.174,.646,s*2.182*pitch],.053,.053,brick,M.metal,7)
-      r.block(u,s*2.182*pitch,1.145,.946,.73)
-    }
+    roof.at(pose(eje+s*(luz-.065),0,0,s*Math.PI/2),()=>muro(roof,2*fondo))
+    roof.at(pose(eje,0,s*(fondo-.059),s>0?Math.PI:0),()=>muro(roof,2*luz))
   }
-  r.block(0,-d+.4,4.087,.23,2.46)
-  r.block(0,d-.35,3.073,.38,3.18)
-  m.box(0,1.812,-d+.4,4.087,1.274,.174,0x294641,M.metal)
-  letters(m,'SANTA ISABEL',[0,1.958,-d+.502],[1,0],3.64,.627,cream)
-  letters(m,'1888',[0,1.432,-d+.502],[1,0],2.116,.537,cream)
-  m.at(pose(0,0,d-.331,Math.PI),()=>{
-    m.box(0,1.591,0,3.073,3.182,.315,0x295449,M.iroko)
-    for(let i=-5;i<=5;i++)m.box(.276*i,1.581,.171,.041,3.167,.044,iron,M.metal)
-    letters(m,'SALIDA',[0,2.679,.202],[1,0],2.293,.641,cream)
-  })
+  arquerias(roof,r)
+  fondoVaso(m)
+  separacion(m,r,glazing)
+  escalera(m,r)
+  // Los dos visitantes dejan libres la escalera y la primera nave.
   r.person(-9.57,-12.682,2.82,5)
-  r.person(1.364,-7.788,1.44,6)
+  r.person(-13.67,-4.821,1.44,6)
 }
 
-export function cisternRoom(city,point,y,yaw){
-  registerRoom(city,districtRooms.cistern,[...point(0,-d),1,yaw],y-4.1,{
-    name:'Depósitos de Santa Isabel',label:'Depósitos',title:'Galería de los aljibes',
-    w:w-.261,d:d-.267,h:5.639,pool:water,doors:[[0,d+1.747,3.847]],entry:[-.68,8.994,.067,-.051],
-    exit:[0,d-.4],exitAt:(x,z)=>Math.abs(x)<2.315 && z>d-2.615?0:null,exitLabels:['Salir a la avenida'],
-    draw
+// En el plano se distinguen el agua que queda al otro lado de la
+// barandilla, la nave seca que se puede recorrer y los peldaños de salida.
+function plano(g){
+  g.fillStyle='#175360'
+  g.fillRect(eje+.18,-fondo+.36,luz-.58,2*fondo-.72)
+  g.fillStyle='#142d39'
+  for(let i=1;i<6;i++)for(let j=-3;j<=3;j++)g.fillRect(eje+i*tramo-.28,j*fila-.28,.56,.56)
+  g.fillStyle='#ade8e0'
+  g.fillRect(eje-.27,-fila*2,.14,fila*4)
+  g.fillStyle='#d3b792'
+  for(let i=0;i<10;i++)g.fillRect(centro-.82,primero+huella*i,1.64,.173)
+}
+
+export function cisternRoom(city,origen,y,puerta,carAccess){
+  const [x,z,a]=origen
+  registerRoom(city,districtRooms.cistern,[x,z,1,a],y,{
+    name:'Depósitos de Santa Isabel',label:'Depósitos',title:'Galería de los aljibes · 2024',
+    aliases:'avenida de Santa Isabel 3 depósito de generales agua bóvedas vaciado Barrio Alto',
+    hint:'Visita de 2024 · El corte en la pared permite ver el segundo vaso.',
+    w:luz+eje,d:fondo-.181,h:alto,pool:agua,carAccess,
+    doors:[puerta],entry:[-4.831,11.38,.022,-.191],exitDistance:1.88,
+    arrivals:{SegundoVaso:[-1.183,1.976,1.529,.041]},
+    level:(u,v)=>Math.abs(u-centro)<.926 && v>=primero?
+      Math.min(10,1+Math.floor((v-primero)/huella))*escalon:0,
+    exit:[centro,fondo-.383],exitAt:(u,v)=>Math.abs(u-centro)<.91 && v>fondo-1.752?0:null,
+    exitLabels:['Salir a la avenida'],drawPlan:plano,draw
   })
+  return city.rooms.get(districtRooms.cistern)
 }

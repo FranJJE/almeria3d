@@ -1,10 +1,18 @@
 import assert from 'node:assert/strict'
+import { activityEntry } from '../src/actividades.js'
+import { carCollision } from '../src/driving.js'
 import { distance } from '../src/math.js'
 import { restorable, snapshot } from '../src/partida.js'
 import { districtEntry } from '../src/rincones.js'
 import { districtRooms } from '../src/rooms.js'
 import { at, Simulation } from '../src/simulation.js'
-import { directory, shopAccess } from '../src/map-fronts.js'
+import { addressEntry, directory, shopAccess } from '../src/map-fronts.js'
+import { advance, follow } from './a-pie.mjs'
+import { paso } from './aceras-centro.mjs'
+
+function transitable(city,puntos,acera=false){
+  for(let i=1;i<puntos.length;i++)paso(city,puntos[i-1],puntos[i],acera)
+}
 
 export function checkRefugios(check,city,plan){
   const sitio=key=>districtEntry('Centro',key)
@@ -48,6 +56,84 @@ export function checkRefugios(check,city,plan){
       }
       assert.ok(s.leaveRoom())
     }
+  })
+  check(plan+' · Refugios · Por la plaza hasta el quiebro del portón y desde Cazard entre los bolardos',()=>{
+    const s=new Simulation(city),r=city.rooms.get(districtRooms.refugio)
+    for(const [clave,alias,lado] of [['PabellonRefugios','Pabellón de los Refugios',0],
+      ['SalidaRefugios','Salida General Tamayo',1]]){
+      const visita=sitio(clave),desde=s.resolve(visita),umbral=r.doors[lado].slice(0,2)
+      assert.equal(addressEntry(city,alias,[0,0])?.corner,clave)
+      paso(city,desde.access,umbral,true)
+      assert.ok(s.visit(visita,false))
+      for(let i=0;i<120&&!s.doorway;i++)s.update(1/30,{forward:1,run:true})
+      assert.ok(s.doorway===r && s.interact() && s.room===r)
+      assert.ok(Math.abs(r.local(...at(s.walker))[1])>254)
+      const t=new Simulation(city)
+      t.resumeFrom(restorable(snapshot(s),city.map))
+      assert.ok(!t.room && !city.collision(...at(t.walker),.34) && distance(at(t.walker),umbral)<2.71)
+    }
+    const meta=activityEntry(s,'sala-1006'),plaza=s.resolve(sitio('Refugios'))
+    const esquina=s.resolve(sitio('PabellonRefugios'))
+    const puntos=[plaza,esquina,meta]
+    for(const desde of puntos)for(const hasta of puntos){
+      if(desde===hasta)continue
+      const ruta=s.planRoute(hasta,desde.access,false)
+      assert.ok(ruta && ruta.total<(city.survey?22:10))
+      transitable(city,ruta.points,true)
+      assert.ok(distance(ruta.points.at(-1),hasta.access)<.01)
+    }
+  })
+  if(city.survey)check(plan+' · Refugios · Salir a Pablo Cazard junto al lucernario sin rodear el teatro',()=>{
+    const s=new Simulation(city),r=city.rooms.get(districtRooms.refugio)
+    const puerta=r.doors[1].slice(0,2)
+    assert.ok(s.travel(...puerta,false) && s.interact() && s.room===r && s.leaveRoom())
+    for(const clave of ['PabloCazard','SalidaRefugios','PabloCazard']){
+      const destino=s.resolve(sitio(clave))
+      s.target(destino)
+      const ruta=s.route
+      assert.ok(ruta && ruta.total<27)
+      transitable(city,ruta.points,true)
+      follow(s,ruta.points.slice(1))
+      assert.ok(distance(at(s.walker),destino.access)<.17)
+    }
+  })
+  check(plan+' · Refugios · El GPS enlaza coche y pasarela incluso al cargar la partida',()=>{
+    const s=new Simulation(city),r=city.rooms.get(districtRooms.refugio)
+    const sala=activityEntry(s,'sala-1006')
+    for(const nombre of ['GaleriaRefugios','Despensa','Quirofano']){
+      const destino=activityEntry(s,nombre)
+      assert.deepEqual(destino.access,sala.access)
+      assert.equal(destino.streetWalk,sala.streetWalk)
+    }
+    for(const clave of ['PabellonRefugios','SalidaRefugios','Refugios']){
+      const visita=sitio(clave),meta=clave==='Refugios'?sala:s.resolve(visita)
+      assert.ok(meta.continueOnFoot && meta.streetWalk)
+      transitable(city,meta.streetWalk.points)
+      assert.ok(s.visit(visita,true) && !carCollision(city,s.car.x,s.car.z,s.car.yaw))
+      s.target(meta)
+      const previa=s.parkingPreview(s.goal,s.route)
+      assert.ok(previa && distance(previa.points.at(-1),meta.access)<.02)
+      transitable(city,previa.points)
+      s.interact()
+      advance(s,1.56)
+      const coche=at(s.car)
+      assert.ok(!s.drive && s.route)
+      transitable(city,s.route.points)
+      if(meta===sala){
+        follow(s,s.route.points.slice(1,-1))
+        s.resumeFrom(restorable(snapshot(s),city.map))
+        assert.ok(s.route && distance(at(s.car),coche)<.024)
+        transitable(city,s.route.points)
+      }
+      follow(s,s.route.points.slice(1))
+      assert.ok(distance(at(s.walker),meta.access)<.173)
+      if(meta===sala)assert.ok(s.interact() && s.room===r)
+    }
+    const cristal=r.point(0,254)
+    follow(s,[cristal,r.point(-1.69,254),r.point(2.159,254),cristal])
+    assert.equal(r.deck,9)
+    assert.ok(r.blocked(...r.point(-2.649,254.925),.32))
+    assert.ok(r.blocked(...r.point(3.64,254.614),.32))
   })
   check(plan+' · Refugios · Atravesar las dos escaleras, la galería y las puertas en ambos sentidos',()=>{
     const s=new Simulation(city),r=city.rooms.get(districtRooms.refugio)

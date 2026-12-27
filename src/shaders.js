@@ -460,7 +460,7 @@ void main() {
   } else if(kind==79){
     float angle=1.-abs(dot(n,V));
     if(uRoom==1002){
-      // Bajo la pasarela se refleja la geometría real de las bóvedas.
+      // En el segundo vaso se refleja la geometría real de las bóvedas.
       vec2 p=vUV*vec2(4.41,12.);
       float ripple=noise(p+uTime.x*.54)+noise(p*1.6-uTime.x*.793);
       float line=pow(max(0.,1.-abs(ripple-1.11)),14.);
@@ -979,15 +979,25 @@ void main() {
         illumination+=vec3(.331,.245,.152)*table*floorLight;
       }else if(uRoom==1002){
         float ht=y<-.24?-y-.484:y;
-        vec2 bay=mod(uv+vec2(0.,2.53),vec2(5.2,5.06))-vec2(2.6,2.53);
-        float cone=1.-smoothstep(.15,max(.31,3.126-ht*.44),length(bay));
-        float arch=1.-smoothstep(.12,1.377,2.53-abs(bay.y));
-        float pools=smoothstep(1.46,4.23,abs(uv.x))*(1.-smoothstep(8.61,12.7,abs(uv.y)));
-        float water=noise(uv*1.81+uTime.x*.34+ht*1.23)+noise(uv*4.9-uTime.x*.61);
-        float wave=pow(max(0.,1.-abs(water-1.04)),7.)*pools;
-        illumination+=vec3(.284,.421,.489)*cone*(.57+.4*hemi);
-        illumination+=vec3(.491,.26,.094)*arch*(.35+.65*(1.-hemi));
-        illumination+=vec3(.074,.312,.27)*(.36*pools+.73*wave);
+        // El módulo, los respiraderos y los focos alternos de Santa Isabel.
+        vec2 span=vec2(3.882,3.861),q=uv-vec2(.902,0.);
+        vec2 bay=mod(q,span)-.5*span;
+        vec2 lamp=mod(q+vec2(0.,span.y-.357),2.*span)-span;
+        float height=abs(2.62-ht);
+        float spot=1.-smoothstep(.16,1.04+.956*height,length(lamp));
+        float skylight=1.-smoothstep(.056,.352+(5.25-ht)*.492,length(bay));
+        if(kind==28 && ht>3.32){
+          // Pátina clara de cal, más intensa alrededor de la ventilación.
+          float rings=length(bay)*6.7+noise(uv*2.7)*3.;
+          float salt=.42*noise(uv*1.818)+.277*noise(uv*6.)+.203*noise(uv*30.)+.10*cos(rings);
+          alb=mix(alb,vec3(.91,.853,.746),smoothstep(.493,.623,salt)*.74);
+        }
+        float wet=smoothstep(.88,1.55,uv.x);
+        float wave=pow(max(0.,1.-abs(noise(uv*1.81+uTime.x*.34+ht*1.23)+noise(uv*4.9-uTime.x*.61)-1.04)),7.);
+        illumination*=.58;
+        illumination+=vec3(.308,.377,.448)*skylight*(.37+.66*hemi);
+        illumination+=vec3(1.,.684,.329)*spot*(.589+.626*hemi);
+        illumination+=vec3(.084,.293,.276)*wet*(.621+.834*wave);
         if(y<-.26)illumination*=vec3(.64,.83,.814);
       }else if(uRoom==1003){
         float stage=1.-smoothstep(-9.,-5.8,uv.y);
@@ -1027,18 +1037,18 @@ void main() {
         illumination+=vec3(.245,.321,.382)*atrium*(.43+.57*hemi);
         illumination+=vec3(.631,.423,.249)*(show+rear*.82+exp(-spot*.653));
       }else if(uRoom==1006){
-        // La luz de la galería sigue las bombillas suspendidas. Las dos
+        // La luz de la galería sigue la bandeja del techo. Las dos
         // salas sanitarias tienen lámparas blancas y alicatado azul.
         float dz=abs(mod(uv.y,6.)-3.);
         float floorY=clamp((abs(uv.y)-228.)*.45,0.,9.);
         float height=y-floorY;
-        float lamp=length(vec3(uv.x,dz,(height-2.67)*.717));
+        float lamp=length(vec3(uv.x,dz,(height-2.33)*.717));
         float pool=1.-smoothstep(.17,4.118,lamp);
-        float hall=smoothstep(247.45,249.57,abs(uv.y));
-        float niche=smoothstep(1.43,2.218,abs(uv.x));
+        float hall=smoothstep(243.216,248.21,abs(uv.y));
+        float niche=smoothstep(1.1,1.861,abs(uv.x));
         float hospital=1.-smoothstep(2.94,3.713,min(abs(uv.y+66.),abs(uv.y+144.)));
         float uplight=1.-smoothstep(.1,2.59,abs(height-.81));
-        illumination+=vec3(.894,.481,.187)*(pool*1.04+exp(-lamp*2.35))* (1.-.86*hall);
+        illumination+=vec3(.506,.624,.555)*(pool*1.04+exp(-lamp*2.35))*(1.-.86*hall);
         illumination+=niche*mix(vec3(.681,.399,.211),vec3(.48,.746,.835),hospital)*(.843+.15*uplight)*(1.-hall);
         illumination+=hall*(vec3(.476,.515,.531)+vec3(.458,.291,.097)*uplight);
         if(height<-.11)illumination+=vec3(.456,.308,.112)*hall;

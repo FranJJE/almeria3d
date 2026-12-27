@@ -239,7 +239,8 @@ test('All destinations generate complete near and distant scenery with valid ver
     const scene=world.visible(sim.viewpoint(.5),Infinity)
     const moving=scene.filter(piece=>piece.model)
     // El museo reúne suelo pulido y acristalamiento, además de la sala y la cubierta.
-    const extra=id===districtRooms.museum || id===districtRooms.guitar?2:room.polished||room.glazed?1:0
+    // Los depósitos usan una tercera malla para el agua del segundo vaso.
+    const extra=id===districtRooms.museum || id===districtRooms.guitar?2:room.polished||room.glazed||room.pool!=null?1:0
     assert.equal(scene.length-moving.length,2+extra)
     if(room.railway){
       // Agujas, palanca, cuatro coches, ocho ejes, enganches y bielas.
@@ -276,6 +277,13 @@ test('All destinations generate complete near and distant scenery with valid ver
       assert.ok(moving.every(piece=>piece.model.every(Number.isFinite)))
       assert.equal(scene.filter(piece=>piece.floor).length,1)
       assert.equal(scene.filter(piece=>piece.blend && !piece.floor).length,1)
+    }else if(id===districtRooms.cistern){
+      // El espejo reutiliza la cubierta y refleja a la altura del agua.
+      assert.equal(moving.length,1)
+      assert.equal(moving[0].mesh,scene[1].mesh)
+      assert.equal(moving[0].model[5],-1)
+      assert.ok(Math.abs(moving[0].model[13]-2*(room.y+room.pool))<.0001)
+      assert.equal(scene.filter(piece=>piece.blend).length,1)
     }else if(id===districtRooms.theatre){
       // Dos hojas del telón, el sol, el pesquero y tres filas de olas.
       assert.equal(moving.length,2+1+1+3)

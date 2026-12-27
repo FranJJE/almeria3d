@@ -37,6 +37,7 @@ import { plazaBendicho } from './bendicho.js'
 import { direccionHotelCatedral } from './catedral-hotel.js'
 import { fotografia } from './fotografia.js'
 import { refugios } from './refugios.js'
+import { pasoRefugiosCazard } from './refugios-plaza.js'
 import { santuario } from './virgen-del-mar.js'
 import { escuelaArte } from './escuela-arte.js'
 import { plazaVirgen } from './plaza-virgen.js'
@@ -87,7 +88,7 @@ export function* centro(world){
   yield
   fotografia(world)
   yield
-  refugios(world)
+  const salidaRefugios=yield* refugios(world)
   yield
   const santuarioMar=edificio(city,{barrio:'Centro',key:'VirgenMar',nombre:'Parroquia Virgen del Mar',descripcion:'Santuario de la Virgen del Mar',
     real:[-59.95,299.63,0,[-.72,11.54,-.411,1,0]],local:[-89.97,289.15,1,[.06,8.35,-.303]],
@@ -97,7 +98,10 @@ export function* centro(world){
   yield
   if(santuarioMar)plazaVirgen(world)
   yield
-  if(city.survey)yield* plazaCazard(world)
+  if(city.survey){
+    yield* plazaCazard(world)
+    pasoRefugiosCazard(city,salidaRefugios)
+  }
   yield* circular(world)
   // La vista de la Compañía de María llega a la acera de los pares.
   // Corregir su alineación antes de comprobar que cabe el peatón.

@@ -77,6 +77,7 @@ const rooms=[
   ['Altamira','LosMillares','Primera planta · Los Millares'],
   ['Altamira','ElArgar','Segunda planta · El Argar'],
   ['Altamira','RomaAlmeria','Galería de Roma y Al-Mariyya'],
+  ['Barrio Alto','SegundoVaso','Reflejos en el segundo depósito'],
   ['Centro','VestibuloRefugios','Entrar en los Refugios','Refugios'],
   ['Centro','GaleriaRefugios','Galería bajo el Paseo','Refugios'],
   ['Centro','Despensa','Despensa de los Refugios','Refugios'],

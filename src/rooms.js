@@ -107,7 +107,7 @@ class Interior {
       if(this.roof.count){
         const roof={mesh:renderer.upload(this.roof),cast:false}
         this.handle.push(roof)
-        // En el agua solo se reflejan las bóvedas, por debajo de la pasarela.
+        // El segundo vaso de Santa Isabel refleja las bóvedas en el agua.
         // Los dos motores comparten la misma malla y la liberan una sola vez.
         if(this.pool!=null){
           const model=identity()

@@ -16,6 +16,7 @@ import { caveTerrace } from './meson-plan.js'
 import { mallPaving } from './mall-plan.js'
 import { pasoPavia } from './pavia-plan.js'
 import { callesChanca } from './chanca-plan.js'
+import { callesJardin, pasosJardin } from './ciudad-jardin-plan.js'
 import { enlaceCable, sobreCable } from './cable-plan.js'
 import { along, distance, len2, offset, nearest, smooth } from './math.js'
 
@@ -33,7 +34,10 @@ export function plazaEspanaPlan(city){
     ends.every(p=>near(a.points,...p)))
   const park=site(4,[[822.91,855.16],[813.47,876.97],[953.19,917.95],[959.89,894.36]])
   const play=site(10,[[912.43,892.42],[933,898.73],[921.99,891.11],[924.15,899.69]])
-  if(park && play)return {park,play}
+  if(park && play){
+    pasosJardin(city)
+    return {park,play}
+  }
 }
 
 export function precinctSurfaces(land){
@@ -695,6 +699,7 @@ export function surveyRoads(map){
   salidaRueda(roads)
   pasoPavia(roads)
   callesChanca(roads)
+  callesJardin(roads)
   plataformaLeonardo(roads)
   salidasPurchena(roads)
   acerasSantiago(roads)

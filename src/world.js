@@ -7,6 +7,9 @@ import { autoescuela } from './autoescuela.js'
 import { puertoSur } from './puerto-sur.js'
 import { intermodal } from './intermodal.js'
 import { zapilloBarrio } from './zapillo-barrio.js'
+import { viviendasJardin } from './casas-ciudad-jardin.js'
+import { plazaColon } from './colon-ciudad-jardin.js'
+import { paseoJardin } from './paseo-ciudad-jardin.js'
 import { cortijoGrande } from './cortijo-grande.js'
 import { barriosNorte } from './barrios-norte.js'
 import { accesosBarcelona, aparcabicisBarcelona } from './barcelona-calles.js'
@@ -179,7 +182,7 @@ export class World {
       yield
       yield* observatory(this)
       yield
-      santaIsabel(this)
+      yield* santaIsabel(this)
       yield
       molino(this)
       yield
@@ -212,6 +215,7 @@ export class World {
     yield* connectShore(city)
     yield* shoreTrails(this)
     if(city.survey || city.map.source==='local'){
+      if(!city.survey)yield* santaIsabel(this)
       yield
       yield* paseoFamilias(this)
       yield [74,'Levantando los barrios…']
@@ -221,6 +225,10 @@ export class World {
       yield* intermodal(this)
       yield* accesosBarcelona(this)
       yield* zapilloBarrio(this)
+      viviendasJardin(city)
+      if(city.plazaEspana)plazaColon(city)
+      yield
+      yield* paseoJardin(city)
       yield* cortijoGrande(this)
       yield* barriosNorte(this)
       yield* interiorNorte(this)

@@ -5,95 +5,128 @@ import { cafePair, parasol, table } from './merenderos.js'
 import { M } from './mesh.js'
 import { freeTable } from './terraza.js'
 
-const lime=0xfff7e4,green=0x196658,gold=0xf7cb7f,wood=0x874624,clay=0xc65731
-const eave=3.246,rise=1.414
+const lime=0xfffaeb,ink=0x323234,steel=0xc4c6c1,wood=0x845236,clay=0xc35d32
+const eave=3.246,rise=1.414,half=Math.tan(Math.PI/6)
 
-function counter(m,w,label){
-  m.box(0,.485,-.223,w,1.187,.468,green,M.plaster)
-  m.box(0,.127,.022,w,.261,.078,0xe8cda3,M.marble)
-  m.box(0,1.113,-.075,w+.091,.094,.657,lime,M.marble)
-  const n=Math.floor(w/.34)
-  for(let i=0;i<n;i++){
-    const u=w*((i+.5)/n-.5)
-    m.box(u,.619,.023,w/n-.031,.723,.049,0x327e6a,M.iroko)
-    m.quad([u-.107,.621,.051],[u,.452,.051],[u+.107,.621,.051],[u,.79,.051],lime,M.porcelain)
-  }
+// Cada tramo entre dos pilares incluye la persiana enrollada, la lona
+// recogida y las dos ménsulas de forja que vuelan sobre el mostrador.
+function counter(m,w){
+  m.box(0,.468,-.149,w,1.176,.298,0xe2cbae,M.marble)
+  m.box(0,.086,.013,w,.115,.027,0xb6ab99,M.granito)
+  m.box(0,1.079,-.078,w+.151,.089,.422,0x444141,M.granito)
+  m.box(0,1.102,-.343,w-.34,.038,.151,steel,M.chrome)
+  m.box(0,2.788,-.152,w,.446,.238,ink,M.shutter)
+  m.box(0,2.551,-.102,w,.083,.194,ink,M.metal)
+  m.box(0,2.844,.132,w,.237,.231,0xb6a48b,M.cloth)
+  m.box(0,2.721,.238,w,.106,.041,0xe3d3b9,M.cloth)
+  m.box(0,2.975,-.79,1.404,.06,.139,0xffe6c1,M.lamp)
   for(const s of [-1,1]){
-    m.box(s*(w/2-.186),1.618,-.201,.387,3.396,.427,lime,M.plaster)
-    m.box(s*(w/2-.456),1.94,-.122,.094,1.62,.147,wood,M.iroko)
-  }
-  m.box(0,2.88,-.039,w,.583,.199,green,M.plaster)
-  for(const h of [2.611,3.121])m.box(0,h,.067,w,.024,.021,gold,M.metal)
-  letters(m,label,[0,2.871,.074],[1,0],w-.7,.459,lime,null,M.backlit)
-  m.box(0,2.559,-.58,1.247,.067,.201,0xffe6b4,M.lamp)
-  m.box(1.116,1.416,-.291,.917,.498,.462,0x628689,M.window)
-  for(const y of [1.223,1.658])m.box(1.116,y,-.287,.952,.064,.478,0xc0caca,M.chrome)
-  for(const s of [-1,1]){
-    const x=1.116+s*.227
-    m.box(x,1.521,-.052,.287,.047,.046,0x203638,M.metal)
-    m.post(x,1.418,-.046,.097,.038,0xd7d8d1,M.chrome,8)
-    m.post(x,1.255,-.044,.109,.067,lime,M.marble,8,.079)
-  }
-  for(let i=0;i<4;i++){
-    m.post(-1.51+i*.21,1.161,-.242,.156,.061,lime,M.marble,8,.083)
-    m.post(-1.51+i*.21,1.31,-.242,.011,.078,0x643a21,M.plain,8)
+    const x=s*(w*.5-.118)
+    m.box(x,1.986,-.114,.144,1.841,.227,ink,M.metal)
+    m.tube([x,2.388,.014],[x,2.969,.632],.028,.027,ink,M.metal,5,false)
+    let a=[x,2.814,.42]
+    for(let i=1;i<=12;i++){
+      const angle=i*.5,r=.155-i*.01
+      const b=[x,2.66+r*Math.cos(angle),.42+r*Math.sin(angle)]
+      m.tube(a,b,.015,.015,ink,M.metal,4,false)
+      a=b
+    }
   }
 }
 
-// El botellero y la carta se apoyan en las dos paredes del fondo. Cada
-// mostrador deja ver la pared opuesta entre los postes de las esquinas.
-function backBar(m,w,d){
-  m.at(pose(0,0,-d/2+.142),()=>{
-    m.box(0,1.77,.013,w-.36,1.652,.041,0x275451,M.porcelain)
-    for(let j=0;j<3;j++){
-      const h=1.102+j*.476
-      m.box(-.197,h,.202,w-.637,.083,.383,wood,M.iroko)
-      for(let i=-6;i<=5;i++){
-        const x=i*.338,z=.216
-        const c=[0x3c7259,0xc84a2a,0xe6a848,0x388895][(j+i+8)%4]
-        m.post(x,h+.033,z,.215,.075,c,M.metal,6,.067)
-        m.post(x,h+.221,z,.105,.041,c,M.metal,6,.028)
-        m.post(x,h+.091,z,.087,.078,lime,M.plaster,6)
+function bar(m,i,w){
+  counter(m,w)
+  if(i===2){
+    // Vasos invertidos en la guía del dintel.
+    m.box(0,2.628,-.649,1.216,.056,.167,steel,M.chrome)
+    for(let j=-4;j<=4;j++){
+      const x=j*.124
+      m.post(x,2.482,-.65,.122,.013,steel,M.chrome,5)
+      m.post(x,2.387,-.65,.101,.054,0x9caeac,M.glass,7,.035)
+    }
+  }else if(i===1){
+    m.box(.893,1.348,-.366,.969,.447,.521,0x4c6063,M.metal)
+    m.box(.888,1.596,-.252,1.014,.061,.686,steel,M.chrome)
+    for(const x of [.656,1.122]){
+      m.post(x,1.388,-.057,.154,.039,steel,M.chrome,6)
+      m.post(x,1.126,-.056,.114,.068,lime,M.marble,8,.079)
+      m.post(x,1.239,-.056,.011,.071,0x6a3721,M.plain,8)
+    }
+    // Carta sujeta al montante.
+    m.box(-w/2+.116,1.976,.021,.291,.418,.027,lime)
+    for(let j=0;j<7;j++)m.box(-w/2+.116,2.123-.049*j,.039,j%2?.164:.212,.013,.01,ink)
+  }else{
+    m.box(-.721,1.229,-.391,1.192,.229,.452,0x96a7a5,M.window)
+    m.box(-.721,1.361,-.391,1.217,.041,.476,steel,M.chrome)
+    for(let j=0;j<4;j++)m.post(-1.16+j*.299,1.129,-.136,.069,.112,0xedc384,M.plaster,7)
+  }
+}
+
+function backBar(m,i,w){
+  m.box(0,1.465,-.089,w,3.187,.177,wood,M.iroko)
+  if(i===4){
+    m.box(0,1.204,.019,1.121,2.416,.076,ink,M.metal)
+    m.box(0,1.181,.065,.979,2.358,.036,0x9c633c,M.iroko)
+    m.box(-.384,1.136,.118,.053,.337,.088,steel,M.chrome)
+    // La pizarra se lee a través del hueco del café.
+    m.at(pose(0,0,-.243,Math.PI),()=>{
+      m.box(0,1.82,0,2.52,1.324,.104,ink)
+      for(const [text,h] of [['EL LENGÜETAS',2.24],['CAFÉ · TOSTADAS',1.907],['ZUMOS · TAPAS',1.583]]){
+        letters(m,text,[0,h,.067],[1,0],2.273,.312,h>2?0xf9cc77:lime)
+      }
+    })
+  }else if(i===5){
+    for(let j=-1;j<=1;j++){
+      const x=j*.807
+      m.box(x,1.232,-.534,.789,2.371,.7,steel,M.metal)
+      m.box(x,1.362,-.899,.673,1.83,.043,0x456367,M.window)
+      for(let k=0;k<4;k++){
+        const h=.606+k*.42
+        m.box(x,h,-.971,.666,.045,.112,lime,M.metal)
+        for(let l=-1;l<=1;l++){
+          const c=[0x3c7259,0xc84a2a,0xe6a848,0x388895][(j+l+k+4)%4]
+          m.post(x+.184*l,h+.024,-.952,.217,.063,c,M.metal,6,.053)
+          m.post(x+.184*l,h+.224,-.952,.086,.025,c,M.metal,5)
+        }
       }
     }
-  })
-  m.at(pose(-w/2+.142,0,0,-Math.PI/2),()=>{
-    const ink=0x203d39
-    m.box(0,1.863,.041,d-.64,1.662,.074,0x76a39a,M.porcelain)
-    m.box(0,1.88,.094,2.624,1.327,.057,wood,M.iroko)
-    m.box(0,1.88,.126,2.517,1.219,.018,ink,M.plain)
-    for(const [text,h] of [['DESAYUNOS',2.241],['CAFÉ · TOSTADAS',1.907],['ZUMOS · TAPAS',1.583]]){
-      letters(m,text,[0,h,.148],[1,0],2.273,.312,h>2?gold:lime)
-    }
-    for(const s of [-1,1]){
-      m.box(s*2.081,1.844,.302,1.111,1.24,.553,green,M.metal)
-      m.box(s*2.081,1.806,.594,.981,1.043,.061,0x94b4bf,M.window)
-      for(let j=0;j<3;j++)m.box(s*2.081,1.495+j*.311,.637,.995,.029,.035,lime,M.metal)
-      m.box(s*1.638,1.754,.682,.052,.548,.073,0xc0caca,M.chrome)
-    }
-  })
+  }else{
+    m.box(0,.564,-.595,2.15,1.022,.679,steel,M.chrome)
+    m.box(0,1.093,-.595,2.23,.081,.724,ink,M.metal)
+    m.box(0,2.315,-.63,2.21,.285,.817,steel,M.chrome)
+    m.box(0,2.702,-.493,1.617,.629,.563,steel,M.metal)
+  }
+}
+
+function roof(m,r){
+  const v=r+.637,u=v*half
+  const top=[0,eave+rise,0]
+  m.tri([-u,eave,v],[u,eave,v],top,0x8d4229,M.brick)
+  m.tri([-u,eave-.15,v],[0,eave-.15,0],[u,eave-.15,v],ink,M.metal)
+  m.box(0,eave-.091,v-.059,2*u,.154,.113,steel,M.metal)
+  for(let j=-10;j<10;j++){
+    const c=j%3?clay:0xdc8047
+    m.tube([u*j/10,eave,v],top,j===-10?.152:.107,.026,c,M.plaster,6,false)
+  }
+  m.tube([-u,eave-.208,v],[0,eave-.208,0],.065,.077,ink,M.metal,6,false)
 }
 
 function hut({m,city,p,y,a},w,d,floor){
+  // El Catastro delimita la solera rectangular, no el vuelo de la teja.
+  // El hexágono inscrito deja una pequeña franja roja en las esquinas.
+  const r=Math.min(w/2,d*Math.cos(Math.PI/6)*.5)
   m.at(pose(0,floor,0),()=>{
-    m.box(0,-.071,0,w,.23,d,0x936b51,M.paving)
-    m.box(0,1.48,-d/2+.065,w,3.28,.136,lime,M.plaster)
-    m.box(-w/2+.065,1.48,0,.136,3.28,d,lime,M.plaster)
-    m.box(-w/2-.051,1.139,-.651,.132,2.314,1.286,wood,M.iroko)
-    m.box(.31,1.86,-d/2-.044,3.66,1.402,.08,green,M.shutter)
-    m.at(pose(0,0,d/2),()=>counter(m,w,'QUIOSCO'))
-    m.at(pose(w/2,0,0,-Math.PI/2),()=>counter(m,d,'CAFÉ · TAPAS'))
-    backBar(m,w,d)
-    m.box(0,eave-.107,0,w+1.26,.209,d+1.26,lime,M.plaster)
-    for(let i=0;i<4;i++)m.at(pose(0,0,0,i*Math.PI/2),()=>{
-      const u=(i%2?d:w)*.5+.679,v=(i%2?w:d)*.5+.679
-      const top=[0,eave+rise,0]
-      m.tri([-u,eave,v],[u,eave,v],top,0x983f2c,M.brick)
-      for(let j=-13;j<=13;j++)
-        m.tube([u*j/13,eave,v],top,.113,.023,j%3?clay:0xdc7541,M.plaster,5,false)
-      m.box(0,eave-.09,v-.052,2*u,.154,.095,green,M.iroko)
+    m.box(0,-.174,0,w,.436,d,0xa24233,M.paving)
+    for(let i=0;i<6;i++)m.at(pose(0,0,0,-i*Math.PI/3),()=>{
+      m.at(pose(0,0,r),()=>{
+        if(i<3)bar(m,i,2*r*half)
+        else backBar(m,i,2*r*half)
+        m.post(r*half,0,0,eave-.132,.122,ink,M.metal,8)
+        m.box(0,eave-.235,0,2*r*half,.233,.197,ink,M.metal)
+      })
+      roof(m,r)
     })
-    m.post(0,eave+rise-.103,0,.266,.116,gold,M.metal,10,.041)
+    m.post(0,eave+rise-.163,0,.276,.172,lime,M.plaster,8,.059)
   })
   const [x,z]=p(w*.5-1.016,.181)
   city.vendors.push({x,y:y+floor+.044,z,yaw:a+.58*Math.PI,style:4,phase:0,gait:0,speed:0})
@@ -107,13 +140,13 @@ function terrace({city,m,p,rect,at,prop,y,h,a},floor){
     const base=h(u,v)+floor+.024
     m.at(pose(u,base,v),()=>{
       m.box(0,-.097,0,1.476,.194,2.21,0xc0946e,M.paving)
-      table(m,green,0,1)
+      table(m,ink,0,1,steel)
     })
     city.addStep(...p(u,v),1.476,2.21,a,y+base)
     rect(u,v,.934,2.045,pair?1.57:1.04)
     const s=u+.754
-    // La primera sombrilla es más pequeña para dejar a la vista el rótulo.
-    at(s,v,0,()=>parasol(m,0,floor,0,u<-5?1.314:1.846,3.14,pair?0xffefca:green))
+    // La primera sombrilla es más pequeña para dejar a la vista la barra.
+    at(s,v,0,()=>parasol(m,0,floor,0,u<-5?1.314:1.846,3.14,pair?0xffefcd:0xeadaad))
     prop(s,v,.059,2.986)
     if(pair)cafePair(city,p(u,v),y+base,a,pair,1.613*pair)
     else{
@@ -136,15 +169,15 @@ export function kiosk(world,p,yaw,floor){
   b.height=eave+floor+rise
   b.rise=0
   for(const rows of b.facades?.values()||[])for(const shop of rows)
-    if(shop.kind==='food')shop.aliases=(shop.aliases||'')+' quiosco kiosco terraza Ciudad Jardín'
+    if(shop.kind==='food')shop.aliases=(shop.aliases||'')+' quiosco kiosco el lengüetas terraza Ciudad Jardín'
   forecourt(world,[b.cx,b.cz,a],site=>hut(site,w,d,floor),10,461)
   let seat
   forecourt(world,[...p(-103,25.39),yaw],site=>{seat=terrace(site,floor)},13,274)
   const access=seat.cafe.stand,face=offset(access,7.36,4.61,seat.yaw)
   return [
-    {key:'Quiosco',description:'Terraza del quiosco',access:p(-106.84,27.23),face:p(-114.44,23.77),pitch:.026},
+    {key:'Quiosco',description:'Quiosco El Lengüetas',access:p(-106.84,27.23),face:p(-114.44,23.77),pitch:.026},
     {key:'Cafe',description:'Tomar un café',seat,access,face,pitch:.148,
       activityInfo:{group:'cafe',icon:'cafe',venue:'Plaza de España · Ciudad Jardín',
-        hint:'Toma asiento bajo una sombrilla junto a las fuentes.',aliases:'desayunar terraza quiosco cafetería'}}
+        hint:'Toma asiento bajo una sombrilla junto a las fuentes.',aliases:'desayunar terraza quiosco cafetería El Lengüetas'}}
   ]
 }

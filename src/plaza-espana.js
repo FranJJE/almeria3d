@@ -4,14 +4,13 @@ import { nozzle } from './familias.js'
 import { forecourt } from './forecourt.js'
 import { crown } from './landscape.js'
 import { inside, offset, pose, TAU } from './math.js'
-import { letters } from './lettering.js'
 import { M, UP, tint } from './mesh.js'
 import { kiosk } from './quiosco.js'
-import { paving, ribbon, surface, walkLevel } from './suelo.js'
+import { paving, ribbon, surface, walkLevel, walkway } from './suelo.js'
 
 const floor=.122,grass=floor+.134,turf=floor+.029
 const cream=0xfff3d9,sand=0xc6a281,blue=0x143772,iron=0x254942,red=0xb36742
-const tiles={family:'azulejo',paint:blue}
+const tiles={family:'azulejo',paint:blue},piedra=0xe6cfb2
 const pools=[[-89.56,25.24,1.167],[-63.58,25.45,1.719],[-43.98,25.44,1.167]]
 
 function bed(site,left,right,z,depth){
@@ -48,8 +47,19 @@ function pavement(site,park,play){
   // Cortar transversalmente. Si se barre en Z, los dos lados casi
   // horizontales obligan a subdividir un triángulo de 140 m de largo.
   const across={m:site.m,on:(u,v,t)=>site.on(-v,u,t)}
-  paving(across,path.map(([x,z])=>[z,-x]),0xe7bd97,M.paving,floor,2.65,[],1.86)
+  paving(across,path.map(([x,z])=>[z,-x]),0xd7b59d,M.paving,floor,2.65,[],1.86)
   surface(site,path,floor)
+  // Los bordes de ladrillo continúan hasta los rebajes de paso. Si se
+  // corta el pavimento en el contorno del parque queda un escalón de
+  // 22 cm entre la tierra y las losas de las cuatro entradas.
+  const rojo=0xbc8068
+  walkway(site,[[-119.72,14.61],[-5.74,15.752],[15.4,15.893]],1.638,rojo,M.paving,.044)
+  walkway(site,[[-126.92,36.03],[-82.63,36.347],[14.373,37.305]],1.711,rojo,M.paving,.044)
+  walkway(site,[[-126.32,34.41],[-126.68,37.801]],2.415,rojo,M.paving,.05)
+  walkway(site,[[15.82,25.852],[18.89,25.826]],2.763,rojo,M.paving,.037)
+  walkway(site,[[-4.4,5.235],[-4.4,9.118]],2.418,0xdec7af,M.tile,.046)
+  walkway(site,[[-4.4,15.124],[-4.4,16.528]],2.436,rojo,M.paving,.036)
+  walkway(site,[[12.539,36.713],[12.538,38.534]],2.873,rojo,M.paving,.044)
   ribbon(site,path,.18,red,M.tile,floor+.008,true)
   for(const z of [23.68,27.23]){
     ribbon(site,[[-108,z],[-33,z]],.156,red,M.paving,floor+.017)
@@ -86,7 +96,8 @@ function avenue({tree}){
     [-82.6,32.9,8.4],[-73.4,17.9,7.9],[-70.1,32.8,7.8],
     [-57.1,18.3,8.61],[-52.4,33.1,8.17],[-47.7,18.8,7.84],
     [-38.4,32.8,8.61],[-25.7,18.8,8.43],[-28.9,33.2,9.31],
-    [-10.65,19,9.18],[7.51,20.2,9.33],[10.61,33.13,8.76]
+    [-10.65,19,9.18],[7.51,20.2,9.33],[10.61,33.13,8.76],
+    [25.911,21.413,9.634]
   ])tree(x,z,'tree',height)
   for(const [x,z,height] of [[-90.6,32.6,9.3],[-66.2,18.1,10.6],[-60.9,33.2,10.1],
     [-11.8,33.3,9.2],[13.46,19.7,10.2]])tree(x,z,'palm',height)
@@ -132,23 +143,41 @@ function nursery(site,play){
 }
 
 function pillar(m){
-  m.box(0,.381,0,.648,.838,.648,0xe9d2ac,M.stone)
+  m.box(0,.381,0,.648,.838,.648,0xe9d2ac,M.marble)
   m.box(0,.816,0,.693,.091,.693,cream,M.marble)
-  m.box(0,1.936,0,.518,2.184,.518,cream,M.plaster)
+  m.box(0,1.936,0,.518,2.184,.518,piedra,M.plaster)
   m.box(0,2.948,0,.664,.129,.664,0xe8cda8,M.stone)
-  m.box(0,3.073,0,.739,.122,.739,cream,M.plaster)
+  m.box(0,3.073,0,.739,.122,.739,piedra,M.plaster)
   for(let i=0;i<4;i++)m.at(pose(0,0,0,i*Math.PI/2),()=>{
     m.quad([-.163,.944,.263],[.163,.944,.263],[.163,2.809,.263],[-.163,2.809,.263],
-      blue,M.porcelain,[0,0,2,12])
-    for(let j=0;j<11;j++){
-      const y=1.073+.161*j
+      cream,M.porcelain,[0,0,2,12])
+    m.box(0,.983,.269,.324,.082,.021,blue,M.porcelain)
+    m.box(0,2.726,.269,.324,.146,.021,blue,M.porcelain)
+    for(let j=0;j<10;j++){
+      const y=1.105+.161*j
       for(const x of [-.079,.079]){
         const diamond=(r,d,c)=>m.quad([x-r,y,d],[x,y-r,d],[x+r,y,d],[x,y+r,d],c,M.porcelain)
-        diamond(.08,.268,cream)
-        diamond(.057,.272,blue)
+        diamond(.065,.268,blue)
+        diamond(.047,.272,cream)
+        diamond(.021,.275,blue)
       }
     }
   })
+}
+
+// Ramilletes de brácteas a ambos lados de la rama. Las hojas se cruzan
+// en tres planos para que haya volumen también al pasar por debajo.
+function racimo(m,rng,x,y,z,radio){
+  for(let i=0;i<9;i++){
+    const a=2.4*i,r=radio*(.45+rng()*.55)
+    const u=x+r*Math.cos(a),v=z+r*Math.sin(a),h=y+.178*rng()-.064
+    const col=i%4?tint(i%2?0xb51677:0xdf399b,.614+.546*rng()):0x638439
+    const centro=[u,h,v],t=i%4?.088:.122
+    for(let j=0;j<3;j++){
+      const b=a+j*TAU/3,dx=t*Math.cos(b),dz=t*Math.sin(b)
+      m.tri(centro,[u+dx-.508*dz,h-.046,v+dz+.508*dx],[u+dx+.6*dz,h+.078,v+dz-.6*dx],col)
+    }
+  }
 }
 
 function vine({m,rng},x,z){
@@ -159,25 +188,18 @@ function vine({m,rng},x,z){
     a=b
   }
   // Racimos desiguales sobre las vigas, con algunos sarmientos colgantes.
-  for(let i=0;i<16;i++){
-    const t=i*2.4,r=.368+rng()*1.23
+  for(let i=0;i<18;i++){
+    const t=i*2.4,r=.31+rng()*1.37
     const u=x+r*Math.cos(t),v=z+r*Math.sin(t)
-    const y=3.667+.352*rng()-.221*r
-    crown(m,u,y,v,.861,.311,.763,13+i)
-    const n=i%4?5:9
+    const y=3.827+.437*rng()-.25*r
+    crown(m,u,y,v,.933,.521,.836,13+i,0xa9d18c)
+    const n=i%4?5:8
     for(let j=0;j<n;j++){
       const h=y+.244-j*.133+.055*rng()
       const l=.48+.206*rng(),k=t+(.5-rng())*.56
       const b=u+l*Math.cos(k),c=v+l*Math.sin(k)
-      const paint=tint(j%3?0xd31d77:0xf02a92,.736+.315*rng())
-      const d=.193+.056*rng()-.087*j/n
-      m.ellipsoid(b,h,c,d,.161,d,paint,M.plain,5,3)
-      for(let f=0;f<6;f++){
-        const a=f*TAU/6+.57*j,dx=Math.cos(a)*d,dz=Math.sin(a)*d
-        const x=b+dx,z=c+dz
-        m.tri([x-.57*dz,h,z+.57*dx],[x+.56*dz,h+.053,z-.56*dx],[x,h+.094,z],
-          tint(f%2?0xf0369a:0xbf1464,.772+.334*rng()))
-      }
+      const d=.154+.067*rng()-.078*j/n
+      racimo(m,rng,b,h,c,d)
     }
   }
 }
@@ -190,15 +212,37 @@ function pergola({m,rng,tree,prop,soffit},side){
         m.at(pose(s*w,0,t*d),()=>pillar(m))
         prop(s*w,t*d,.396,3.31)
       }
-      m.box(0,3.209,s*d,7.043,.201,.322,cream,M.plaster)
-      m.box(s*w,3.222,0,.321,.18,4.676,cream,M.plaster)
+      m.box(0,3.209,s*d,7.043,.201,.322,piedra,M.plaster)
+      m.box(s*w,3.222,0,.321,.18,4.676,piedra,M.plaster)
       vine({m,rng},s*w,s*d*side)
       const bench=tree(s*1.481,side*1.393,'bench',.94,side<0?Math.PI:0)
       if(bench)bench.finish=tiles
     }
-    for(let j=-5;j<=5;j++)m.box(j*.615,3.401,0,.158,.202,4.59,cream,M.plaster)
-    m.box(0,3.056,side*1.891,3.246,.363,.087,blue,M.porcelain)
-    letters(m,'PLAZA DE ESPAÑA',[0,3.059,side*1.942],[side,0],3.05,.269,cream)
+    for(let j=-5;j<=5;j++){
+      const x=j*.615
+      m.box(x,3.411,0,.185,.217,4.59,piedra,M.plaster)
+      for(const s of [-1,1]){
+        m.box(x,3.479,s*2.363,.184,.076,.157,piedra,M.plaster)
+        m.tube([x-.091,3.396,s*2.305],[x+.091,3.396,s*2.305],.061,.061,piedra,M.plaster,6)
+      }
+    }
+    // El enramado atraviesa el cabezal. Dejar libre la vista al
+    // columpio bajo el paso central y descolgar las ramas en los bordes.
+    for(let j=-4;j<=4;j++){
+      const x=j*.564,y=3.691+rng()*.329,z=side*(1.71+rng()*.342)
+      crown(m,x,y,z,.761,.518,.687,1760+j,0xacc77c)
+      for(let f=0;f<3;f++){
+        const a=x+.184*(f-1),c=z+side*(.48+.172*rng())
+        const bajo=y-.258-.843*rng()*Math.abs(j)/4
+        let prev=[a,y+.282,z]
+        for(let b=y+.34;b>bajo;b-=.167){
+          const next=[a+.111*Math.cos(8*b+j),b,c+.097*Math.sin(5*b)]
+          m.tube(prev,next,.022,.016,0x6a7645,M.bark,4,false)
+          racimo(m,rng,...next,.169)
+          prev=next
+        }
+      }
+    }
   })
   soffit(0,0,6.65,4.37,floor+3.09)
 }

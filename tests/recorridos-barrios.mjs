@@ -24,6 +24,7 @@ import { checkLevante } from './levante.mjs'
 import { checkHuertas } from './huertas.mjs'
 import { checkVegaLevante } from './vega-levante.mjs'
 import { checkZapilloBarrio } from './zapillo-barrio.mjs'
+import { checkCiudadJardin } from './ciudad-jardin.mjs'
 import { checkCascoOeste } from './casco-oeste.mjs'
 import { checkPoniente } from './poniente.mjs'
 import { checkPonienteLocal } from './poniente-local.mjs'
@@ -58,6 +59,7 @@ import { checkNueva } from './nueva-andalucia.mjs'
 import { checkPadre } from './padre-mendez.mjs'
 import { checkShore } from './litoral.mjs'
 import { checkRestoy } from './restoy.mjs'
+import { checkDepositos } from './depositos.mjs'
 import { checkCarAccess } from './accesos-coche.mjs'
 import { checkFamilias } from './familias.mjs'
 import { checkVega } from './vega.mjs'
@@ -69,6 +71,7 @@ const tick=(sim,s,keys={},hz=30)=>{
 const close=(a,b,tol=.001)=>assert.ok(Math.abs(a-b)<tol,a+' frente a '+b)
 
 export function checkDistricts(check,city,world,plan){
+  checkDepositos(check,city,plan)
   checkCarAccess(check,city,plan)
   checkAthletes(check,city,plan)
   checkActivities(check,city,plan)
@@ -107,6 +110,7 @@ export function checkDistricts(check,city,world,plan){
   checkCortijoGrande(check,city,world,plan)
   checkCasaCine(check,city,world,plan)
   check(plan+' · El Zapillo y San Miguel conservan los accesos del paseo',()=>checkZapilloBarrio(city,city.map.source==='local'))
+  checkCiudadJardin(check,city,plan)
   checkRefugios(check,city,plan)
   checkNorteUrbano(check,city,world,plan)
   checkNorteEquipamientos(check,city,world,plan)
