@@ -7,6 +7,7 @@ import { distance,heading,offset } from './math.js'
 import { connectStreet, faceWalk } from './paseos.js'
 import { parkingPoints } from './patinetes.js'
 import { boardingPlaces } from './platforms.js'
+import { rutaTren } from './ruta-tren.js'
 import { observe } from './prismaticos.js'
 import { districtEntry,districtVisit } from './rincones.js'
 import { terms } from './search.js'
@@ -17,7 +18,7 @@ export const categories={
   ride:'Bici y patinete',travel:'Coche y transporte'
 }
 
-const highlights=['noria','Penaltis','Piano','Ensayo','Churros','Escalada','CrossFit','Americano','Cantante','Batuta','bici','Monopatin','Tocar','El Zapillo-Travesia',
+const highlights=['noria','Penaltis','Piano','Ensayo','Churros','TrenTuristico','Escalada','CrossFit','Americano','Cantante','Batuta','bici','Monopatin','Tocar','El Zapillo-Travesia',
   'Agility-Canela','Maqueta','Metalofono','Palco','patinete','Rayuela','PaseoAlmeria']
 const featured=key=>highlights.includes(key)?highlights.indexOf(key):highlights.length
 const link=(id,vista)=>galleryEntry(new URLSearchParams({lugar:id,vista}))
@@ -189,6 +190,18 @@ function neighbourhoods(city,add){
 // mismos datos que en Lugares. No ofrecer viajes sin vehículo disponible.
 function trips(sim,add,here){
   const {city,traffic}=sim
+  const tren=rutaTren(city)
+  if(tren){
+    const aliases='trenecito tren turístico locomotora vagones paseo en tren'
+    add('TrenTuristico','travel','Recorrer Almería en el tren turístico','Reina Regente · Alcazaba · Estación','train',
+      'Sube al segundo vagón. Puedes cambiar de vista, pedir parada o dar la vuelta completa.',
+      tren.stops[0],{action:'tren',aliases})
+    for(const parada of tren.stops){
+      const key=['TrenRegente','TrenAlcazaba','TrenEstacion'][parada.i]
+      add(key,'travel','Parada del tren turístico · '+parada.name,parada.name,'train',
+        'Mira la locomotora desde la acera y sube al tren junto al segundo vagón.',parada,{aliases})
+    }
+  }
   const bike=nearestBike(city,here)
   if(bike)add('bici','ride','Coger una bicicleta',bike.street,'bike',
     'Saca una bici del aparcabicis más cercano. Pedalea, toca el timbre y devuélvela en cualquier fila.',bike,
@@ -323,6 +336,7 @@ export function activityEntry(sim,key){
 
 export function beginActivity(sim,item){
   if(!sim.visit(item.start,false))return false
+  if(item.action==='tren')return sim.interact()
   if(item.action==='bike')return takeBike(sim)
   if(item.action==='scooter')return sim.toggleScooter()
   else if(item.action==='scope')observe(sim,sim.nearbyScope)

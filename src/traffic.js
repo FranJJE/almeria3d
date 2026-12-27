@@ -14,6 +14,7 @@ import { clearCoach, letBackOut, makeRoom, riderGap, vehicleGap, yieldToCoach } 
 import { design,isArticulated,pivot,tow,trailer } from './bus-types.js'
 import { Riders } from './riders.js'
 import { fleet } from './fleet.js'
+import { ModeloTren } from './modelo-tren.js'
 import { athletes } from './cronometro.js'
 import { runningPosition } from './sports-plan.js'
 import { isPaseo } from './paseo.js'
@@ -933,7 +934,7 @@ export class Traffic {
   step(dt,player,car,time,scooter=null) {
     if(!this.enabled) return
     this.cabin=this.cars.find(a=>a.carrying)
-    this.onboard=!!this.cabin
+    this.onboard=!!(this.cabin || this.tren?.coches[2].carrying)
     this.approach=this.cabin?.stuck>.82 && !(this.cabin.door>.01)?passengerPath(this.cabin,car):null
     if(this.golpeado)this.golpeado=false
     else avanzarGolpes(this,dt,player,car,scooter)
@@ -1017,6 +1018,10 @@ export class TrafficView {
         this.people.draw(items,{...v,yaw},v.style,time+v.phase)
       }
       return
+    }
+    if(traffic.tren){
+      this.tren??=new ModeloTren(this.r)
+      this.tren.draw(items,traffic.tren,this.people,time,camera)
     }
     if(!traffic.enabled) return
     const yaw=camera.yaw,nx=camera.aerial?0:Math.sin(yaw),nz=camera.aerial?0:-Math.cos(yaw)

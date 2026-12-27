@@ -1,4 +1,5 @@
 import { checkDistricts } from './recorridos-barrios.mjs'
+import { checkTrenTuristico } from './tren-turistico.mjs'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { City } from '../src/city.js'
@@ -1485,3 +1486,4 @@ test('con movimiento reducido la cámara no se sacude ni se balancea', () => {
 })
 
 checkDistricts(test,city,world,'Plano aproximado')
+checkTrenTuristico(test,city,'Plano aproximado')

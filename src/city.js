@@ -1,4 +1,5 @@
 import { asfaltada } from './isletas.js'
+import { senalesTren } from './ruta-tren.js'
 import { azanaKerbs } from './azana-via.js'
 import { roofPaint } from './cubiertas.js'
 import { pasoCerrado, rasanteVado } from './channel.js'
@@ -225,6 +226,8 @@ export class City {
     if(map.source==='local')cultivate(this)
     yield [61,'Colocando los árboles y las señales…']
     yield* this.makeProps()
+    yield
+    senalesTren(this)
     this.net.asfaltada=(x,z)=>asfaltada(this,x,z)
     yield
     yield* assignServices(this)

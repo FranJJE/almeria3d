@@ -61,6 +61,10 @@ Además de estos 50 puntos, en las 500 Viviendas puedes visitar [el Kiosko Matí
 
 La [foto de la calle en 2022](https://commons.wikimedia.org/wiki/File:Paseo_de_la_fama_de_Almer%C3%ADa_01.jpg) y la [entrega de 2026 junto a la balaustrada](https://www.lavozdealmeria.com/galerias/703539/productor-enrique-cerezo-descubre-estrella-paseo-fama-almeria-mejores-imagenes.html) permiten comparar las dos filas del Paseo de la Fama. Para La Goleta, consultar el [plano del Ayuntamiento de 2026 publicado por Europa Press](https://www.europapress.es/andalucia/almeria-00350/noticia-nuevo-mapa-feria-almeria-2026-calles-casetas-recinto-ferial-vega-aca-20260821105947.html) y la [portada montada](https://commons.wikimedia.org/wiki/File:Portada_Feria_2026_02.jpg). Las [referencias del juego](referencias.md) recogen las medidas y las decisiones de cada modelo.
 
+## Una vuelta entre los monumentos
+
+El [tren turístico](http://127.0.0.1:4173/?real&offline&plan=TrenTuristico) sale de Reina Regente y pasa por la Fuente de los Peces. Se puede bajar [al pie de la Alcazaba](http://127.0.0.1:4173/?real&offline&plan=TrenAlcazaba) o seguir por el parque Nicolás Salmerón y el Cable Inglés hasta [la antigua estación](http://127.0.0.1:4173/?real&offline&plan=TrenEstacion). La [galería del recorrido](galeria.html#tren) incluye la vista desde la cabina y el giro de los tres vagones.
+
 ## Cuatro visitas propuestas por los jugadores
 
 La [galería de las cuatro visitas](galeria.html#visitas) reúne los accesos a pie y en coche. En los dos planos puedes hacer estos recorridos adicionales.

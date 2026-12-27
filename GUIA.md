@@ -561,7 +561,19 @@ Al bajar en marcha, la bici frena primero. Junto a cualquier aparcabicis se devu
 
 [Elige un vehículo en la galería](docs/galeria.html#grupo10) o mira [seis capturas de la conducción](docs/conductor.jpg).
 
-Desde **M → Lugares → Todos los lugares → Transporte** hay accesos directos. El tráfico debe estar activo para viajar como pasajero.
+Desde **M → Lugares → Todos los lugares → Transporte** hay accesos directos. Activa el tráfico si quieres viajar en autobús o taxi.
+
+### Una vuelta en el tren turístico
+
+[Sube al tren en Reina Regente](https://almeria3d.es/?real&offline&plan=TrenTuristico) o busca **trenecito** en **M → Qué hacer**. En la acera hay un poste rojo con las tres paradas. Puedes empezar a pie en [Reina Regente](https://almeria3d.es/?real&offline&plan=TrenRegente), la [Alcazaba](https://almeria3d.es/?real&offline&plan=TrenAlcazaba) o la [estación de ferrocarril](https://almeria3d.es/?real&offline&plan=TrenEstacion). Acércate al segundo vagón y pulsa **F** o **A** en el mando.
+
+- Cambia de vista con **V**, **Y** en el mando o el botón de cámara. Desde el exterior verás girar los tres vagones. Desde el asiento puedes mirar a los lados. En la cabina verás la calle por encima de la caldera.
+- Mantén **Espacio**, **B** en el mando o **×6** en la pantalla táctil para acelerar el viaje. Suelta el botón al llegar a la parada.
+- En marcha, **F**, **A** o el botón del tren piden la próxima parada. Pulsa de nuevo para cancelar el aviso. Con el tren parado, la misma acción te deja en la acera.
+
+Si sigues a bordo volverás al punto de partida. En el mapa incluido la vuelta dura unos 16 minutos y medio a velocidad normal. [En el plano aproximado](https://almeria3d.es/?local&offline&plan=TrenTuristico) dura unos 13 minutos. El tren funciona incluso con el tráfico desactivado. Al recargar una partida guardada durante el viaje, vuelves a la última parada y conservas tu coche.
+
+### Otros vehículos
 
 **Si rozas otro vehículo**, suelta el acelerador y gira hacia el hueco libre. Un roce lateral permite seguir avanzando. Ante un obstáculo de frente, mantén **S**, **LT** o **↓** para frenar y retroceder. Si un coche está pegado detrás, mantén pulsado el control de marcha atrás. El conductor puede dejarte unos dos metros de margen si tiene sitio. Los peatones y quienes van en bici, en patinete o con un carrito también buscan un hueco a un lado. Funciona en coche, en bici y en patinete.
 

@@ -42,6 +42,7 @@ import { callTaxi, taxiRoute } from './taxi-ride.js'
 import { reverseAssist } from './reverse.js'
 import { blindSpots } from './mirrors.js'
 import { boardingOffer, boardBus, changeLine, movePassenger, passengerView, passengerCamera, stopRequest, leavePassenger, releaseSeat } from './passenger.js'
+import { moverTren, prepararTren } from './tren-turistico.js'
 import { walkLevel } from './suelo.js'
 import { cycleAssist, trackNear } from './carril.js'
 import { distintoNivel, sueloVado } from './channel.js'
@@ -352,6 +353,7 @@ export class Simulation {
     if(distance(at(this.walker),plan.p)>1.65)return
     if(goal || start.trial || start.indoor && this.doorway?.id===start.roomId ||
        seat && this.nearbyBench?.seat===seat || action==='bike' && this.bikePickup ||
+       action==='tren' && this.boarding?.train ||
        action==='scooter' && this.nearbyRide || action==='scope' && this.nearbyScope ||
        start.variant==='Penaltis' && this.nearbyPenalty ||
        start.practica && this.nearbySchool || start.rayuela && this.nearbyRayuela ||
@@ -373,6 +375,7 @@ export class Simulation {
     if(start.indoor)return this.visitRoom(this.doorway,start.insideAt)
     if(start.trial)return this.startTrial(start)
     if(seat)return sitDown(this,this.nearbyBench)
+    if(action==='tren')return boardBus(this,this.boarding)
     if(action==='bike')return takeBike(this)
     if(action==='scooter')return this.toggleScooter()
     if(action==='scope')return observe(this,this.nearbyScope)
@@ -661,6 +664,7 @@ export class Simulation {
     this.streetTimer=0
     this.resetCamera()
     this.sports.update(this)
+    prepararTren(this)
     this.traffic?.reset(this.player,this.car)
     this.replan()
     return true
@@ -1454,6 +1458,7 @@ export class Simulation {
     }
     const input={...noInput,...keys}
     this.time+=dt
+    moverTren(this,dt)
     if(this.traffic){
       this.traffic.parkedBike=this.parkedBike
       this.traffic.parkedRide=this.parkedRide
@@ -1480,7 +1485,7 @@ export class Simulation {
     if(pan || input.lookY)this.look(pan*dt*2.28,input.lookY*dt*1.55)
     if(this.passenger){
       this.neighbours.reset()
-      this.traffic.step(dt,this.walker,this.car,this.time)
+      this.traffic?.step(dt,this.walker,this.car,this.time)
       movePassenger(this,dt,input)
       this.navigation(dt)
       this.lookBack=input.back

@@ -345,7 +345,9 @@ async function chooseCity(data) {
   }
   else if(options.has('plan')){
     const item=activityEntry(game,options.get('plan'))
-    if(item)beginActivity(game,item)
+    if(item?.start?.trainStop && options.has('coche')){
+      if(game.visit(item.start,true))game.target(item)
+    }else if(item)beginActivity(game,item)
     else missing='Plan no disponible en este mapa'
   }
   else if(options.has('buscar')){
@@ -777,7 +779,7 @@ function settings(){
       else if(key==='stickDrive')input.stickDrive=el.checked
       else if(key==='vibration')input.vibration=el.checked
       else {
-        if(sim.passenger)sim.recover()
+        if(sim.passenger && !sim.passenger.train)sim.recover()
         sim.traffic.enabled=el.checked;sim.traffic.reset(sim.player,sim.car,sim.rider)
       }
       save();dirty=true
