@@ -580,10 +580,17 @@ const hospital=[
 ]
 groups.push(['Del Hospital Provincial a la Puerta de Almería','Hospital y muralla',hospital])
 const quinientas=[
+  ['PaseoDarrical','De Darrícal a la farmacia, paso a paso','PaseoDarrical'],
+  ['Ciudad Jardín','La parada de taxis de Darrícal','TaxisDarrical'],
+  ['Ciudad Jardín','Banco de la plaza del Niño Jesús','PlazaNino'],
+  ['Ciudad Jardín','Naranjos y parterres entre los bloques','JardinDarrical','PlazaNino'],
+  ['Ciudad Jardín','Rejas del número 1 de la plaza','PortalNino'],
+  ['Ciudad Jardín','Cerramientos y balcones de Darrícal, 8','PortalDarrical'],
   ['Ciudad Jardín','Kiosko Matías · 500 Viviendas','Matias'],
   ['Ciudad Jardín','La plaza del Niño Jesús desde Darrícal','DarricalMatias','Matias'],
   ['Ciudad Jardín','Barra y cafetera','BarraMatias','Matias'],
-  ['Ciudad Jardín','La farmacia de las 500 Viviendas','FarmaciaMatias','Matias'],
+  ['Ciudad Jardín','La farmacia de las 500 Viviendas','FarmaciaMatias','Farmacia500'],
+  ['Ciudad Jardín','Las cruces encendidas del número 7','Farmacia500'],
   ['Ciudad Jardín','Un café bajo el toldo rojo','CafeMatias'],
   ['Ciudad Jardín','La primera taza del día','TazaMatias','CafeMatias'],
 ]
@@ -872,6 +879,8 @@ for(const [id,,name] of list)if(typeof id==='string' && !walking.has(name))
   walking.set(name,{id,angle:name,street:true})
 const garageImages=new Map(list.filter(v=>Number.isInteger(v[3])).map(([id,,name,c])=>[name,'../Almeria.html?garaje='+id+'&color='+c]))
 const shops=new Map([
+  ['PortalNino','Plaza del Niño Jesús 1'],
+  ['PortalDarrical','Darrícal 8'],
   ['Almedina38','Calle de la Almedina 38'],
   ['ChurreriaRamirez','Churrería Ramírez'],
   ['TorreJunta','Junta de Andalucía 5'],
@@ -942,7 +951,7 @@ const shops=new Map([
 function href(id,image=id){
   if(garageImages.has(image))return garageImages.get(image)
   const car=mode.checked?'&coche':''
-  if(tren.some(([,,foto])=>foto===image) || comerciales.some(([plan,,foto])=>foto===image && typeof plan==='string'))
+  if(tren.some(([,,foto])=>foto===image) || comerciales.some(([plan,,foto])=>foto===image && typeof plan==='string') || image==='PaseoDarrical')
     return '../Almeria.html?real&offline&plan='+id+car
   if(shops.has(image))return '../Almeria.html?real&offline&buscar='+encodeURIComponent(shops.get(image))+car
   const stop=walking.get(String(image))

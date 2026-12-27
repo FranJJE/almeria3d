@@ -1,5 +1,5 @@
 import { forecourt } from './forecourt.js'
-import { linkFootpaths } from './enlaces-pie.js'
+import { paseoDarrical } from './darrical.js'
 import { letters } from './lettering.js'
 import { pose } from './math.js'
 import { M } from './mesh.js'
@@ -171,5 +171,5 @@ export function* kioskoMatias(world){
     }
     ramales.push(['Terraza del Kiosko Matías',frente.access,p(paso,-2.984),p(paso,1.017),cafe.access])
   },24,313)
-  if(calles.length===2)yield* linkFootpaths(city,[],ramales,calles,()=>false)
+  if(calles.length===2)yield* paseoDarrical(world,origen,ramales,calles)
 }

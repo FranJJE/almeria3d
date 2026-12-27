@@ -9,6 +9,7 @@ import { beachWalk } from './carmen-plan.js'
 import { isPaseo } from './paseo.js'
 import { accesoCentro, paradasCentro } from './ejes-centro.js'
 import { vistaBarrio } from './vistas-barrio.js'
+import { filaDarrical } from './darrical.js'
 
 // A rank occupies the shoulder at road level, including the pull-out
 // at its head. Reserve the adjacent kerb even along short curved ways.
@@ -41,6 +42,7 @@ function taxiShoulder(city,car){
 // marking a rank is sometimes on the centreline instead of the pavement.
 export function addTaxiRanks(city){
   const ranks=city.map.taxis?.length?[...city.map.taxis]:[[715.21,577]]
+  const fila=filaDarrical(city,ranks)
   // Paradas tras la peatonalización del Paseo. En Orberá frente a la
   // Compañía de María y en General Tamayo junto al Teatro Cervantes.
   if(city.survey)for(const t of paradasCentro){
@@ -50,7 +52,8 @@ export function addTaxiRanks(city){
     if(!ranks.some(([x,z])=>len2(x-p[0],z-p[1])<12))ranks.push(p)
   }
   city.taxiRanks=[]
-  for(const [x,z] of ranks){
+  for(const rank of ranks){
+    const [x,z]=rank
     const intermodal=len2(x-715.21,z-577)<10
     const t=city.net.nearest(x,z,{drive:true,radius:29,filter:e=>!e.road.roundabout})
     if(!t && !intermodal)continue
@@ -72,7 +75,7 @@ export function addTaxiRanks(city){
       taxiShoulder(city,car)
       cars.push(car)
       const bay=city.prop('taxiBay',u,v,yaw)
-      if(t?.e.paradaTaxi && !delta)bay.cabecera=true
+      if((t?.e.paradaTaxi || rank===fila) && !delta)bay.cabecera=true
       if(cars.length>=(intermodal?3:2))break
     }
     const lead=cars.at(-1),q=cars[0]

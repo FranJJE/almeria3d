@@ -3,6 +3,7 @@ import { poniente } from './poniente.js'
 import { ponienteLocal } from './poniente-local.js'
 import { comerciosNorte } from './comercios-norte.js'
 import { farmaciaQuinientas } from './farmacia-quinientas.js'
+import { bloquesDarrical } from './bloques-darrical.js'
 import { autoescuela } from './autoescuela.js'
 import { puertoSur } from './puerto-sur.js'
 import { intermodal } from './intermodal.js'
@@ -243,6 +244,7 @@ export class World {
       yield* norteEquipamientos(this)
       // Reservar la fachada de la plaza antes de asignar los locales genéricos.
       farmaciaQuinientas(city)
+      yield* bloquesDarrical(city)
       yield* comerciosNorte(this)
       autoescuela(this.city)
       if(city.survey)yield* caridad(this)

@@ -81,11 +81,14 @@ La [galería de las cuatro visitas](galeria.html#visitas) reúne los accesos a p
 - **Plaza Galeno**. Seguir [el paseo desde la Almedina](http://127.0.0.1:4173/?real&offline&plan=PaseoGaleno) y rodear el jardín. Buscar los números del 1 al 7 y volver hasta la casa azul.
 - **La Voz de Almería**. Desde la [esquina del Edificio Laura](http://127.0.0.1:4173/?real&offline&barrio=Cortijo+Grande&vista=LaVoz), acercarse al 159. Elegir la [portada](http://127.0.0.1:4173/?real&offline&plan=PortadaVoz) de una de las tres visitas anteriores y dar su boletín en la radio.
 
+## Revisiones a pie después de los 50 puntos
+
+1. En las [500 Viviendas](galeria.html#quinientas) ya se puede [salir de la parada de Darrícal](http://127.0.0.1:4173/?real&offline&plan=PaseoDarrical) y cruzar entre el [Kiosko Matías](http://127.0.0.1:4173/?real&offline&buscar=Kiosko+Matías) y la [farmacia](http://127.0.0.1:4173/?real&offline&buscar=Farmacia+500+Viviendas). Probar el [banco de la plaza](http://127.0.0.1:4173/?real&offline&barrio=Ciudad+Jard%C3%ADn&vista=PlazaNino) y buscar el [portal 8 de Darrícal](http://127.0.0.1:4173/?real&offline&buscar=Darr%C3%ADcal+8). En el [plano aproximado](http://127.0.0.1:4173/?local&offline&plan=PaseoDarrical) se conserva el paso entre las mesas.
+
 ## Propuestas para continuar
 
 Estas revisiones quedan fuera de los 50 puntos anteriores. Se pueden hacer por separado.
 
-1. Desde el [Kiosko Matías](http://127.0.0.1:4173/?real&offline&buscar=Kiosko+Matías), recorrer Darrícal hasta la [farmacia](http://127.0.0.1:4173/?real&offline&buscar=Farmacia+500+Viviendas). Contrastar los portales a ambos lados del quiosco y comprobar el cruce entre la parada de taxis y los veladores.
 2. En la [plaza de las Flores](http://127.0.0.1:4173/?real&offline&barrio=Centro&vista=PlazaFlores), revisar las esquinas de Azara y el regreso a las Tiendas hacia Jovellanos. Comprobar especialmente el paso al otro lado de las terrazas.
 3. En [Méndez Núñez](http://127.0.0.1:4173/?real&offline&barrio=Centro&vista=MendezNunez), seguir desde los escaparates de Reyes Católicos hasta la [Casa Sindical](http://127.0.0.1:4173/?real&offline&barrio=Centro&vista=CasaSindical). Revisar los locales del lado de Javier Sanz y la continuidad de las aceras.
 

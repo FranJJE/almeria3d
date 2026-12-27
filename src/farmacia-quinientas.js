@@ -1,7 +1,7 @@
 import { letters } from './lettering.js'
 import { contorno, frente, paño, volumen } from './levante-arquitectura.js'
 import { alta } from './locales-centro.js'
-import { pose } from './math.js'
+import { offset, pose } from './math.js'
 import { M } from './mesh.js'
 
 const azul=0x203878,verde=0xb3df4d,blanco=0xfffdf1,oscuro=0x171f37
@@ -25,7 +25,24 @@ function botica(m,w,detalle,real){
       if(detalle)m.box(x,1.145,.263,escaparate,.399,.025,0x829cbb,M.glass)
     }
   }
+  const l=escaparate/2
+  for(const s of [-1,1]){
+    const x=s*(l+.603)
+    m.box(s*l*.48,1.148,.294,l*.969,.333,.028,0xcdedec,M.glass)
+    m.box(s*.114,1.21,.318,.041,.57,.047,blanco,M.metal)
+    m.box(x,1.453,.273,.752,1.029,.087,blanco,M.metal)
+    paño(m,x,1.816,.323,.742,.191,0x29716a)
+    letters(m,s===1?'HORARIO':'GUARDIA',[x,1.815,.336],[1,0],.621,.135,blanco)
+    if(detalle){
+      for(let j=0;j<5;j++)paño(m,x,1.628-j*.123,.328,j%2?.394:.567,.032,azul)
+      paño(m,s*l*.552,1.142,.316,.242,.077,azul)
+      paño(m,s*l*.552,1.142,.317,.077,.242,azul)
+    }
+  }
   m.box(0,2.513,.349,escaparate+.249,.188,.55,azul,M.metal)
+  m.box(0,2.409,.48,escaparate,.024,.062,0xf2fbff,M.lamp)
+  m.box(0,2.522,.641,.427,.209,.037,oscuro,M.metal)
+  letters(m,'7',[0,2.522,.673],[1,0],.111,.163,blanco)
   if(real){
     for(const s of [-1,1])m.box(s*2.83,alto+.533,.05,.083,1.562,.114,oscuro,M.metal)
     m.box(0,alto+1.126,.074,7.828,1.707,.178,azul,M.metal)
@@ -69,5 +86,10 @@ export function farmaciaQuinientas(city){
     alta(city,b,1,.067,frente(contorno(b),1).w-.067,'pharmacy','500 Viviendas','7',null,calle)
   if(!ficha)return
   Object.assign(ficha,{street:calle,number:'7',title:'500 Viviendas',aliases:'Farmacia Quinientas Viviendas Darrícal'})
+  const f=frente(contorno(b),real?3:1)
+  for(const u of real?[-10.39,0,10.39]:[0]){
+    const p=offset([f.x,f.z],u,.96,f.yaw)
+    city.fixture(p,city.land.base(...p)+2.327,1.232)
+  }
   b.modelo=fachada
 }

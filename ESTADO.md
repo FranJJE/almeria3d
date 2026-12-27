@@ -1,5 +1,13 @@
 # Almería · A tu aire
 
+## Las 500 Viviendas a pie y en taxi · 28 de diciembre de 2026
+
+El [paseo de Darrícal](http://127.0.0.1:4173/?real&offline&plan=PaseoDarrical) recorre 78 m desde la fila de taxis hasta la farmacia. En el [plano aproximado](http://127.0.0.1:4173/?local&offline&plan=PaseoDarrical) son 43 m. En ambos se puede tomar el café, sentarse en el banco del jardín y elegir destino en un taxi. Ver [las trece capturas](docs/galeria.html#quinientas).
+
+En la cartografía incluida se pueden buscar diez portales de cinco bloques de la plaza del Niño Jesús, Darrícal, Alsodux y Santander. En el plano aproximado se han adaptado los números 1 y 2 de la plaza. Las [pruebas de las 500 Viviendas](tests/kiosko-matias.mjs) cubren la llegada en coche, las tres cebras del mapa incluido, el banco, el paso entre los veladores, el guardado y la primera salida en taxi. Los viajes a la Rambla, Mediterráneo y Torrecárdenas se han comprobado en ambos planos.
+
+La publicación de los centros comerciales dejó `master` en `301836f` y `web` en `9a35729`. Las 1.519 pruebas pasaron y los 83 archivos de la distribución coincidían con la rama publicada.
+
 ## Mediterráneo y Torrecárdenas · 28 de diciembre de 2026
 
 En [Mediterráneo](http://127.0.0.1:4173/?real&offline&plan=PaseoMediterraneo), el GPS va del porche rojo a la entrada norte por el paseo de palmeras (162 m). Las dos puertas de cristal se abren al acercarte. Puedes entrar y salir por cualquiera de ellas. En [Torrecárdenas](http://127.0.0.1:4173/?real&offline&plan=PaseoTorrecardenas) recorre las dos marquesinas curvas, la esquina de Primark y la galería hasta las fuentes (198 m). El paso junto a la escalera está a nivel de calle.
