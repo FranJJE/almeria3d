@@ -72,7 +72,7 @@ export function checkComerciosNorte(check,city,world,plan){
   })
   check(plan+' · Los dieciséis escaparates del norte y los del centro conservan sus referencias y los dos niveles de detalle',()=>{
     const modelos=new Set(Object.values(escaparates)),tiendas=[],centro=[]
-    const calles=['Calle Javier Sanz','Calle Rambla Obispo Orberá','Calle Navarro Rodrigo']
+    const calles=['Calle Javier Sanz','Calle Rambla Obispo Orberá','Calle Navarro Rodrigo','Calle de las Tiendas']
     for(const b of city.buildings)if(b.facades){
       for(const fila of b.facades.values())for(const t of fila)if(modelos.has(t.modelo)){
         if(calles.includes(t.street))centro.push(t)
@@ -80,7 +80,8 @@ export function checkComerciosNorte(check,city,world,plan){
       }
     }
     assert.equal(tiendas.length,16)
-    assert.deepEqual(centro.map(t=>t.title).sort(),city.survey?['ALGO','Barista38','Luis Gázquez','VeraCruz']:[])
+    assert.deepEqual(centro.map(t=>t.title).sort(),city.survey?
+      ['ALGO','Azabache Arte Floral','Barista38','Chambao','Luis Gázquez','VeraCruz']:[])
     const bodega=tiendas.find(t=>t.modelo===escaparates.bodega)
     assert.equal(bodega?.title,'Bodega Gálvez')
     if(city.survey)assert.match(bodega.aliases,/Gávez/)
