@@ -35,6 +35,7 @@ import { checkMatias } from './kiosko-matias.mjs'
 import { checkCampus } from './campus-ual.mjs'
 import { checkPuertoSur } from './puerto-sur.mjs'
 import { checkIntermodal } from './intermodal.mjs'
+import { checkCircular } from './paseo-circular.mjs'
 import { checkPaseoApolo } from './paseo-apolo.mjs'
 import { checkBarcelona } from './barcelona.mjs'
 import { checkCortijoGrande } from './cortijo-grande.mjs'
@@ -113,6 +114,7 @@ export function checkDistricts(check,city,world,plan){
   checkPuertoSur(check,city,world,plan)
   checkIntermodal(check,city,world,plan)
   checkPaseoApolo(check,city,plan)
+  checkCircular(check,city,plan)
   checkBarcelona(check,city,world,plan)
   checkCortijoGrande(check,city,world,plan)
   checkCasaCine(check,city,world,plan)

@@ -1,5 +1,6 @@
 import { M } from './mesh.js'
-import { maceta } from './levante-arquitectura.js'
+import { letters } from './lettering.js'
+import { paño } from './levante-arquitectura.js'
 import { pose } from './math.js'
 
 const ladrillo=0xc07854,cal=0xffeed9,piedra=0xc6aa8d,nogal=0x5e3a27
@@ -29,8 +30,20 @@ function rampa(site,nivel){
   pasamanos(site,iz,-1.91,der,-1.91,nivel,nivel)
 }
 
+// En la galería hay una fila de jardineras de chapa blanca entre los
+// machones. Desde el jardín asoman las rejas bajo el suelo de la terraza.
+function jardinera(m,x,y){
+  m.box(x,y+.231,1.928,1.347,.438,.357,0xfffcf1,M.metal)
+  m.box(x,y+.449,1.928,1.283,.017,.308,0x523d2d,M.dirt)
+  for(let i=0;i<8;i++){
+    const u=x+(i-3.5)*.168,h=.257+.081*Math.sin(i*3.11+x*7.12)
+    m.ellipsoid(u,y+.45+h*.418,1.918,.116,h*.746,.129,
+      i%3?0x687d2d:0x47702e,M.plaster,5,3)
+  }
+}
+
 function terraza(site,nivel){
-  const {m,city,p,a,y,prop}=site
+  const {m,city,p,a,y}=site
   const iz=eje-ancho/2,der=5.667
   const losa=(x,y0,z0,z1,w,c)=>{
     const z=(z1+z0)/2,d=z1-z0
@@ -41,17 +54,22 @@ function terraza(site,nivel){
   losa((iz+der)/2,nivel,-1.934,arranque,der-iz,0xe0c2a1)
   losa(-3.236,nivel,-3.681,-1.926,18.103,0xe0c2a1)
   const tramo=4.27
-  for(let i=1;i<=3;i++)losa(puerta,nivel-i*.152,arranque+(i-1)*.416,arranque+i*.416,tramo,0xe1d1b7)
+  for(let i=1;i<=3;i++){
+    const y=nivel-i*.152,z=arranque+(i-1)*.416
+    losa(puerta,y,z,z+.416,tramo,0xe1d1b7)
+    paño(m,puerta,y+.063,z+.024,tramo-.12,.113,0x9e533d,M.tile,[0,0,9,.63])
+  }
   for(const s of [-1,1]){
     const x=puerta+s*tramo/2,l=s<0?eje+ancho/2:x,r=s<0?x:der
-    m.box((l+r)/2,nivel+.197,arranque-.167,r-l,.48,.326,cal,M.plaster)
-    m.box((l+r)/2,nivel+.453,arranque-.172,r-l+.052,.09,.392,ladrillo,M.iroko)
+    m.box((l+r)/2,nivel+.026,arranque-.167,r-l,.112,.353,ladrillo,M.tile)
     site.rect((l+r)/2,arranque-.164,r-l,.328,1.199)
     pasamanos(site,x,arranque,x,arranque+1.247,nivel,nivel-.509)
-    for(let i=0;i<3;i++){
-      const u=l+(i+.5)*(r-l)/3
-      maceta(m,u,nivel+.49,arranque-.161,.211,i===1?0xffeadf:0xce3539)
-      prop(u,arranque-.161,.172,1.376)
+    const medio=(l+r)/2
+    for(let i=-2;i<=2;i++)jardinera(m,medio+i*1.436,nivel+.077)
+    for(const x of [medio-1.719,medio+1.719]){
+      paño(m,x,nivel-.284,arranque+.028,1.297,.333,0x322624)
+      paño(m,x,nivel-.284,arranque+.036,1.241,.281,0x151b1a,M.rail,[0,0,1.931,1])
+      m.box(x,nivel-.28,arranque+.036,1.311,.038,.053,0x282925,M.metal)
     }
   }
   pasamanos(site,der,-1.944,der,arranque,nivel,nivel)
@@ -87,6 +105,12 @@ export function porche(site,nivel,techo){
   }
   m.box(puerta,techo,-1.647,d+.863,.19,4.513,cal,M.plaster)
   for(let i=0;i<29;i++)m.box(iz+d*i/28,techo-.116,-1.543,.137,.203,4.419,nogal,M.iroko)
+  // Placa oscura a la izquierda de la puerta, bajo las vigas.
+  m.at(pose(-6.447,nivel+1.563,-3.373,.034),()=>{
+    m.box(0,0,0,.767,.558,.034,0x3b342f,M.metal)
+    for(const [j,t] of ['MUSEO DE ARTE','DE ALMERÍA','DOÑA PAKYTA'].entries())
+      letters(m,t,[0,.149-j*.15,.039],[1,0],j===1?.493:.711,.109,cal)
+  })
   soffit(puerta,-1.549,d+.486,3.874,techo-.398)
   const l=iz-.681,r=iz+d+.664
   m.quad([l,techo+.674,-3.741],[l,techo+.162,.728],[r,techo+.162,.728],[r,techo+.674,-3.741],

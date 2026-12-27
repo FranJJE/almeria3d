@@ -2,10 +2,11 @@ import { broadleaf, forecourt } from './forecourt.js'
 import { letters } from './lettering.js'
 import { pose } from './math.js'
 import { M } from './mesh.js'
+import { flores } from './plazas.js'
 import { porche } from './porche-pakyta.js'
 import { paving, ribbon, surface } from './suelo.js'
 
-const cal=0xffeed9,piedra=0xc39c73,nogal=0x533024,ladrillo=0xb46241
+const cal=0xfff6e8,piedra=0xcdb393,nogal=0x51352c,ladrillo=0x99583e
 const cota=.036
 
 // Mampostería, pilastras de ladrillo rematadas en blanco y una celosía
@@ -22,11 +23,11 @@ function valla(site,x,z,u,v,n,trasera=false){
         m.box(0,1.982,0,l+.079,.144,.423,ladrillo,M.tile)
         return
       }
-      m.box(0,.284,0,l+.014,1.085,.31,piedra,M.ashlar)
-      m.box(0,.841,0,l+.016,.098,.377,ladrillo,M.brick)
+      m.box(0,.365,0,l+.014,1.236,.31,piedra,M.ashlar)
+      m.box(0,.942,0,l+.016,.098,.377,ladrillo,M.brick)
       for(const borde of [.987,1.504])m.box(0,borde,0,l,.069,.113,nogal,M.iroko)
       const count=Math.floor(l/.165)
-      for(let j=1;j<count;j++)m.box(l*(j/count-.5),1.186,0,.052,j%2?.567:.743,.064,nogal,M.iroko)
+      for(let j=1;j<count;j++)m.box(l*(j/count-.5),1.243,0,.061,j%2?.548:.614,.075,nogal,M.iroko)
     })
     rect(q,r,l,.315,trasera?2.061:1.524,a)
   }
@@ -80,13 +81,18 @@ function jardin(site){
   const {m,h,tree,p,city}=site
   const limite=[[-23.018,11.629],[-18.433,-2.61],[-13.968,-9.288],[-12.419,-9.155],
     [-11.822,-3.779],[12.417,-2.033],[12.467,5.63],[15.44,6.021],[15.384,13.512],[-21.812,11.63]]
-  paving(site,limite,0xded0b7,M.tile,cota,3.6)
+  paving(site,limite,0xe3bd83,M.paving,cota,3.6)
   surface(site,limite,cota)
   valla(site,-18.68,6.892,-15.977,9.966,2)
   valla(site,-18.68,6.892,-20.636,.124,3)
   valla(site,-20.636,.124,-13.918,-9.642,4)
   valla(site,-11.703,9.966,15.354,11.081,9)
   cancela(site,-13.84,9.966,4.274,1)
+  site.at(-15.977,9.966,.849,()=>{
+    m.box(0,1.361,.237,.322,.357,.039,0xf5ebd6,M.porcelain)
+    m.box(0,1.361,.261,.281,.312,.021,0x294975,M.porcelain)
+    letters(m,'2',[0,1.364,.282],[1,0],.158,.218,cal)
+  })
   placa(site,-11.703,9.966)
   rotulo(site)
   const parterres=[
@@ -100,6 +106,9 @@ function jardin(site){
     surface(site,path,.107)
     ribbon(site,path,.134,0xdbc0a0,M.marble,.117,true,.117)
   }
+  flores(site,[-11.111,6.827],[-6.387,7.187],0xf7debc)
+  flores(site,[-.34,7.113],[5.187,5.984],0xbd3346)
+  flores(site,[7.216,6.754],[13.976,8.48],0xf3c293)
   for(const [x,z,altura] of [[-17.518,4.012,8.9],[-7.542,8.57,13.905],[2.857,8.791,15.849],
     [6.031,6.282,9.042],[10.078,3.781,13.728]]){
     const t=tree(x,z,'palm',altura)
@@ -140,7 +149,7 @@ export function patioMontoya(world,b,{x,z,yaw},suelo){
   forecourt(world,[x,z,yaw],site=>{
     jardin(site)
     porche(site,base+suelo-site.y,base+b.height-site.y-.259)
-    site.city.fixture(site.p(-3.771,-1.746),base+3.578,.496)
+    for(const u of [-9.872,1.674])site.city.fixture(site.p(u,-2.974),base+suelo+1.928,.31)
   },27,199)
   forecourt(world,[x,z,yaw],trasera,39,187)
 }

@@ -1,6 +1,7 @@
 import { M, tint } from './mesh.js'
 import { pose } from './math.js'
-import { acceso, oculo } from './portadas.js'
+import { oculo } from './portadas.js'
+import { portadaPena } from './telamones.js'
 import { paño, volumen } from './levante-arquitectura.js'
 import { ventana } from './ventanas.js'
 import { balconera, escaparates, vuelo } from './escaparates-centro.js'
@@ -116,27 +117,6 @@ export function banesto(m,b,city,detalle,frente){
   })
 }
 
-// Dos figuras de piedra soportan la repisa que corona el acceso a la
-// Casa Peña. Manos y hombros apoyan bajo los dados de la balconada.
-function telamon(m,x,y,detalle){
-  const c=0xe3c7a6
-  m.box(x,y+1.132,.134,.619,3.144,.418,dorado,M.marble)
-  m.post(x,y-.223,.377,1.363,.116,c,M.marble,7,.356)
-  m.ellipsoid(x,y+1.389,.436,.393,.532,.208,c,M.marble,8,5)
-  m.ellipsoid(x,y+2.053,.44,.201,.266,.216,c,M.marble,8,5)
-  m.box(x,y+2.723,.318,.807,.277,.844,crema,M.marble)
-  for(const s of lados){
-    const hombro=[x+s*.326,y+1.641,.421],codo=[x+s*.431,y+2.153,.564]
-    m.tube(hombro,codo,.114,.095,c,M.marble,6)
-    m.tube(codo,[x+s*.264,y+2.583,.524],.099,.071,c,M.marble,6)
-    if(detalle){
-      m.tube([x+s*.268,y+1.021,.597],[x-s*.144,y+.662,.559],.094,.052,arena,M.marble,6)
-      m.ellipsoid(x+s*.178,y+2.133,.409,.096,.264,.17,arena,M.marble,6,4)
-      m.tube([x+s*.097,y+1.976,.604],[x+s*.063,y+2.106,.649],.028,.039,arena,M.marble,4)
-    }
-  }
-}
-
 // El mirador cerrado ocupa tres alturas. La balaustrada se recorta
 // sobre el antepecho y los fustes se apoyan en la repisa de las figuras.
 function miradorPeña(m,y,detalle){
@@ -158,42 +138,70 @@ function miradorPeña(m,y,detalle){
   if(detalle)modillones(m,4.23,y+3.32,1.11,crema)
 }
 
+// En los chaflanes los cierres siguen el giro de la calle. Los pilares
+// del mirador continúan por encima de la balaustrada del primer cuerpo.
+function esquinaPeña(m,w,y,k,detalle){
+  const h=k?3.687:3.148,d=.784,repisa=k?.139:.084
+  m.box(0,y+h*.5,d/2,w+.024,h,d,crema,M.marble)
+  m.box(0,y-.038,d*.575,w+.288,.172,d*1.287,cal,M.marble)
+  const frente=w-.253,paso=frente/3,base=k?.979:.882
+  for(let i=-1;i<=1;i++)
+    ventana(m,paso*i,y+(h+base-.604)*.5,d+.026,paso-.061,h-base-.556,blanco,vidrio,detalle,1,true)
+  if(k>1)balaustrada(m,0,y,w-.236,d+.157,crema,detalle)
+  else{
+    m.box(0,y+.457,d+.027,frente,.739,.064,dorado,M.marble)
+    for(const a of [.103,.449,.826])m.box(0,y+a,d+.131,w+.043,.097,.171,cal,M.marble)
+    if(detalle)for(let j=-2;j<=2;j++){
+      const x=j*frente/5
+      m.box(x,y+.446,d+.118,.088,.695,.126,cal,M.marble)
+      for(const s of lados)
+        m.tube([x,y+.465,d+.177],[x+frente*.08*s,y+.465,d+.177],.139,.093,crema,M.marble,6)
+    }
+  }
+  for(const a of [-1.5,-.5,.5,1.5]){
+    const x=paso*a
+    m.post(x,y+base-.047,d+.129,h-base-.372,.083,cal,M.marble,7,.069)
+    if(detalle)for(const v of [base,h-.522,h-.391])
+      m.box(x,y+v,d+.121,.214,.124,.236,arena,M.marble)
+  }
+  m.box(0,y+h-.239,d*.541,w+.201,repisa,1.173,arena,M.marble)
+  if(detalle)modillones(m,w,y+h-.106,1.159,cal)
+}
+
 export function telamones(m,b,city,detalle,principal){
   const h=b.height
   return volumen(m,b,city,0xe9c5a1,({i,w,wall,base,low})=>{
     wall()
     if(city.survey && i===0)return
-    const chaflan=city.survey && (i===2 || i===5)
+    const chaflan=city.survey && (i===2 || i===5 || i===6)
     const portal=i===principal
-    const n=portal?(w>14?5:3):Math.max(1,Math.round(w/3.527)),d=w/n
+    const n=chaflan?1:portal?(w>14?5:3):Math.max(1,Math.round(w/3.527)),d=w/n
     paño(m,0,(low+7.035)/2,.022,w,7.035-low,0xc49771,M.marble)
+    if(detalle && portal)for(let y=base+.483;y<6.974;y+=.484)
+      paño(m,0,y,.033,w,.021,dorado,M.marble)
     if(!portal)escaparates(m,w,()=>base,3.926,b.facades?.get(i),b.seed+i,detalle)
     else{
-      const hueco=Math.min(2.889,d*.767)
-      acceso(m,0,base,.041,hueco*.49,Math.max(2.144,2.815-base),arena,detalle,0x392b25)
       for(const s of lados){
         const ancho=w/2-2.187
         m.at(pose(s*(2.187+ancho/2),0,0),()=>escaparates(m,ancho,()=>base,3.871,null,b.seed,detalle))
-        telamon(m,s*1.711,4.359,detalle)
       }
-      balaustrada(m,0,4.161,2.127,.615,crema,detalle)
-      oculo(m,0,3.895,.393,.431,crema,dorado,detalle)
+      portadaPena(m,base,detalle)
     }
     for(let j=0;j<n;j++){
       const x=(j-(n-1)*.5)*d,ancho=Math.min(1.951,d*.656)
       for(let k=0;k<4;k++){
         const y=k?7.357+(k-1)*3.687:4.209
         const alto=k?2.703:2.062
-        if(portal && !x && k){
+        if(portal && !x){
+          if(!k)continue
           miradorPeña(m,y,detalle)
           continue
         }else if(chaflan){
-          m.box(x,y+alto/2,.351,d+.051,alto+.832,.81,crema,M.marble)
-          ventana(m,x,y+alto/2,.773,d-.298,alto,0x6d5141,vidrio,detalle,3,true)
-          m.box(x,y+alto+.393,.458,d+.274,.181,1.174,cal,M.marble)
+          esquinaPeña(m,w,y,k,detalle)
         }else{
           balconera(m,x,y,ancho,alto,crema,detalle)
-          if(!portal || x)vuelo(m,x,y,ancho+.464,k?.614:.409,cal,detalle)
+          if(k)vuelo(m,x,y,ancho+.464,.614,cal,detalle)
+          else balaustrada(m,x,y,ancho+.266,.412,crema,detalle)
         }
         if(detalle && k && !chaflan){
           const v=y+alto+.294

@@ -8,6 +8,7 @@ import { banderas } from './fotografia.js'
 import { oculo } from './portadas.js'
 import { institutoPrevision } from './prevision.js'
 import { edificio } from './fincas.js'
+import { alaGerona, frenteGerona } from './gerona.js'
 
 const hierro=0x293034,cerco=0x494647,vidrio=0x395265,caliza=0xebdfc9,piedra=0xc6bbaa,gris=0xa99f96
 
@@ -160,6 +161,7 @@ function justicia(m,b,city,detalle,portada){
 function gobierno(m,b,city,detalle,portada){
   const alto=b.height
   return volumen(m,b,city,0xf8ebd3,({i,w,base,low,wall})=>{
+    if(b.alaGerona && (i===19 || i===20))return alaGerona(m,i,w,base,low,alto,wall,detalle)
     const frente=i===portada
     wall()
     paño(m,0,(low+4.131)*.5,.021,w,4.131-low,piedra,M.ashlar)
@@ -208,8 +210,9 @@ export function* circular(world){
     real:[41.4,577.2,0,[5.08,21.8,-.321]],local:[49.2,601.41,3,[3.1,20.28,-.291]],
     alto:city.survey?19.2:16.529,dibuja:justicia,hora:11.999})
   yield
-  edificio(city,{barrio,key:'Subdelegacion',nombre:'Subdelegación de Gobierno',descripcion:'Subdelegación del Gobierno · Arapiles',
+  const sub=edificio(city,{barrio,key:'Subdelegacion',nombre:'Subdelegación de Gobierno',descripcion:'Subdelegación del Gobierno · Arapiles',
     real:[19.59,514.46,1,[.8,11.92,-.353]],local:[53.31,495.36,3,[3.4,10.02,-.391]],
     alto:15.47,dibuja:gobierno,hora:15.619})
   yield
+  if(city.survey && sub)frenteGerona(city,sub)
 }

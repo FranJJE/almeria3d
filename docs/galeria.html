@@ -653,6 +653,28 @@ const villaespesa=[
   ['Oliveros','Farolas encendidas en Oliveros','VillaespesaNoche','Villaespesa'],
 ]
 groups.push(['Hermanos Machado y la Biblioteca Villaespesa','Villaespesa',villaespesa])
+const gerona=[
+  ['Oliveros','Museo de Arte Doña Pakyta a la entrada de Gerona','CasaMontoya','Pakyta'],
+  ['Oliveros','La rampa del jardín','JardinPakyta','PorchePakyta'],
+  ['Oliveros','Bajo las vigas del porche','PorchePakyta'],
+  ['Oliveros','Placa y óculo de la puerta','PlacaPakyta','PorchePakyta'],
+  ['Oliveros','Atardecer en la Casa Montoya','TardePakyta','PorchePakyta'],
+  ['Oliveros','Números 6 y 8 de Gerona','GeronaSeis','Arapiles15'],
+  ['Oliveros','El mirador de Arapiles 15','Arapiles15'],
+  ['Oliveros','El arco de la Subdelegación','ArcoGerona','Subdelegacion'],
+]
+groups.push(['Del jardín de Doña Pakyta a la esquina de Arapiles','Doña Pakyta',gerona])
+const circular=[
+  ['Centro','El final del Paseo desde la Circular','PlazaCircular','FuenteCircular'],
+  ['Oliveros','Junto a los surtidores','SurtidoresCircular'],
+  ['Oliveros','Los miradores hacia la plaza','MiradoresPena'],
+  ['Oliveros','La casa entre los ficus','BalconesPena','MiradoresPena'],
+  ['Oliveros','El portal del número 81','NumeroPena','Telamones'],
+  ['Oliveros','Ménsulas bajo el mirador','Telamones'],
+  ['Oliveros','Los atlantes y la máscara','Atlantes','Telamones'],
+  ['Oliveros','Los anillos de noche','ChorrosCircular','SurtidoresCircular'],
+]
+groups.push(['La plaza Circular y la Casa de los Telamones','La Circular',circular])
 // Los destinos numéricos conservan su número de lugar. Los demás son
 // accesos de barrio y no necesitan un número de descubrimiento.
 const walks=[
@@ -761,7 +783,7 @@ groups.push(['Paseos por los barrios','Barrios',walks])
 const el=s=>document.querySelector(s),viewer=el('dialog'),mode=el('#mode'),list=groups.flatMap(g=>g[2])
 const src=id=>'capturas/gal'+id+'.jpg'
 const walking=new Map(walks.map(([id,,name,angle])=>[name,{id,angle}]))
-for(const [id,,name,angle=name] of [...centro,...poniente,...parque,...ferrocarril,...cine,...litoral,...calles,...abastos,...toros,...infantil,...parques,...campus,...hospital,...quinientas,...luteria,...refugios,...santaisabel,...ciudadjardin,...apolo,...puras,...villaespesa])walking.set(String(name??id),{id,angle,street:true})
+for(const [id,,name,angle=name] of [...centro,...poniente,...parque,...ferrocarril,...cine,...litoral,...calles,...abastos,...toros,...infantil,...parques,...campus,...hospital,...quinientas,...luteria,...refugios,...santaisabel,...ciudadjardin,...apolo,...puras,...villaespesa,...gerona,...circular])walking.set(String(name??id),{id,angle,street:true})
 // Visitas de barrio que comparten sección con lugares numerados, como
 // las dos casetas de La Goleta. El GPS sigue hasta la mesa al aparcar.
 for(const angle of ['Aulario','Biblioteca'])walking.set(angle,{id:19,angle,street:true})
@@ -851,7 +873,7 @@ function href(id,image=id){
 let current=0
 groups.forEach(([title,label,items],i)=>{
   const link=document.createElement('a')
-  const anchor=items===walks?'barrios':items===centro?'centro':items===poniente?'poniente':items===parque?'parque':items===ferrocarril?'ferrocarril':items===cine?'cine':items===litoral?'litoral':items===calles?'calles':items===abastos?'abastos':items===toros?'toros':items===infantil?'infantil':items===parques?'parques':items===campus?'campus':items===hospital?'hospital':items===quinientas?'quinientas':items===luteria?'luteria':items===refugios?'refugios':items===santaisabel?'santaisabel':items===ciudadjardin?'ciudadjardin':items===apolo?'apolo':items===puras?'puras':items===villaespesa?'villaespesa':'grupo'+i
+  const anchor=items===walks?'barrios':items===centro?'centro':items===poniente?'poniente':items===parque?'parque':items===ferrocarril?'ferrocarril':items===cine?'cine':items===litoral?'litoral':items===calles?'calles':items===abastos?'abastos':items===toros?'toros':items===infantil?'infantil':items===parques?'parques':items===campus?'campus':items===hospital?'hospital':items===quinientas?'quinientas':items===luteria?'luteria':items===refugios?'refugios':items===santaisabel?'santaisabel':items===ciudadjardin?'ciudadjardin':items===apolo?'apolo':items===puras?'puras':items===villaespesa?'villaespesa':items===gerona?'gerona':items===circular?'circular':'grupo'+i
   link.textContent=label;link.href='#'+anchor
   el('nav').insertBefore(link,el('nav label'))
   const section=document.createElement('section')

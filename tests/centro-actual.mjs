@@ -27,6 +27,7 @@ import { checkJovellanos } from './jovellanos.mjs'
 import { checkMercadoCentral } from './mercado-central.mjs'
 import { checkPurchena } from './purchena.mjs'
 import { checkSebastian } from './sebastian.mjs'
+import { checkPakyta } from './pakyta.mjs'
 import { checkVelas } from './plaza-velas.mjs'
 import { checkMuseo } from './museo.mjs'
 
@@ -241,6 +242,7 @@ export function checkCentroActual(check,city,world,plan){
     }
   })
 
+  checkPakyta(check,city,plan,paso)
   checkMercadoCentral(check,city,plan)
   checkVelas(check,city,world,plan)
   checkSebastian(check,city,world,plan)

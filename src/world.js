@@ -27,6 +27,7 @@ import { cascoOeste } from './casco-oeste.js'
 import { paseoGuitarra } from './paseo-guitarra.js'
 import { paseoHospital } from './paseo-hospital.js'
 import { puras } from './puras.js'
+import { paseoCircular } from './paseo-circular.js'
 import { paseoApolo } from './paseo-apolo.js'
 import { centro } from './centro.js'
 import { paseoFama } from './paseo-fama.js'
@@ -253,6 +254,7 @@ export class World {
       yield [76,'Abriendo las plazas del centro…']
       yield* centro(this)
       yield* paseoApolo(city)
+      yield* paseoCircular(city)
       yield* puras(this)
       yield* paseoFama(this)
       yield* parqueViejo(this)

@@ -1,8 +1,8 @@
 import { patioMontoya } from './jardin-pakyta.js'
-import { letters } from './lettering.js'
 import { contorno, frente, paño, volumen } from './levante-arquitectura.js'
 import { bounds, offset, pose, TAU } from './math.js'
 import { M } from './mesh.js'
+import { oculo } from './portadas.js'
 import { ventana } from './ventanas.js'
 import { vistaBarrio } from './vistas-barrio.js'
 
@@ -10,7 +10,7 @@ const blanco=0xffefdf,cal=0xf0ddca,nogal=0x503125,castaño=0x6a4839
 const pardo=0x42281f,teja=0x9d5436,vidrio=0x364448,oro=0xd4ac70
 const planta=4.291,piso=7.205,alero=10.187
 
-// El escudo se ve de perfil desde Gerona y de frente desde la Circular.
+// El escudo ocupa el paño blanco a la izquierda de la solana.
 function escudo(m,x,y){
   m.ellipsoid(x,y,.066,.328,.473,.101,oro,M.marble,12,7)
   m.ellipsoid(x,y,.145,.218,.314,.063,0xbd8f52,M.marble,10,6)
@@ -58,13 +58,7 @@ function fachada(m,w,detalle,ala){
     if(!ala && j===1){
       ventana(m,0,piso+1.228,.078,2.409,2.416,pardo,vidrio,detalle,4,true)
       baranda(m,0,piso,.864,3.988,.893,detalle)
-      if(detalle){
-        for(let i=-3;i<=3;i++)m.box(i*.519,piso-.147,.391,.131,.197,.997,nogal,M.iroko)
-        m.box(0,piso-.716,.963,1.043,3.516,.061,0xe5ddd4,M.cloth)
-        paño(m,0,piso-.62,1.013,.893,1.956,0xf6d8b7,M.painting,[.03,.024,.299,.486])
-        letters(m,'ARTE',[0,piso+.621,1.032],[1,0],.894,.424,pardo)
-        letters(m,'ALMERÍA',[0,piso-1.959,1.032],[1,0],.884,.24,pardo)
-      }
+      if(detalle)for(let i=-3;i<=3;i++)m.box(i*.519,piso-.147,.391,.131,.197,.997,nogal,M.iroko)
     }else{
       ventana(m,x,piso+1.41,.054,1.538,1.91,pardo,vidrio,detalle,3)
       if(ala && j===1)paño(m,x,piso+1.41,.143,1.401,1.842,nogal,M.shutter,[0,0,1.4,2.6])
@@ -136,10 +130,11 @@ function altos(m,b,city,detalle){
   return volumen(m,b,city,blanco,({i,w,wall})=>{
     wall()
     if(w<2.1)return
-    if(i===1 || i===3)fachada(m,w,detalle,i===3)
-    else if(i===0){
+    if(i===1 || i===3){
+      fachada(m,w,detalle,i===3)
+      if(i===1)escudo(m,-w/2+.905,6.418)
+    }else if(i===0){
       hueco(m,-.087,planta+.286,1.33,2.607,detalle,true)
-      escudo(m,w*.294,7.452)
       for(const x of [-3.627,-1.774,1.548,3.926]){
         const h=Math.abs(x)<2?7.147:5.203
         m.box(x,(alero+h)/2,.241,.287,alero-h,.471,blanco,M.plaster)
@@ -161,16 +156,59 @@ function altos(m,b,city,detalle){
   },alero,teja)
 }
 
+// La puerta queda bajo el balcón de madera. A la derecha, el óculo
+// enrejado da a la parte cubierta de la galería.
+function portal(m,suelo,detalle){
+  const h=planta-suelo-.641
+  for(const s of [-1,1]){
+    ventana(m,s*1.448,suelo+h*.626,.064,.874,h*.754,pardo,vidrio,detalle,1,true)
+    m.box(s*.947,suelo+h/2,.081,.153,h,.258,nogal,M.iroko)
+  }
+  ventana(m,0,suelo+h/2,.056,1.817,h,nogal,vidrio,detalle,2,true)
+  paño(m,0,suelo+.264,.162,1.813,.543,nogal,M.iroko)
+  m.box(0,suelo+h/2,.14,.088,h,.095,pardo,M.iroko)
+  m.box(0,suelo+h,.094,3.978,.158,.264,nogal,M.iroko)
+  ventana(m,-3.558,suelo+h*.639,.087,1.44,h*.751,nogal,vidrio,detalle,2,true)
+  const x=3.645,y=suelo+1.716,r=.716
+  oculo(m,x,y,.095,r,castaño,vidrio,detalle)
+  if(!detalle)return
+  for(const s of [-1,1]){
+    m.box(s*.137,suelo+1.128,.221,.042,.345,.072,oro,M.metal)
+    m.box(s*5.775,suelo+1.928,.109,.31,.121,.19,cal,M.lamp)
+    m.box(x,y+s*.246,.241,1.496,.047,.05,pardo,M.metal)
+  }
+  for(let i=-5;i<=5;i++){
+    const u=i*.136
+    m.box(x+u,y,.239,.036,2*Math.sqrt(.753**2-u*u),.054,pardo,M.metal)
+  }
+}
+
+function terrazaLateral(m,suelo,detalle){
+  const h=planta-suelo-.932
+  ventana(m,.323,suelo+h*.561,.047,2.146,h*.856,nogal,vidrio,detalle,4)
+  baranda(m,.323,suelo+.423,.322,2.436,.292,detalle)
+  for(const s of [-1,1]){
+    const x=s*2.488
+    ventana(m,x,suelo+h/2,.058,.948,h,nogal,vidrio,detalle,1,true)
+    m.box(x,planta+.374,.36,.175,.857,.219,pardo,M.iroko)
+  }
+  baranda(m,0,planta-.096,.614,5.121,.972,detalle)
+  paño(m,.323,suelo-.328,.084,1.224,.418,pardo,M.rail,[0,0,1.5,1])
+  m.box(.323,suelo-.326,.105,1.242,.042,.058,pardo,M.metal)
+}
+
 function baja(m,b,city,detalle){
   const {suelo}=b.montoya
   return volumen(m,b,city,blanco,({i,w,low,wall})=>{
     wall()
     if(w<1.46)return
     paño(m,0,(low+suelo)*.5,.042,w,suelo-low,0xc7ab85,M.ashlar)
-    const n=i===2?5:i===0?7:3,d=w/n
+    if(i===2)return portal(m,suelo,detalle)
+    if(i===4)return terrazaLateral(m,suelo,detalle)
+    const n=i===0?7:3,d=w/n
     for(let j=0;j<n;j++){
-      const x=(j-(n-1)/2)*d,puerta=(i===2 || i===0) && j===(n-1)/2
-      const y=puerta?(i===2?suelo:-.353):suelo+.554,h=planta-y-.638
+      const x=(j-(n-1)/2)*d,puerta=i===0 && j===(n-1)/2
+      const y=puerta?-.353:suelo+.554,h=planta-y-.638
       const ancho=puerta?2.287:1.425
       ventana(m,x,y+h/2,.053,ancho,h,nogal,vidrio,detalle,puerta?4:3,true)
       if(puerta){
@@ -184,7 +222,7 @@ function baja(m,b,city,detalle){
         for(const s of [-1,1])paño(m,x+s*.876,y+h*.51,.098,.349,h+.027,pardo,M.shutter,[0,0,.4,h])
       }
     }
-    if(i!==2)m.box(0,planta-.211,.129,w,.156,.327,nogal,M.iroko)
+    m.box(0,planta-.211,.129,w,.156,.327,nogal,M.iroko)
   },planta,teja)
 }
 
