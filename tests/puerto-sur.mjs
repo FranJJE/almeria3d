@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { accessWalk } from '../src/acceso-pie.js'
 import { drawBuilding } from '../src/buildings.js'
 import { carCollision } from '../src/driving.js'
+import { explanadaAlmadrabillas } from '../src/memorial.js'
 import { along, distance, heading, offset } from '../src/math.js'
 import { Mesh } from '../src/mesh.js'
 import { Occlusion } from '../src/occlusion.js'
@@ -11,6 +12,7 @@ import { districtEntry, districtOptions } from '../src/rincones.js'
 import { at, newDriver, Simulation } from '../src/simulation.js'
 import { walkLevel } from '../src/suelo.js'
 import { follow } from './a-pie.mjs'
+import { checkCable } from './cable.mjs'
 
 const puerto='Puerto de Almería',parque='Las Almadrabillas'
 const puntos=(eje,locales)=>locales.map(([u,v])=>offset(eje,u,v,eje[2]))
@@ -48,13 +50,14 @@ function conducir(sim,a,b,limite){
 }
 
 export function checkPuertoSur(check,city,world,plan){
+  checkCable(check,city,world,plan)
   const eje=ejeMaritima(city)
   const tinglado=[-152.52,649.2,.605]
   const estanque=city.survey?[291.71,768.381,.468]:[286.66,766.79,.468]
   check(plan+' · Los rincones del puerto y Las Almadrabillas admiten guardado, visitas y GPS en coche',()=>{
     const sim=new Simulation(city)
     const nombres=[[puerto,'Maritima'],[puerto,'Galeria'],[puerto,'Tinglado'],
-      [parque,'Tolerancia'],[parque,'ParqueVictimas'],[parque,'Estanque']]
+      [parque,'Tolerancia'],[parque,'PlayaCable'],[parque,'PuertaCable'],[parque,'ParqueVictimas'],[parque,'Estanque']]
     if(city.survey)nombres.push([puerto,'Ribera'],[parque,'Piscina'],[parque,'Jover'])
     for(const [barrio,key] of nombres){
       const vista=city.vistasBarrio.get(barrio)?.get(key)
@@ -123,7 +126,10 @@ export function checkPuertoSur(check,city,world,plan){
       [40.523,-25.13],[45.168,-33.259],[47.326,-43.529],[49.252,-51.546]]:
       [[22.85,-23.32],[27.113,-18.201],[34.648,-18.447],[40.523,-25.13],[45.168,-30.259]]
     idaYVuelta(sim,puntos([151,795,.52],senda))
-    idaYVuelta(sim,puntos([107,851,0],[[18,0],[4.29,0],[4.29,2.089],[12.25,2.089],[12.25,-2.147],[4.28,-2.147],[4.29,0]]))
+    const plaza=locales=>puntos(explanadaAlmadrabillas,locales)
+    idaYVuelta(sim,plaza([[-1.051,-15.05],[-1.051,-.32],[1.761,-.32],[1.761,7.94],
+      [-3.78,7.94],[-3.78,-.32],[-1.051,-.32]]))
+    idaYVuelta(sim,[[125,851],...plaza([[14.72,-4.078],[14.72,-.787],[-1.051,-.787]])])
     assert.ok(city.collision(estanque[0],estanque[1],.3))
     idaYVuelta(sim,puntos(estanque,[[10.348,10.659],[5.647,14.618],[-6.31,13.687],[-12.432,9.777]]))
   })

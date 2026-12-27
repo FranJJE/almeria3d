@@ -128,7 +128,7 @@ export function snapshot(sim){
   const goal=sim.goal,p=goal?.p
   const gps=service?null:sim.tour?{tour:sim.tour.id,stop:sim.tour.index}:
     !goal || goal.parked?null:
-    Number.isInteger(goal.id)?{place:goal.id}:
+    Number.isInteger(goal.id)?{place:goal.id,...(goal.variant && {variant:goal.variant})}:
     goal.district?{district:goal.name,...(goal.corner && {corner:goal.corner})}:
     goal.name && p && Number.isFinite(p[0]) && Number.isFinite(p[1])?{name:String(goal.name),
       p:[Math.round(p[0]*10)/10,Math.round(p[1]*10)/10],...(goal.activity && {activity:goal.activity})}:null
@@ -154,7 +154,12 @@ export function restorable(data,map,color=0){
   const player=drive?car:walker
   const gps=data.gps && typeof data.gps==='object'?data.gps:{}
   const tour=Number.isInteger(gps.tour) && tours[gps.tour] && Number.isInteger(gps.stop) && gps.stop>=0 && gps.stop<tours[gps.tour].ids.length?{id:gps.tour,index:gps.stop}:null
-  const goal=tour?null:Number.isInteger(gps.place) && places[gps.place]?{id:gps.place}:
+  // Una imagen secundaria, por ejemplo el reloj o el andén, puede
+  // acabar en la otra cara del edificio. Las partidas sin vista siguen
+  // llevando a la entrada principal.
+  const variante=typeof gps.variant==='string' && /^[A-Z][A-Za-z0-9]{0,39}$/.test(gps.variant)
+  const goal=tour?null:Number.isInteger(gps.place) && places[gps.place]?
+    {id:gps.place,...(variante && {variant:gps.variant})}:
     gps.district?districtEntry(gps.district,gps.corner):
     typeof gps.name==='string' && gps.name.length<120 && Array.isArray(gps.p) && gps.p.length===2 && gps.p.every(v=>Number.isFinite(v) && Math.abs(v)<20000)?{name:gps.name,p:[gps.p[0],gps.p[1]]}:null
   if(goal?.p && typeof gps.activity==='string' && gps.activity.length<120)goal.activity=gps.activity

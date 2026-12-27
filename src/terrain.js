@@ -10,6 +10,7 @@ import { coastZ, quays, shore } from './almeria.js'
 import { validHeights, heightAt } from './elevation.js'
 import { coastalWeight, PromenadeLevel } from './carmen-plan.js'
 import { shoreline, shorePoint } from './coast.js'
+import { sobreCable } from './cable-plan.js'
 
 export const SURFACE = {town:0, sea:1, park:2, sand:3, plaza:4, water:5, pitch:6, rock:7, quay:8, parking:9, fields:10, river:11}
 const [WEST, NORTH, EAST, SOUTH] = EXTENT
@@ -77,6 +78,7 @@ export class Terrain {
       let count=0
       for (const r of map.roads) {
         if(++count%1024===0)yield
+        if(survey && sobreCable(r))continue
         for (let i=1;i<r.points.length;i++) {
           const a=r.points[i-1], b=r.points[i]
           const n=Math.ceil(distance(a,b)/3), radius=Math.ceil((r.width*.5+2)/STEP)

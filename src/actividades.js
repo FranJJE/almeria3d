@@ -258,7 +258,8 @@ export function activities(sim,here=[sim.player.x,sim.player.z]){
   for(const [id,key,category,name,icon,hint] of sites){
     const start=key?link(id,key):places[id]
     if(start.surveyView && !city.survey || !city.survey && city.map.source!=='local' && !city.entrances?.has(id))continue
-    add(key||'lugar-'+id,category,name,places[id].name,icon,hint,start)
+    const destino=id===1?{goal:places[33],aliases:'cargadero vías pasarela de las Almadrabillas'}:undefined
+    add(key||'lugar-'+id,category,name,places[id].name,icon,hint,start,destino)
   }
   return list.sort((a,b)=>featured(a.activity)-featured(b.activity))
 }

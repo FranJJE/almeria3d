@@ -1,3 +1,4 @@
+import { paseoAlmadrabillas } from './paseo-almadrabillas.js'
 import { estanque } from './puerto-sur-estanque.js'
 import { parque, tolerancia } from './puerto-sur-parque.js'
 import { espera, galerias } from './puerto-sur-embarque.js'
@@ -19,6 +20,7 @@ export function* puertoSur(world){
   yield* tinglado(world)
   tolerancia(world)
   yield
+  yield* paseoAlmadrabillas(city)
   parque(world)
   yield
   estanque(world)

@@ -2,6 +2,7 @@ import { along, clamp, distance, Grid, len2, mix, nearest, random, seedAt, TAU, 
 import { beachU } from './carmen-plan.js'
 import { M, UP, tint } from './mesh.js'
 import { quays } from './almeria.js'
+import { playaAlmadrabillas } from './cable-plan.js'
 
 // The cartographic water mask is coarse. Retain the actual vector boundary for
 // the last few metres, so the waterline never follows the terrain mesh grid.
@@ -22,9 +23,23 @@ export function shoreline(land){
         const inland=land.water(x-nx*4.6,z-nz*4.6)
         if(inland===seaward)continue
         if(inland){nx=-nx;nz=-nz}
-        const style=x< -1865 && !quay?'cliff':(x>936 || land.front && x>625 && z>1100 && beachU(x,z)> -977.72) && !quay?'sand':
+        const arena=x>936 || land.front && x>625 && z>1100 && beachU(x,z)> -977.72 ||
+          land.front && playaAlmadrabillas(x,z)
+        const style=x< -1865 && !quay?'cliff':arena && !quay?'sand':
           (z>1090 && nz>.05 || x< -1280 && z>820)?'breakwater':'wall'
         const edge={x,z,a,b,nx,nz,dx,dz,style,len:len/count}
+        // En los codos del muelle del Cable los dos cantiles dejan un
+        // triángulo al descubierto por detrás de la arista. Se guarda la
+        // dirección del tramo anterior, aunque quede en otra tesela.
+        if(land.front && x>25 && x<110 && z>879 && z<926){
+          const prev=pieces.at(-1)
+          if(prev && distance(prev.b,a)<.01){
+            if(style==='wall' && prev.style==='wall' && prev.dx*dz-prev.dz*dx>.033)
+              edge.esquina=[a[0]-prev.nx*8.3,1.278,a[1]-prev.nz*8.3]
+            if(style==='wall' && prev.style==='sand')edge.inicioCala=true
+            if(style==='sand' && prev.style==='wall')prev.finCala=true
+          }
+        }
         pieces.push(edge)
         grid.insert(edge,{x0:x,x1:x,z0:z,z1:z},35)
       }
@@ -68,7 +83,7 @@ export function boulder(m,x,y,z,rx,ry,rz,rng,detail,color=0x9e8d7e){
 }
 export function coastalMesh(city,edges,lod,m){
   const detail=lod===2,land=city.land
-  for(const {a,b,x,z,nx,nz,dx,dz,len,style} of edges){
+  for(const {a,b,x,z,nx,nz,dx,dz,len,style,esquina,inicioCala,finCala} of edges){
     const r=random(seedAt(x,z))
     const pt=(p,u,y,t=0)=>[p[0]+nx*u+dx*t,y,p[1]+nz*u+dz*t]
     const strip=(lo,hi,y0,y1,c,mat,extra=.14)=>{
@@ -94,6 +109,12 @@ export function coastalMesh(city,edges,lod,m){
       const p=pt(a,0,cap,-.41),q=pt(b,0,cap,.41)
       m.quad(pt(a,0,-1,-.41),pt(b,0,-1,.41),q,p,0xa69e8c,M.plaster,[0,0,len/2,1],[nx,0,nz],[.39,.39,1,1])
       strip(-8.3,0,1.278,cap,0xc4bfb8,M.tile,.32)
+      if(esquina)m.tri(esquina,pt(a,-8.3,1.278),pt(a,0,cap),0xc4bfb8,M.tile,UP)
+      if(inicioCala || finCala){
+        const t=inicioCala?a:b,d=inicioCala?-.32:.32
+        m.quad(pt(t,-8.3,-1,d),pt(t,0,-1,d),pt(t,0,cap,d),pt(t,-8.3,1.278,d),
+          0xa69e8c,M.plaster,[0,0,3.8,1])
+      }
       strip(-.52,.045,cap+.014,cap+.029,0xe5dcc3,M.plaster)
       if(!rough && lod && len>5) {
         const [u,,v]=pt(a,-.52,cap,len*.33)

@@ -1,44 +1,29 @@
+import { explanada, vistasCable } from './almadrabillas.js'
 import { forecourt } from './forecourt.js'
 import { letters } from './lettering.js'
 import { M, tint } from './mesh.js'
-import { TAU } from './math.js'
+import { offset, TAU } from './math.js'
+import { explanadaAlmadrabillas, escaleraMemorial } from './memorial.js'
+import { connectStreet } from './paseos.js'
 import { agave } from './nature.js'
-import { paving, ribbon, settleGarden, surface, walkway } from './suelo.js'
+import { paving, ribbon, settleGarden, walkway } from './suelo.js'
 import { vistaBarrio } from './vistas-barrio.js'
 
-const cal=0xfcf7ec,verde=0x336d54,gris=0xa7a699,oliva=0x829154
+const cal=0xfcf7ec,verde=0x336d54,oliva=0x829154
 const plaza=[151,795,.52]
 
-// El memorial ya tiene sus 142 pilares y el grupo de la escalera.
-// Se conserva el eje que conduce a él y las calles entre las filas.
-function explanada(site){
-  const {m,h,city,p}=site
-  const zona=[[-14.429,-13.343],[14.429,-13.343],[16.628,-9.31],[16.628,9.31],[14.429,13.343],[-14.429,13.343]]
-  paving(site,zona,cal,M.paving,-.047,4.676,[],1.896)
-  surface(site,zona,-.047)
-  const exterior=zona.map(([x,z])=>[x*.981,z*.971])
-  ribbon(site,exterior,.176,gris,M.marble,-.028,true)
-  for(const s of [-1,1]){
-    ribbon(site,[[3.477,s*1.467],[12.736,s*1.467],[15.947,s*2.85]],.129,gris,M.marble,-.028)
-    for(let i=0;i<6;i++){
-      const z=s*(i*1.479+2.997),end=i===0?8.423:10.273
-      ribbon(site,[[-10.271,z],[end,z]],.478,0xcac7b9,M.marble,-.031)
-    }
-    for(const x of [-10.0265,-4.5575,.9115,6.3805,10.0265]){
-      const z=s*11.638
-      m.post(x,h(x,z)-.06,z,.061,.161,0x535f5b,M.metal,10)
-      m.post(x,h(x,z)+.001,z,.021,.127,0xffefcd,M.lamp,10)
-      city.fixture(p(x,z),site.y+h(x,z)+.114,.204)
-    }
-  }
-}
-
 export function tolerancia(world){
-  const {city}=world
-  if(!city.buildingAt(107,851)?.monument)return
-  forecourt(world,[107,851,0],explanada,24,319)
-  vistaBarrio(city,'Las Almadrabillas',{key:'Tolerancia',description:'Monumento a la Tolerancia · Explanada',
-    access:[120.519,852.261],face:[106.089,849.676],pitch:-.119,hour:11.327,carAccess:[161,799]})
+  const {city}=world,[,,a]=explanadaAlmadrabillas
+  const p=(u,v)=>offset(explanadaAlmadrabillas,u,v,a),face=p(...escaleraMemorial)
+  if(!city.buildingAt(...face)?.monument)return
+  forecourt(world,explanadaAlmadrabillas,explanada,42,438)
+  const eje=-1.051
+  const visita={key:'Tolerancia',description:'Monumento a la Tolerancia · Explanada',
+    aliases:'Mauthausen Gusen deportados escalera',access:p(eje,-5.517),face,pitch:-.116,hour:11.327,carAccess:[161,799]}
+  if(city.survey)connectStreet(city,visita,p(eje,-22.3))
+  else connectStreet(city,visita,[125,851],p(14.215,-13.394),p(eje,-13.394))
+  vistaBarrio(city,'Las Almadrabillas',visita)
+  vistasCable(city,p)
 }
 
 function jardinera(site,x,z,w,d){

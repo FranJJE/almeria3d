@@ -101,7 +101,7 @@ const groups=[
  ['Avenida del Mediterráneo','Mediterráneo',[[67,'Fuente del Rafael Florido'],[67,'Surtidores iluminados','Surtidores'],[68,'Cruce con Montserrat','Montserrat'],[68,'Glorieta de Sierra Alhamilla'],[69,'Lentisco y Alpujarras'],[69,'Aro de luz de Lentisco','Anillo']]],
  ['Transporte urbano','Transporte',[[73,'Surbus L3 · Parque Carrefour'],[73,'L11 articulada · Parque Carrefour','Articulado'],[74,'L19 · Estadio Mediterráneo'],[74,'L30 hacia el centro','CentroBus'],[75,'Parada de taxis · La Intermodal'],[76,'Patinete en la avenida del Mediterráneo']]],
  ['Ciudad Jardín y El Zapillo','Ciudad Jardín',[[70,'Estadio de la Juventud'],[70,'Recta del Emilio Campra','Campra'],[71,'Pabellón Antonio Rivera'],[71,'Pista de baloncesto','Rivera'],[72,'IES Maestro Padilla'],[72,'Patio del instituto','Instituto']]],
- ['Del casco histórico a la costa','Centro y costa',[[3,'Plaza de la Catedral'],[3,'Nave de la Catedral','Interior3'],[7,'Plaza Vieja'],[15,'Auditorio Maestro Padilla'],[15,'Patio de butacas','Interior15'],[0,'Alcazaba'],[31,'Muro de la Vela'],[14,'Mercado Central'],[2,'Puerta de Purchena'],[1,'Cable Inglés'],[33,'Mirador del Cable Inglés'],[34,'Almadrabillas']]],
+ ['Del casco histórico a la costa','Centro y costa',[[3,'Plaza de la Catedral'],[3,'Nave de la Catedral','Interior3'],[7,'Plaza Vieja'],[15,'Auditorio Maestro Padilla'],[15,'Patio de butacas','Interior15'],[0,'Alcazaba'],[31,'Muro de la Vela'],[14,'Mercado Central'],[2,'Puerta de Purchena']]],
  ['Al volante y a bordo','Al volante',[[75,'Taxi · Estación Intermodal','Taxista'],[30,'L3 · Salida de Carrefour','Conducir3'],[30,'L11 · Articulado','Conducir11'],[30,'L11 · Al volante','Cabina11'],[0,'L1 · Conducir el microbús','Conducir1'],[0,'L1 · A bordo en la Alcazaba','Surbus1'],[74,'L19 · Hacia la Universidad','Conducir19'],[74,'L30 · Avenida de Manuel Azaña','Conducir30']]],
  ['Modelos del garaje','Garaje',[
   [-1,'Coupé deportivo','Garaje0',0],
@@ -315,6 +315,30 @@ const parque=[
   ['Puerto de Almería','Autoridad Portuaria','AutoridadPortuaria'],
 ]
 groups.push(['Del parque Nicolás Salmerón al muelle de Levante','Parque y puerto',parque])
+const ferrocarril=[
+  ['Las Almadrabillas','Rampa de acceso al Cable Inglés','PuertaCable'],
+  [1,'Cable Inglés'],
+  [33,'El memorial desde el Cable','ExplanadaCable'],
+  [33,'Cuatro vías sobre el mar','ViasCable'],
+  [33,'Mirador del Cable Inglés'],
+  [33,'Ferri desde el extremo del cargadero','Bahia'],
+  [33,'Almería desde las vías','TierraCable'],
+  [34,'Almadrabillas'],
+  ['Las Almadrabillas','Monumento a la Tolerancia','Tolerancia'],
+  ['Las Almadrabillas','La cala y las tolvas','PlayaCable'],
+  [8,'Estación de ferrocarril','Estacion',''],
+  ['Oliveros','La estación iluminada','EstacionNoche'],
+  [8,'Reloj de la estación','Reloj'],
+  [8,'Vestíbulo de la estación','Vestibulo','Interior'],
+  [8,'El tren del mineral','Maqueta'],
+  ['Oliveros','Andén histórico','AndenHistorico'],
+  [8,'Andén de noche','Anden'],
+  ['Oliveros','Estación Intermodal','Intermodal'],
+  ['Oliveros','Taquillas de la Intermodal','Taquillas'],
+  ['Oliveros','Dársenas de autobuses','Darsenas'],
+  ['Oliveros','Andén de embarque','PatioIntermodal'],
+]
+groups.push(['Del Cable Inglés a las dos estaciones','Cable y estaciones',ferrocarril])
 // Los destinos numéricos conservan su número de lugar. Los demás son
 // accesos de barrio y no necesitan un número de descubrimiento.
 const walks=[
@@ -335,11 +359,6 @@ const walks=[
   ['Ciudad Jardín','Esquí de fondo en el parque biosaludable','Ejercicio','Ejercicio'],
   ['Ciudad Jardín','Terraza del quiosco','Quiosco','Quiosco'],
   ['Ciudad Jardín','Un café en la plaza de España','CafeJardin','Cafe'],
-  [8,'Estación de ferrocarril','Estacion'],
-  [8,'Reloj de la estación','Reloj','Reloj'],
-  [8,'Andén de noche','Anden','Anden'],
-  [8,'Vestíbulo de la estación','Vestibulo','Interior'],
-  [8,'El tren del mineral','Maqueta','Maqueta'],
   ['Barrio Alto','Depósitos de Santa Isabel','Aljibes','Interior'],
   ['El Quemadero','Puestos del mercado','Mercado'],
   ['El Quemadero','El peso justo','Balanza','Balanza'],
@@ -410,7 +429,6 @@ const walks=[
   ['Puerto de Almería','Pasarela de Ribera I','Ribera','Mirador'],
   ['Puerto de Almería','Descarga del granelero','Descarga','Carga'],
   ['Puerto de Almería','Camiones y tolvas','Tolva','Tolva'],
-  [33,'Vista de la bahía','Bahia','Bahia'],
   ['San Miguel','Terraza frente al mar','Delfin','Terraza'],
   [4,'El carril bici del Zapillo','Carril','Carril'],
   ['El Zapillo','Plaza Nuestra Señora de la Luz','Luz'],
@@ -441,7 +459,7 @@ groups.push(['Paseos por los barrios','Barrios',walks])
 const el=s=>document.querySelector(s),viewer=el('dialog'),mode=el('#mode'),list=groups.flatMap(g=>g[2])
 const src=id=>'capturas/gal'+id+'.jpg'
 const walking=new Map(walks.map(([id,,name,angle])=>[name,{id,angle}]))
-for(const [id,,name] of [...centro,...poniente,...parque])walking.set(String(name??id),{id,angle:name,street:true})
+for(const [id,,name,angle=name] of [...centro,...poniente,...parque,...ferrocarril])walking.set(String(name??id),{id,angle,street:true})
 // Visitas de barrio que comparten sección con lugares numerados, como
 // las dos casetas de La Goleta. El GPS sigue hasta la mesa al aparcar.
 for(const [id,,name] of list)if(typeof id==='string' && !walking.has(name))
@@ -465,7 +483,7 @@ function href(id,image=id){
 let current=0
 groups.forEach(([title,label,items],i)=>{
   const link=document.createElement('a')
-  const anchor=items===walks?'barrios':items===centro?'centro':items===poniente?'poniente':items===parque?'parque':'grupo'+i
+  const anchor=items===walks?'barrios':items===centro?'centro':items===poniente?'poniente':items===parque?'parque':items===ferrocarril?'ferrocarril':'grupo'+i
   link.textContent=label;link.href='#'+anchor
   el('nav').insertBefore(link,el('nav label'))
   const section=document.createElement('section')

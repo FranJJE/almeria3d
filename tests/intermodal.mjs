@@ -12,6 +12,7 @@ import { at, Simulation } from '../src/simulation.js'
 import { walkLevel } from '../src/suelo.js'
 import { Traffic } from '../src/traffic.js'
 import { follow } from './a-pie.mjs'
+import { checkEstacionHistorica } from './estacion-ferrocarril.mjs'
 
 function comprobarPaso(city,puntos){
   for(let i=1;i<puntos.length;i++){
@@ -27,6 +28,7 @@ function comprobarPaso(city,puntos){
 }
 
 export function checkIntermodal(check,city,world,plan){
+  checkEstacionHistorica(check,city,world,plan)
   const a=-.324,origen=[765.54,510.99],k=city.survey?1:.674
   const esquina=city.survey?origen:offset(origen,10.63,11.172,a)
   const punto=([u,v])=>offset(esquina,k*u,k*v,a)

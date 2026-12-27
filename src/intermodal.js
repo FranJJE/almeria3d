@@ -4,6 +4,7 @@ import { vestibulo } from './intermodal-vestibulo.js'
 import { patio } from './intermodal-darsenas.js'
 import { plaza } from './intermodal-plaza.js'
 import { vistaBarrio } from './vistas-barrio.js'
+import { enlaceEstaciones } from './estacion-enlace.js'
 
 export function* intermodal(world){
   const s=planta(world)
@@ -30,4 +31,6 @@ export function* intermodal(world){
     access:p(18.793,2.213),face:p(23.433,8.899),pitch:-.094,hour:13.21,carAccess})
   vistaBarrio(city,'Oliveros',{key:'PatioIntermodal',description:'Intermodal · Andén de embarque',
     access:p(52.837,54.117),face:p(43.264,50.453),pitch:-.073,hour:11.86,carAccess})
+  yield
+  yield* enlaceEstaciones(s)
 }

@@ -1,3 +1,4 @@
+import { miradoresCable } from './cable-plan.js'
 import { places } from './almeria.js'
 import { distanciaEmbarque } from './goleta-plan.js'
 import { nearestBike } from './bicicleta.js'
@@ -102,13 +103,15 @@ export function galleryEntry(options){
   if(!/^\d+$/.test(n))return null
   const p=places[Number(n)]
   const name=options.get('vista')
-  if(!p || options.has('coche') && !(p.id===9 && ['Barrera','ParkingEstadio'].includes(name)))return p||null
+  if(!p)return null
+  // Estas fotos tienen tramo a pie propio desde la parada del coche.
+  if(p.id===8 && (name==='Reloj' || name==='Anden'))return {...p,variant:name}
+  if(p.id===33 && Object.hasOwn(miradoresCable,name))return {...p,...miradoresCable[name],variant:name}
+  if(options.has('coche') && !(p.id===9 && ['Barrera','ParkingEstadio'].includes(name)))return p
   if((p.id===36 || p.id===70) && (name==='Cien' || name==='Vuelta'))return {...p,trial:name==='Vuelta'?400:100}
   if(name==='Bicicleta' && [4,8,15,19,30,49].includes(p.id))return {...p,variant:name}
   if(p.id===30 && name==='Recogida')return {...p,variant:name}
   if(p.id===9 && name==='Penaltis')return {...p,variant:name}
-  if(p.id===8 && (name==='Reloj' || name==='Anden'))return {...p,variant:name}
-  if(p.id===33 && name==='Bahia')return {...p,variant:name,face:[-135,1056],pitch:.046}
   if(p.id===64 && name==='Noria')return {...p,variant:name}
   if(p.id===64 && name==='Cabina')return cabin()
   if(name==='Interior' && [3,8,15,23,30,49].includes(p.id))return {...p,indoor:true}
@@ -305,7 +308,8 @@ export function otherViews(item,city,traffic){
     if(place)choices.push({name:'Coger una bicicleta',place})
   }
   if(id===30 && city.survey && city.docks?.length)choices.push({name:'Coger patinete junto a los carros',place:pick('Recogida')})
-  if(id===33)choices.push({name:'Ferri desde el mirador',place:pick('Bahia')})
+  if(id===33)for(const [key,view] of Object.entries(miradoresCable))
+    choices.push({name:view.description,place:pick(key)})
   if(id===8)for(const [key,view] of Object.entries(city.entrances?.get(id)?.views||{}))
     choices.push({name:view.description,place:pick(key)})
   if(id===8 && city.rooms?.has(8))choices.push({name:'Tren en miniatura',place:pick('Maqueta')})

@@ -5,7 +5,8 @@ import { trackHeight } from './cycleways.js'
 import { isPaseo, losasPaseo } from './paseo.js'
 import { losasReyes } from './losas-reyes.js'
 import { losasTiendas } from './losas-tiendas.js'
-import { clamp, distance, len2, mix, normal, random, TAU, unit } from './math.js'
+import { bounds, clamp, distance, inside, len2, mix, normal, random, TAU, unit } from './math.js'
+import { arenaCable } from './cable-plan.js'
 import { M, Mesh, UP, tint } from './mesh.js'
 import { SURFACE } from './terrain.js'
 import { huellaHoya } from './hoya-plan.js'
@@ -51,6 +52,12 @@ function arenaBobar(land,x,z){
   const t=clamp((q.distance-13)*.116,0,1)
   return [[mix(217,189,t),mix(196,152,t),mix(166,121,t)],M.sand,6.41]
 }
+
+// El contorno de la cala cambia únicamente el acabado. Conserva la
+// pendiente que se pisa, las demás parcelas y el camino del Club de Mar.
+const cala={points:arenaCable,box:bounds(arenaCable),type:SURFACE.sand}
+const juntoAlCable=terrainStyles.slice()
+juntoAlCable[SURFACE.sand]=[0xdabf99,M.sand,5.86]
 
 // Bajo un recinto pavimentado el terreno se hunde sin dejar ver el borde.
 // En su interior, donde la celda queda cubierta por completo, baja más.
@@ -118,7 +125,9 @@ export function terrainMesh(city,x0,z0,size,near,mesh) {
   const hueco=(x,z)=>andén && andén(x,z,step)!=null?.351:hundido(land,x,z)
   const cota=(x,z)=>land.height(x,z,true)-hueco(x,z)
   const outer=x0>3260 || x0<-1650 || z0<-2700
-  const areas=near && !steps && city.parterres?.cell(x0,z0)
+  const parques=near && !steps && city.parterres?.cell(x0,z0)
+  const playaCable=land.front && x0<cala.box.x1 && x0+size>cala.box.x0 && z0<cala.box.z1 && z0+size>cala.box.z0
+  const areas=playaCable?[cala,...(parques||[])]:parques
   const edges=contornos(areas,x0,z0,n,step)
   for (let j=0;j<=n;j++) for (let i=0;i<=n;i++) {
     const x=x0+i*step,z=z0+j*step
@@ -139,12 +148,15 @@ export function terrainMesh(city,x0,z0,size,near,mesh) {
     if (Math.max(a,b,c,d)<-.8) continue
     const surface=land.type(x+step*.5,z+step*.5)
     const na=natural[k],nb=natural[k+1],nc=natural[k+n+2],nd=natural[k+n+1]
-    const base=outer || Math.max(Math.abs(na-nb),Math.abs(na-nd))>step*.145?SURFACE.rock:SURFACE.town
+    // El desnivel del cantil bajo las losas no es roca aflorando.
+    const muelle=playaCable && x>25 && x<119 && z>862 && z<916
+    const base=outer || !muelle && Math.max(Math.abs(na-nb),Math.abs(na-nd))>step*.145?SURFACE.rock:SURFACE.town
     let type=surface===SURFACE.town?base:surface
     const norm=unit([na-nb+nd-nc,2*step,na-nd+nb-nc])
     const border=edges?.[j*n+i]
-    const styles=city.survey && huellaHoya(x,z)?paratas:
+    const styles=playaCable?juntoAlCable:city.survey && huellaHoya(x,z)?paratas:
       x>-580 && x<-413 && z>-250 && z<-109?hoyaStyles:terrainStyles
+    if(playaCable && !border && surface===SURFACE.town && inside(x+step*.5,z+step*.5,arenaCable))type=SURFACE.sand
     const lados=fino && [filas[k],filas[k+n+1],columnas[k],columnas[k+1]]
     // En el centro de la celda se suman los excesos de ambos sentidos.
     if(lados && (lados.some(Array.isArray) || Math.max(lados[0],lados[1])+Math.max(lados[2],lados[3])>.1)){

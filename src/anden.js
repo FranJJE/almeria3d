@@ -4,26 +4,30 @@ import { letters } from './lettering.js'
 import { M, UP } from './mesh.js'
 import { offset, pose, TAU } from './math.js'
 
-const metal=0x5d3633,trim=0x99533e,wood=0xc19a6f,cream=0xffefcf,blue=0x25445f
+const metal=0x354833,trim=0x58613d,wood=0xc19a6f,cream=0xffefcf,blue=0x25445f
 const half=27.04,edge=14.52,axis=11.876,cap=4.376,pitch=6.611
 
 function bracket(m,base){
-  m.post(0,base,0,cap-base,.123,metal,M.metal,10,.093)
-  for(const [h,y,r,c] of [[.377,base,.211,metal],[.168,base+.353,.157,trim],
-    [.164,cap-1.304,.178,trim],[.195,cap-.427,.164,trim],[.208,cap-.248,.241,metal]]){
-    m.post(0,y,0,h,r,c,M.metal,8)
-  }
   for(const s of [-1,1]){
+    // Los dos perfiles abrazan el canalón, que desemboca en la rejilla.
+    const u=s*.155,h=cap-base
+    m.box(u,base+h/2,0,.108,h,.046,metal,M.metal)
+    for(const k of [-1,1])m.box(u,base+h/2,k*.087,.124,h,.044,trim,M.metal)
+    m.box(u,cap-.178,0,.189,.292,.304,metal,M.metal)
+    m.box(u,base+.109,0,.19,.218,.268,metal,M.metal)
     const r=1.114
-    const p=t=>[s*(r-r*Math.cos(t)),cap-r+r*Math.sin(t)-.201,0]
+    const p=t=>[s*(r-r*Math.cos(t)+.155),cap-r+r*Math.sin(t)-.201,0]
     for(let i=0;i<8;i++){
       const a=i*Math.PI/16,b=a+Math.PI/16
       m.tube(p(a),p(b),.047,.048,trim,M.metal,5,false)
-      const v=t=>[.479*s+.194*Math.cos(4*t),cap-.588+.194*Math.sin(4*t),0]
+      const v=t=>[.527*s+.194*Math.cos(4*t),cap-.588+.194*Math.sin(4*t),0]
       m.tube(v(a),v(b),.029,.029,metal,M.metal,4,false)
     }
-    m.tube([0,cap-1.199,0],[0,cap-.032,s*1.442],.063,.052,trim,M.metal,6)
+    m.tube([0,cap-1.199,0],[0,cap-.221,s*1.442],.108,.081,trim,M.metal,5,false)
+    for(let i=1;i<=5;i++)
+      m.box(.107,cap-1.136+i*.136,s*i*.213,.017,.041,.046,0x26301f,M.metal)
   }
+  m.post(0,base,0,cap-base,.071,metal,M.metal,7)
 }
 
 function sign(m,x){
@@ -75,7 +79,7 @@ function canopy(m,back){
   const v=13.699,peak=10.602,height=z=>cap+.97-.27*Math.abs(z-peak)
   for(const [z1,z2] of [[back,peak],[peak,v]]){
     const h1=height(z1),h2=height(z2)
-    m.quad([-half,h1,z1],[-half,h2,z2],[half,h2,z2],[half,h1,z1],0x826864,M.metal)
+    m.quad([-half,h1,z1],[-half,h2,z2],[half,h2,z2],[half,h1,z1],0xb8a991,M.metal)
     m.quad([-half,h1-.119,z1],[half,h1-.119,z1],[half,h2-.119,z2],[-half,h2-.119,z2],
       wood,M.iroko,[0,0,17,1])
     for(let j=-16;j<=16;j++){
@@ -87,9 +91,13 @@ function canopy(m,back){
   for(const z of [back+.09,axis,v-.081])m.box(0,cap-.095,z,2*half,.232,.149,metal,M.metal)
   m.box(0,cap+.071,v,2*half,.295,.141,trim,M.metal)
   m.box(0,cap+.202,v+.034,2*half,.049,.177,cream,M.plaster)
-  for(let i=0;i<149;i++){
-    const u=(i/149-.5)*half*2
-    m.tri([u,cap-.073,v],[u+.18,cap-.329,v],[u+.362,cap-.073,v],trim,M.metal)
+  for(const z of [axis,v-.079]){
+    m.box(0,cap-.504,z,2*half,.067,.095,metal,M.metal)
+    for(let i=0;i<120;i++){
+      const x=half*(i/60-1),k=half/60
+      for(const s of [-1,1])m.quad([x,cap-.35+s*.146,z],[x+k,cap-.35-s*.146,z],
+        [x+k,cap-.307-s*.146,z],[x,cap-.307+s*.146,z],trim,M.metal)
+    }
   }
   for(let j=-4;j<=4;j++){
     const x=j*pitch
@@ -107,6 +115,38 @@ function canopy(m,back){
   for(const x of [-16.527,3.305,16.527])sign(m,x)
 }
 
+// Barrotes blancos hacia la playa de vías, con las dos salidas laterales
+// y los claros de acceso al exterior. No ocupan la banda de circulación.
+function vallado(m,city,{point:p,yaw,scale:s},h){
+  const v=edge+.286,c=0xfffdf3
+  for(const [l,r] of [[-26.74,-14.53],[-12.12,12.12],[14.53,26.74]]){
+    const n=Math.ceil((r-l)/.241),paso=(r-l)/n
+    city.solid(...p((l+r)/2,v),(r-l)*s,.109*s,yaw,1.951*s)
+    for(let i=0;i<=n;i++){
+      const u=l+paso*i,y=h(u,v)
+      m.box(u,y+.887,v,.073,2.064,.106,c,M.metal,false)
+      if(i%8===0 && i<n){
+        const x=l+paso*Math.min(n,i+8)
+        m.tube([u,y+1.921,v],[x,h(x,v)+1.921,v],.064,.064,c,M.metal,5,false)
+      }
+    }
+  }
+}
+
+function sumideros(m,h){
+  for(let i=-16;i<16;i++){
+    const a=half*i/16,b=half*(i+1)/16
+    const q=(x,z,d=.031)=>[x,h(x,z)+d,z]
+    m.quad(q(a,axis+.121,.018),q(b,axis+.121,.018),q(b,axis-.121,.018),q(a,axis-.121,.018),0x554f41,M.metal)
+    for(let j=0;j<12;j++){
+      const x=a+(b-a)*j/12
+      m.quad(q(x,axis+.093),q(x+.057,axis+.093),q(x+.057,axis-.093),q(x,axis-.093),
+        0x221f1c,M.metal)
+    }
+    if(i%2===0)m.floor(a+.597,h(a+.597,8.972)+.014,8.972,.381,.349,0x9f907e,M.cover)
+  }
+}
+
 export function platform(world,site){
   const {city}=world,{x,y,z,point,yaw,scale:s,back}=site
   const mid=(edge+back)*.5
@@ -115,13 +155,13 @@ export function platform(world,site){
   // una cota fija y cada columna arranca de su propia losa.
   const floor=(x,z)=>city.land.base(x,z)-.014
   const h=(u,v)=>(floor(...point(u,v))-y)/s
-  const m=new LandmarkMesh()
+  const m=new LandmarkMesh(),detalle=new LandmarkMesh()
   m.at(pose(x,y,z,yaw),()=>{
     const on=(u,v,lift=0)=>[u,h(u,v)+lift,v]
     for(let i=-16;i<16;i++){
       const a=i*half/16,b=(i+1)*half/16
-      for(const [low,high,c,mat] of [[back,8.767,0xcbbdab,M.paving],[8.767,11.465,0xe6d9c5,M.paving],
-        [11.465,13.781,0xd5c8b7,M.paving],[13.781,13.962,0xedb442,M.plaster],
+      for(const [low,high,c,mat] of [[back,8.767,0xcbbdab,M.paving],[8.767,11.465,0xe3d7c8,M.paving],
+        [11.465,13.781,0xe1d1c5,M.paving],[13.781,13.962,0xbbac9b,M.plaster],
         [13.962,14.206,0xf2e5cf,M.tactile],[14.206,edge,0xc8beac,M.paving]]){
         m.quad(on(a,high),on(b,high),on(b,low),on(a,low),c,mat,[0,0,1.51,(high-low)/1.164],UP)
       }
@@ -130,7 +170,7 @@ export function platform(world,site){
     canopy(m,back)
     for(const [u,a] of [[-13.703,-.135],[20.376,Math.PI-.037]]){
       const v=8.102
-      m.at(pose(u,h(u,v),v,a),()=>luggage(m))
+      detalle.at(pose(x,y,z,yaw),()=>detalle.at(pose(u,h(u,v),v,a),()=>luggage(detalle)))
       city.solid(...point(u,v),2.321*s,1.074*s,yaw+a,1.192*s)
     }
     for(let j=-4;j<=4;j++){
@@ -138,6 +178,10 @@ export function platform(world,site){
       m.at(pose(u,0,axis),()=>bracket(m,h(u,axis)))
       city.prop('wall',...point(u,axis),yaw,.226*s,cap*s)
     }
+  })
+  detalle.at(pose(x,y,z,yaw),()=>{
+    sumideros(detalle,h)
+    if(city.survey)vallado(detalle,city,site,h)
   })
   const centre=point(0,mid)
   city.addCeiling(...centre,half*2*s,(edge-back)*s,yaw,y+(cap-.216)*s)
@@ -147,6 +191,8 @@ export function platform(world,site){
     if(!city.collision(...p,.77))city.prop('bench',...p,yaw+Math.PI,.468,.941)
   }
   fitMesh(m,x,y,z,s)
-  world.attachLandmark(...centre,m,38,874,.443)
+  fitMesh(detalle,x,y,z,s)
+  world.attachLandmark(...centre,m,38,542,.243)
+  world.attachLandmark(...centre,detalle,33,158,.241)
   return true
 }

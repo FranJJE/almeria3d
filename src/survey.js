@@ -15,6 +15,7 @@ import { caveTerrace } from './meson-plan.js'
 import { mallPaving } from './mall-plan.js'
 import { pasoPavia } from './pavia-plan.js'
 import { callesChanca } from './chanca-plan.js'
+import { enlaceCable, sobreCable } from './cable-plan.js'
 import { along, distance, len2, offset, nearest, smooth } from './math.js'
 
 export const inAlmeria=map=>map.source==='osm' && map.roads.length>2000 &&
@@ -491,7 +492,7 @@ export function surveyRoads(map){
   const refugios=r=>r.foot && r.layer<0 && (r.name==='Galería principal' || r.name==='Salida del refugio' ||
     !r.name && (r.layer===-3 && r.points.some(([x,z])=>len2(x+5,z-346.84)<.1) ||
       r.points.some(([x,z])=>len2(x+7.2,z-332.11)<.1)))
-  const roads=map.roads.filter(r=>!refugios(r)).map(road=>{
+  const roads=map.roads.filter(r=>!refugios(r) && !sobreCable(r)).map(road=>{
     // La pista de servicio de la finca experimental pasa bajo la
     // muralla de Jayrán. Conserva el paso privado, sin aceras ni rayas.
     if(road.private && !road.name && distance(road.points.at(-1),[-466.85,-68.79])<.1 &&
@@ -656,6 +657,7 @@ export function surveyRoads(map){
     roads.splice(alvarez,1,{...r,points:p.slice(0,2)},
       {...r,points:[p[1],[-76.158,343.117],p[3]],width:3.249,kerbs:[-1,-1]})
   }
+  enlaceCable(roads)
   extendPromenade(roads)
   pasosBendicho(roads)
   // El paseo de Oliveros se detenía antes de la acera, dejando la

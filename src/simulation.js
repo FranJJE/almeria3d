@@ -358,7 +358,14 @@ export class Simulation {
   startPlanHere(plan){
     const {start,goal,seat,action}=plan
     this.target(null)
-    if(goal){this.target(goal);faceWalk(this);return true}
+    if(goal){
+      // Llegar con el GPS a la cancela debe dar el mismo paseo sobre
+      // el tablero que empezar la visita desde «Qué hacer».
+      if(start.id===1 && this.canBoard)this.board()
+      this.target(goal)
+      faceWalk(this)
+      return true
+    }
     if(start.person)return this.readPortrait(start)
     if(start.indoor)return this.visitRoom(this.doorway,start.insideAt)
     if(start.trial)return this.startTrial(start)
@@ -468,7 +475,8 @@ export class Simulation {
     const entry=this.city.entrances?.get(place?.id)
     if(place?.surveyView && !this.city.collision(...place.access,.34))return {...entry,...place,p:entry?.p||place.p,carAccess:entry?.carAccess||place.carAccess}
     const view=place?.variant && entry?.views?.[place.variant]
-    if(view && !this.city.collision(...view.access,.41))return {...entry,pitch:place.pitch,...view}
+    if(view && (view.deck || !this.city.collision(...view.access,.41)))
+      return {...entry,pitch:place.pitch,...view,variant:place.variant}
     if(place?.variant && entry?.transform){
       const access=entry.transform(place.access,place.variant)
       if(!this.city.collision(...access,.41))return {...entry,access,face:entry.transform(place.face,place.variant),pitch:place.pitch}
@@ -596,8 +604,10 @@ export class Simulation {
       this.tour=previous.tour
       if(goal.parked)this.goal={...goal,p:at(this.car)}
       else if(goal.district)this.goal=districtVisit(this.city,goal)
-      else if(goal.id!=null)this.goal=this.resolve(places[goal.id])
-      else {
+      else if(goal.id!=null){
+        const ficha=places[goal.id],vistas=this.city.entrances?.get(goal.id)?.views
+        this.goal=this.resolve(vistas && Object.hasOwn(vistas,goal.variant)?{...ficha,variant:goal.variant}:ficha)
+      }else {
         const plan=goal.activity && activities(this,goal.p).find(a=>a.activity===goal.activity)
         this.goal=plan||{p:goal.p,name:goal.name,edges:this.city.net.names.get(goal.name)?.edges}
       }
@@ -780,9 +790,11 @@ export class Simulation {
       }
     }
     if(quickDrive || stadiumParking)this.resetCamera()
-    // Los rincones y los jardines sin vista desde la calzada tienen
-    // el último tramo a pie. Enlazarlo también al abrir desde la galería.
-    if(drive && place.continueOnFoot && (place.rincon || place.streetWalk && !place.roadside))this.target(place)
+    // Conservar la foto desde el coche aunque el último tramo guiado
+    // empiece en la propia parada, como ocurre en la plaza de la Estación.
+    const tramo=place.streetWalk
+    if(drive && place.continueOnFoot &&
+      (place.rincon || place.id===33 || tramo && (!place.roadside || tramo.leadIn)))this.target(place)
     if(quickRide && !drive && this.traffic?.enabled){
       if(taxiTo!=null){
         if(this.interact()==='taxi' && !this.bookTaxi(places[taxiTo]))this.taxiRank=null
@@ -803,7 +815,7 @@ export class Simulation {
   }
   board(mirador=false,view=places[33]){
     const w=this.walker
-    const p=mirador?places[33].access:cablePath[0]
+    const p=mirador?view.access:cablePath[0]
     this.placeWalker(p[0],p[1],heading(p,mirador?view.face:cablePath[1]))
     w.y=deckAt(p[0],p[1],this.city.cable).y
     w.onDeck=true
@@ -1226,7 +1238,7 @@ export class Simulation {
   // el inicio al lado por el que haya salido el personaje.
   parkingPreview(place,route,left=route?.total){
     if(!this.drive || this.car.work || this.taxiRank ||
-      !place.start?.person && !(place.continueOnFoot && place.streetWalk))return null
+      !place.start?.person && !(place.continueOnFoot && (place.streetWalk || place.id===33 || place.deck)))return null
     const start=at(this.car)
     if(!nearArrival(distance(start,destination(place,true)),route,left))return null
     const walk=this.planRoute(place,start,false)
@@ -1240,7 +1252,7 @@ export class Simulation {
       const exit=parkingRoute(this.city,start,goal)
       if(exit)return exit
     }
-    if(!drive && !this.rider && !deck){
+    if(!drive && !this.rider && !deck && !far){
       const walk=this.walkingRoute(start,place)
       if(walk)return walk
       const street=footAccess(this.city,place)||accessWalk(this.city,place)
@@ -1256,12 +1268,18 @@ export class Simulation {
     const part=deck?deckAt(...start).index:1
     let points,before=[],after=[]
     if(far){
-      const approach=deck?null:(!this.rider && (fromFootpaths(this.city,start,gate) ||
+      const rampa=this.city.entrances?.get(1)?.streetWalk
+      const approach=deck?null:(!this.rider && (rampa && joinWalk(this.city,start,rampa,false) ||
+        fromFootpaths(this.city,start,gate) ||
         fromVisit(this.city,start,gate))) || this.city.net.route(start,gate,false)
       if(!deck && !approach && distance(start,gate)>50)return null
       if(approach)before=approach.edges
       points=deck?[start]:[...(approach?.points||[start]),gate]
-      points.push(...cablePath.slice(part,-1).map(p=>p.slice(0,2)),goal)
+      // Terminar en el tramo del mirador elegido. Al volver hacia la
+      // explanada desde el extremo, recorrer los quiebros en orden inverso.
+      const end=deckAt(...goal).index
+      const via=end>=part?cablePath.slice(part,end):cablePath.slice(end,part).reverse()
+      points.push(...via.map(p=>p.slice(0,2)),goal)
     }else{
       // Desde el pie de la pasarela se sigue la misma ruta que al bajar,
       // incluidos la acera y el último tramo hasta la puerta.
@@ -1273,6 +1291,7 @@ export class Simulation {
     const bridge=Array(points.length-1-before.length-after.length).fill({road:{name:'Cable Inglés'}})
     const route=makeRoute(points,false,[...before,...bridge,...after])
     route.deck=true
+    if(deck && far)route.guidedWalk=true
     return route
   }
   replan(){

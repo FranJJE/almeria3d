@@ -150,6 +150,12 @@ En **Qué hacer → Paseos con GPS** puedes elegir entre tres distancias.
 
 En la [galería del parque y del puerto](docs/galeria.html#parque) puedes elegir una foto y llegar en coche. Al bajar, sigue el GPS a pie hasta el lugar de la foto.
 
+### Del Cable Inglés a las estaciones
+
+- [Recorre las vías](https://almeria3d.es/?real&offline&plan=lugar-1) durante 530 m hasta el mirador. Si prefieres [llegar en coche](https://almeria3d.es/?real&offline&lugar=33&coche), baja, sigue el GPS hasta la cancela y usa **Subir al mirador**. Para salir vuelve a la entrada. Desde el extremo puedes [mirar hacia la ciudad](https://almeria3d.es/?real&offline&lugar=33&vista=TierraCable).
+- [Asómate al memorial](https://almeria3d.es/?real&offline&lugar=33&vista=ExplanadaCable). A ras de suelo, el [paseo de las Almadrabillas](https://almeria3d.es/?real&offline&plan=PaseoAlmadrabillas) bordea el Monumento a la Tolerancia y sigue hasta la cala. Son 100 m en el plano incluido.
+- [Pasea del andén histórico a las taquillas](https://almeria3d.es/?real&offline&plan=PaseoEstaciones). Rodea la estación, busca el reloj en la vidriera y cruza por la plaza hacia los autobuses. Son 171 m. La [galería](docs/galeria.html#ferrocarril) permite también volver a la fachada iluminada, entrar al vestíbulo o acercarse a la maqueta.
+
 ### Más recorridos
 
 En el mapa incluido puedes probar estos recorridos desde la [galería de los barrios](docs/galeria.html#barrios).

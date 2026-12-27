@@ -68,16 +68,16 @@ function side(m,w,h,office){
   }
 }
 
-function roofFrame(m,w,d,beam){
+function roofFrame(m,w,d,beam,rise){
   for(const s of [-1,1]){
-    m.quad([s*w,beam,d],[s*w,beam,-d],[0,beam+2.214,-d],[0,beam+2.214,d],0x926749,M.iroko,[0,0,5,6])
+    m.quad([s*w,beam,d],[s*w,beam,-d],[0,beam+rise,-d],[0,beam+rise,d],0x926749,M.iroko,[0,0,5,6])
     for(let j=0;j<10;j++)
-      m.box(s*w*(j+.5)/10,beam+2.214*(.947-j*.1)-.087,0,.116,.174,2*d,iron,M.metal)
+      m.box(s*w*(j+.5)/10,beam+rise*(.947-j*.1)-.087,0,.116,.174,2*d,iron,M.metal)
     for(const z of [-2.32,0,2.32]){
-      m.tube([0,beam+2.122,z],[s*w,beam-.068,z],.119,.119,red,M.metal,6)
+      m.tube([0,beam+rise-.092,z],[s*w,beam-.068,z],.119,.119,red,M.metal,6)
       m.box(s*w/2,beam-.116,z,w,.189,.174,red,M.metal)
       for(let j=0;j<9;j++){
-        const x=s*w*j/9,y=beam+2.122*(1-j/9)
+        const x=s*w*j/9,y=beam+(rise-.092)*(1-j/9)
         m.tube([x,y,z],[x,beam-.143,z],.054,.054,red,M.metal,5,false)
         m.tube([x,y,z],[x+s*w/9,beam-.114,z],.061,.061,red,M.metal,5,false)
       }
@@ -108,7 +108,7 @@ function seats(m,r){
 }
 
 function draw(m,r,roof,tiles){
-  const {w,d,beam,dial,radius,glassHall}=r
+  const {w,d,beam,rise,dial,radius,glassHall}=r
   r.mobiles=[]
   tiles.floor(0,0,0,w*2,d*2,0xf5dfc2,M.porcelain,[0,0,2*w,2*d])
   for(const s of [-1,1]){
@@ -124,7 +124,7 @@ function draw(m,r,roof,tiles){
     m.floor(1.73*s,.005,0,.124,2*d,blue,M.plaster)
   }
   r.block(-w+.348,0,.752,6.526,3.681)
-  roofFrame(roof,w,d,beam)
+  roofFrame(roof,w,d,beam,rise)
   seats(m,r)
   modelRailway(m,r)
   r.person(-6.942,-1.912,-Math.PI/2,6)
@@ -135,7 +135,7 @@ function draw(m,r,roof,tiles){
 export function vestibule(city,site,structure){
   const {front,back,point,yaw,y,scale}=site,d=(front+back)*.5
   registerRoom(city,8,[...point(0,(back-front)*.5),scale,yaw+Math.PI],y+.062,{
-    ...structure,...trainDrive,draw,w:structure.bay,d,h:structure.beam+2.214,
+    ...structure,...trainDrive,draw,w:structure.bay,d,h:structure.beam+structure.rise,
     title:'Vestíbulo histórico',label:'Estación',polished:true,
     entry:[.32,1.189,0,-.277],exit:[0,d],aim:1.101,
     doors:[[0,d+1.191,2.324],[0,-d-1.161,2.122,Math.PI,[-.32,-1.189,Math.PI,-.277]]],
