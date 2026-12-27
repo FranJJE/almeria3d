@@ -302,3 +302,44 @@ test('El freno de mano cruza el coche, sujeta en parado y no depende de los foto
   arranque.tick(1.5,1,{run:true})
   assert.ok(arranque.car.speed>5)
 })
+
+test('Las marcas de neumático aparecen al derrapar, se limitan y no dejan huecos',async()=>{
+  const {Huellas,HuellasView}=await import('../src/huellas.js')
+  const s=escena({speed:17})
+  s.sim.huellas=new Huellas()
+  s.tick(.5,0,{right:0})
+  assert.equal(s.sim.huellas.n,0)
+  for(let i=0;i<150;i++)s.tick(1/120,0,{right:1,run:true})
+  const h=s.sim.huellas
+  assert.ok(h.n>20 && h.n<=320,h.n)
+  // El final de un tramo coincide con el principio del siguiente.
+  const q=h.datos
+  let unidos=0
+  for(let i=0;i<h.n;i++)for(let j=0;j<h.n;j++)
+    if(i!==j && Math.hypot(q[i*13+9]-q[j*13],q[i*13+11]-q[j*13+2])<1e-6)unidos++
+  assert.ok(unidos>h.n*.6,unidos+' de '+h.n)
+  for(let i=0;i<h.n*13;i++)assert.ok(Number.isFinite(q[i]))
+  const items=[],subidas=[]
+  const view=new HuellasView({upload:m=>(subidas.push(m.count),{}),update:(g,m)=>subidas.push(m.count)})
+  view.draw(items,h);view.draw(items,h)
+  assert.equal(subidas.length,1)
+  assert.equal(subidas[0],h.n*6)
+  assert.ok(items.every(o=>o.blend))
+  // Un viaje rápido no une dos puntos alejados y el anillo no crece.
+  for(let i=0;i<2000;i++)h.pisar(0,i*.5,0,0,.2,1)
+  assert.equal(h.n,320)
+  h.pisar(0,5000,0,0,.2,1)
+  const version=h.version
+  h.pisar(0,5000.1,0,0,.2,1)
+  assert.equal(h.version,version)
+})
+
+test('Un coche golpeado que se retira del tráfico deja de deslizar',()=>{
+  const s=escena({speed:14}),a=s.coche(0,-9)
+  s.tick(.6)
+  assert.ok(a.golpe)
+  s.traffic.cars.length=0
+  const {x,z}=a
+  s.tick(.2,0,{brake:true})
+  assert.deepEqual([a.x,a.z,a.golpe,s.traffic.golpes.length],[x,z,null,0])
+})

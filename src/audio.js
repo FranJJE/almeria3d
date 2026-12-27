@@ -275,8 +275,14 @@ export class Sound {
         this.hit(361,.21,.65,false,'sawtooth',.99);this.hit(455,.157,.63,false,'triangle'); break
       case 'door':
         this.hit(785,.51,.21,true);this.hit(168,.53,.27,false,'sine',.26,.034);break
-      case 'bump':
-        this.hit(115,.65,.38,false,'triangle',.29);this.hit(1293,.79,.42,true);break
+      case 'bump':{
+        // Un roce suena menos que un choque a fondo.
+        const k=Math.min(1.25,Math.max(.4,(+value||7)/11))
+        this.hit(115,.65*k,.3+.1*k,false,'triangle',.29);this.hit(1293,.79*k,.34+.1*k,true);break
+      }
+      case 'pito':
+        // El conductor al que has golpeado protesta medio segundo después.
+        this.hit(404,.1,.46,false,'sawtooth',.99,.38);this.hit(509,.075,.44,false,'triangle',1,.38);break
       case 'inside':
         this.hit(664,.183,.48,true)
         if(value===30)this.hit(922,.046,.16,false,'sine',1,.21)

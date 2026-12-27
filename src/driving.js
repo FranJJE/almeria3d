@@ -6,6 +6,7 @@ import { SURFACE } from './terrain.js'
 import { parkingSpeed } from './mall-plan.js'
 import { beltLimit } from './tunnel.js'
 import { leaveRank } from './taxista.js'
+import { marcar } from './huellas.js'
 import { atropellar,chocar,frenarDerrape,paredCercana } from './golpes.js'
 
 const gravity=9.81
@@ -303,6 +304,7 @@ export function driveCar(sim,dt,input){
     c.speed=old
     s.deriva=false
     skid(sim,c,s,b,grip,brake || hand,dt)
+    marcar(sim,c,s,b)
     gearbox(c,s,gas,model?.max??45,dt)
     fitChassis(c,sim.city,dt,(c.speed-old)/dt,s.side*3)
     if(sim.exitRequested && Math.abs(c.speed)<.15)sim.exitVehicle()
@@ -313,11 +315,13 @@ export function driveCar(sim,dt,input){
     const locked=hand && c.wheels?.slice(2)
     const lateral=drift(sim,c,s,b,model,gas,brake,hand,grip,dt)
     if(locked && c.wheels)c.wheels.set(locked,2)
+    marcar(sim,c,s,b)
     gearbox(c,s,hand?0:gas,model?.max??45,dt)
     fitChassis(c,sim.city,dt,(c.speed-old)/dt,lateral)
     if(sim.exitRequested && Math.abs(c.speed)<.15)sim.exitVehicle()
     return
   }
+  sim.huellas?.soltar()
   const v=(old+c.speed)*.5,force=(c.speed-old)/dt+gravity*Math.sin(c.pitch)
   let lateral=cornering(c,s,b,v,force,grip,dt)
   const merge=c.work?.lane && leaveRank(c,dt,input)

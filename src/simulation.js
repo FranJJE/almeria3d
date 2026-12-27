@@ -62,6 +62,7 @@ import { movement,person,probe,slideContact,freeStep } from './contactos.js'
 import { roofAngle } from './camara-trafico.js'
 import { SURFACE } from './terrain.js'
 import { avanzarGolpes } from './golpes.js'
+import { Huellas } from './huellas.js'
 
 export const cameraNames=['Seguimiento','Panorámica','Primera persona']
 export const asDistance=n=>n>=1000?(n/1000).toFixed(1).replace('.',',')+' km':Math.round(n)+' m'
@@ -255,6 +256,7 @@ export class Simulation {
     this.routeWait=0
     this.lastNotice=-2
     this.impact=0
+    this.huellas=new Huellas()
     this.exitRequested=false
     this.camera={yaw:0,pitch:.195,length:6.7,manual:0}
     if(traffic)traffic.sight=()=>({yaw:this.camera.yaw+(this.lookBack?Math.PI:0),length:this.view===2?0:this.camera.length})

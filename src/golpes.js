@@ -92,12 +92,13 @@ function anotar(t,a,g){
 function soltar(t,a,q){
   const nuevo=!a.golpe
   anotar(t,a,{vx:q.vx,vz:q.vz,w:clamp(q.w,-3.4,3.4),quieto:0,espera:2.3+(a.id||0)%5*.37})
-  if(!nuevo)return
+  if(!nuevo)return false
   // Al perder el carril dejan de valer el giro y el adelantamiento.
   a.corner=a.choice=a.pass=null
   a.withdraw=a.edgeSpace=a.stuck=0
   a.hazards=a.braking=true
   a.passing=a.rejoin=false
+  return true
 }
 
 // Derribar a un peatón o a quien va sobre dos ruedas. El cuerpo sale
@@ -141,7 +142,7 @@ export function chocar(sim,c,s,b,contacto,normal,roce=false){
   else punto=[contacto.x-nx*contacto.r,contacto.z-nz*contacto.r]
   const cierre=impulso(a,q,nx,nz,...punto)
   if(cierre<umbralChoque)return
-  if(libre)soltar(t,otro,q)
+  if(libre && soltar(t,otro,q))sim.event?.('pito')
   // En un roce el coche sigue la tangente. Sólo se empuja al otro.
   if(roce)return cierre
   const sn=Math.sin(c.yaw),cs=Math.cos(c.yaw)
@@ -424,7 +425,7 @@ export function embestir(sim,c,candidata){
   if(cierre<umbralChoque)return
   const a={x:c.x,z:c.z,vx,vz,w:0,im:1/masa,ii:0},q=cuerpo(hit.actor)
   if(!impulso(a,q,hit.nx,hit.nz,...puntoContacto(hit.part,hit.obstacle)))return
-  soltar(t,hit.actor,q)
+  if(soltar(t,hit.actor,q))sim.event?.('pito')
   c.speed=a.vx*sn-a.vz*cs
   return {cierre}
 }
@@ -453,7 +454,10 @@ export function avanzarGolpes(t,dt,player,car,rider=null){
   // llamada llega con el tiempo de un fotograma entero.
   const n=Math.max(1,Math.ceil(dt*120-1e-6)),h=dt/n
   for(let i=0;i<n;i++)for(let k=t.golpes.length-1;k>=0;k--){
-    const a=t.golpes[k],g=a.golpe
+    const a=t.golpes[k]
+    // Quien ha salido de la calle por lejanía deja de moverse a ciegas.
+    if(!t.cars.includes(a) && !t.peds.includes(a) && !t.riders.list.includes(a))a.golpe=null
+    const g=a.golpe
     if(g)(g.rueda?volcar:g.rumbo!=null?caer:deslizar)(t,a,h,player,car,rider)
     if(!a.golpe)t.golpes.splice(k,1)
   }
