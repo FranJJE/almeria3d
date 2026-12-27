@@ -4,7 +4,7 @@ import { vuelo } from './escaparates-centro.js'
 import { contorno, frente, paño } from './levante-arquitectura.js'
 import { alta } from './locales-centro.js'
 import { placaCalle } from './mendez-nunez.js'
-import { random } from './math.js'
+import { offset, random } from './math.js'
 import { M, tint } from './mesh.js'
 import { ventana } from './ventanas.js'
 
@@ -152,6 +152,11 @@ export function bilbaina(city,finca){
   b.levels=2
   for(let i=11;i<=17;i++)(b.frentesCentro??=[])[i]=casa
   const t=alta(city,b,17,5.556,7.12,'door','','85',()=>true,'Calle Real')
-  if(t)t.aliases='Casa de la Bilbaína antigua tienda de ultramarinos'
+  if(t){
+    t.aliases='Casa de la Bilbaína antigua tienda de ultramarinos'
+    // Desde la acera de enfrente el ojo acaba en la reja del 74.
+    t.arrival={access:offset(t.wall,-.699,.747,Math.atan2(t.dz,t.dx)),face:t.face,
+      carAccess:[-174.59,312.02],pitch:-.169}
+  }
   return t
 }

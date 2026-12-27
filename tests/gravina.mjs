@@ -60,6 +60,19 @@ export function checkGravina(check,city){
     assert.equal(casas.size,5)
   })
 
+  check(titulo+'La cámara de los portales 74 y 85 de Real evita las rejas de la acera opuesta',()=>{
+    for(const nombre of ['Real 74','La Bilbaina']){
+      const entrada=addressEntry(city,nombre,origen)
+      for(const proporcion of [9/19,16/9]){
+        const s=new Simulation(city)
+        assert.ok(s.visit(entrada,false))
+        const {eye:[x,,z],hideActor}=s.viewpoint(.6,proporcion)
+        assert.ok(!hideActor && !city.buildingAt(x,z,.67),nombre)
+        assert.ok(distance(at(s.player),entrada.premise.wall)<1.17,nombre)
+      }
+    }
+  })
+
   check(titulo+'El arco de Braulio Moreno se cruza en ambos sentidos y recupera la partida bajo la bóveda',()=>{
     const calle=city.net.names.get('Calle Braulio Moreno').edges
     const e=calle.find(t=>t.road.foot && distance(t.a,[-178.44,319.17])<.05)

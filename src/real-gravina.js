@@ -5,6 +5,7 @@ import { vuelo } from './escaparates-centro.js'
 import { letters } from './lettering.js'
 import { cuarterones, paño } from './levante-arquitectura.js'
 import { alta } from './locales-centro.js'
+import { offset } from './math.js'
 import { M } from './mesh.js'
 import { portalSolis } from './portales-solis.js'
 import { ventana } from './ventanas.js'
@@ -98,6 +99,8 @@ export function portalesReal(city,finca){
   const t=portalSolis(city,finca,{parcela:[-183.445,301.725,17],caras:[15],modelo:setentaDos,
     altura:11.758,plantas:3,puerta:[15,10.03,-1.141,1.514,'72'],calle:'Calle Real'})
   if(t)alta(city,finca(-183.445,301.725),15,5.662,9.694,'fashion','Le Petit Bébé','72',petit,'Calle Real')
-  portalSolis(city,finca,{parcela:[-183.595,309.36,8],caras:[6],modelo:setentaCuatro,
+  const reja=portalSolis(city,finca,{parcela:[-183.595,309.36,8],caras:[6],modelo:setentaCuatro,
     altura:8.794,plantas:2,puerta:[6,8.67,-1.571,1.395,'74'],calle:'Calle Real'})
+  if(reja)reja.arrival={access:offset(reja.wall,-.741,.564,Math.atan2(reja.dz,reja.dx)),face:reja.face,
+    carAccess:[-175.66,314.211],pitch:-.149}
 }
