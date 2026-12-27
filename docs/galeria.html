@@ -121,6 +121,7 @@ const groups=[
   [23,"Centro Comercial Mediterráneo"],
   [23,"Alcampo y la gasolinera","Alcampo"],
   [23,"Paseo de palmeras","PaseoComercial"],
+  [23,"Porche de la puerta norte","PaseoNorte"],
   [23,"Aparcamiento cubierto","Parking"],
   [23,"Ascensores","Ascensor"],
   [23,"Cintas mecánicas","Interior23"],
@@ -746,6 +747,15 @@ const tren=[
   ['TrenEstacion','La estación de ferrocarril al anochecer','TrenEstacion']
 ]
 groups.push(['En el tren turístico de Almería','Tren turístico',tren])
+const comerciales=[
+  [23,'El porche sur de Mediterráneo al anochecer','PalmerasSur'],
+  ['PaseoMediterraneo','Paseo con GPS desde las palmeras hasta la galería','PaseoMediterraneo'],
+  [23,'Entrar por las correderas de la puerta norte','Cristaleras'],
+  [25,'La nueva marquesina de la puerta sur','MarquesinaSur'],
+  ['PaseoTorrecardenas','Paseo con GPS por Torrecárdenas al encenderse las luces','PaseoTorrecardenas'],
+  [25,'Salida a la plaza de las fuentes','MarquesinaPlaza']
+]
+groups.push(['Dos paseos por Mediterráneo y Torrecárdenas','Centros comerciales',comerciales])
 // Los destinos numéricos conservan su número de lugar. Los demás son
 // accesos de barrio y no necesitan un número de descubrimiento.
 const walks=[
@@ -854,7 +864,7 @@ groups.push(['Paseos por los barrios','Barrios',walks])
 const el=s=>document.querySelector(s),viewer=el('dialog'),mode=el('#mode'),list=groups.flatMap(g=>g[2])
 const src=id=>'capturas/gal'+id+'.jpg'
 const walking=new Map(walks.map(([id,,name,angle])=>[name,{id,angle}]))
-for(const [id,,name,angle=name] of [...centro,...poniente,...parque,...ferrocarril,...cine,...litoral,...calles,...abastos,...toros,...infantil,...parques,...campus,...hospital,...quinientas,...luteria,...refugios,...santaisabel,...ciudadjardin,...apolo,...puras,...villaespesa,...gerona,...circular,...belen,...sanjuan,...fischer,...visitas])walking.set(String(name??id),{id,angle,street:true})
+for(const [id,,name,angle=name] of [...centro,...poniente,...parque,...ferrocarril,...cine,...litoral,...calles,...abastos,...toros,...infantil,...parques,...campus,...hospital,...quinientas,...luteria,...refugios,...santaisabel,...ciudadjardin,...apolo,...puras,...villaespesa,...gerona,...circular,...belen,...sanjuan,...fischer,...visitas,...comerciales])walking.set(String(name??id),{id,angle,street:true})
 // Visitas de barrio que comparten sección con lugares numerados, como
 // las dos casetas de La Goleta. El GPS sigue hasta la mesa al aparcar.
 for(const angle of ['Aulario','Biblioteca'])walking.set(angle,{id:19,angle,street:true})
@@ -932,7 +942,8 @@ const shops=new Map([
 function href(id,image=id){
   if(garageImages.has(image))return garageImages.get(image)
   const car=mode.checked?'&coche':''
-  if(tren.some(([,,foto])=>foto===image))return '../Almeria.html?real&offline&plan='+id+car
+  if(tren.some(([,,foto])=>foto===image) || comerciales.some(([plan,,foto])=>foto===image && typeof plan==='string'))
+    return '../Almeria.html?real&offline&plan='+id+car
   if(shops.has(image))return '../Almeria.html?real&offline&buscar='+encodeURIComponent(shops.get(image))+car
   const stop=walking.get(String(image))
   if(stop){
@@ -947,7 +958,7 @@ function href(id,image=id){
 let current=0
 groups.forEach(([title,label,items],i)=>{
   const link=document.createElement('a')
-  const anchor=items===walks?'barrios':items===centro?'centro':items===poniente?'poniente':items===parque?'parque':items===ferrocarril?'ferrocarril':items===cine?'cine':items===litoral?'litoral':items===calles?'calles':items===abastos?'abastos':items===toros?'toros':items===infantil?'infantil':items===parques?'parques':items===campus?'campus':items===hospital?'hospital':items===quinientas?'quinientas':items===luteria?'luteria':items===refugios?'refugios':items===santaisabel?'santaisabel':items===ciudadjardin?'ciudadjardin':items===apolo?'apolo':items===puras?'puras':items===villaespesa?'villaespesa':items===gerona?'gerona':items===circular?'circular':items===belen?'belen':items===sanjuan?'sanjuan':items===fischer?'fischer':items===visitas?'visitas':items===tren?'tren':'grupo'+i
+  const anchor=items===walks?'barrios':items===centro?'centro':items===poniente?'poniente':items===parque?'parque':items===ferrocarril?'ferrocarril':items===cine?'cine':items===litoral?'litoral':items===calles?'calles':items===abastos?'abastos':items===toros?'toros':items===infantil?'infantil':items===parques?'parques':items===campus?'campus':items===hospital?'hospital':items===quinientas?'quinientas':items===luteria?'luteria':items===refugios?'refugios':items===santaisabel?'santaisabel':items===ciudadjardin?'ciudadjardin':items===apolo?'apolo':items===puras?'puras':items===villaespesa?'villaespesa':items===gerona?'gerona':items===circular?'circular':items===belen?'belen':items===sanjuan?'sanjuan':items===fischer?'fischer':items===visitas?'visitas':items===tren?'tren':items===comerciales?'comerciales':'grupo'+i
   link.textContent=label;link.href='#'+anchor
   el('nav').insertBefore(link,el('nav label'))
   const section=document.createElement('section')

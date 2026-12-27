@@ -125,6 +125,11 @@ function neighbourhoods(city,add){
     const ends=paths.get(walk)
     for(const i of [0,1])if(!ends[i] && distance(walk.points.at(i?-1:0),place.access)<.15)ends[i]=place
   }
+  for(const id of [23,25]){
+    const sitio=city.entrances?.get(id)
+    for(const [variant,v] of Object.entries(sitio?.views||{}))
+      if(v.parkWalk)register(v.parkWalk,{...sitio,...v,variant})
+  }
   const barrios=new Set([...(city.districtViews?.keys()||[]),...(city.vistasBarrio?.keys()||[])])
   for(const name of barrios){
     const view=city.districtViews?.get(name)

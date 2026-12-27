@@ -115,6 +115,8 @@ export function galleryEntry(options){
   if(!p)return null
   // Estas fotos tienen tramo a pie propio desde la parada del coche.
   if(p.id===8 && (name==='Reloj' || name==='Anden'))return {...p,variant:name}
+  if(p.id===23 && (name==='PalmerasSur' || name==='Cristaleras') ||
+    p.id===25 && (name==='MarquesinaSur' || name==='MarquesinaPlaza'))return {...p,variant:name}
   if(p.id===17 && ['Subida','Reja','Bahia','Prismaticos'].includes(name))return districtEntry('Barranco Caballar',name)
   if(p.id===11 && (name==='Sol' || name==='Sombra' || name==='Ruedo' && options.has('coche')))
     return districtEntry('Plaza de Toros',name==='Sombra'?undefined:name)
@@ -216,7 +218,7 @@ const angles={
   CineEscalera:[25,'Escalera exterior',[2593.359,-2464.69],[2608.122,-2445.832],-.217,true],
   CineMirador:[25,'Vista desde el descansillo',[2607.413,-2446.149],[2579.307,-2433.378],.177,true],
   CineTiendas:[25,'Pasaje de las tiendas',[2648.463,-2446.667],[2709.885,-2465.543],-.196,true],
-  CineSur:[25,'Puerta sur',[2661.489,-2348.916],[2671.527,-2363.125],-.161,true],
+  CineSur:[25,'Puerta sur',[2661.489,-2348.916],[2671.527,-2363.125],-.232,true],
   MediaMarkt:[25,'MediaMarkt',[2593.972,-2307.49],[2617.362,-2296.591],-.246,true],
   LeroyMerlin:[25,'Leroy Merlin',[2502.59,-2313.42],[2467.462,-2299.89],-.146,true],
   Materno:[24,'Materno Infantil Princesa Leonor',[1945.871,-2421.523],[1951.489,-2450.616],-.37,true],
@@ -337,7 +339,7 @@ export function otherViews(item,city,traffic){
   }
   if(id===17)for(const view of city.districtViews?.get('Barranco Caballar')?.angles||[])
     choices.push({name:view.description,place:pick(view.key)})
-  if(id===8 || id===23)for(const [key,view] of Object.entries(city.entrances?.get(id)?.views||{}))
+  if(id===8 || id===23 || id===25)for(const [key,view] of Object.entries(city.entrances?.get(id)?.views||{}))
     choices.push({name:view.description,place:pick(key)})
   if(id===8 && city.rooms?.has(8))choices.push({name:'Tren en miniatura',place:pick('Maqueta')})
   if(id===15 && city.rooms?.get(15)?.arrivals?.Piano)choices.push({name:'Tocar el piano de cola',place:pick('Piano')})

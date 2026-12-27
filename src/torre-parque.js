@@ -38,6 +38,13 @@ function retailStrip(site,p,q,stores){
         })
         m.box(0,5.936,.957,size+.117,.372,2.393,white,M.plaster)
         m.box(0,5.872,2.191,size,.116,.112,0xffefcf,M.light)
+        if(stores.length>2){
+          const n=Math.ceil(size/.531)
+          for(let j=0;j<n;j++)
+            m.box(size*((j+.5)/n-.5),5.915,3.064,.108,.216,1.758,steel,M.metal)
+          m.box(0,5.945,3.877,size,.328,.159,coal,M.metal)
+          m.box(0,5.773,3.802,size,.047,.093,0xffe6bd,M.lamp)
+        }
       })
       used+=size
     }

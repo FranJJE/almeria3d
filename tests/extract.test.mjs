@@ -1,6 +1,7 @@
 import { checkPlaza } from './plaza-espana.mjs'
 import { checkDistricts } from './recorridos-barrios.mjs'
 import { checkTrenTuristico } from './tren-turistico.mjs'
+import { checkCentrosComerciales } from './centros-comerciales.mjs'
 import { checkRooms } from './salas.mjs'
 import { checkParatas } from './paratas.mjs'
 import { checkAlmanzor } from './almanzor.mjs'
@@ -1700,6 +1701,7 @@ verify('La migración del GPS elimina únicamente las etiquetas obsoletas de la 
 
 checkDistricts(verify,city,world,'Mapa incluido')
 checkTrenTuristico(verify,city,'Mapa incluido')
+checkCentrosComerciales(verify,city,world,'Mapa incluido')
 checkPlaza(verify,city,world)
 checkRooms(verify,city)
 checkCatedral(verify,city,world)

@@ -1,5 +1,13 @@
 # Almería · A tu aire
 
+## Mediterráneo y Torrecárdenas · 28 de diciembre de 2026
+
+En [Mediterráneo](http://127.0.0.1:4173/?real&offline&plan=PaseoMediterraneo), el GPS va del porche rojo a la entrada norte por el paseo de palmeras (162 m). Las dos puertas de cristal se abren al acercarte. Puedes entrar y salir por cualquiera de ellas. En [Torrecárdenas](http://127.0.0.1:4173/?real&offline&plan=PaseoTorrecardenas) recorre las dos marquesinas curvas, la esquina de Primark y la galería hasta las fuentes (198 m). El paso junto a la escalera está a nivel de calle.
+
+En el plano aproximado los dos recorridos miden 92 m. El de [Torrecárdenas](http://127.0.0.1:4173/?local&offline&plan=PaseoTorrecardenas) se queda en el exterior, entre los restaurantes y los cines. Las [seis vistas](docs/galeria.html#comerciales) y las [pruebas](tests/centros-comerciales.mjs) cubren la llegada, la vuelta, el guardado y la apertura independiente de las correderas. Siguiente tramo en las 500 Viviendas, desde el Kiosko Matías.
+
+La publicación anterior del tren turístico dejó `master` en `028e0c3` y `web` en `ba8cf3a`. Los 83 archivos de la distribución coincidían con la rama publicada.
+
 ## Tren turístico · 27 de diciembre de 2026
 
 [Viaje en el mapa incluido](http://127.0.0.1:4173/?real&offline&plan=TrenTuristico) · [Plano aproximado](http://127.0.0.1:4173/?local&offline&plan=TrenTuristico) · [Seis capturas](docs/galeria.html#tren) · [Controles](GUIA.md#una-vuelta-en-el-tren-turístico)
