@@ -1,11 +1,12 @@
 import { coupe,personal,roadBody } from './body-spec.js'
 import { chassis,movement,probe,slideContact } from './contactos.js'
 import { fitChassis,rollWheels } from './chassis.js'
-import { angle,clamp,damp,len2,mix,nearest,smooth } from './math.js'
+import { angle,clamp,damp,len2,mix,smooth } from './math.js'
 import { SURFACE } from './terrain.js'
 import { parkingSpeed } from './mall-plan.js'
 import { beltLimit } from './tunnel.js'
 import { leaveRank } from './taxista.js'
+import { atropellar,chocar,frenarDerrape,paredCercana } from './golpes.js'
 
 const gravity=9.81
 
@@ -124,19 +125,6 @@ function cornering(c,s,b,v,force,grip,dt){
   return mix(target*v,lateral,amount)
 }
 
-function wallNormal(city,contact){
-  const {x,z,r}=contact
-  const building=city.buildingAt(x,z,r)
-  let point=null
-  for(const ring of building?[building.points,...(building.holes||[])]:[]){
-    for(let i=0;i<ring.length;i++){
-      const q=nearest(x,z,ring[i],ring[(i+1)%ring.length])
-      if(!point || q.d<point.d)point=q
-    }
-  }
-  if(point && point.d>.001)return [(x-point.x)/point.d,(z-point.z)/point.d]
-}
-
 function move(sim,c,s,b,dx,dz,turn,ds,dt){
   const blocked=carMotion(sim,c,b,dt)
   if(!dx && !dz && !turn)return
@@ -150,8 +138,21 @@ function move(sim,c,s,b,dx,dz,turn,ds,dt){
       sim.lastNotice=sim.time
       sim.announce(kind==='edge'?'Límite del mapa':'Orilla del Mediterráneo')
     }
-    let speed=Math.abs(old)
-    if(!straight){
+    let speed=Math.abs(old),crash
+    const sn=Math.sin(heading),cs=Math.cos(heading)
+    const kept=kind==='pedestrian' && straight &&
+      atropellar(sim,c,straight,sn*old+cs*s.side,cs*-old+sn*s.side,b)
+    if(kept){
+      // El cuerpo cede y el coche apenas pierde velocidad. Esperar un
+      // subpaso para que se aparte antes de seguir avanzando.
+      dx=dz=turn=ds=0
+      c.speed*=kept
+      s.side*=kept
+      sim.event('bump',speed*.35)
+      sim.impact=Math.max(sim.impact,.16)
+      s.pitch.velocity-=Math.sign(old)*Math.min(.16,speed*.012)
+      speed=0
+    }else if(!straight){
       // The nose or tail brushed the verge. Allow the car to straighten.
       turn=0
       c.speed*=Math.exp(-2.915*dt)
@@ -168,9 +169,9 @@ function move(sim,c,s,b,dx,dz,turn,ds,dt){
       }
       let normal=straight
       if(straight.hit==='wall'){
-        const wall=wallNormal(sim.city,straight)
+        const wall=paredCercana(sim.city,straight.x,straight.z,straight.r)
         if(wall){
-          const [nx,nz]=wall,into=nx*dx+nz*dz
+          const {nx,nz}=wall,into=nx*dx+nz*dz
           if(into<0)normal={nx,nz,delta:-(1-lo)*into}
         }
       }
@@ -181,12 +182,18 @@ function move(sim,c,s,b,dx,dz,turn,ds,dt){
         c.speed*=Math.exp(-dt*(.26+step.loss*step.loss*8))
         ds=dx*Math.sin(heading)-dz*Math.cos(heading)
         speed*=step.loss
+        chocar(sim,c,s,b,straight,normal,true)
+        s.side=s.yawRate=0
       }else{
         dx*=lo;dz*=lo;ds*=lo;turn*=lo
-        c.speed=c.work?.lane || kind==='pedestrian' || speed<1.6?0:-Math.sign(old)*Math.min(1.62,speed*.095)
+        crash=!c.work?.lane && kind!=='pedestrian' && chocar(sim,c,s,b,straight,normal)
+        if(crash)speed=crash
+        else{
+          c.speed=c.work?.lane || kind==='pedestrian' || speed<1.6?0:-Math.sign(old)*Math.min(1.62,speed*.095)
+          s.side=s.yawRate=0
+        }
         c.brake=true
       }
-      s.side=s.yawRate=0
     }
     if(speed>2.9 && sim.impact<.1 && kind!=='pedestrian'){
       sim.event('bump',speed)
@@ -202,6 +209,24 @@ function move(sim,c,s,b,dx,dz,turn,ds,dt){
   c.odometer+=ds
   c.spin=c.odometer/s.body.r
   sim.distanceDriven+=len2(dx,dz)
+  return hit
+}
+
+// Tras un golpe descentrado las ruedas patinan. El coche conserva su
+// velocidad en la calle mientras gira, hasta que los neumáticos agarran.
+function skid(sim,c,s,b,grip,brake,dt){
+  const q={f:c.speed,l:s.side,w:s.yawRate}
+  frenarDerrape(q,dt,(brake?8.6:2.4)*grip,8.4*grip)
+  c.speed=q.f;s.side=q.l;s.yawRate=q.w
+  const turn=q.w*dt,mid=c.yaw+turn*.5,sn=Math.sin(mid),cs=Math.cos(mid)
+  const hit=move(sim,c,s,b,(sn*q.f+cs*q.l)*dt,(sn*q.l-cs*q.f)*dt,turn,q.f*dt,dt)
+  if(!hit){
+    const u=Math.cos(turn),v=Math.sin(turn)
+    c.speed=q.f*u+q.l*v
+    s.side=q.l*u-q.f*v
+  }
+  c.slide=damp(c.slide,Math.abs(q.l),11,dt)
+  s.derrape=Math.abs(s.side)<.4 && Math.abs(s.yawRate)<.3?0:Math.max(0,s.derrape-dt)
 }
 
 export function driveCar(sim,dt,input){
@@ -221,6 +246,14 @@ export function driveCar(sim,dt,input){
   if(c.signal){
     if(c.signal*c.steer>.093 && speed>.54)c.turned=true
     if(c.turned && c.signal*c.steer<.028)c.signal=0
+  }
+  if(s.derrape>0){
+    c.speed=old
+    skid(sim,c,s,b,grip,brake,dt)
+    gearbox(c,s,gas,model?.max??45,dt)
+    fitChassis(c,sim.city,dt,(c.speed-old)/dt,s.side*3)
+    if(sim.exitRequested && Math.abs(c.speed)<.15)sim.exitVehicle()
+    return
   }
   const v=(old+c.speed)*.5,force=(c.speed-old)/dt+gravity*Math.sin(c.pitch)
   let lateral=cornering(c,s,b,v,force,grip,dt)

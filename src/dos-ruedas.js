@@ -1,5 +1,6 @@
 import { clamp, damp, offset, smooth, spring } from './math.js'
 import { followCycleway } from './carril.js'
+import { atropellar } from './golpes.js'
 import { movement, probe, slideContact, twoWheels } from './contactos.js'
 
 function wheelMotion(sim,p,spec,dt){
@@ -69,6 +70,14 @@ export function wheelStep(sim,s,spec,dt,input){
     yaw=p.yaw
     turn=0
     hit=check(x,z,yaw)
+  }
+  if(hit?.actor){
+    const sn=Math.sin(p.yaw),cs=Math.cos(p.yaw)
+    if(atropellar(sim,p,hit,sn*v,-cs*v)){
+      next*=.42
+      sim.impact=Math.max(sim.impact,.16)
+      sim.event('bump',speed*.35)
+    }
   }
   if(hit && hit.nx!=null){
     const slide=slideContact(hit,x-p.x,z-p.z,.62)

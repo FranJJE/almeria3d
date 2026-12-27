@@ -14,6 +14,9 @@ function box(p,w,start,end,r,hit){
   return {x:p.x-v*d,z:p.z+u*d,u,v,w:w-r,n:(end-start)*.5-r,r,hit}
 }
 export const person=(p,r=.285,hit='pedestrian')=>({x:p.x,z:p.z,u:1,v:0,w:0,n:0,r,hit})
+// Quien ha caído ocupa el largo del cuerpo sobre la calzada.
+const tendido=p=>p.golpe?.rumbo!=null && p.golpe.ang>.9
+export const standing=p=>tendido(p)?box({x:p.x,z:p.z,yaw:p.golpe.rumbo},.27,-.84,.84,.27,'pedestrian'):person(p)
 export function twoWheels(p,bike){
   return bike?box(p,.326,delantera-rueda,trasera+rueda,.326,'pedestrian'):
     box(p,.298,-.583,.583,.298,'pedestrian')
@@ -170,7 +173,10 @@ function nearbySolids(sim,p,span,omit){
   if(car && car!==p && close(car))list.push(...vehicleParts(car,true))
   addParked(list,sim,near,omit)
   if(traffic && traffic.enabled!==false){
-    for(const a of traffic.cars||[])if(a!==p && close(a))list.push(...vehicleParts(a))
+    for(const a of traffic.cars||[])if(a!==p && close(a))for(const b of vehicleParts(a)){
+      b.actor=a
+      list.push(b)
+    }
   }
   addPeople(list,traffic,sim.neighbours||traffic?.neighbours,near)
   return list
@@ -217,8 +223,9 @@ function addPeople(list,traffic,locals,near){
   for(const a of locals?.cast||[])if(near(a,.326))list.push(person(a,.326))
   for(const a of locals?.athletes||[])if(near(a,.285*a.size))list.push(person(a,.285*a.size))
   if(traffic && traffic.enabled!==false){
-    for(const a of traffic.peds||[])if(near(a,.285))list.push(person(a))
-    for(const a of traffic.riders?.list||[])if(near(a,.96))list.push(twoWheels(a,a.cycle))
+    const add=(a,b)=>{b.actor=a;list.push(b)}
+    for(const a of traffic.peds||[])if(near(a,tendido(a)?.85:.285))add(a,standing(a))
+    for(const a of traffic.riders?.list||[])if(near(a,.96))add(a,twoWheels(a,a.cycle))
     for(const a of traffic.strollers?.list||[])if(near(a,1.35))list.push(...strollerParts(a))
   }
 }
@@ -340,7 +347,7 @@ export function movement(sim,p,shape,span,barrier,dt=0,omit){
     const next=shape({x,z,yaw})
     for(const b of list){
       const hit=closing(origin,next,b)
-      if(hit)return hit
+      if(hit)return {...hit,obstacle:b,actor:b.actor}
     }
     return null
   }
@@ -391,7 +398,7 @@ export function canSpawn(traffic,a,kind,player,car,rider){
 // un coche aparcado o una farola aunque el centro del carril esté libre.
 export function entersScenery({city,neighbours},a,next){
   const list=nearbySolids({city,neighbours},a,2.81)
-  return list.length>0 && !!sweep(a,next,'car',reach(a),list)
+  return list.length>0 && sweep(a,next,'car',reach(a),list)
 }
 
 export function entersPlayer(traffic,a,next,kind,player,car,rider){
@@ -457,7 +464,7 @@ export function trafficConflict(traffic,a,next,coach,queue){
   for(const p of traffic.cars)if(p!==a && near(p,reach(p)))add(p,vehicleParts(p))
   parkedCars(list,traffic.city,a,near)
   if(coach && near(coach,reach(coach)))add(coach,vehicleParts(coach))
-  for(const p of traffic.peds||[])if(near(p,.285))add(p,[person(p)])
+  for(const p of traffic.peds||[])if(near(p,tendido(p)?.85:.285))add(p,[standing(p)])
   for(const p of traffic.strollers?.list||[])if(near(p,1.35))add(p,strollerParts(p))
   for(const p of traffic.riders?.list||[])if(near(p,.96))add(p,[twoWheels(p,p.cycle)])
   if(list.length)return sweep(a,next,'car',radius,list,queue?2:1)

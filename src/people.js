@@ -7,7 +7,8 @@ import { ScooterView } from './scooter-mesh.js'
 import { bone, drawTransfer, joint } from './transfer.js'
 import { M, Mesh, tint } from './mesh.js'
 import { mul, point, pose, TAU } from './math.js'
-import { posture } from './marcha.js'
+import { placeHips, posture } from './marcha.js'
+import { caidaPose, caidaPostura } from './golpes.js'
 import { hopFrame } from './rayuela.js'
 import { shotActor, shotPosture } from './lanzador.js'
 import { drawFootballs } from './futbol.js'
@@ -230,11 +231,17 @@ export class People {
   }
   draw(items,p,style=0,time=0,hidden=false,seated=false,ground=null,showArms=false,uniform=null) {
     const rig=uniform||this.rigAt(p,style)
-    const root=scaled(pose(p.x,p.y,p.z,p.yaw),p.size)
-    if(!p.pushing && style>0 && style<10)root[5]=1+([1,.997,.952,1.043,1.019,.921,.96,.976,1.036,.946][style]-1)*(1-Number(seated))
+    const fallen=p.golpe?.rumbo!=null
+    const root=scaled(fallen?caidaPose(p):pose(p.x,p.y,p.z,p.yaw),p.size)
+    if(!p.pushing && style>0 && style<10){
+      const height=1+([1,.997,.952,1.043,1.019,.921,.96,.976,1.036,.946][style]-1)*(1-Number(seated))
+      // Tras una caída el eje del cuerpo ya no es vertical.
+      if(fallen)for(let i=4;i<7;i++)root[i]*=height
+      else root[5]=height
+    }
     const body=posture(p,time,ground,Number(seated))
     const {jump}=body
-    const rest=p.kick?shotPosture(body,p):p.hop?hopPosture(body,p):p.seat?benchPosture(body,p.seat,time):p.settle?sitPosture(body,p,time):!seated && style===0 && restPose(p)
+    const rest=fallen?caidaPostura(body,p,placeHips):p.kick?shotPosture(body,p):p.hop?hopPosture(body,p):p.seat?benchPosture(body,p.seat,time):p.settle?sitPosture(body,p,time):!seated && style===0 && restPose(p)
     const [twist,lean,dip,tilt]=rest?[rest.twist,rest.lean,rest.nod,rest.tilt]:greetingPosture(p)
     if(rest){
       body.look+=rest.glance
@@ -268,7 +275,7 @@ export class People {
       const [knee,foot]=joint(f.hip,[f.x,f.y,f.z],pole,.451,.445)
       drawLeg(draw,rig,s,mul(root,bone(f.hip,knee,[1,0,0])),mul(root,bone(knee,foot,[1,0,0])))
       draw(rig.foot,mul(root,pose(...foot,f.yaw,f.pitch)))
-      if(!hidden && !seated && (ground || rig.look.detail)){
+      if(!hidden && !seated && !fallen && (ground || rig.look.detail)){
         const weight=Math.round(4-26*(f.clearance+(p.jump||0)))
         if(weight>0){
           const centre=pose(f.x,f.floor,f.z,f.yaw,f.incline)

@@ -1,0 +1,405 @@
+import { personal,roadBody,trafficSpec } from './body-spec.js'
+import { chassis,entersPlayer,entersScenery,trafficConflict } from './contactos.js'
+import { rollWheels } from './chassis.js'
+import { trackNear } from './carril.js'
+import { lanePoint } from './lane-space.js'
+import { isPaseo } from './paseo.js'
+import { angle,clamp,damp,len2,mix,mul,nearest,pose,smooth } from './math.js'
+
+// Velocidad de cierre (m/s) a partir de la cual un contacto reparte
+// impulso. Por debajo, el coche se detiene contra el obstáculo.
+export const umbralChoque=2.4,umbralAtropello=2.2
+const agarre=.36,frenando=5.4,atravesado=7.8,girando=4.1
+const pesoPeaton=75
+
+// Masa por el volumen exterior e inercia de una caja uniforme.
+export function inercia(b){
+  const l=b.n*2,w=b.w*2,m=118*l*w*b.y
+  return {im:1/m,ii:12/(m*(l*l+w*w))}
+}
+const fijo={x:0,z:0,vx:0,vz:0,w:0,im:0,ii:0}
+
+function enMundo(p,frente,lado,w,b){
+  const s=Math.sin(p.yaw),c=Math.cos(p.yaw)
+  return {x:p.x,z:p.z,vx:s*frente+c*lado,vz:s*lado-c*frente,w,...inercia(b)}
+}
+
+// Impulso entre dos cuerpos en un punto. La normal señala la salida del
+// primero. Reparte avance y giro según las masas, con rebote y roce de
+// Coulomb. Devuelve la velocidad de cierre, o cero si ya se separan.
+export function impulso(a,b,nx,nz,px,pz,rebote){
+  const ax=px-a.x,az=pz-a.z,bx=px-b.x,bz=pz-b.z
+  const u=a.vx-a.w*az-b.vx+b.w*bz,v=a.vz+a.w*ax-b.vz-b.w*bx
+  const cierre=-(u*nx+v*nz)
+  if(cierre<1e-9)return 0
+  const masa=(x,z)=>a.im+b.im+(ax*z-az*x)**2*a.ii+(bx*z-bz*x)**2*b.ii
+  const aplicar=(jx,jz)=>{
+    a.vx+=jx*a.im;a.vz+=jz*a.im;a.w+=(ax*jz-az*jx)*a.ii
+    b.vx-=jx*b.im;b.vz-=jz*b.im;b.w-=(bx*jz-bz*jx)*b.ii
+  }
+  const e=rebote??Math.min(1.62/cierre,.095),normal=masa(nx,nz)
+  const j=(1+e)*cierre/normal
+  const tx=-nz,tz=nx,desliza=u*tx+v*tz
+  const f=clamp(-desliza/masa(tx,tz),-agarre*j,agarre*j)
+  aplicar(j*nx+f*tx,j*nz+f*tz)
+  // En un golpe muy descentrado el roce también gira los cuerpos y puede
+  // volver a acercarlos. Anular ese resto sin añadir rebote.
+  const resto=-((a.vx-a.w*az-b.vx+b.w*bz)*nx+(a.vz+a.w*ax-b.vz-b.w*bx)*nz)
+  if(resto>0)aplicar(resto/normal*nx,resto/normal*nz)
+  return cierre
+}
+
+// Punto medio de las esquinas de cada huella que quedan sobre la otra.
+// En un choque frontal desplazado es el centro del tramo que se toca.
+export function puntoContacto(a,b,margen=.09){
+  let x=0,z=0,n=0
+  const esquinas=(p,q)=>{
+    const w=p.w+p.r,l=p.n+p.r
+    for(const i of [-1,1])for(const j of [-1,1]){
+      const u=p.x+i*w*p.u-j*l*p.v,v=p.z+i*w*p.v+j*l*p.u
+      const dx=u-q.x,dz=v-q.z
+      if(Math.abs(dx*q.u+dz*q.v)>q.w+q.r+margen || Math.abs(dz*q.u-dx*q.v)>q.n+q.r+margen)continue
+      x+=u;z+=v;n++
+    }
+  }
+  // Un disco no tiene esquinas. Basta su punto más cercano a la caja.
+  if(a.w||a.n)esquinas(a,b)
+  if(b.w||b.n)esquinas(b,a)
+  if(n)return [x/n,z/n]
+  const dx=b.x-a.x,dz=b.z-a.z
+  const u=clamp(dx*a.u+dz*a.v,-a.w-a.r,a.w+a.r),v=clamp(dz*a.u-dx*a.v,-a.n-a.r,a.n+a.r)
+  return [a.x+u*a.u-v*a.v,a.z+u*a.v+v*a.u]
+}
+
+// Los autobuses, los taxis con pasaje y quien tiene las puertas abiertas
+// siguen siendo obstáculos fijos: su recorrido depende de una parada.
+const movible=(t,a)=>!!t?.golpes && !!a && !a.bus && !a.hire && !a.carrying && !(a.door>.01) && t.cars.includes(a)
+const peaton=(t,a)=>!!t?.golpes && !!a && t.peds.includes(a)
+const ciclista=(t,a)=>!!t?.golpes && !!a && t.riders.list.includes(a)
+
+function cuerpo(a){
+  const b=trafficSpec(a),g=a.golpe
+  if(g)return {x:a.x,z:a.z,vx:g.vx,vz:g.vz,w:g.w,...inercia(b)}
+  return enMundo(a,a.speed||0,0,0,b)
+}
+
+function anotar(t,a,g){
+  if(!a.golpe)t.golpes.push(a)
+  a.golpe=g
+}
+
+function soltar(t,a,q){
+  const nuevo=!a.golpe
+  anotar(t,a,{vx:q.vx,vz:q.vz,w:clamp(q.w,-3.4,3.4),quieto:0,espera:2.3+(a.id||0)%5*.37})
+  if(!nuevo)return
+  // Al perder el carril dejan de valer el giro y el adelantamiento.
+  a.corner=a.choice=a.pass=null
+  a.withdraw=a.edgeSpace=a.stuck=0
+  a.hazards=a.braking=true
+  a.passing=a.rejoin=false
+}
+
+// Derribar a un peatón o a quien va sobre dos ruedas. El cuerpo sale
+// hacia un costado para no quedar delante de las ruedas. No hay daños:
+// se levanta al cabo de unos segundos y sigue su camino.
+export function derribar(t,a,vx,vz,desde){
+  const v=len2(vx,vz)
+  const lado=Math.sign((a.z-desde.z)*vx-(a.x-desde.x)*vz)||((a.id||0)%2?1:-1)
+  const aparte=v?lado*(1.1+.13*v)/v:0,tope=Math.min(1,15/(v||1))*1.06
+  const x=(vx-vz*aparte)*tope,z=(vz+vx*aparte)*tope
+  const caido=a.golpe
+  if(ciclista(t,a)){
+    const s=Math.sin(a.yaw),c=Math.cos(a.yaw)
+    anotar(t,a,{vx:x,vz:z,w:0,rueda:true,lado:caido?.lado||Math.sign(x*c+z*s)||1,
+      ang:caido?.ang||0,quieto:0,espera:1.9+.09*v,sube:0})
+    a.turning=a.rest=null
+    a.brake=true
+  }else{
+    // A poca velocidad cae de bruces. Con más, los pies salen primero.
+    anotar(t,a,{vx:x,vz:z,vy:caido?.4:Math.min(3.8,.7+.17*v),alto:caido?.alto||0,
+      rumbo:caido?.rumbo??Math.atan2(x,-z),sentido:caido?.sentido||(v<6?-1:1),
+      ritmo:3.1+.24*v,ang:caido?.ang||0,quieto:0,espera:1.5+.12*v,sube:0})
+    a.evade=0
+    a.clearing=false
+  }
+  a.crossing=a.yielding=a.waitFor=null
+  a.speed=a.stuck=0
+}
+
+// Respuesta del coche del jugador. Devuelve la velocidad de cierre, o
+// nada si el contacto es lento o el obstáculo no tiene una normal.
+export function chocar(sim,c,s,b,contacto,normal,roce=false){
+  const {nx,nz}=normal
+  if(nx==null)return
+  const t=sim.traffic,otro=contacto.actor
+  const a=enMundo(c,c.speed,s.side,s.yawRate,b)
+  const libre=movible(t,otro)
+  const q=libre?cuerpo(otro):fijo
+  let punto
+  if(contacto.obstacle)punto=puntoContacto(chassis(c,b),contacto.obstacle)
+  else punto=[contacto.x-nx*contacto.r,contacto.z-nz*contacto.r]
+  const cierre=impulso(a,q,nx,nz,...punto)
+  if(cierre<umbralChoque)return
+  if(libre)soltar(t,otro,q)
+  // En un roce el coche sigue la tangente. Sólo se empuja al otro.
+  if(roce)return cierre
+  const sn=Math.sin(c.yaw),cs=Math.cos(c.yaw)
+  c.speed=clamp(a.vx*sn-a.vz*cs,-10.5,personal(c)?.max??45)
+  s.side=a.vx*cs+a.vz*sn
+  s.yawRate=clamp(a.w,-2.7,2.7)
+  if(Math.abs(s.side)>.35 || Math.abs(s.yawRate)>.3)s.derrape=1.1
+  return cierre
+}
+
+export function atropellar(sim,p,contacto,vx,vz,b){
+  const t=sim.traffic,a=contacto?.actor
+  if(contacto?.nx==null || !peaton(t,a) && !ciclista(t,a))return
+  const cierre=-(vx*contacto.nx+vz*contacto.nz)
+  if(cierre<umbralAtropello)return
+  derribar(t,a,vx,vz,p)
+  if(sim.time-(t.avisoGolpe??-9)>4){
+    t.avisoGolpe=sim.time
+    sim.announce?.('Has derribado a alguien · Frena ante los peatones')
+  }
+  // Fracción de velocidad que conserva quien empuja a esa persona.
+  const masa=b?1/inercia(b).im:96
+  return masa/(masa+pesoPeaton)
+}
+
+// Neumáticos deslizando: cuesta más arrastrar el coche de lado que a lo
+// largo. Primero actúa el roce y después gira el sistema de referencia.
+export function frenarDerrape(q,dt,largo=frenando,lateral=atravesado){
+  const v=len2(q.f,q.l)
+  if(v>1e-5){
+    q.f-=q.f*Math.min(1,largo*dt/v)
+    q.l-=q.l*Math.min(1,lateral*dt/v)
+  }
+  q.w-=clamp(q.w,-girando*dt,girando*dt)
+}
+
+// Normal y punto de la fachada más próxima, incluidos los patios.
+export function paredCercana(city,x,z,r){
+  const building=city.buildingAt(x,z,r)
+  let best=null
+  for(const ring of building?[building.points,...(building.holes||[])]:[])for(let i=0;i<ring.length;i++){
+    const q=nearest(x,z,ring[i],ring[(i+1)%ring.length])
+    if(!best || q.d<best.d)best=q
+  }
+  if(best && best.d>.001)return {nx:(x-best.x)/best.d,nz:(z-best.z)/best.d,punto:[best.x,best.z]}
+}
+
+function deslizar(t,a,dt,player,car,rider){
+  const g=a.golpe,b=trafficSpec(a),{city}=t
+  const sn=Math.sin(a.yaw),cs=Math.cos(a.yaw)
+  const q={f:g.vx*sn-g.vz*cs,l:g.vx*cs+g.vz*sn,w:g.w}
+  frenarDerrape(q,dt)
+  g.vx=sn*q.f+cs*q.l;g.vz=sn*q.l-cs*q.f;g.w=q.w
+  a.speed=Math.max(0,q.f)
+  a.lean=damp(a.lean||0,clamp(q.l*.011,-.06,.06),9,dt)
+  a.dive=damp(a.dive||0,clamp(-q.f*.004,-.024,.024),8,dt)
+  if(len2(q.f,q.l)<.12 && Math.abs(q.w)<.1){
+    g.vx=g.vz=g.w=0
+    g.quieto+=dt
+    if(g.quieto>g.espera)reincorporar(t,a)
+    return
+  }
+  g.quieto=0
+  const next={x:a.x+g.vx*dt,z:a.z+g.vz*dt,yaw:a.yaw+g.w*dt}
+  for(const d of [-1.36,0,1.36]){
+    const x=next.x+d*Math.sin(next.yaw),z=next.z-d*Math.cos(next.yaw)
+    if(!city.collision(x,z,.86))continue
+    const pared=paredCercana(city,x,z,.86)
+    // Las farolas y los árboles se resuelven con su huella, más abajo.
+    if(!pared && city.collision(x,z,.86,0,true)==null)continue
+    if(!pared){g.vx=g.vz=g.w=0;return}
+    const m=cuerpo(a)
+    if(impulso(m,fijo,pared.nx,pared.nz,...pared.punto))Object.assign(g,{vx:m.vx,vz:m.vz,w:clamp(m.w,-3.4,3.4)})
+    else g.w*=.5
+    return
+  }
+  const hit=entersPlayer(t,a,next,'car',player,car,rider) || trafficConflict(t,a,next) || entersScenery(t,a,next)
+  if(hit){
+    const otro=hit.actor
+    if((peaton(t,otro) || ciclista(t,otro)) && -(g.vx*hit.nx+g.vz*hit.nz)>umbralAtropello)
+      return derribar(t,otro,g.vx,g.vz,a)
+    const m=cuerpo(a),libre=movible(t,otro),r=libre?cuerpo(otro):fijo
+    const cierre=impulso(m,r,hit.nx,hit.nz,...puntoContacto(chassis(a,b),hit.obstacle))
+    if(!cierre){g.w*=.5;return}
+    Object.assign(g,{vx:m.vx,vz:m.vz,w:clamp(m.w,-3.4,3.4)})
+    if(libre && cierre>.7)soltar(t,otro,r)
+    return
+  }
+  rollWheels(a,b,q.f*dt,q.l*dt,g.w*dt)
+  a.odometer=(a.odometer||0)+q.f*dt
+  a.x=next.x;a.z=next.z;a.yaw=next.yaw
+}
+
+const transitable=e=>!e.road.foot && !e.road.parking && !e.road.private && !isPaseo(e.road) &&
+  e.road.width>=4.2 && e.road.hw!=='track'
+
+// Retomar la calle más próxima. Si es de doble sentido, seguir hacia
+// donde haya quedado mirando el morro.
+function reincorporar(t,a){
+  a.golpe=null
+  a.hazards=false
+  a.speed=a.stuck=0
+  let e=a.e
+  if(!e)return
+  if(nearest(a.x,a.z,e.a,e.b).d>e.road.width*.5+1.5)
+    e=t.city.net.nearest?.(a.x,a.z,{drive:true,radius:25,filter:transitable})?.e||e
+  if(e!==a.e){a.e=e;a.reverse=e.road.oneway?false:Math.cos(a.yaw-e.yaw)<0}
+  else if(!e.road.oneway && Math.cos(a.yaw-e.yaw)*(a.reverse?-1:1)<-.2)a.reverse=!a.reverse
+  a.service=null
+  situar(a)
+  a.rejoin=true
+  a.desviado=0
+}
+
+// Tras un golpe la distancia recorrida del tramo ya no vale.
+function situar(a){
+  const {t}=nearest(a.x,a.z,a.e.a,a.e.b),k=a.reverse?1-t:t
+  a.dist=clamp(k*a.e.len,0,a.e.len-.001)
+}
+
+// Volver al centro del carril con un radio de giro real. El recorrido
+// normal corrige la posición en décimas y parecería un salto lateral.
+export function volverAlCarril(a,dt){
+  a.desviado+=dt
+  const vista=5.4+a.speed*.6,resto=a.dist+vista-a.e.len
+  const [u,v]=resto>0 && a.choice?lanePoint({...a.choice,dist:Math.min(resto,a.choice.e.len),side:1},false):
+    lanePoint({...a,dist:Math.min(a.e.len,a.dist+vista)},false)
+  const desvio=angle(Math.atan2(u-a.x,a.z-v)-a.yaw)
+  // Si no cabe el giro hacia delante, recular con el volante al revés
+  // y volver a intentarlo desde más atrás.
+  if(a.stuck>1.4 && !(a.recula>0)){a.recula=1.7;a.stuck=0}
+  if(a.recula>0){
+    a.recula-=dt
+    a.speed=0
+    const d=1.15*dt,yaw=a.yaw+Math.sign(desvio)*Math.min(Math.abs(desvio),.2*d)
+    return {x:a.x-Math.sin(yaw)*d,z:a.z+Math.cos(yaw)*d,yaw,travel:-d}
+  }
+  const giro=clamp(desvio,-.21*a.speed*dt,.21*a.speed*dt)
+  const yaw=a.yaw+giro,h=a.yaw+giro*.5
+  const x=a.x+Math.sin(h)*a.speed*dt,z=a.z-Math.cos(h)*a.speed*dt
+  const [p,q]=lanePoint(a,false),rumbo=a.e.yaw+(a.reverse?Math.PI:0)
+  const lateral=(x-p)*Math.cos(rumbo)+(z-q)*Math.sin(rumbo)
+  if(Math.abs(lateral)<.2 && len2(x-p,z-q)<1.2 && Math.abs(angle(rumbo-yaw))<.1)a.rejoin=false
+  const k=nearest(x,z,a.e.a,a.e.b).t,avance=a.reverse?1-k:k
+  if(avance<1)a.dist=clamp(avance*a.e.len,0,a.e.len-.001)
+  return {x,z,yaw}
+}
+
+// Caída, arrastre y vuelta a ponerse en pie.
+function caer(t,a,dt,player,car,rider){
+  const g=a.golpe,{city}=t
+  g.alto=Math.max(0,g.alto+g.vy*dt-4.905*dt*dt)
+  g.vy=g.alto?g.vy-9.81*dt:0
+  if(g.sube){
+    g.sube=Math.min(1,g.sube+dt/1.55)
+    g.ang=Math.PI*.5*(1-smooth(.12,.94,g.sube))
+    if(g.sube===1){
+      a.yaw=g.sentido<0?g.rumbo:a.yaw
+      levantado(a)
+    }
+    return
+  }
+  g.ang=Math.min(Math.PI*.5,g.ang+g.ritmo*dt)
+  arrastrar(g,g.alto?0:6.4,dt)
+  if(!g.vx && !g.vz && !g.alto){
+    g.quieto+=dt
+    if(g.quieto>g.espera && !encima(a,car))g.sube=1e-6
+    return
+  }
+  const next={x:a.x+g.vx*dt,z:a.z+g.vz*dt,yaw:a.yaw}
+  if(city.collision(next.x,next.z,.3) || t.hitCar(next.x,next.z,.3) && !t.hitCar(a.x,a.z,.3) ||
+    entersPlayer(t,a,next,'walker',player,car,rider)){
+    g.vx*=-.12;g.vz*=-.12
+    return
+  }
+  a.x=next.x;a.z=next.z
+}
+
+function volcar(t,a,dt,player,car,rider){
+  const g=a.golpe,{city}=t
+  if(g.sube){
+    g.sube=Math.min(1,g.sube+dt/1.4)
+    g.ang=1.38*(1-smooth(.1,.95,g.sube))
+  }else{
+    g.ang=Math.min(1.38,g.ang+(1.2+5*g.ang)*dt)
+    arrastrar(g,5.2,dt)
+    if(!g.vx && !g.vz){
+      g.quieto+=dt
+      if(g.quieto>g.espera && !encima(a,car))g.sube=1e-6
+    }else{
+      const next={x:a.x+g.vx*dt,z:a.z+g.vz*dt,yaw:a.yaw}
+      if(city.collision(next.x,next.z,.45) || t.hitCar(next.x,next.z,.6) && !t.hitCar(a.x,a.z,.6) ||
+        entersPlayer(t,a,next,'rider',player,car,rider)){g.vx*=-.12;g.vz*=-.12}
+      else{a.x=next.x;a.z=next.z}
+    }
+  }
+  a.lean=g.lado*g.ang
+  a.speed=0
+  a.steer=damp(a.steer,g.lado*.4*Math.sin(g.ang),6,dt)
+  if(a.cycle){
+    a.cycle.apoyo=0
+    a.cycle.suelo=a.cycle.paso=null
+  }
+  if(g.sube===1){
+    const via=trackNear({city,walker:a})
+    if(via)Object.assign(a,{e:via.e,reverse:via.reverse,dist:via.t*via.e.len,next:null,buscar:true})
+    else{
+      const {t:k}=nearest(a.x,a.z,a.e.a,a.e.b)
+      a.dist=(a.reverse?1-k:k)*a.e.len
+    }
+    a.lean=0
+    a.golpe=null
+  }
+}
+
+function arrastrar(g,roce,dt){
+  const v=len2(g.vx,g.vz),k=v?Math.max(0,1-roce*dt/v):0
+  g.vx*=k;g.vz*=k
+}
+const encima=(a,car)=>len2(a.x-car.x,a.z-car.z)<2.9 && Math.abs(car.speed)>.3
+
+function levantado(a){
+  a.golpe=null
+  a.gait=0
+  if(a.e)situar(a)
+}
+
+export function avanzarGolpes(t,dt,player,car,rider=null){
+  if(!t?.golpes?.length || !t.enabled)return
+  // Un paso parcial evita que la carrocería atraviese a otra cuando la
+  // llamada llega con el tiempo de un fotograma entero.
+  const n=Math.max(1,Math.ceil(dt*120-1e-6)),h=dt/n
+  for(let i=0;i<n;i++)for(let k=t.golpes.length-1;k>=0;k--){
+    const a=t.golpes[k],g=a.golpe
+    if(g)(g.rueda?volcar:g.rumbo!=null?caer:deslizar)(t,a,h,player,car,rider)
+    if(!a.golpe)t.golpes.splice(k,1)
+  }
+}
+
+// Con el cuerpo tendido se dibuja girado alrededor de la cadera.
+export function caidaPose(p){
+  const g=p.golpe,k=Math.sin(g.ang)
+  const base=pose(p.x,p.y+g.alto+mix(.93,.17,k),p.z,g.rumbo,g.sentido*g.ang)
+  return mul(base,mul(pose(0,0,0,p.yaw-g.rumbo),pose(0,-.93,0)))
+}
+
+export function caidaPostura(body,p,placeHips){
+  const g=p.golpe,k=Math.sin(g.ang),vuelo=g.alto?1:.4
+  const hands=[]
+  for(const [i,f] of body.feet.entries()){
+    const s=i?1:-1
+    f.x=s*(.12+.09*k)
+    f.z=(i?-.2:.08)*k
+    f.y=.087+(i?.21:.05)*k
+    f.pitch=-.4*k
+    f.clearance=1
+    hands.push({weight:k,shape:'loose',pole:[s*.8,-.7,.5],pos:[s*(.4+.06*vuelo),.12+.34*vuelo,-.16]})
+  }
+  body.sway=0
+  body.height=placeHips(body.feet,.93-.2*Math.sin(Math.PI*g.sube),0)
+  return {hands,twist:.16*k,lean:-.5*Math.sin(Math.PI*g.sube),tilt:.12*k,nod:0,glance:0}
+}

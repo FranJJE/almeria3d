@@ -61,6 +61,7 @@ import { carCollision,driveCar } from './driving.js'
 import { movement,person,probe,slideContact,freeStep } from './contactos.js'
 import { roofAngle } from './camara-trafico.js'
 import { SURFACE } from './terrain.js'
+import { avanzarGolpes } from './golpes.js'
 
 export const cameraNames=['Seguimiento','Panorámica','Primera persona']
 export const asDistance=n=>n>=1000?(n/1000).toFixed(1).replace('.',',')+' km':Math.round(n)+' m'
@@ -1510,6 +1511,10 @@ export class Simulation {
       else if(this.bike)bikeStep(this,tick,input)
       else if(this.scooter)scooterStep(this,tick,input)
       else this.updateWalk(tick,input)
+      if(this.traffic?.golpes?.length){
+        avanzarGolpes(this.traffic,tick,this.player,this.car,this.rider)
+        this.traffic.golpeado=true
+      }
       if(this.city.flocks)startle(this,this.time-(steps-i-1)*tick)
     }
     if(!this.drive && !this.car.bus && this.transfer)fitChassis(this.car,this.city,dt)

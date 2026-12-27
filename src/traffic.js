@@ -2,6 +2,7 @@ import { trafficSpec } from './body-spec.js'
 import { canSpawn, entersPlayer, entersScenery, leavingProp, trafficConflict } from './contactos.js'
 import { rollWheels } from './chassis.js'
 import { cadence } from './marcha.js'
+import { avanzarGolpes, volverAlCarril } from './golpes.js'
 import { drawStrollers, Strollers } from './paseantes.js'
 import { drawNeighbours } from './bancos.js'
 import { giveWay,clearCrossing,clearReverse,passOnFoot,stepOut } from './crossing.js'
@@ -300,11 +301,13 @@ export class Traffic {
     this.rng=random(405)
     this.serial=0
     this.cooldown=0
+    // Quien está deslizando o en el suelo tras un golpe.
+    this.golpes=[]
   }
   reset(player,car=player.bus!=null?player:null,rider=null) {
     this.cabin=null
     this.onboard=false
-    this.cars.length=this.peds.length=0
+    this.cars.length=this.peds.length=this.golpes.length=0
     this.riders.reset()
     this.strollers.reset(player,car,this,rider)
     this.rng=random(91)
@@ -459,12 +462,18 @@ export class Traffic {
     const end=reverse?e.from:e.to
     const toJunction=e.len-a.dist
     const nx=Math.sin(a.yaw),nz=-Math.cos(a.yaw)
+    if(a.golpe){
+      a.stuck=0
+      this.settle(a,walk,near)
+      return true
+    }
     let target=a.base
     let walkingLimit=Infinity
     a.age+=dt
     if(!walk){
       if(!this.onboard && (player===car && !car.bus || scooter) && (a.given || near<7) &&
         letBackOut(this,a,player,car,scooter,dt))return true
+      if(a.rejoin)target=Math.min(target,3.1)
       if(a.withdraw && player===car && backFromWall(this,a,car,dt))return true
       if(player===car && near<28 && makeRoom(this,car,a,dt))return true
       // Si un segundo autobús está atravesado en el cruce, dejarle
@@ -732,7 +741,11 @@ export class Traffic {
       const px=u+Math.cos(targetAngle)*a.edgeSpace,pz=v+Math.sin(targetAngle)*a.edgeSpace
       if(!this.city.collision(px,pz,a.bus?1.194:.956)){u=px;v=pz}
     }
-    const k=1-Math.exp(-dt*(walk?5.8:8.2))
+    // Quien no logra volver tras muchos intentos se retira sin que se vea.
+    if(a.rejoin && a.desviado>14 && near>12 && !this.inSight(a,player))return false
+    const back=!walk && a.rejoin?volverAlCarril(a,dt):null
+    if(back){u=back.x;v=back.z;targetAngle=back.yaw}
+    const k=back?1:1-Math.exp(-dt*(walk?5.8:8.2))
     const step=len2(u-a.x,v-a.z)
     const smooth=walk && step>0?Math.min(k,2.2*dt/step):k
     let x=mix(a.x,u,smooth),z=mix(a.z,v,smooth)
@@ -797,13 +810,14 @@ export class Traffic {
         }
         x=a.x;z=a.z
       } else {
+        if(back){a.speed=0;a.braking=true;return true}
         const adjusted=alongCurb(this.city,a,x,z)
         if(!adjusted)return false
         x=adjusted[0];z=adjusted[1]
       }
     }
     const previous=a.yaw
-    let yaw=turn(a.yaw,targetAngle,walk?7:7.8,dt),manoeuvre
+    let yaw=back?back.yaw:turn(a.yaw,targetAngle,walk?7:7.8,dt),manoeuvre
     const leading=coach && a.bus && (a.x-car.x)*nx+(a.z-car.z)*nz>3.64
     // Alguien puede llegar al costado cuando el vehículo ya está sobre
     // el paso. Al arrancar, no girar la zaga hacia el peatón. El avance
@@ -883,7 +897,7 @@ export class Traffic {
       const b=a.bus?design(a):trafficSpec(a)
       const [front,rear]=b.axles
       a.steer=damp(a.steer||0,clamp(Math.atan2(yawRate*(rear-front),Math.max(1.7,a.speed)),-.57,.57),9.2,dt)
-      const travel=manoeuvre?.travel??a.speed*dt
+      const travel=manoeuvre?.travel??back?.travel??a.speed*dt
       rollWheels(a,b,travel,manoeuvre?.side??rear*yawRate*dt,yawRate*dt)
       a.lean=damp(a.lean||0,clamp(yawRate*a.speed*.004,-.046,.046),8,dt)
       a.dive=damp(a.dive||0,a.braking && a.speed>.5?-.018:0,7,dt)
@@ -897,6 +911,11 @@ export class Traffic {
     }
     a.gait=damp(a.gait,Math.min(1,a.speed),9,dt)
     a.phase+=a.speed*dt*cadence(a.speed)
+    this.settle(a,walk,near)
+    return true
+  }
+  // Altura e inclinación sobre el suelo que pisa cada uno.
+  settle(a,walk,near){
     a.y=a.e?.vado?cotaPista(this.city.land,a.x,a.z)-.027:
       (walk?this.city.stepAt(a.x,a.z):null)??this.city.land.base(a.x,a.z)+(walk?pathLevel(this.city.net,a.x,a.z)??-.094:a.hire && a.odometer<5?.034-.0032*a.odometer:.018)
     // De lejos no se aprecia la inclinación de cada metro. Medirla en uno
@@ -904,18 +923,20 @@ export class Traffic {
     if(!walk && near>75 && a.pitch!=null && (a.inclina=(a.inclina||0)+1)%4){
       if(a.articulated)followHitch(a,this.city)
     }else if(!walk){
+      const nx=Math.sin(a.yaw),nz=-Math.cos(a.yaw)
       const h=(dx,dz)=>a.e?.vado?cotaPista(this.city.land,a.x+dx,a.z+dz):this.city.land.base(a.x+dx,a.z+dz)
       a.pitch=Math.atan2(h(nx,nz)-h(-nx,-nz),2)
       a.roll=Math.atan2(h(-nz,nx)-h(nz,-nx),2)
       if(a.articulated)followHitch(a,this.city)
     }
-    return true
   }
   step(dt,player,car,time,scooter=null) {
     if(!this.enabled) return
     this.cabin=this.cars.find(a=>a.carrying)
     this.onboard=!!this.cabin
     this.approach=this.cabin?.stuck>.82 && !(this.cabin.door>.01)?passengerPath(this.cabin,car):null
+    if(this.golpeado)this.golpeado=false
+    else avanzarGolpes(this,dt,player,car,scooter)
     this.cooldown-=dt
     if(this.cooldown<=0){this.populate(player,false,car);this.cooldown=.71}
     this.cars=this.cars.filter(a=>this.updateAgent(a,dt,player,car,time,false,scooter))
