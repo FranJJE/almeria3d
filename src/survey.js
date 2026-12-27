@@ -264,6 +264,29 @@ function salidaDiputacion(roads){
   }
 }
 
+// Desde el cierre del cruce de Ricardos con Navarro Rodrigo, la salida
+// del casco cruza el Paseo por Lachambre y continúa por Rueda López.
+// Invertir los tres tramos juntos, sólo en el extracto con el sentido viejo.
+function salidaPorLachambre(roads){
+  const sentido=(nombre,a,b)=>roads.findIndex(r=>r.name===nombre && !r.foot && r.oneway &&
+    distance(r.points[0],a)<.08 && distance(r.points.at(-1),b)<.08)
+  const esquina=[5.74,214.77],educador=[13.66,135],ricardos=[8.21,60.14]
+  const calles=[sentido('Calle Lachambre',[60.74,219.13],esquina),
+    sentido('Calle Conde Ofalia',esquina,educador),sentido('Calle Doctor Gómez Ulla',educador,ricardos)]
+  const i=roads.findIndex(r=>r.name==='Calle Ricardos' && !r.foot && r.oneway &&
+    r.points.length>2 && distance(r.points.at(-2),ricardos)<.08 && distance(r.points.at(-1),[25.64,62.32])<.08)
+  if(i<0 || calles.some(k=>k<0))return
+  for(const k of calles){
+    const r=roads[k]
+    roads[k]={...r,points:r.points.slice().reverse()}
+  }
+  // Al fondo de Ricardos se puede volver al cruce de Gómez Ulla
+  // desde los portales, sin abrir la zona peatonal al tráfico.
+  const r=roads[i]
+  roads.splice(i,1,{...r,points:r.points.slice(0,-1)},
+    {...r,points:r.points.slice(-2),oneway:false})
+}
+
 // Entre La Cueva y la antigua droguería hay 7,35 m de fachada a
 // fachada. El eje del extracto dejaba sólo 2,39 m al sur y la calzada
 // atravesaba esa esquina. Conservar los dos extremos y mover con el
@@ -666,6 +689,7 @@ export function surveyRoads(map){
   })
   bocacallesPaseo(roads)
   acerasLachambre(roads)
+  salidaPorLachambre(roads)
   salidaDiputacion(roads)
   salidaRueda(roads)
   pasoPavia(roads)

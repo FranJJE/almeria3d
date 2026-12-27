@@ -368,7 +368,9 @@ export function checkPadre(check,city,world,plan){
   })
 
   check(title+'En las tres alas se puede tomar asiento y la partida se recupera delante del banco',()=>{
-    const sim=new Simulation(city),seats=city.streetProps.filter(o=>o.pew)
+    const sim=new Simulation(city),centro=church.p(0,0)
+    // El banco curvo del quiosco de los Refugios comparte la postura.
+    const seats=city.streetProps.filter(o=>o.pew && distance(at(o),centro)<25)
     const board=activityEntry(sim,'Rayuela'),outside=sim.resolve(places[30])
     assert.equal(seats.length,78)
     for(const [i,seat] of seats.entries()){

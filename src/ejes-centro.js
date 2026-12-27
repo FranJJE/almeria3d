@@ -157,6 +157,12 @@ export function aceraCentro(e,real){
     e.pavement=[3.796,3.718]
     return
   }
+  if(real && name==='Calle Lachambre' && e.road.oneway && e.road.width<4){
+    // Los apliques de La Cueva iluminan el tramo de las vitrinas.
+    // Una farola al lado del alcorque cortaría la acera de ese lado.
+    e.luzEnFachada=true
+    return
+  }
   if(real && name==='Calle Terriza' && e.a[0]>420){
     e.pavement=[3.467,2.833]
     e.margenSenal=.318

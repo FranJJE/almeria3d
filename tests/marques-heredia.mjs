@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { activityEntry, beginActivity } from '../src/actividades.js'
 import { accessWalk } from '../src/acceso-pie.js'
+import { places } from '../src/almeria.js'
 import { catalogue } from '../src/body-spec.js'
 import { drawBuilding } from '../src/buildings.js'
 import { carCollision } from '../src/driving.js'
@@ -179,13 +180,24 @@ export function checkHeredia(check,city,plan){
   check(titulo+'Lachambre mantiene el giro de las furgonetas y deja libres las dos aceras',()=>{
     const sim=new Simulation(city),tramos=city.net.names.get('Calle Lachambre').edges
     const furgon=catalogue.find(t=>t.id===7).b
-    assert.deepEqual(tramos[0].a,[60.74,219.13])
-    assert.deepEqual(tramos.at(-1).b,[5.74,214.77])
+    assert.deepEqual(tramos[0].a,[5.74,214.77])
+    assert.deepEqual(tramos.at(-1).b,[60.74,219.13])
     for(const e of tramos){
       assert.ok(e.road.oneway && e.road.lanes===1 && !e.road.foot && e.road.width<4)
       for(let j=0;j<=42;j++)assert.ok(!carCollision(city,...along(e.a,e.b,j/42),e.yaw,null,furgon))
     }
-    const ultimo=tramos.at(-1),salida=ultimo.to.edges.find(e=>e.road.name==='Calle Conde Ofalia')
+    const sentidos=['Calle Ricardos','Calle Doctor Gómez Ulla','Calle Conde Ofalia','Calle Lachambre','Calle Rueda López']
+    const ruta=city.net.route([-85.81,32.72],[119.99,231.51],true)
+    assert.deepEqual([...new Set(ruta.edges.map(e=>e.road.name))],sentidos)
+    assert.ok(city.net.route([24.62,62.19],[119.99,231.51],true))
+    const coche=new Simulation(city)
+    for(const k of ['HaciaBurros','MarquesHeredia','ChurrosColon']){
+      assert.ok(coche.visit(vista(k),true))
+      const salida=coche.routeTo(coche.resolve(places[30]))
+      assert.ok(salida?.drive && salida.edges.some(e=>e.road.name==='Calle Rueda López'))
+    }
+    const ultimo=city.net.names.get('Calle Conde Ofalia').edges.at(-1),salida=tramos[0]
+    assert.equal(ultimo.to,salida.from)
     const giro=ultimo.b,u=along(giro,ultimo.a,3.54/ultimo.len),v=along(giro,salida.b,3.54/salida.len)
     for(let i=0;i<=30;i++){
       const t=i/30,l=along(u,giro,t),r=along(giro,v,t)
