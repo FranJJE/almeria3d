@@ -1,3 +1,4 @@
+import { nivelHoya } from './hoya-plan.js'
 import { villaGrade } from './villa-plan.js'
 import { bounds, clamp, distance, len2, mix, smooth, Grid } from './math.js'
 import { flatSportsSurface, ovalOnMap } from './sports-plan.js'
@@ -241,6 +242,7 @@ export class Terrain {
     }
     if(x>2080 && x<5260)h=this.channel.lift(x,z,h)
     if(this.front && x>839 && x<941 && z>1151 && z<1256)h=villaGrade(x,z,h)
+    if(this.ascent && x> -599 && x< -370 && z> -307 && z< -61)h=nivelHoya(x,z,h)
     if(this.ascent)h=rampGround(x,z,h)
     if(this.grades?.ready)h=this.grades.height(x,z,this.padAt(x,z,h))
     else{

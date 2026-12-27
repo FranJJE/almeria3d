@@ -1,5 +1,6 @@
 // Fine adjustments for the complete OSM extract. The separate, simplified
 // street plan uses its own control points. Keep imported data immutable.
+import { huellaHoya } from './hoya-plan.js'
 import { northPavement } from './azana-via.js'
 import { callesAlmanzor } from './almanzor-plan.js'
 import { calleManuelLuque, pasosBendicho } from './bendicho-plan.js'
@@ -114,6 +115,7 @@ export function medianPools(x,z){
 }
 
 export function customGardens(x,z){
+  if(huellaHoya(x,z))return true
   // La terraza de Chamberí ocupa el arranque de Méndez Núñez.
   if(x>150.461 && x<159.585 && z>152.081 && z<155.489)return true
   if(Math.abs(x-1328)<4.39 && Math.abs(z+133.5)<3.57)return true
@@ -488,6 +490,11 @@ export function surveyRoads(map){
     !r.name && (r.layer===-3 && r.points.some(([x,z])=>len2(x+5,z-346.84)<.1) ||
       r.points.some(([x,z])=>len2(x+7.2,z-332.11)<.1)))
   const roads=map.roads.filter(r=>!refugios(r)).map(road=>{
+    // La pista de servicio de la finca experimental pasa bajo la
+    // muralla de Jayrán. Conserva el paso privado, sin aceras ni rayas.
+    if(road.private && !road.name && distance(road.points.at(-1),[-466.85,-68.79])<.1 &&
+      road.points.some(p=>distance(p,[-596.66,-220.01])<.15))
+      return {...road,hw:'track',width:4.142,kerbs:[-1,-1],pistaHoya:true}
     // La antigua vuelta de coches rodeaba la zona de aparcamiento
     // en Oliveros. Conservar los dos extremos en Artés y hacer pasar
     // el GPS entre la terraza, los árboles y las manos de mármol.

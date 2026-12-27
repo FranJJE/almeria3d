@@ -780,9 +780,9 @@ export class Simulation {
       }
     }
     if(quickDrive || stadiumParking)this.resetCamera()
-    // El enlace en coche puede dejar el último tramo de un rincón a pie.
-    // Al abrirlo desde la galería también se necesita el camino a la puerta.
-    if(drive && place.rincon && place.continueOnFoot)this.target(place)
+    // Los rincones y los jardines sin vista desde la calzada tienen
+    // el último tramo a pie. Enlazarlo también al abrir desde la galería.
+    if(drive && place.continueOnFoot && (place.rincon || place.streetWalk && !place.roadside))this.target(place)
     if(quickRide && !drive && this.traffic?.enabled){
       if(taxiTo!=null){
         if(this.interact()==='taxi' && !this.bookTaxi(places[taxiTo]))this.taxiRank=null

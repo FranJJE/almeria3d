@@ -171,6 +171,8 @@ function* alcazaba(world) {
   const rng=random(247)
   for(const [x,z,count,yaw] of [[-628,-48,11,.34],[-581,-83,9,.12],[-664,-63,8,.35],[-695,-119,12,.43],
     [-533,-144,7,-.64],[-591,26,6,-.04],[-519,-167,9,-.35],[-373,-259,5,-.51]]){
+    // Los árboles de la Hoya siguen las paratas y el paseo de las Gacelas.
+    if(city.survey && (x===-533 || x===-519))continue
     // Los bancales del primer recinto ya contienen su arbolado.
     if((land.ascent || city.map.source==='local') && (x===-628 || x===-581))continue
     for(let i=0;i<count;i++){
@@ -264,7 +266,7 @@ export function* addLandmarks(world){
   yield* group(campus,parks)
   yield [65,'Situando el centro histórico…']
   yield* group(heritage,alcazaba)
-  if(local || world.city.survey)yield* group(hoya)
+  if(local)yield* group(hoya)
   if(local)yield* group(caves)
   yield* group(cathedral,cloister,station,cable,memorial,bullring)
   yield [66,'Preparando el Estadio y el Palacio…']

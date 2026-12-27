@@ -8,6 +8,7 @@ import { losasTiendas } from './losas-tiendas.js'
 import { clamp, distance, len2, mix, normal, random, TAU, unit } from './math.js'
 import { M, Mesh, UP, tint } from './mesh.js'
 import { SURFACE } from './terrain.js'
+import { huellaHoya } from './hoya-plan.js'
 import { bisel, outerKerb, sidewalk } from './aceras.js'
 import { cyclePaint, approach, covers } from './pavement.js'
 import { laneCount } from './network.js'
@@ -24,6 +25,8 @@ const terrainStyles=[
 ]
 const hoyaStyles=terrainStyles.slice()
 hoyaStyles[SURFACE.park]=[0xb3a577,M.grass,8]
+const paratas=hoyaStyles.slice()
+paratas[SURFACE.park]=[0xe0c7a6,M.dirt,5.27]
 
 // El delta del Andarax se adentra en el mar más que el perfil aproximado.
 // Una tesela centrada en el agua aún puede contener una parte de la playa
@@ -140,7 +143,8 @@ export function terrainMesh(city,x0,z0,size,near,mesh) {
     let type=surface===SURFACE.town?base:surface
     const norm=unit([na-nb+nd-nc,2*step,na-nd+nb-nc])
     const border=edges?.[j*n+i]
-    const styles=x>-580 && x<-413 && z>-250 && z<-109?hoyaStyles:terrainStyles
+    const styles=city.survey && huellaHoya(x,z)?paratas:
+      x>-580 && x<-413 && z>-250 && z<-109?hoyaStyles:terrainStyles
     const lados=fino && [filas[k],filas[k+n+1],columnas[k],columnas[k+1]]
     // En el centro de la celda se suman los excesos de ambos sentidos.
     if(lados && (lados.some(Array.isArray) || Math.max(lados[0],lados[1])+Math.max(lados[2],lados[3])>.1)){
@@ -270,7 +274,7 @@ export function roadMesh(city,parts,detail,mesh) {
     const {road,len,from,to}=e, w=road.width*.5
     if(city.survey && road.hw==='pedestrian' && road.name==='Paseo Marítimo Carmen de Burgos' && e.a[0]<2348)continue
     const bays=city.parking.get(e.id)
-    const foot=road.foot || !!e.vado, major=road.major
+    const foot=road.foot || !!e.vado || !!road.pistaHoya, major=road.major
     if (!detail && w<1.5) continue
     const track=e.vado || road.hw==='track' || road.hw==='path' || (foot && road.name==='Jardines de la Hoya')
     const walkway=foot && !track, width=sidewalk(road)+w
@@ -302,7 +306,7 @@ export function roadMesh(city,parts,detail,mesh) {
     const base=loseta?[0xbeb09c,M.paving,3.2]:[0xf5ebdf,M.tile,3.8]
     const h=e.vado?-.046:walkway?-.052:track?-.065:0
     const surface=track?M.dirt:walkway || road.enlosado?M.tile:road.parking?M.road:M.street
-    const color=e.vado?0xeed6aa:track?0xc6aa8a:walkway?0xebe4da:road.enlosado?0xb7cfe7:0xf8f8ff
+    const color=e.vado?0xeed6aa:road.pistaHoya?0xd4b284:track?0xc6aa8a:walkway?0xebe4da:road.enlosado?0xb7cfe7:0xf8f8ff
     // Recursive subdivision, paint and kerbs share the same samples.
     // Keep only this edge's exact (distance, lateral offset) pairs.
     const samples=new Map()

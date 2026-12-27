@@ -24,6 +24,14 @@ En [el cruce de la Reina](http://127.0.0.1:4173/?real&offline&barrio=Casco%20his
 
 En la cartografía incluida, añade `&coche` a cada vista para aparcar en Almanzor. El GPS prolonga la llegada 8 o 9 m a pie. El recinto de las obras queda cerrado entre las dos calles. Consulta las [fuentes del acceso](referencias.md#el-acceso-por-almanzor-hércules-y-la-reina).
 
+## De la calle Luna a la muralla de Jayrán
+
+En [el paseo de 399 m](http://127.0.0.1:4173/?real&offline&plan=PaseoHoya), sal de Hércules por la calle Viña y entra por Luna. En el [balcón del dique](http://127.0.0.1:4173/?real&offline&barrio=La%20Hoya&vista=BalconHoya), los bancos miran a la muralla. Puedes seguir por el borde superior hasta las paratas o descender por el centro entre los roales. El ramal de la [alberca baja](http://127.0.0.1:4173/?real&offline&barrio=La%20Hoya&vista=AlbercaBaja) vuelve a enlazar con el paseo de las Paratas.
+
+Desde la [explanada circular](http://127.0.0.1:4173/?real&offline&barrio=La%20Hoya&vista=Explanada), sube tres tramos y gira hacia el [gran partidor](http://127.0.0.1:4173/?real&offline&barrio=La%20Hoya&vista=Partidor). Hay otras dos escaleras hasta la [alberca alta](http://127.0.0.1:4173/?real&offline&barrio=La%20Hoya&vista=AlbercaAlta). Al otro lado de la muralla está la finca de rescate de fauna, de acceso restringido. El paseo público termina al pie de la muralla.
+
+El plano aproximado conserva su recorrido corto entre el partidor y la alberca alta. Consulta [las fuentes y los ajustes de escala](referencias.md#jardines-mediterráneos-de-la-hoya).
+
 ## Criterios de modelado
 
 - La [guía del Conjunto Monumental](https://www.museosdeandalucia.es/documents/1971650/0/Gu%C3%ADa%2Boficial%2Bde%2Bla%2BAlcazaba%2Bde%2BAlmer%C3%ADa/cf101b41-119b-4653-8dcd-6b4b97e7470c#page=145) y el [plano de visita](https://www.museosdeandalucia.es/image/journal/article?img_id=223669743&t=1675253381581) orientan el recorrido, la posición relativa de las fuentes y los accesos por las torres Sur y Norte de la Vela. El GPS a los recintos altos utiliza el recodo sur.

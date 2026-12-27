@@ -1,12 +1,17 @@
 import { M, tint } from './mesh.js'
 import { mix, offset, pose, TAU } from './math.js'
 import { forecourt } from './forecourt.js'
-import { agave } from './nature.js'
+import { roal, roalesHoya } from './roales-hoya.js'
 import { paving, ribbon, surface } from './suelo.js'
 import { mata, naranjo } from './levante-jardin.js'
 import { esparto } from './levante-cite.js'
 import { vistaBarrio } from './vistas-barrio.js'
 import { connectStreet } from './paseos.js'
+import { ejeHoya, altaHoya, bajaHoya, partidorHoya } from './hoya-plan.js'
+import { balatesHoya } from './balates-hoya.js'
+import { laderasHoya } from './laderas-hoya.js'
+import { diqueHoya } from './dique-hoya.js'
+import { paseoHoya } from './paseo-hoya.js'
 
 const travertino=0xf5dfbd,roca=0xd7b28b,tierra=0xeed6aa,agua=0x50898c,bronce=0x6e5842
 
@@ -124,9 +129,34 @@ function albercaAlta(s){
   }
 }
 
+// El vaso ocupa el corte del último bancal. En el lado de la
+// explanada el rebosadero cae sobre una pila baja de travertino.
+function albercaBaja(s){
+  const {h,m}=s
+  const y=h(-1.832,-2.876)+.253
+  balsa(s,0,-.669,3.664,5.454,y)
+  for(const signo of [-1,1]){
+    const u=signo*2.347
+    m.box(u,y-1.397,1.869,1.048,2.994,.992,travertino,M.ashlar)
+    s.rect(u,1.869,1.054,.994,1.074)
+    macizo(s,signo*4.671,3.379,signo>0?1:2)
+    bancoDePiedra(s,signo*4.62,4.474)
+    naranjo(s,signo*2.641,-2.683,.79)
+  }
+  balate(s,-2.843,2.842,2.219,()=>y-.051)
+  const fondo=h(0,3.084)+.459
+  balsa(s,0,3.518,2.948,1.636,fondo)
+  salto(s,0,2.316,y+.071,fondo)
+  // Una rastrera junto al partidor, sin invadir el paseo de abajo.
+  for(const signo of [-1,1])for(let i=0;i<4;i++){
+    const u=signo*(1.986+.524*i)
+    esparto(m,u,h(u,3.133)-.077,3.133,.51+.321*s.rng(),s.rng)
+  }
+}
+
 function partidor(s){
   const {h,city,m,p,rect}=s
-  const y=h(0,0)+1.971
+  const y=city.survey?h(0,-1.23)+.221:h(0,0)+1.971
   balate(s,-12.383,11.419,0,u=>y+h(u,0))
   const fondo=h(0,1.776)+.499
   balsa(s,0,1.755,1.979,2.681,fondo)
@@ -165,80 +195,51 @@ function partidor(s){
   ribbon(s,[[-12.921,3.846],[-3.987,4.457],[8.489,4.595],[12.879,3.813]],2.801,tierra,M.dirt,-.038)
 }
 
-// Las depresiones de drenaje se reconocen por sus perímetros irregulares.
-// La grava, las plantas y sus bordes se amoldan al terreno sin escalón.
-function roal(s,u,v,a,b,tono){
-  const {h,m,rng}=s
-  const punto=(t,r)=>{
-    const d=r*(1+.119*Math.sin(3*t+tono)+.053*Math.cos(4*t))
-    return [u+a*d*Math.cos(t),v+b*d*Math.sin(t)]
-  }
-  const contorno=Array.from({length:18},(_,i)=>punto(TAU*i/18,1))
-  paving(s,contorno,tono%2?0xc6a571:0xe6c78c,M.dirt,-.023,4.855,[],1.818)
-  ribbon(s,contorno,.109,0xd5b28a,M.ashlar,-.029,true,.081)
-  for(let i=0;i<Math.round(1.871*a*b);i++){
-    const [x,z]=punto(2.4*i,.818*Math.sqrt(rng()))
-    const y=h(x,z)-.024
-    if(i%9===1)agave(m,x,y,z,.825+rng()*.763,rng,false)
-    else if(i%7===0)mata(m,x,y,z,.495+rng()*.46,tono%2?0xb5a6ed:0xedb34f,rng)
-    else if(i%4===0)esparto(m,x,y,z,.54+rng()*.612,rng)
-    else m.ellipsoid(x,y,z,.171+rng()*.451,.142+rng()*.362,.177+rng()*.356,
-      i%3?tint(0x779050,.883+rng()*.306):tint(roca,.912+rng()*.139),M.plaster,6,3)
-  }
-}
-
-function senderos(s,subida,paseo,real){
-  const {m,h,rng}=s
+function senderos(s,subida,paseo){
   const traza=(puntos,w)=>{
     ribbon(s,puntos,w+.283,0xd1ae7b,M.dirt,-.054)
     ribbon(s,puntos,w,tierra,M.dirt,-.031)
   }
   traza(subida,2.822)
   traza(paseo,2.593)
-  if(real){
-    traza([[18.56,-46.116],[22.347,-49.794],[32.489,-49.158],[47.761,-38.193]],2.337)
-    traza([[13.659,-86.211],[21.411,-86.554],[40.136,-80.611],[57.816,-79.639]],2.649)
-    for(const [x,z,a,b] of [[11.521,-22.468,3.166,4.131],[12.931,-33.347,2.539,5.396],
-      [27.138,-21.536,4.671,3.466],[38.219,-24.587,3.684,4.616],[24.591,-34.062,3.584,5.78],
-      [34.893,-41.142,6.237,4.245],[27.344,-56.033,4.772,4.837],[45.537,-54.619,5.678,5.411],
-      [40.638,-67.159,4.818,6.314],[25.144,-73.528,3.315,5.131]])roal(s,x,z,a,b,Math.round(a))
-    for(let i=0;i<23;i++){
-      const u=22.143+2.331*i,v=-90.393+rng()*.74
-      if(i%2===0)naranjo(s,u,v,.827)
-      else if(i%3===0)agave(m,u,h(u,v),v,1.316,rng,true)
-      else esparto(m,u,h(u,v),v,.734,rng)
-    }
-  }else{
-    traza([[30.343,-32.092],[39.382,-34.931],[53.811,-34.457]],1.948)
-    for(const [x,z,a,b] of [[24.251,-40.148,2.603,3.174],[26.229,-29.782,2.312,3.72],
+  traza([[30.343,-32.092],[39.382,-34.931],[53.811,-34.457]],1.948)
+  for(const [x,z,a,b] of [[24.251,-40.148,2.603,3.174],[26.229,-29.782,2.312,3.72],
       [41.179,-29.782,3.795,2.082],[69.354,-42.714,3.478,4.911]])roal(s,x,z,a,b,Math.round(a))
-  }
 }
 
 export function* jardinesHoya(world){
   const {city}=world,real=city.survey
-  const [x,z,a]=real?[-596.66,-220.01,.726]:[-544.57,-210.36,.584]
+  const [x,z,a]=real?ejeHoya:[-544.57,-210.36,.584]
   const p=(u,v)=>offset([x,z],u,v,a)
-  const [u,v]=real?[13.114,-104.476]:[31.311,-42.266]
+  const [u,v]=real?altaHoya:[31.311,-42.266]
   const alta=forecourt(world,[...p(u,v),a],albercaAlta,21,393)
   const vista={key:'AlbercaAlta',description:'Jardines de la Hoya · alberca alta',access:alta.p(-1.742,7.327),face:alta.p(-.514,3.956),pitch:-.154,hour:15.432}
-  const subida=real?[[21.508,4.081],[19.829,-4.186],[17.685,-28.74],[18.134,-60.912],[17.871,-74.663],[13.438,-87.015]]:[[35.031,-20.416],[34.052,-27.679]]
-  connectStreet(city,vista,...subida.map(q=>p(...q)))
+  const subida=[[35.031,-20.416],[34.052,-27.679]]
+  if(!real)connectStreet(city,vista,...subida.map(q=>p(...q)))
   vistaBarrio(city,'La Hoya',vista)
   yield
-  const fuente=real?[59.226,-84.216]:[56.238,-39.421]
+  const fuente=real?partidorHoya:[56.238,-39.421]
   const mesa=forecourt(world,[...p(...fuente),a],partidor,23,395)
   const agua={key:'Partidor',description:'Jardines de la Hoya · gran partidor',access:mesa.p(-2.127,4.821),face:mesa.p(-.584,1.41),pitch:-.089,hour:15.06}
-  const paseo=real?[[41.832,9.14],[44.051,-7.816],[45.019,-30.67],[56.424,-55.261],[60.418,-73.549]]:[[60.7,-28.9]]
-  connectStreet(city,agua,...paseo.map(q=>p(...q)))
+  const paseo=[[60.7,-28.9]]
+  if(!real)connectStreet(city,agua,...paseo.map(q=>p(...q)))
   vistaBarrio(city,'La Hoya',agua)
   yield
+  if(real){
+    forecourt(world,[...p(...bajaHoya),a],albercaBaja,15,376)
+    yield* roalesHoya(world)
+    yield* balatesHoya(world)
+    yield
+    yield* diqueHoya(world)
+    yield
+    yield* laderasHoya(world)
+    yield* paseoHoya(city)
+    return
+  }
   const final=[fuente[0]-2.127,fuente[1]+4.821]
   const aPie=[...subida,[u-1.742,v+7.327]],alAgua=[...paseo,final]
-  if(!real){
-    // Los cruces del viario local deben seguir mostrando su pavimento.
-    aPie[0]=[34.693,-22.893]
-    alAgua[0]=[58.636,-31.003]
-  }
-  forecourt(world,[x,z,a],s=>senderos(s,aPie,alAgua,real),129,336)
+  // Los cruces del viario local deben seguir mostrando su pavimento.
+  aPie[0]=[34.693,-22.893]
+  alAgua[0]=[58.636,-31.003]
+  forecourt(world,[x,z,a],s=>senderos(s,aPie,alAgua),129,336)
 }

@@ -1,6 +1,7 @@
 import { checkPlaza } from './plaza-espana.mjs'
 import { checkDistricts } from './recorridos-barrios.mjs'
 import { checkRooms } from './salas.mjs'
+import { checkParatas } from './paratas.mjs'
 import { checkAlmanzor } from './almanzor.mjs'
 import { checkGravina } from './gravina.mjs'
 import { checkSolis } from './solis.mjs'
@@ -1691,6 +1692,7 @@ checkCatedral(verify,city,world)
 checkSolis(verify,city)
 checkGravina(verify,city)
 checkAlmanzor(verify,city,world)
+checkParatas(verify,city)
 
 verify('El claustro permite dar la vuelta por las cuatro galerías y regresar a la ronda',()=>{
   const sim=new Simulation(city)

@@ -18,7 +18,7 @@ export function checkPaseosCentro(check,city,plan){
     ['PaseoColegios','Orbera','Jesuitinas'],
     ['PaseoFama','PaseoFama','EstrellasCervantes'],
     ...(real?[['PaseoClaustro','PabloCazard','VirgenMar'],['PaseoTiendas','Amalia','Coloraos'],
-      ['PaseoCatedral','Episcopal','JardinesMar']]:[]),
+      ['PaseoCatedral','Episcopal','JardinesMar'],['PaseoHoya','Hercules','AlbercaAlta']]:[]),
     ['PaseoJavierSanz','CompaniaMaria','CeliaVinas']
   ])check(plan+' · Paseos del centro · '+key+' admite ida, vuelta y reanudación a mitad del GPS',()=>{
     const sim=new Simulation(city),item=activityEntry(sim,key)
@@ -52,6 +52,14 @@ export function checkPaseosCentro(check,city,plan){
       for(const q of [patio.pasoCazard.a,patio.pasoCazard.b,patio.access,patio.streetWalk.points[1]])
         assert.ok(points.some(p=>distance(p,q)<.04))
       for(let j=1;j<points.length;j++)paso(city,points[j-1],points[j],true)
+    }else if(key==='PaseoHoya'){
+      assert.ok(Math.abs(total-399)<1)
+      const hoya=city.vistasBarrio.get('La Hoya')
+      for(const k of ['BalconHoya','Explanada','Partidor'])
+        assert.ok(points.some(p=>distance(p,hoya.get(k).access)<.01))
+      assert.ok(points.some(p=>distance(p,city.entrances.get(29).access)<.01))
+      assert.ok(sim.route.edges.some(e=>e.road.name==='Calle Viña'))
+      assert.ok(!sim.route.edges.some(e=>e.road.private))
     }else if(key==='PaseoCatedral'){
       assert.ok(Math.abs(total-364.75)<.24)
       const casco=city.vistasBarrio.get('Casco histórico')

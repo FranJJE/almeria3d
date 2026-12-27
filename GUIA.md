@@ -134,6 +134,8 @@ En la [plaza de la Virgen del Mar](https://almeria3d.es/?real&offline&barrio=Cen
 
 En el mapa incluido, abre [Almanzor y la calle de la Reina](https://almeria3d.es/?real&offline&barrio=Casco%20hist%C3%B3rico&vista=Almanzor). Entre las dos casas de color salmón comienza José María de Acosta. Busca el espejo redondo sobre la flecha amarilla de Ayuntamiento. Desde [Hércules](https://almeria3d.es/?real&offline&barrio=La%20Hoya&vista=Hercules) se ve el Baluarte del Saliente por encima del solar vallado. Para acercarte a los balcones, busca **Hércules 4** o **Acosta 22** en **M → Lugares**.
 
+En **Qué hacer → Paseos con GPS** busca **La Hoya**. [Sube por la calle Viña](https://almeria3d.es/?real&offline&plan=PaseoHoya) y entra por Luna. Desde el balcón se ve la muralla. Baja por la rampa que cruza el mirador y sigue el GPS entre las islas de vegetación. En la explanada circular gira hacia los naranjos y sube las escaleras. En el [gran partidor](https://almeria3d.es/?real&offline&barrio=La%20Hoya&vista=Partidor) gira a la izquierda hacia la alberca alta. Allí está la pista de Jayrán. Para volver, marca **Hércules** desde la alberca.
+
 ### Más recorridos
 
 En el mapa incluido puedes probar estos recorridos desde la [galería de los barrios](docs/galeria.html#barrios).

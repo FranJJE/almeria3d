@@ -31,7 +31,7 @@ function risco(city,m,rng,p,normal){
   })
 }
 
-function peñasco(m,rng,p,ancho,alto){
+export function peñasco(m,rng,p,ancho,alto){
   // La cara de arriba es corta y ladeada. Los anillos de la base
   // se intercalan con los del bloque contiguo para romper la arista.
   const [x,y,z]=p,c=tint(rng()<.5?0xaa8e76:0xba9c79,.716+.416*rng())
