@@ -2,6 +2,7 @@ import { azanaStreet } from './azana.js'
 import { poniente } from './poniente.js'
 import { ponienteLocal } from './poniente-local.js'
 import { comerciosNorte } from './comercios-norte.js'
+import { farmaciaQuinientas } from './farmacia-quinientas.js'
 import { autoescuela } from './autoescuela.js'
 import { puertoSur } from './puerto-sur.js'
 import { intermodal } from './intermodal.js'
@@ -227,6 +228,8 @@ export class World {
       yield [75,'Levantando los barrios del norte…']
       yield* norteUrbano(this)
       yield* norteEquipamientos(this)
+      // Reservar la fachada de la plaza antes de asignar los locales genéricos.
+      farmaciaQuinientas(city)
       yield* comerciosNorte(this)
       autoescuela(this.city)
       if(city.survey)yield* caridad(this)

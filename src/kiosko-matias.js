@@ -7,7 +7,6 @@ import { cafePair, table } from './merenderos.js'
 import { connectStreet } from './paseos.js'
 import { freeTable } from './terraza.js'
 import { vistaBarrio } from './vistas-barrio.js'
-import { farmaciaQuinientas } from './farmacia-quinientas.js'
 
 const rojo=0xbd1b34,blanco=0xfffaeb,marfil=0xebe8dd,aluminio=0xc9cdca
 const acero=0x595b59,tinta=0x232327,madera=0x6a4830,granate=0x72152a
@@ -121,7 +120,6 @@ export function* kioskoMatias(world){
   if(!real && city.map.source!=='local')return
   const origen=real?[1407.872,743.546,-.07056]:[1295.81,777.927,.021]
   if(!city.site(...origen.slice(0,2),ancho,fondo,origen[2],0))return
-  farmaciaQuinientas(city)
   const ramales=[],calles=[]
   forecourt(world,origen,site=>{
     const {m,p,a,y,rect,soffit,tree}=site

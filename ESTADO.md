@@ -209,6 +209,8 @@ En la plaza del Niño Jesús, frente a la [farmacia del número 7](http://127.0.
 
 `src/kiosko-matias.js` y `src/farmacia-quinientas.js` comparten la plaza. Hay cuatro sillas utilizables en dos mesas. El plano aproximado adapta la farmacia a su propia calle. Se ajustó la ruta de la acera para pasar junto a la farola. Las 17 comprobaciones dirigidas del Hospital, el enclave y el kiosco pasaron en los dos mapas, incluidas las cuatro sillas y el regreso desde la terraza en `tests/kiosko-matias.mjs`. Se verificaron los 147 enlaces del plan y las 602 imágenes de la [galería](docs/galeria.html#quinientas).
 
+En `877e8e5` se incorporaron estas tres visitas. La primera batería completa detectó que el edificio de la farmacia también conservaba la clasificación de local genérico. Ahora `src/world.js` reserva la fachada antes de clasificar los comercios. Se repitieron 28 comprobaciones de accesos y comercios sin incidencias. Se probaron los dos paseos y la llegada al café en el HTML sin conexión, con WebGL en el mapa incluido y por software en el aproximado.
+
 Sigue el punto 36, [el Museo de la Guitarra](http://127.0.0.1:4173/?real&offline&plan=sala-1005). Partir de la Catedral, revisar las fachadas de la Ronda del Beato Diego Ventaja, el patio y la llegada al taller. El [plan de lugares](docs/hitos.md) reserva los puntos 37 a 40 para los Refugios, los Depósitos de Santa Isabel, la plaza de España y el Teatro Apolo.
 
 ## Gente de Almería · 26 de diciembre de 2026
