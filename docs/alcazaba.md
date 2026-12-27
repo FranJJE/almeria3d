@@ -18,6 +18,12 @@ Con `npm start`, abre [la subida a la Alcazaba](http://127.0.0.1:4173/?real&offl
 
 En el [plano aproximado](http://127.0.0.1:4173/?local&offline&lugar=0) hay menos espacio entre las murallas. Se mantienen los dos portones, la calle peatonal con su único giro, el paso central hacia el castillo y las vistas Justicia, Aljibe, Culebra y Estrella. En ambos planos se puede añadir `&cpu` o `&webgl` para comprobar cada motor de dibujo.
 
+## Desde Almanzor
+
+En [el cruce de la Reina](http://127.0.0.1:4173/?real&offline&barrio=Casco%20hist%C3%B3rico&vista=Almanzor), la casa del 5 de Almanzor conserva la entrada lateral por el 2 de la Reina. Al girar hacia [Hércules](http://127.0.0.1:4173/?real&offline&barrio=La%20Hoya&vista=Hercules) se distinguen la esquina con la Polka, el solar vallado y la roca bajo el Baluarte del Saliente. Los portales de las dos aceras de José María de Acosta tienen fichas propias. Prueba [el 15](http://127.0.0.1:4173/?real&offline&buscar=Acosta+15) para ver los arcos bajo los balcones.
+
+En la cartografía incluida, añade `&coche` a cada vista para aparcar en Almanzor. El GPS prolonga la llegada 8 o 9 m a pie. El recinto de las obras queda cerrado entre las dos calles. Consulta las [fuentes del acceso](referencias.md#el-acceso-por-almanzor-hércules-y-la-reina).
+
 ## Criterios de modelado
 
 - La [guía del Conjunto Monumental](https://www.museosdeandalucia.es/documents/1971650/0/Gu%C3%ADa%2Boficial%2Bde%2Bla%2BAlcazaba%2Bde%2BAlmer%C3%ADa/cf101b41-119b-4653-8dcd-6b4b97e7470c#page=145) y el [plano de visita](https://www.museosdeandalucia.es/image/journal/article?img_id=223669743&t=1675253381581) orientan el recorrido, la posición relativa de las fuentes y los accesos por las torres Sur y Norte de la Vela. El GPS a los recintos altos utiliza el recodo sur.

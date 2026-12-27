@@ -1,6 +1,7 @@
 // Fine adjustments for the complete OSM extract. The separate, simplified
 // street plan uses its own control points. Keep imported data immutable.
 import { northPavement } from './azana-via.js'
+import { callesAlmanzor } from './almanzor-plan.js'
 import { calleManuelLuque, pasosBendicho } from './bendicho-plan.js'
 import { beachWalk, extendPromenade } from './carmen-plan.js'
 import { academicPlot, campusPaving } from './ual-plan.js'
@@ -634,6 +635,7 @@ export function surveyRoads(map){
   juntoAlConvento(roads)
   calzadaReal(roads)
   calleManuelLuque(roads)
+  callesAlmanzor(roads)
   // Entrada desde Gerona. El eje pasaba a 2,56 m de las viviendas.
   // Repartir el ancho libre entre las dos aceras sin mover los cruces.
   const alvarez=roads.findIndex(r=>r.name==='Calle Álvarez de Castro' && r.oneway && r.width===6 &&

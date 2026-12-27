@@ -130,6 +130,10 @@ Para un desvío corto, baja por Real hacia el parque Nicolás Salmerón. A la de
 
 En la [plaza de la Virgen del Mar](https://almeria3d.es/?real&offline&barrio=Centro&vista=VirgenMar) se puede rodear el atrio, seguir la reja hasta la portada lateral y volver a la Escuela de Arte. Entre el [colegio del Milagro](https://almeria3d.es/?real&offline&barrio=Centro&vista=Milagro) y [La Marimorena](https://almeria3d.es/?real&offline&barrio=Centro&vista=Marimorena) están [la fuente y los ocho bancos](https://almeria3d.es/?real&offline&barrio=Centro&vista=JardinesMar). Las dos terrazas aparecen en **Qué hacer → Café y descanso**.
 
+### Al pie de la Alcazaba
+
+En el mapa incluido, abre [Almanzor y la calle de la Reina](https://almeria3d.es/?real&offline&barrio=Casco%20hist%C3%B3rico&vista=Almanzor). Entre las dos casas de color salmón comienza José María de Acosta. Busca el espejo redondo sobre la flecha amarilla de Ayuntamiento. Desde [Hércules](https://almeria3d.es/?real&offline&barrio=La%20Hoya&vista=Hercules) se ve el Baluarte del Saliente por encima del solar vallado. Para acercarte a los balcones, busca **Hércules 4** o **Acosta 22** en **M → Lugares**.
+
 ### Más recorridos
 
 En el mapa incluido puedes probar estos recorridos desde la [galería de los barrios](docs/galeria.html#barrios).

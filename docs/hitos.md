@@ -24,7 +24,7 @@ La [foto de la calle en 2022](https://commons.wikimedia.org/wiki/File:Paseo_de_l
 
 | Orden | Desde dónde salir | Próxima comprobación |
 | --- | --- | --- |
-| 12 | [Alcazaba](http://127.0.0.1:4173/?real&offline&lugar=0) y [La Hoya](http://127.0.0.1:4173/?real&offline&lugar=29) | Comparar con [la ficha de la Alcazaba](alcazaba.md). Comprobar el encuentro de la calle Almanzor con la subida y la vista de la muralla desde la alberca. |
+| 12 | [Alcazaba](http://127.0.0.1:4173/?real&offline&lugar=0) y [La Hoya](http://127.0.0.1:4173/?real&offline&lugar=29) | Comparar con [la ficha de la Alcazaba](alcazaba.md). Revisados el cruce de [Almanzor](http://127.0.0.1:4173/?real&offline&barrio=Casco%20hist%C3%B3rico&vista=Almanzor) y el solar de [Hércules](http://127.0.0.1:4173/?real&offline&barrio=La%20Hoya&vista=Hercules). Quedan la subida a pie por la Viña y la vista de la muralla desde la alberca. |
 | 13 | [Cerro de San Cristóbal](http://127.0.0.1:4173/?real&offline&lugar=10) | Revisar el mirador, las escaleras, la iluminación de la muralla y el perfil de la ciudad al atardecer. |
 | 14 | [La Chanca](http://127.0.0.1:4173/?real&offline&lugar=20) y [Pavía](http://127.0.0.1:4173/?real&offline&lugar=28) | Revisar los escalonamientos, las casas de colores y las fachadas de acceso a la plaza. |
 | 15 | [Parque Nicolás Salmerón](http://127.0.0.1:4173/?real&offline&lugar=13) | Recorrer los dos tramos del parque hasta la [Fuente de los Peces](http://127.0.0.1:4173/?real&offline&lugar=32). Contrastar alcorques, bancos, fuentes y el frente de los edificios. |

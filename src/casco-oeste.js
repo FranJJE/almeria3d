@@ -15,6 +15,9 @@ import { escalerasAlmedina } from './escaleras-almedina.js'
 import { casasAlmedina } from './casas-almedina.js'
 import { teteriasAlmedina } from './teterias-almedina.js'
 import { paseoAlmedina } from './paseo-almedina.js'
+import { laderaSaliente, rocaSaliente } from './rocas-saliente.js'
+import { esquinaAlmanzor } from './esquina-almanzor.js'
+import { solarAlmanzor } from './solar-almanzor.js'
 
 // Accesos de la Alcazaba, la Almedina y La Hoya.
 export function* cascoOeste(world){
@@ -29,6 +32,12 @@ export function* cascoOeste(world){
   teteriasAlmedina(world.city)
   yield* paseoAlmedina(world)
   yield
+  yield* solarAlmanzor(world)
+  yield
+  rocaSaliente(world)
+  yield
+  yield* laderaSaliente(world)
+  yield* esquinaAlmanzor(world)
   patioDeArmas(world)
   yield
   patioAlberca(world)

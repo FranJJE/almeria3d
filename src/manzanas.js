@@ -1,3 +1,4 @@
+import { solarHercules } from './almanzor-plan.js'
 import { villaHomes } from './villa-plan.js'
 import { beachStructures } from './carmen-plan.js'
 import { academicPlot } from './ual-plan.js'
@@ -36,6 +37,11 @@ function preserve(x,z){
 }
 
 export function* fillBlocks(city,special){
+  // El vallado ocupa la manzana antes de sembrar edificios y bancos.
+  if(city.net.names.get('Calle Hércules')?.edges.some(e=>e.road.antesala)){
+    city.solarHercules=solarHercules
+    city.solidShape(solarHercules,2.11)
+  }
   city.infill=[]
   let count=0
   for(const record of blocks){
