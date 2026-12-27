@@ -37,7 +37,7 @@ function puestos(site,anchos){
   }
   // Cada grupo da la vuelta dentro de su manzana, antes del bordillo.
   const y=(u,v)=>walkLevel(city,u,v)
-  promenade(city,2950.2,y,236,0,28.17,2.088,[[3,4,1.193],[13,7,1.239],[37,3,1.185],[41,6,1.008],[53,0,1.213]])
+  promenade(city,2950.2,y,236,0,28.17,2.088,[[3,4,1.193],[13,7,1.239],[37,3,1.185],[41,6,1.008],[53,8,1.213]])
   promenade(city,2996.9,y,236,0,31.516,1.861,[[5.47,1,1.194],[24,4,1.093],[26,5,1.077],[43,2,1.351],[64,7,1.175]])
 }
 
