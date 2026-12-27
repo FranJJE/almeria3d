@@ -290,7 +290,8 @@ export function checkNueva(check,city,plan){
   })
   check(title+'En la terraza se sirven café y churros, también al pedir salir durante el desayuno',()=>{
     const s=new Simulation(city,{traffic:new Traffic(city)})
-    const chairs=city.cafeSeats.filter(seat=>seat.cafe.churro)
+    const quiosco=s.resolve(visit('Quiosco')).access
+    const chairs=city.cafeSeats.filter(seat=>seat.cafe.churro && distance(at(seat),quiosco)<8)
     assert.equal(chairs.length,4)
     for(const [i,seat] of chairs.entries()){
       const {stand,cup,churro}=seat.cafe

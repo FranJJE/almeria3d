@@ -120,6 +120,7 @@ export function checkPavia(check,city,plan){
     assert.ok(!sim.walker.bench && distance(at(sim.walker),vistaMesa.access)<.035)
     const sillas=city.cafeSeats.filter(v=>distance(at(v),p(0,0))<34)
     assert.equal(sillas.length,city.survey?14:2)
+    assert.equal(sillas.filter(s=>s.cafe.churro).length,2)
     for(const silla of sillas){
       sim.placeWalker(...silla.cafe.stand,silla.yaw)
       assert.equal(sim.nearbyBench?.seat,silla)

@@ -319,7 +319,8 @@ function paseoCerro(city,p,jardines){
     const base=jardines.streetWalk.points[0]
     const red=city.net.route(base,cima.access,false)
     if(!red || red.edges.some(e=>!e.road.foot) || distance(red.points.at(-1),cima.access)>3.15)return
-    ruta.leg('Jardines del cerro de San Cristóbal',base)
+    // La proyección sobre el eje cae 73 cm cuesta abajo. El camino de
+    // subida arranca en el jardín, mirando ya al primer rellano.
     for(const q of red.points.slice(1)){
       const [x,z]=q
       const via=z> -193?'Jardines de Pósito':x> -360?'Vía crucis':

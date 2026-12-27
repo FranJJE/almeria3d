@@ -8,7 +8,7 @@ import { advance, follow } from './a-pie.mjs'
 import { paso } from './aceras-centro.mjs'
 
 const paseos=[
-  ['PaseoCerro','La Hoya','JardinesCerro','MiradorCerro',239,29],
+  ['PaseoCerro','La Hoya','JardinesCerro','MiradorCerro',238,29],
   ['PaseoPavia','La Chanca','Barracas','DesayunoPavia',112,101]
 ]
 function libre(city,points){
@@ -33,6 +33,7 @@ export function checkPaseosPoniente(check,city,plan){
       assert.ok(Math.abs(total-(real?largo:corto))<.61)
       libre(city,points)
       if(key==='PaseoCerro' && real){
+        assert.ok(distance(points[0],points[1])>60 && Math.cos(sim.camera.yaw)>.81)
         assert.ok(edges.filter(e=>e.road.name==='Escaleras del cerro').length>=12)
         assert.ok(sim.groundY(...points.at(-1))-sim.groundY(...points[0])>30)
       }
