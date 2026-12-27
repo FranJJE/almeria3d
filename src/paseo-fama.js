@@ -2,6 +2,7 @@ import { cervantesLocal } from './cervantes.js'
 import { homenajes, placa } from './estrellas.js'
 import { forecourt } from './forecourt.js'
 import { casasFamaLocal } from './frente-villaespesa.js'
+import { marquesHeredia } from './marques-heredia.js'
 import { Grid, heading, offset, pose } from './math.js'
 import { M } from './mesh.js'
 import { papelera } from './mobiliario.js'
@@ -190,4 +191,5 @@ export function* paseoFama(world){
   }
   visitas(city,p,local)
   yield
+  yield* marquesHeredia(world,origen,local)
 }

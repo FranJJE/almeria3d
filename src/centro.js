@@ -14,6 +14,7 @@ import { amalia } from './amalia.js'
 import { ponientePurchena } from './purchena.js'
 import { toldosCentro } from './entoldado.js'
 import { jovellanos } from './jovellanos.js'
+import { realTiendas } from './real-tiendas.js'
 import { paseosCentro } from './paseos-centro.js'
 import { frentesCentro } from './frentes-centro.js'
 import { edificiosPaseo } from './edificios-paseo.js'
@@ -128,6 +129,7 @@ export function* centro(world){
     yield* lasTiendas(world,finca)
     yield* plazaFlores(world,finca)
     yield* jovellanos(world,finca)
+    yield* realTiendas(world,finca)
     yield* toldosCentro(world)
   }
   motosCentro(world)

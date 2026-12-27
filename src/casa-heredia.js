@@ -22,7 +22,7 @@ function dintel(m,x,y,w,z,realce,detalle){
   }
 }
 
-function bajos({m,w,y,top,cota,detalle},plaza,n){
+function bajos({m,w,y,top,cota,detalle,filas},plaza,n){
   const h=top-y,d=w/n
   paño(m,0,y+h/2,.006,w,h,clara,M.plaster,[0,0,w/4,h/4])
   const z=(u,v)=>[u,cota(u)+v,.026]
@@ -39,13 +39,20 @@ function bajos({m,w,y,top,cota,detalle},plaza,n){
     }
   }
   if(w<2.1)return
+  const bar=plaza && filas?.find(t=>t.kind==='food')
   for(let k=0;k<n;k++){
     const x=(k+.5-n/2)*d
     if(plaza && k===(n-1)/2)continue
     const base=cota(x),completo=plaza || k===0 || k===n-1
     const a=base+(completo?.027:.698),h=top-.607-a
-    ventana(m,x,a+h/2,.049,1.336,h,madera,0x4b4442,detalle,2,true)
     dintel(m,x,a+h,1.34,.116,false,detalle)
+    if(bar && Math.abs(x+w/2-bar.u)<.116){
+      paño(m,x,a+h-.314,.044,1.336,.669,madera,M.iroko)
+      continue
+    }
+    const iluminada=bar && x+w/2>bar.r
+    ventana(m,x,a+h/2,.049,1.336,h,madera,iluminada?0xc88045:0x4b4442,detalle,2,true)
+    if(iluminada && detalle)paño(m,x,a+h/2,.127,1.211,h-.118,0xf2bd84,M.grocers,[.569,.012,.698,.23])
     paño(m,x,a+h/2,.173,1.338,h,forja,M.rail,[0,0,1.34,h*.49])
     if(detalle){
       for(const s of [-1,1])m.box(x+s*.636,a+h/2,.115,.077,h,.17,forja,M.metal)

@@ -264,6 +264,23 @@ function salidaDiputacion(roads){
   }
 }
 
+// Entre La Cueva y la antigua droguería hay 7,35 m de fachada a
+// fachada. El eje del extracto dejaba sólo 2,39 m al sur y la calzada
+// atravesaba esa esquina. Conservar los dos extremos y mover con el
+// cruce interior el arranque peatonal de Martínez Campos.
+function acerasLachambre(roads){
+  const cruce=[18.33,216.29]
+  const i=roads.findIndex(r=>r.name==='Calle Lachambre' && r.oneway && r.lanes===1 && r.width===6 &&
+    r.points.length===4 && distance(r.points[1],[50.47,218.37])<.08 && distance(r.points[2],cruce)<.08)
+  const j=roads.findIndex(r=>r.name==='Calle Martínez Campos' && r.foot && distance(r.points[0],cruce)<.08)
+  if(i<0 || j<0)return
+  const r=roads[i],p=roads[j],nuevo=[18.33,215.107]
+  roads[i]={...r,width:3.376,kerbs:[-1,-1],points:[r.points[0],[50.47,217.531],nuevo,r.points[3]]}
+  // La travesía de la plaza es peatonal y pública. La penalización
+  // de los pasos privados desviaba al caminante por el Paseo y Trajano.
+  roads[j]={...p,private:false,points:[nuevo,...p.points.slice(1)]}
+}
+
 // Desde mayo de 2026 se sale a la Rambla sin rodear el Celia Viñas.
 // El antiguo eje de entrada rozaba el chaflán de la heladería. Centrar
 // el carril entre los dos portales moviendo el cruce en las tres ramas.
@@ -378,14 +395,25 @@ function juntoAlConvento(roads){
     [-189.08,-30.24,-189.6,-29.54],[-181.47,-24.58,-181.944,-23.91],
     [-234.88,3.42,-235.87,4.14],[-170.1,-16.55,-171.055,-16.279],
     [-166.69,-5.87,-167.314,-5.657],[-148.16,35.92,-148.022,36.302],
-    [-117.11,23.77,-116.83,24.535]
+    [-117.11,23.77,-116.83,24.535],
+    // El giro desde Marín necesita el mismo punto de encuentro en
+    // las dos calles para librar la saliente de la esquina nordeste.
+    [-246.33,-115.86,-247.045,-115.36]
   ]
   const zona=new Set(['Calle Mariana','Calle Jovellanos','Plaza de la Administración Vieja','Calle Lope de Vega',
-    'Calle Real','Calle Arco','Calle Emilio Ferrera','Calle Padre Tapia','Calle Floridablanca','Calle Siloy',''])
+    'Calle Real','Calle Arco','Calle Emilio Ferrera','Calle Padre Tapia','Calle Floridablanca','Calle Siloy',
+    'Calle Lectoral Sirvent','Calle Marín',''])
   for(const [j,r] of roads.entries()){
     if(!zona.has(r.name))continue
     if(r.name==='Calle Jovellanos' && r.oneway && !r.foot && r.points[0][0]<-179)
       roads[j]={...r,...calzada,width:3.251}
+    // Lectoral Sirvent tiene 3,9 m entre fachadas en el 2 y apenas
+    // 3,1 m más arriba. Los dos sentidos comparten la misma franja
+    // enlosada, sin el segundo carril que cubría las dos aceras.
+    if(r.name==='Calle Lectoral Sirvent' && r.points.length===3 && distance(r.points[0],[-196.6,-64.62])<.1)
+      roads[j]={...r,...calzada,width:2.433,enlosado:true}
+    if(r.name==='Calle Marín' && r.oneway && r.points.length===5 && distance(r.points[1],[-246.33,-115.86])<.1)
+      roads[j]={...r,...calzada,width:3.102}
     if(r.name==='Calle Padre Tapia' && r.hw==='living_street')
       roads[j]={...r,...calzada,width:3.027,enlosado:true}
     // La antigua segunda fila enviaba el GPS al escaparate al doblar
@@ -396,7 +424,7 @@ function juntoAlConvento(roads){
       roads[j]={...r,...calzada,width:3.083}
     let puntos
     for(const [k,[x,z]] of r.points.entries()){
-      if(x< -290 || x> -116 || z< -31 || z>36)continue
+      if(x< -290 || x> -116 || z< -116 || z>36)continue
       const giro=ajustes.find(([u,v])=>Math.abs(u-x)<.012 && Math.abs(v-z)<.012)
       if(!giro)continue
       puntos??=r.points.slice()
@@ -637,6 +665,7 @@ export function surveyRoads(map){
     return points.some((p,i)=>p!==road.points[i])?{...road,points}:road
   })
   bocacallesPaseo(roads)
+  acerasLachambre(roads)
   salidaDiputacion(roads)
   salidaRueda(roads)
   pasoPavia(roads)

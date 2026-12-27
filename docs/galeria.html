@@ -378,6 +378,32 @@ const litoral=[
   ['Barranco Caballar','La luz del faro','LuzFaro'],
 ]
 groups.push(['Las Tres Torres, El Palmeral, Maestro Padilla y San Telmo','Paseo y faro',litoral])
+const calles=[
+  ['Centro','De Villaespesa a la plaza de los Burros','HaciaBurros'],
+  ['Centro','La casa del 8 en Marqués de Heredia','PortalHeredia'],
+  ['Centro','La Uva Roja y el portal del 7','UvaRoja'],
+  ['Centro','Ópera Prima · Conde Ofalia','OperaPrima'],
+  ['Centro','Capitol Centro','CapitolCentro'],
+  ['Centro','Cafetería Colón','CafeColon'],
+  ['Centro','Churros en la plaza de los Burros','ChurrosColon'],
+  ['Centro','Quiosco de los Refugios y banco curvo','MarquesHeredia'],
+  ['Centro','Heladería de Trajano','Alessandro'],
+  ['Centro','Lachambre · La Cueva de 1900','Cueva1900'],
+  ['Centro','Droguería Juanjo · Azara 13','JuanjoAzara'],
+  ['Centro','Arte 21 · Calle de las Tiendas','Arte21'],
+  ['Centro','Almacenes Barcelona · Tiendas 22','AlmacenesBarcelona'],
+  ['Centro','Cervecería Las Tiendas','CerveceriaTiendas'],
+  ['Centro','Taskilla El Chato','Taskilla'],
+  ['Centro','Cómic Orión · Tiendas 32','ComicOrion'],
+  ['Centro','Bazar El Valenciano','Valenciano'],
+  ['Centro','Real 31 en la calle de las Tiendas','Real31'],
+  ['Centro','La Chumbera · Jovellanos 10','Chumbera'],
+  ['Centro','El Quincho · Jovellanos 9','Quincho'],
+  ['Centro','Mural de La Sirena desde Real','MuralSirena'],
+  ['Centro','La Plazuela · Calle Real 9','Plazuela'],
+  ['Centro','Fuente de la bola y veladores de Jovellanos','BolaJovellanos'],
+]
+groups.push(['De Marqués de Heredia a Jovellanos','Calles',calles])
 // Los destinos numéricos conservan su número de lugar. Los demás son
 // accesos de barrio y no necesitan un número de descubrimiento.
 const walks=[
@@ -492,17 +518,38 @@ groups.push(['Paseos por los barrios','Barrios',walks])
 const el=s=>document.querySelector(s),viewer=el('dialog'),mode=el('#mode'),list=groups.flatMap(g=>g[2])
 const src=id=>'capturas/gal'+id+'.jpg'
 const walking=new Map(walks.map(([id,,name,angle])=>[name,{id,angle}]))
-for(const [id,,name,angle=name] of [...centro,...poniente,...parque,...ferrocarril,...cine,...litoral])walking.set(String(name??id),{id,angle,street:true})
+for(const [id,,name,angle=name] of [...centro,...poniente,...parque,...ferrocarril,...cine,...litoral,...calles])walking.set(String(name??id),{id,angle,street:true})
 // Visitas de barrio que comparten sección con lugares numerados, como
 // las dos casetas de La Goleta. El GPS sigue hasta la mesa al aparcar.
 for(const [id,,name] of list)if(typeof id==='string' && !walking.has(name))
   walking.set(name,{id,angle:name,street:true})
 const garageImages=new Map(list.filter(v=>Number.isInteger(v[3])).map(([id,,name,c])=>[name,'../Almeria.html?garaje='+id+'&color='+c]))
-const shops=new Map(Object.entries({"Telepizza":"Telepizza Manuel Azaña","Portal127":"Manuel Azaña 127"}))
+const shops=new Map([
+  ['Telepizza','Telepizza Manuel Azaña'],
+  ['Portal127','Manuel Azaña 127'],
+  ['PortalHeredia','Marqués de Heredia 8'],
+  ['UvaRoja','La Uva Roja'],
+  ['OperaPrima','Ópera Prima'],
+  ['CapitolCentro','Capitol Centro'],
+  ['CafeColon','Cafetería Colón'],
+  ['Alessandro','Gelateria Artesanal Alessandro'],
+  ['Cueva1900','La Cueva de 1900'],
+  ['JuanjoAzara','Droguería Juanjo'],
+  ['Arte21','Arte 21'],
+  ['AlmacenesBarcelona','Almacenes Barcelona Tiendas'],
+  ['CerveceriaTiendas','Cervecería Las Tiendas'],
+  ['Taskilla','Taskilla El Chato'],
+  ['ComicOrion','Comic Orión'],
+  ['Valenciano','El Valenciano'],
+  ['Real31','Real 31'],
+  ['Chumbera','La Chumbera'],
+  ['Quincho','El Quincho'],
+  ['Plazuela','La Plazuela'],
+])
 function href(id,image=id){
   if(garageImages.has(image))return garageImages.get(image)
   const car=mode.checked?'&coche':''
-  if(shops.has(image))return '../Almeria.html?buscar='+encodeURIComponent(shops.get(image))+car
+  if(shops.has(image))return '../Almeria.html?real&offline&buscar='+encodeURIComponent(shops.get(image))+car
   const stop=walking.get(String(image))
   if(stop){
     const key=Number.isInteger(stop.id)?'lugar':'barrio'
@@ -516,7 +563,7 @@ function href(id,image=id){
 let current=0
 groups.forEach(([title,label,items],i)=>{
   const link=document.createElement('a')
-  const anchor=items===walks?'barrios':items===centro?'centro':items===poniente?'poniente':items===parque?'parque':items===ferrocarril?'ferrocarril':items===cine?'cine':items===litoral?'litoral':'grupo'+i
+  const anchor=items===walks?'barrios':items===centro?'centro':items===poniente?'poniente':items===parque?'parque':items===ferrocarril?'ferrocarril':items===cine?'cine':items===litoral?'litoral':items===calles?'calles':'grupo'+i
   link.textContent=label;link.href='#'+anchor
   el('nav').insertBefore(link,el('nav label'))
   const section=document.createElement('section')

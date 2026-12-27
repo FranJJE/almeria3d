@@ -121,7 +121,7 @@ function kitchen({m,p,y,a,city}){
   city.vendors.push({x,y:y+.081,z,yaw:a+1.528,style:6,phase:0,gait:0,speed:0})
 }
 
-function breakfast(m,pair){
+export function breakfast(m,pair){
   table(m,azul,0,1)
   for(const s of [-1,1]){
     m.at(pose(-s*plate.x,cafeTable.surface,s*plate.z,s>0?0:Math.PI),()=>{

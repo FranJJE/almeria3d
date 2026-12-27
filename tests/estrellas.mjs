@@ -18,8 +18,10 @@ import { Simulation, at } from '../src/simulation.js'
 import { walkLevel } from '../src/suelo.js'
 import { follow } from './a-pie.mjs'
 import { paso } from './aceras-centro.mjs'
+import { checkHeredia } from './marques-heredia.mjs'
 
 export function checkEstrellas(check,city,plan){
+  checkHeredia(check,city,plan)
   check(plan+' · Paseo de la Fama · Cada nombre y cada año llevan a una estrella sin llenar el menú de barrios',()=>{
     const sim=new Simulation(city),desde=[360,127]
     assert.equal(city.estrellas.size,40)

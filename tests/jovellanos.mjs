@@ -8,6 +8,7 @@ import { districtRooms } from '../src/rooms.js'
 import { at, Simulation } from '../src/simulation.js'
 import { advance, follow } from './a-pie.mjs'
 import { paso } from './aceras-centro.mjs'
+import { checkRealTiendas } from './real-tiendas.mjs'
 
 const puga=()=>districtEntry('Centro','CasaPuga')
 
@@ -65,4 +66,6 @@ export function checkJovellanos(check,city,plan){
     assert.ok(copia.interact() && !copia.room)
     assert.ok(!city.net.surface(...at(copia.player),.349,true))
   })
+
+  checkRealTiendas(check,city,plan)
 }
