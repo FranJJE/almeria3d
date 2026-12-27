@@ -26,9 +26,15 @@ A partir de `0b6b8ce` se puede ir desde la portada hasta la noria. Abre [el pase
 
 ### De las atracciones a primera fila
 
-Desde [el mirador de la noria](http://127.0.0.1:4173/?real&offline&plan=PaseoConciertos) se llega a la pista en 141 m por el acceso lateral. En el [plano aproximado](http://127.0.0.1:4173/?local&offline&plan=PaseoConciertos) son 491 m por las casetas. Para llegar a primera fila desde la taquilla marca **Cantante Internacional** en el mapa. El GPS entra en el recinto desde la misma calle y sigue hasta el micrófono. En `src/real-feria.js` se ajustan el pavimento, los pasos y el acceso oriental. `src/guirnalda.js` dibuja los arcos de luz entre las palmeras. El guardado distingue el antiguo punto de embarque y la calle contigua. Si se cambia de mapa a bordo se baja en la estación nueva.
+En `c56b1ba` se abrió el acceso lateral. El paseo desde [el mirador de la noria](http://127.0.0.1:4173/?real&offline&plan=PaseoConciertos) hasta la pista mide 141 m. En el [plano aproximado](http://127.0.0.1:4173/?local&offline&plan=PaseoConciertos) son 491 m por las casetas. Para llegar a primera fila desde la taquilla marca **Cantante Internacional** en el mapa. El GPS entra en el recinto desde la misma calle y sigue hasta el micrófono. En `src/real-feria.js` se ajustan el pavimento, los pasos y el acceso oriental. `src/guirnalda.js` dibuja los arcos de luz entre las palmeras. El guardado distingue el antiguo punto de embarque y la calle contigua. Si se cambia de mapa a bordo se baja en la estación nueva.
 
-Para retomar, revisa las máquinas de la manzana de adultos, las filas de puestos y las vistas desde las cabinas. El regreso al centro empieza en Purchena y continúa por las Tiendas hacia Plaza Vieja y la Catedral. En otra visita a la plaza de los Burros quedarán por contrastar el quiosco de los Refugios, las terrazas y los locales del 1, 6 y 7 antes de seguir por Martínez Campos.
+### Los cacharros de la Feria
+
+Hay siete modelos nuevos en los dos planos. [La Cárcel XXL, Gigant Maxx](http://127.0.0.1:4173/?real&offline&barrio=La%20Goleta&vista=Cacharros) y [Látigo Macareno](http://127.0.0.1:4173/?local&offline&barrio=La%20Goleta&vista=Latigo) flanquean la rueda. En el mapa incluido se llega también con el GPS a los [autos de choque](http://127.0.0.1:4173/?real&offline&barrio=La%20Goleta&vista=AutosFeria), la [barca](http://127.0.0.1:4173/?real&offline&barrio=La%20Goleta&vista=BarcaFeria) y las dos montañas, [Ratón Vacilón](http://127.0.0.1:4173/?real&offline&barrio=La%20Goleta&vista=RatonVacilon) y [Jet Star](http://127.0.0.1:4173/?real&offline&barrio=La%20Goleta&vista=JetStar). Las máquinas forman parte del paisaje. Se mantiene la vuelta jugable de la noria.
+
+`src/atracciones-feria.js` coloca las plataformas. `src/pista-feria.js` separa la estructura, el detalle cercano y las piezas móviles. `src/via-feria.js` calcula la vía que comparten los vagones y los raíles. `tests/atracciones.test.mjs` comprueba las mallas, las articulaciones y el movimiento con varias cámaras. En el plano incluido se han ampliado los puestos y las atracciones infantiles. En una segunda visita a la Feria se pueden revisar las ventas del lado oeste y los aparcamientos. Las medidas y la selección de máquinas se explican en [las referencias](docs/referencias.md#atracciones-de-adultos).
+
+Para retomar, sigue por el oeste de Purchena y por las Tiendas hacia Plaza Vieja y la Catedral, puntos 7 a 11 del plan. En otra visita a la plaza de los Burros quedarán por contrastar el quiosco de los Refugios, las terrazas y los locales del 1, 6 y 7 antes de seguir por Martínez Campos.
 
 ## Gente de Almería · 26 de diciembre de 2026
 
@@ -173,7 +179,7 @@ Después de cada commit en `master`, publica las dos ramas juntas con `npm run p
 
 ## Qué ha quedado integrado
 
-- **M → Lugares → Rincones de barrio** ofrece 297 vistas en la cartografía incluida y 205 en el plano aproximado. Se ordenan desde la posición del jugador. La [guía de paseos](GUIA.md#paseos-por-los-34-barrios) incluye accesos directos a los Refugios, la Escuela de Arte, la ballena de La Goleta, Nube y el circuito de educación vial.
+- **M → Lugares → Rincones de barrio** ofrece 303 vistas en la cartografía incluida y 207 en el plano aproximado. Se ordenan desde la posición del jugador. La [guía de paseos](GUIA.md#paseos-por-los-34-barrios) incluye accesos directos a los Refugios, la Escuela de Arte, la ballena de La Goleta, Nube y el circuito de educación vial.
 - Los 34 barrios tienen llegada a pie o en coche y un banco disponible en ambos planos. Se mantienen los 79 lugares del recorrido, el guardado y los controles de teclado, mando y pantalla táctil.
 - Hay animaciones de descanso, lectura, conversación, café, pedaleo, columpios, bandadas, ropa al viento y navegación. Se revisaron las fachadas, las farolas, los bancos, los cruces con ciclistas y el menú en pantallas bajas.
 - Ambos planos incluyen el Teatro Cervantes. El mapa incluido incorpora además los museos de Almería y de la Guitarra, los depósitos de Santa Isabel y el Molino de la Torre. Se puede tocar la guitarra, manejar la compuerta del molino y ver la función desde el palco.

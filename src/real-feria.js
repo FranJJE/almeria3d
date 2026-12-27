@@ -101,6 +101,7 @@ export function* callesFeria(world){
     },(b-a)/2+11,416)
     yield
   }
+  forecourt(world,[3003.66,462.556,0],site=>pasosFeria(site,[[3003.66,462.556,1.58]]),4.6,232)
   forecourt(world,[2921,620,0],zapillo,86,387)
   yield
   if(city.solarFerial && city.pistaFerial){

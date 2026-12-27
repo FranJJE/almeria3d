@@ -15,6 +15,7 @@ const desvio=[2986,parcelaNoria[1]]
 function cruce(x,z){
   return Math.abs(z-236)<2.1 && Math.abs(x-2925.91)<3.87 ||
     Math.abs(x-2942)<2.1 && Math.abs(z-256.8)<3.87 ||
+    Math.abs(x-3003.66)<2.1 && Math.abs(z-462.5)<3.88 ||
     Math.abs(x-2938)<2.1 && [363.6,462.3,543].some(v=>Math.abs(z-v)<3.87) ||
     Math.abs(z-desvio[1])<2.1 && Math.abs(x-2991.78)<3.87 ||
     Math.abs(x-desvio[0])<1.6 && Math.abs(z-637.62)<3.87 ||
@@ -43,6 +44,10 @@ function porZapillo(city,vista,...final){
 
 function desdePortada(city,entrada,inicio,noria,fin){
   const ruta=walkingPath(inicio.access)
+  // El pasamanos de la rampa termina a 25 cm de la ventanilla. El giro
+  // a los cacharros queda en la plaza, antes de llegar al pasamanos.
+  const [x,z]=fin.access
+  const quiebro=city.survey?[x-1.865,z]:[x-1.21,z-.128]
   ruta.leg(inicio.description,entrada.p,calleCasetas)
   ruta.leg('Puestos de la Feria',kioscos)
   if(city.survey){
@@ -53,15 +58,15 @@ function desdePortada(city,entrada,inicio,noria,fin){
     const giro=[noria.access[0],sur[1]]
     ruta.leg('Cabo de Gata',giro,noria.access)
     porZapillo(city,noria,giro)
-    porZapillo(city,fin,giro,noria.access,desvio)
+    porZapillo(city,fin,giro,noria.access,desvio,quiebro)
     ruta.leg('La Chanca · Pescadería',desvio)
   }else{
     ruta.leg('Puestos de la Feria',[3036,236])
     ruta.leg('Atracciones',noria.access)
     porLaPortada(city,noria,...ruta.points.slice(2,-1))
-    porLaPortada(city,fin,...ruta.points.slice(2))
+    porLaPortada(city,fin,...ruta.points.slice(2),quiebro)
   }
-  ruta.leg(fin.description,fin.access)
+  ruta.leg(fin.description,quiebro,fin.access)
   const hint=city.survey?'Cruza la portada y sigue las señales de la rueda hasta las atracciones de adultos':
     'Pasa bajo los balcones, sigue los arcos de luces y gira a la derecha al final de los puestos'
   return paseo(inicio,fin,ruta,'PaseoFeria',inicio.description,fin.description,hint,
@@ -85,6 +90,48 @@ function hastaConciertos(city,mirador,escenario){
     city.survey?'Baja por La Chanca – Pescadería y cruza la puerta lateral hasta la pista':
       'Sigue las palmeras hasta el giro hacia las luces del escenario',
     'recinto ferial La Goleta conciertos música taquilla cantante escenario')
+}
+
+// El pasillo interior une el frente de la taquilla con la lona del
+// Látigo. Se puede desandar sin volver al cruce con Cabo de Gata.
+function puestosDeAdultos(city,taquilla,calles){
+  const [x,z]=taquilla.access
+  const antes=taquilla.streetWalk.points.slice(0,-1)
+  const salida=[antes.at(-1)[0],z+(city.survey?-5.75:5.75)]
+  const giro=[x,city.survey?598.175:305.6]
+  const pista=city.survey?[3013.91,giro[1]]:[3062.75,309.29]
+  const vistas=[
+    {key:'Cacharros',description:'Cacharros de la Feria',access:giro,
+      face:city.survey?[3024,609.354]:[3079,296.5],pitch:-.396,
+      aliases:['La Cárcel XXL','Gigant Maxx','atracciones de adultos']},
+    {key:'Latigo',description:'Látigo Macareno',access:pista,
+      face:city.survey?[3023,591.526]:[3070,316.77],pitch:-.167,
+      aliases:['atracciones de adultos','cacharros','recinto ferial']}
+  ]
+  // En el plano incluido se puede continuar hacia Costacabana sin
+  // atravesar la lona del Látigo ni la estructura del Ratón.
+  if(city.survey){
+    const oeste=[2997.47,569.724],barco=[2997.47,504.39]
+    vistas.push(
+      {key:'AutosFeria',description:'Coches de choque',access:[3010.646,oeste[1]],
+        pasos:[oeste],face:[3021.45,561.387],pitch:-.14,aliases:['autos de choque','pista de la Feria']},
+      {key:'BarcaFeria',description:'Barca vikinga',access:[3001.275,barco[1]],
+        pasos:[oeste,barco],face:[3011.66,520.8],pitch:-.239,aliases:['barco de la Feria']},
+      {key:'RatonVacilon',description:'Ratón Vacilón',access:[3003.66,453.025],
+        pasos:[oeste,barco,[2997.47,467.654],[3003.66,467.654],[3003.66,457.37]],
+        face:[3021.35,479.65],pitch:-.139,aliases:['montaña rusa','Costacabana','Feria']},
+      {key:'JetStar',description:'Jet Star',access:[2953.173,621.53],
+        pasos:[[2953.173,sur[1]]],face:[2967.9,602.51],pitch:-.114,aliases:['montaña rusa','Cabo de Gata','Feria']})
+  }
+  const camino=[...antes,salida,giro]
+  for(const {pasos=[],...vista} of vistas){
+    const arranque=vista.key==='JetStar'?antes.slice(0,antes.indexOf(sur)+1):camino
+    connectStreet(city,vista,...arranque,...pasos)
+    vista.hour=21.6
+    vista.carAccess=taquilla.carAccess
+    vista.continueOnFoot=true
+    if(vista.streetWalk && vistaBarrio(city,barrio,vista))calles.push(vista.streetWalk)
+  }
 }
 
 export function* paseoFeria(city){
@@ -118,6 +165,7 @@ export function* paseoFeria(city){
   else rotuloPasaje(city,barrio,'Atracciones',[3036,236],noria.access,4.15)
   yield
   const calles=[streetWalk,...casetas.map(v=>v?.streetWalk).filter(Boolean)]
+  if(city.latigoFerial)puestosDeAdultos(city,fin,calles)
   const paseos=[ruta],escenario=vistas.get('Conciertos')
   if(escenario?.streetWalk){
     const salida={...Noria,key:'Atracciones',description:'Atracciones de la Feria',

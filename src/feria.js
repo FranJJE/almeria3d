@@ -1,3 +1,4 @@
+import { atracciones } from './atracciones-feria.js'
 import { explanada } from './accesos-feria.js'
 import { callePuestos } from './calle-puestos.js'
 import { escenario, escenarioFerial } from './escenario-ferial.js'
@@ -267,10 +268,27 @@ export class Fairground {
     ride(2969,273,carousel)
     ride(3012,265,chairs)
     ride(2889,310,carousel)
-    if(city.survey)ride(2992,387,chairs)
+    if(city.survey){
+      ride(2992,387,chairs)
+      ride(2965,398,carousel)
+      ride(2964,435,chairs)
+      ride(3017,389,carousel)
+      ride(3010,433,chairs)
+    }
     else ride(3086,369,chairs)
     ride(2973,369,carousel)
     yield
+    yield* atracciones(world,solid)
+    if(city.survey){
+      // Los puestos de la zona infantil se abren al paseo bajo los arcos.
+      for(const z of [390,398,406,414,422,430,438,446,475,483,491,499,507,515,523,531,
+        554,562,570,578,586,594,602,610]){
+        stand(2949.917,z,TAU*.25,Math.round(z/8)%6)
+      }
+      yield
+      ride(2965,567,chairs)
+      ride(2965,516,carousel)
+    }
     const norte=[2883,188,2,0,[casetaMunicipal,laPita]]
     const filas=city.survey?[norte,[2883,154,2,Math.PI,[0,4]],[2948.7,136,3,TAU*.25,[2,0,4]],
         [3010,343,1,0,[3]],[3049,435,1,TAU*.25,[5]],

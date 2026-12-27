@@ -144,6 +144,35 @@ export function checkPaseoFeria(check,city,world,plano){
     }
   })
 
+  check(titulo+'la taquilla se comunica con la calle del Látigo y las demás atracciones',()=>{
+    const sim=new Simulation(city)
+    const destinos=city.survey?{Cacharros:19,Latigo:34,AutosFeria:61,BarcaFeria:117,JetStar:61,RatonVacilon:172}:
+      {Cacharros:20,Latigo:29}
+    const acceso=sim.resolve(vista('Taquilla'))
+    for(const [key,metros] of Object.entries(destinos)){
+      const lugar=sim.resolve(vista(key)),puntos=lugar.streetWalk.points
+      for(let j=1;j<puntos.length;j++)paso(city,puntos[j-1],puntos[j])
+      assert.ok(sim.visit(vista(key),true) && sim.drive && sim.walkPreview.total>115)
+      assert.ok(sim.visit(vista('Taquilla'),false))
+      for(const meta of [lugar,acceso]){
+        sim.target(vista(meta.key))
+        assert.ok(Math.abs(sim.route.total-metros)<1.6,key+' · '+sim.route.total)
+        follow(sim,sim.route.points.slice(1))
+        advance(sim,.28)
+        assert.ok(!sim.goal && distance(at(sim.player),meta.access)<.16)
+      }
+    }
+    const parcelas=city.survey?[[3024,615.54],[3037.48,615.54],[3023,583.5],[3021.45,559],[3011.66,520.8],
+      [3021.35,479.65],[2967.9,602.51]]:[[3078.92,287],[3093.74,287],[3070,325.7],[3093,444],[2876.96,693],
+      [2876,441],[2876.96,578]]
+    for(const [x,z] of parcelas){
+      const bloque=city.buildingAt(x,z,0)
+      assert.ok(bloque && bloque.monument)
+      assert.ok(bloque.points.every(p=>city.land.channel.edge(...p)>.68 && !city.net.surface(...p,.33,true)))
+      assert.ok(world.movingParts.some(p=>Math.hypot(p.x-x,p.z-z)<.01))
+    }
+  })
+
   check(titulo+'las dos mesas se enlazan con la noria sin volver a la portada',()=>{
     const sim=new Simulation(city),planes=activities(sim)
     const noria=planes.find(v=>v.activity==='noria')
