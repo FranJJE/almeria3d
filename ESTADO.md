@@ -123,6 +123,8 @@ El Cable y la estación se publicaron con `a4c47a3` y `70c20b2` (web `0b24a67`, 
 - `src/cortijo.js` enlaza el aparcamiento con el jardín y registra las visitas. `src/cortijo-salon.js` y `src/cortijo-escalera.js` comparten la altura del [mirador](http://127.0.0.1:4173/?real&offline&plan=MiradorCine). El [proyector](http://127.0.0.1:4173/?real&offline&plan=Postales) usa la lámina local y los pies de foto de `src/postales.js`. Las ocho imágenes cambian al interactuar. Las pruebas de paso, reanudación, planta y proyección están en `tests/casa-cine.mjs`.
 - El interior se adapta para el juego. La vegetación, la fuente, el agua y las cotas son aproximaciones. Consulta las [referencias de la casa](docs/referencias.md#casa-del-cine-y-jardín-del-cortijo-romero) antes de ajustar las entradas.
 
+En `0561d63` quedó abierta la casa. La llegada en coche queda junto a la verja de poniente de Camino Romero, a unos 44 m andando del jardín. Los postes de las pérgolas permiten centrar la cámara en horizontal y vertical. Al tocar las redes de caminos, `tests/padre-mendez.mjs` localiza la del barrio por sus cruces, con independencia del orden de construcción.
+
 Siguen los puntos 20 y 21, [Zapillo](http://127.0.0.1:4173/?real&offline&lugar=4), [Maestro Padilla](http://127.0.0.1:4173/?real&offline&lugar=15) y [faro de San Telmo](http://127.0.0.1:4173/?real&offline&lugar=17). Después quedan los frentes de Marqués de Heredia, Azara, Tiendas y Jovellanos. En otra visita a la plaza de los Burros quedarán por contrastar el quiosco de los Refugios, las terrazas y los locales del 1, 6 y 7 antes de seguir por Martínez Campos.
 
 ## Gente de Almería · 26 de diciembre de 2026

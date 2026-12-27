@@ -16,7 +16,7 @@ import { recibidor } from './cortijo-salon.js'
 // En el plano local el camino ya dibujado entra por el sur del jardín.
 function* paseos({city,p,real,puerta},sala){
   const q=(x,z)=>p(...puerta(x,z)),calle=q(0,.73)
-  const carAccess=real?q(-7.74,4.76):places[18].carAccess
+  const carAccess=real?q(6.7,4.76):places[18].carAccess
   const vista={...places[18],description:'Jardín de la Casa del Cine',carAccess,
     access:real?p(-1.85,20.56):p(3.2,22),face:real?p(-2.2,-2.46):p(3.2,-2.46),
     pitch:real?-.157:-.181,roadside:real?[...q(-2.51,-.45),-.013]:[...q(-11.29,-4.2),-.048],
@@ -52,13 +52,14 @@ function* paseos({city,p,real,puerta},sala){
   yield
   // Desde el coche la red arranca junto a la cancela. El GPS también
   // debe cubrir la acera desde la que se baja y la vuelta a la calle.
-  const parada=real?[2094.498,-1305.628]:[2047.19,-1256.88]
+  const parada=real?carAccess:[2047.19,-1256.88]
+  const acera=real?q(6.7,1.05):cartel
   const llegar=(via,hastaCartel=false)=>{
-    // Al llegar en coche ya estamos del lado del cartel. Pasar por él
-    // evita volver al eje de Camino Romero y cruzar dos veces la acera.
+    // Desde Camino Romero se baja junto a la verja de poniente.
+    // En el plano local se llega por el lado del cartel.
     const previo=walkingPath(parada)
-    previo.leg(real?'Camino Romero':senda,cartel)
-    if(!hastaCartel)previo.leg(senda,...via.points.slice(real?1:0))
+    previo.leg(real?'Camino Romero':senda,acera)
+    if(real || !hastaCartel)previo.leg(senda,...via.points.slice(real?1:0))
     return {...via,leadIn:previo}
   }
   vista.streetWalk=llegar(vista.streetWalk)

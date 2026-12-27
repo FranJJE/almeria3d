@@ -54,6 +54,11 @@ export function checkCasaCine(check,city,world,plan){
     const barrio=k=>districtEntry('La Loma',k)
     assert.ok(item?.category==='walk' && beginActivity(s,item))
     const {points,total}=s.route
+    for(const aspecto of [16/9,1,9/16]){
+      s.resetCamera()
+      const [x,,z]=s.viewpoint(.1,aspecto).eye
+      assert.ok(distance([x,z],at(s.player))>1.3 && !city.objectAt(x,z,.15))
+    }
     assert.ok(s.route.guidedWalk && Math.abs(total-(city.survey?69:61))<.5)
     paso(city,points)
     const fuente=s.resolve(barrio('FuenteCine')).access
@@ -81,7 +86,8 @@ export function checkCasaCine(check,city,world,plan){
       assert.ok(s.visit(sitio,true) && s.drive && s.goal && s.walkPreview)
       const fin=s.resolve(sitio).access
       const cartel=s.resolve(districtEntry('La Loma','PortadaCine')).access
-      assert.ok(s.walkPreview.points.some(p=>distance(p,cartel)<.02))
+      const acceso=city.survey?s.resolve(entrada).streetWalk.points[1]:cartel
+      assert.ok(s.walkPreview.points.some(p=>distance(p,acceso)<.02))
       assert.ok(distance(s.walkPreview.points.at(-1),fin)<.02)
       paso(city,s.walkPreview.points)
       s.interact()

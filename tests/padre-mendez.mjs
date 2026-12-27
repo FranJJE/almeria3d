@@ -47,7 +47,8 @@ export function checkPadre(check,city,world,plan){
         assert.ok(!walk.points.some((p,i)=>i && nearest(o.x,o.z,walk.points[i-1],p).d<1.17))
       }
     }
-    const [{net}]=city.footpaths
+    // La carga puede registrar antes la red interior de otro barrio.
+    const {net}=city.footpaths.find(p=>p.onCrossing===onCrossing)
     assert.ok(net.edges.length && net.mainComponent(false).every(Boolean))
     for(const e of net.edges)clear({points:[e.a,e.b],edges:[e]})
     for(const key of ['Colegio','Patio','Rayuela','Adela','Nave','Montserrat','SanIsidro','Justicia','Pasarelas','PatioArcas']){

@@ -73,7 +73,9 @@ function pergola(m,sede,detalle,x,z,a,techo=0){
     for(const s of [-1,1]){
       const u=s*ancho
       if(!detalle){
-        sede.city.solid(...sede.p(x+u*Math.cos(a),z+u*Math.sin(a)),.221,.275,sede.a+a,2.9)
+        // Un poste deja sitio para centrar la cámara entre las flores.
+        // Si se trata como parte del edificio, el hombro queda dentro.
+        sede.city.prop('wall',...sede.p(x+u*Math.cos(a),z+u*Math.sin(a)),sede.a+a,.211,2.9)
         for(const v of [-.118,.118])m.box(u,1.447,v,.072,2.9,.069,granate,M.metal)
         m.box(u,.114,0,.213,.228,.296,granate,M.metal)
         if(techo)m.box(u,2.933,-techo/2,.143,.17,techo+.26,granate,M.metal)
