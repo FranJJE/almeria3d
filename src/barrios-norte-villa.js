@@ -1,12 +1,16 @@
+import { escaleraGaleria, galeria } from './galeria-fischer.js'
+import { cancelaFischer } from './cancela-fischer.js'
+import { escalerasArmonia, salidaFischer, senderoFischer } from './paseo-fischer.js'
+import { letters } from './lettering.js'
 import { M, tint } from './mesh.js'
-import { pose, TAU } from './math.js'
+import { offset, pose, TAU } from './math.js'
 import { panel, diamondRail } from './viviendas.js'
 import { forecourt } from './forecourt.js'
-import { settleGarden } from './suelo.js'
+import { ribbon, settleGarden } from './suelo.js'
 import { vistaBarrio } from './vistas-barrio.js'
 import { parcela, frente, volumen, reja, maceta } from './levante-arquitectura.js'
 
-const crema=0xf5eddb,arena=0xceb08a,caliza=0xe6d7bd,marfil=0xfff5dd,madera=0x583429
+const crema=0xfffaf3,arena=0xc89e74,caliza=0xecdbc4,marfil=0xfff5dd,madera=0x583429
 const hierro=0x343638,azul=0x31647a
 
 // Banda de azulejos que sube por encima de los arcos. Se trazan las
@@ -27,7 +31,7 @@ function vano(m,x,y,w,h,curva,detail,entrada=false){
     panel(m,u,y+.13,.066,w/n-.113,h-.216,i%2?0x4a5355:0x45515e,M.window)
     panel(m,u,y+h-.614,.072,w/n,.078,wood)
     if(detail && entrada){
-      for(let j=0;j<4;j++)diamondRail(m,u,y+.113+j*.418,.09,w/n-.097,.409,0x775743)
+      for(let j=0;j<5;j++)diamondRail(m,u,y+.094+j*.376,.09,w/n-.097,.369,0x362b24)
       panel(m,u,y+.048,.098,w/n-.04,.35,madera,M.iroko)
     }
   }
@@ -48,7 +52,7 @@ function vano(m,x,y,w,h,curva,detail,entrada=false){
     m.tri([x,cy,.067],p(i,-.08,.067),p(i+1,-.08,.067),0x445057,M.window)
     m.quad(p(i+1,0,.15),p(i,0,.15),p(i,.189,.15),p(i+1,.189,.15),i%4?caliza:0xddc599,M.marble)
     m.quad(p(i,0,.15),p(i+1,0,.15),p(i+1,0,.047),p(i,0,.047),arena,M.plaster)
-    if(detail && y<3)azulejo(m,p(i+1,.097,.171),p(i,.097,.171))
+    if(detail && y>1 && y<3)azulejo(m,p(i+1,.097,.171),p(i,.097,.171))
   }
   if(detail){
     for(let i=1;i<n;i++){
@@ -71,6 +75,10 @@ function balcon(m,width,detail){
       m.at(pose(s*(width*.5-.045),y+.113,.784,Math.PI*.5),()=>diamondRail(m,0,0,0,1.556,.802,hierro))
     }
     for(let i=0;i<=24;i++)panel(m,(i/24-.5)*(width-.121),y+.149,1.574,.023,.738,hierro)
+    for(const dy of [.141,.754]){
+      panel(m,0,y+dy,1.582,width-.091,.034,hierro,M.metal)
+      diamondRail(m,0,y+dy-.032,1.577,width-.098,.131,hierro)
+    }
   }
   m.box(0,y+.922,1.574,width,.081,.099,hierro,M.metal)
   for(const s of [-1,1]){
@@ -84,6 +92,75 @@ function balcon(m,width,detail){
       m.ellipsoid(x,y-.619,.991,.123,.127,.144,0xe6c79c,M.marble,7,4)
     }
   }
+}
+
+// Las esquinas de la galería son diferentes. El cuerpo cuadrado se
+// reconoce por la arquería entre dos aleros, el octógono por sus vanos estrechos.
+function torres(m,b,city,detalle){
+  const y=city.land.base(b.cx,b.cz),{x,z,yaw,w}=frente(b.points,12)
+  const [u,v]=offset([x,z],0,-1.67,yaw)
+  const largo=w+.281
+  m.at(pose(u,y,v,yaw),()=>{
+    m.box(0,11.311,0,largo,3.338,largo,crema,M.plaster)
+    for(const nivel of [9.962,12.784]){
+      m.box(0,nivel,0,largo+.539,.194,largo+.539,arena,M.marble)
+      m.box(0,nivel+.156,0,largo+.705,.145,largo+.705,caliza,M.marble)
+    }
+    for(let i=0;i<4;i++)m.at(pose(0,0,0,i*Math.PI/2),()=>{
+      m.at(pose(0,0,largo/2,0),()=>{
+        for(let j=0;j<4;j++){
+          const x=(j-1.5)*.622
+          vano(m,x,10.664,.486,1.139,.246,detalle)
+          if(detalle)m.post(x-.313,10.655,.194,1.165,.047,caliza,M.marble,6)
+        }
+        m.box(0,10.634,.091,2.911,.131,.289,arena,M.marble)
+        m.box(0,13.2,0,largo,.341,.227,crema)
+        m.box(0,13.409,0,largo+.223,.098,.302,arena,M.marble)
+        if(detalle){
+          for(let j=0;j<10;j++)m.box((j-4.5)*.356,12.567,.114,.131,.273,.294,arena,M.marble)
+          m.post(largo/2,13.397,0,.329,.099,arena,M.marble)
+        }
+      })
+    })
+  })
+  const f=frente(b.points,5),[a,h]=offset([f.x,f.z],-11.701,-19.558,f.yaw),r=2.455
+  m.post(a,y+9.699,h,2.537,r,crema,M.plaster,8)
+  m.post(a,y+11.956,h,.21,r+.225,arena,M.plaster,8)
+  m.post(a,y+12.177,h,.173,r+.269,caliza,M.marble,8)
+  for(let i=0;i<8;i++)m.at(pose(a,y,h,TAU*(i+.5)/8),()=>{
+    if(i%2===0)m.at(pose(0,0,r*.925,0),()=>vano(m,0,10.513,.456,.788,.232,detalle))
+    if(detalle)for(const s of [-1,0,1])m.box(s*.443,11.86,r*.971,.106,.293,.276,arena,M.marble)
+  })
+}
+
+function acceso(m,detalle){
+  vano(m,0,2.087,2.83,2.013,1.145,detalle,true)
+  for(const s of [-1,1]){
+    const x=s*3.426
+    vano(m,x,2.39,1.082,1.71,.594,detalle)
+    vano(m,x,6.389,1.012,1.957,0,detalle)
+    m.box(x,2.059,.141,1.37,.147,.418,caliza,M.marble)
+    m.box(x,2.483,.153,1.36,.091,.268,caliza,M.marble)
+    if(detalle)for(let i=-2;i<=2;i++){
+      m.post(x+i*.226,2.127,.211,.174,.071,arena,M.marble,6,.044)
+      m.post(x+i*.226,2.291,.211,.166,.043,caliza,M.marble,6,.064)
+    }
+  }
+  for(const k of [-1,0,1])vano(m,k*1.064,6.162,.818,1.898,.457,detalle)
+  balcon(m,5.27,detalle)
+  if(!detalle)return
+  // Cartelas de la sede, decoración de la cara inferior del balcón
+  // y malla de rombos de las cuatro hojas de la puerta.
+  for(const s of [-1,1]){
+    m.box(0,5.676,.753+s*.539,2.757,.049,.063,arena,M.marble)
+    m.box(s*1.353,5.676,.753,.062,.047,1.073,arena,M.marble)
+    for(let j=0;j<4;j++)m.at(pose(0,5.643,.753,j*Math.PI/4),()=>{
+      m.box(0,.01,s*.179,.088,.035,.231,arena,M.marble)
+    })
+  }
+  panel(m,2.214,3.689,.057,1.076,.318,0x443d37,M.metal)
+  letters(m,'INSTITUTO ANDALUZ',[2.214,3.91,.068],[1,0],.997,.113,marfil)
+  letters(m,'DE LA MUJER',[2.214,3.788,.068],[1,0],.786,.109,marfil)
 }
 
 function villa(m,b,city,detail){
@@ -100,14 +177,22 @@ function villa(m,b,city,detail){
       panel(m,0,4.004,.016,w,.199,arena,M.plaster)
       for(let k=0,n=Math.round(w/.189);k<n;k++)azulejo(m,[(k/n-.5)*w,4.1,.024],[((k+1)/n-.5)*w,4.1,.024])
     }
-    if(i===5){
-      vano(m,0,2.087,2.536,2.013,1.021,detail,true)
-      for(const s of [-1,1]){
-        vano(m,s*3.426,2.136,.986,1.964,.538,detail)
-        vano(m,s*3.426,6.389,1.012,1.957,0,detail)
+    if(i===5)return acceso(m,detail)
+    if(i===14){
+      galeria(m,w,detail)
+      for(const x of [-3.88,0,3.88]){
+        vano(m,x,2.087,1.584,2.013,.801,detail)
+        vano(m,x,6.218,1.531,2.136,0,detail)
       }
-      for(const k of [-1,0,1])vano(m,k*1.064,6.162,.818,1.898,.457,detail)
-      balcon(m,5.27,detail)
+      return
+    }
+    if(i>=15){
+      if(i===15 || i===17)vano(m,0,6.354,.623,1.527,.32,detail)
+      return
+    }
+    if((i>=11 && i<=13) || i===3){
+      vano(m,0,2.129,1.218,1.977,.611,detail)
+      for(const s of [-1,1])vano(m,s*.689,6.412,.984,1.954,0,detail)
       return
     }
     if(w<2.901)return
@@ -132,18 +217,7 @@ function villa(m,b,city,detail){
       }
     }
   },altura,0xc29d7c)
-  const y=city.land.base(b.cx,b.cz)
-  // Los dos miradores ochavados asoman por encima del pretil posterior.
-  for(const [x,z,r] of [[-54.5,-1034.37,2.192],[-40.42,-1024.116,1.948]]){
-    m.post(x,y+9.668,z,2.539,r,crema,M.plaster,8)
-    m.post(x,y+11.95,z,.183,r+.221,arena,M.plaster,8)
-    m.post(x,y+12.178,z,.158,r+.268,caliza,M.marble,8)
-    for(let i=0;i<8;i++)m.at(pose(x,y,z,TAU*(i+.5)/8),()=>{
-      panel(m,0,10.443,r*.926,.308,.783,0x987551)
-      panel(m,0,10.551,r*.934,.143,.608,0x49392f)
-      if(detail)for(const s of [-1,0,1])m.box(s*.419,11.86,r*.971,.106,.293,.276,arena,M.marble)
-    })
-  }
+  torres(m,b,city,detail)
   return true
 }
 
@@ -205,7 +279,7 @@ export function villaCecilia(world){
   const {city}=world,b=parcela(city,-51.31,-1023.64,'Cortijo Fischer')
   if(!b || b.points.length!==19)return
   b.modelo=villa
-  b.height=12.336
+  b.height=13.731
   const {x,z,yaw}=frente(b.points,5),first=city.streetProps.length
   const {p}=forecourt(world,[x,z,yaw],site=>{
     const {m,tree,patch,at,prop}=site
@@ -229,7 +303,39 @@ export function villaCecilia(world){
     tree(10.288,2.571,'palm',8.9)
     escalinata(site)
   },25,330)
+  forecourt(world,[x,z,yaw],site=>{
+    for(const tramo of [senderoFischer,salidaFischer])
+      ribbon(site,tramo,1.719,0xe4caa2,M.paving,-.034)
+    // Los tramos del acceso de Armonía siguen la rasante del camino
+    // incluido. Los cantos y los pasamanos se apoyan en esa misma cota.
+    const {m,on,rect}=site
+    ribbon(site,escalerasArmonia,2.035,0xd4c4a8,M.paving,.029)
+    for(let i=1;i<escalerasArmonia.length;i++){
+      const [x,z]=escalerasArmonia[i-1],[u,v]=escalerasArmonia[i]
+      const dir=Math.atan2(v-z,u-x),l=Math.hypot(u-x,v-z)
+      const q=(t,r,h)=>on(...offset([x,z],t*l,r,dir),h)
+      const n=Math.ceil(l/.412)
+      for(let j=1;j<n;j++)
+        m.tube(q(j/n,-.917,.044),q(j/n,.917,.044),.022,.022,0xf2e5d7,M.marble,4,false)
+      for(const lado of [-1,1]){
+        const r=lado*1.028,inicio=i===1?1.634:.354
+        const tramo=l-inicio-(i===escalerasArmonia.length-1?1.447:.354)
+        const c=Math.ceil(tramo/1.717),t=j=>(inicio+tramo*j/c)/l
+        const medio=offset([x,z],inicio+tramo/2,r,dir)
+        rect(...medio,tramo,.067,.925,dir)
+        for(let j=0;j<=c;j++){
+          const p=q(t(j),r,.903)
+          m.tube(q(t(j),r,-.174),p,.031,.031,hierro,M.metal,6)
+          if(j)m.tube(q(t(j-1),r,.903),p,.048,.048,hierro,M.metal,6)
+        }
+      }
+    }
+    for(const [x,z,r] of [[14.443,-12.318,8.448],[13.162,-21.803,9.135],[10.49,31.72,7.901]])
+      site.tree(x,z,'tree',r)
+  },60,211)
+  escaleraGaleria(world,b)
+  cancelaFischer(world)
   settleGarden(city,first)
   vistaBarrio(city,'Plaza de Toros',{key:'VillaCecilia',description:'Cortijo Fischer · Villa Cecilia',
-    access:p(2.93,16.874),carAccess:[-70.74,-1000.96],face:p(0,0),pitch:-.188,hour:15.5})
+    access:p(...senderoFischer[0]),carAccess:[-70.74,-1000.96],face:p(0,0),pitch:-.188,hour:15.5})
 }

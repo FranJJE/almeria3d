@@ -3,6 +3,7 @@ import { letters } from './lettering.js'
 import { clamp, offset, pose } from './math.js'
 import { M, tint } from './mesh.js'
 import { agave } from './nature.js'
+import { paseoFischer } from './paseo-fischer.js'
 import { fachadaCaridad } from './popular-caridad-fachadas.js'
 import { walkLevel } from './suelo.js'
 import { diamondRail, panel } from './viviendas.js'
@@ -172,4 +173,5 @@ export function* caridad(world){
   }
   vistaBarrio(city,'Plaza de Toros',{key:'Caridad',description:'Paseo de la Caridad · Casas de puerta y ventana',
     access:punto(24.78,9.438),face:punto(10.221,-8.12),pitch:-.185,hour:12.42})
+  yield* paseoFischer(city)
 }

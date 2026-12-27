@@ -1,13 +1,15 @@
 import assert from 'node:assert/strict'
+import { activityEntry, beginActivity } from '../src/actividades.js'
 import { district } from '../src/almeria.js'
 import { drawBuilding } from '../src/buildings.js'
 import { carCollision } from '../src/driving.js'
+import { frente } from '../src/levante-arquitectura.js'
 import { distance, offset } from '../src/math.js'
 import { Mesh } from '../src/mesh.js'
 import { restorable, snapshot } from '../src/partida.js'
 import { districtEntry, districtOptions } from '../src/rincones.js'
 import { at, Simulation } from '../src/simulation.js'
-import { follow } from './a-pie.mjs'
+import { advance, follow } from './a-pie.mjs'
 
 const ambos=[['Torrecárdenas','Atalaya'],['Piedras Redondas','AntoniaMerce'],['Araceli','Villamaria'],
   ['Araceli','Romero'],['Araceli','Chimenea'],['Torrecárdenas','Bernardino'],
@@ -130,6 +132,58 @@ export function checkNorte(check,plan,city,world){
       assert.ok(sim.groundY(...at(sim.player))-city.land.base(366.525,-889.935)>.71)
       follow(sim,[p(u,11.233)])
     }
+  })
+  if(city.survey)check(plan+' · Cortijo Fischer, del portillo a la galería del jardín',()=>{
+    const sim=new Simulation(city)
+    const acceso=(u,v)=>offset([-76.449,-1053.803],u,v,2.5748)
+    for(const lado of [-1,1])assert.ok(city.collision(...acceso(lado*2.849,0),.32))
+    for(let i=-5;i<=5;i++)
+      assert.ok(!carCollision(city,...acceso(0,i),2.5748))
+    sim.travel(...acceso(3.887,4.163),false)
+    follow(sim,[acceso(3.887,-4.231),acceso(3.661,-12.732)])
+    const b=city.buildingAt(-51.31,-1023.64),g=frente(b.points,14)
+    const q=(u,v)=>offset([g.x,g.z],u,v,g.yaw)
+    sim.travel(...q(0,9.742),false)
+    follow(sim,[q(0,2.104),q(0,.693)])
+    assert.ok(Math.abs(sim.groundY(...at(sim.player))-city.land.base(b.cx,b.cz)-2.087)<.015)
+    const villa=districtEntry('Plaza de Toros','VillaCecilia')
+    sim.target(villa)
+    assert.ok(sim.route?.guidedWalk)
+    follow(sim,sim.route.points.slice(1))
+    advance(sim,.3)
+    assert.ok(!sim.goal && distance(at(sim.player),sim.resolve(villa).access)<.31)
+    assert.ok(sim.visit(villa,true))
+    advance(sim,.4)
+    sim.interact()
+    advance(sim,1.66)
+    assert.ok(!sim.drive && sim.route?.guidedWalk)
+    follow(sim,sim.route.points.slice(1))
+    advance(sim,.3)
+    assert.ok(!sim.goal && distance(at(sim.player),sim.resolve(villa).access)<.31)
+  })
+  if(city.survey)check(plan+' · Cortijo Fischer, paseo por Armonía y vuelta tras guardar',()=>{
+    const sim=new Simulation(city),item=activityEntry(sim,'PaseoFischer')
+    assert.ok(item && beginActivity(sim,item))
+    assert.equal(item.start.corner,'VillaCecilia')
+    assert.equal(sim.goal.corner,'Caridad')
+    const {points,total}=sim.route
+    assert.ok(sim.route.guidedWalk && total>118 && total<121)
+    const plan=sim.resolve(item.start).parkWalk
+    const red=city.footpaths.find(k=>k.onCrossing===plan.onCrossing)
+    for(const {a,b} of red.net.edges)assert.ok(red.canJoin(a,b) && red.canJoin(b,a))
+    follow(sim,points.slice(1,7))
+    sim.resumeFrom(restorable(snapshot(sim),city.map))
+    assert.ok(sim.route?.guidedWalk && sim.route.total<total-20)
+    follow(sim,sim.route.points.slice(1))
+    advance(sim,.35)
+    assert.ok(!sim.goal && distance(at(sim.player),points.at(-1))<.32)
+    sim.target(item.start)
+    assert.ok(sim.route?.guidedWalk && Math.abs(sim.route.total-total)<.31)
+    follow(sim,sim.route.points.slice(1))
+    advance(sim,.35)
+    assert.ok(!sim.goal && distance(at(sim.player),points[0])<.32)
+    sim.target(districtEntry('Plaza de Toros','Palcos'))
+    assert.ok(sim.route?.edges.some(e=>e.road.name==='Paseo de la Caridad'))
   })
   check(plan+' · Las fachadas del norte se reconstruyen en ambos niveles sin duplicar colisiones',()=>{
     const count=city.streetProps.length
