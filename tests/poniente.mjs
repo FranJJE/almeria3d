@@ -11,6 +11,7 @@ import { follow } from './a-pie.mjs'
 import { checkPonientePescaderia } from './poniente-pescaderia.mjs'
 import { checkPaseosPoniente } from './paseos-poniente.mjs'
 import { checkPavia } from './pavia.mjs'
+import { checkSanTelmo } from './san-telmo.mjs'
 
 const comunes=[['La Chanca','Katiuska'],['La Chanca','Cuevas'],['Pescadería','SanRoque'],['Barranco Caballar','Fielato']]
 const incluidas=[['La Chanca','SanJoaquin'],['Pescadería','Escalinata'],['Barranco Caballar','Castell'],['Barranco Caballar','Almenas']]
@@ -19,6 +20,7 @@ export function checkPoniente(check,city,plan){
   checkPonientePescaderia(check,city,plan)
   checkPavia(check,city,plan)
   checkPaseosPoniente(check,city,plan)
+  checkSanTelmo(check,city,plan)
   check(plan+' · Katiuska, San Roque y la costa de poniente admiten visitas, coche y guardado',()=>{
     const sim=new Simulation(city)
     for(const [barrio,key] of city.survey?comunes.concat(incluidas):comunes){

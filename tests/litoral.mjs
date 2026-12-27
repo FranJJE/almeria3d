@@ -18,6 +18,7 @@ import { playPiano } from '../src/teclado.js'
 import { Traffic } from '../src/traffic.js'
 import { channelOutline, inChannel } from '../src/travesia.js'
 
+import { paseoZapillo } from './zapillo-paseo.mjs'
 import { advance,follow } from './a-pie.mjs'
 
 const west='El Zapillo',east='Nueva Almería'
@@ -32,6 +33,7 @@ const routes=[
   [districtEntry(west,'Palmeral'),districtEntry(east,'Faluca'),'coast']
 ]
 export function checkShore(check,city,world,plan){
+  paseoZapillo(check,city,plan)
   const title=plan+' · El Zapillo y Nueva Almería · '
   const shore=city.litoral
   check(title+'Las llegadas anteriores, las fuentes y los embarques se conservan también al cambiar de vehículo',()=>{

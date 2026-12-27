@@ -2,7 +2,8 @@ import { M, tint } from './mesh.js'
 import { letters } from './lettering.js'
 import { offset, pose, TAU } from './math.js'
 import { seated } from './seated.js'
-import { beachBlock } from './paseo-mar.js'
+import { beachBlock, puntoBano } from './paseo-mar.js'
+import { sombraAdaptada } from './palmeral-bano.js'
 import { flag } from './brisa.js'
 
 const white=0xf5f4ed,cream=0xe6e1d2,slate=0x20333b,bronze=0xad8a68,glass=0x417888
@@ -158,6 +159,16 @@ export function cabin(zone,u,v,w,d,a){
   zone.rect(u,v,w,d,3.074,a)
 }
 
+export function banoPalmeral(world){
+  beachBlock(world,96,143,s=>{
+    // El aseo transversal deja libre el eje de acceso desde el murete.
+    if(world.city.survey)cabin(s,122.611,10.447,6.076,3.357,0)
+    cabin(s,112.019,15.77,6.343,3.551,-Math.PI*.5)
+    cabin(s,119.381,15.687,6.277,3.474,Math.PI*.5)
+    sombraAdaptada(s,puntoBano)
+  })
+}
+
 export function lifeguards(world){
   beachBlock(world,-731,-627,s=>{
     rescueStation(s,-659.2,12.681,-.027,'SAN MIGUEL')
@@ -171,11 +182,7 @@ export function lifeguards(world){
     rescueStation(s,897.451,55.06,.061,'NUEVA ALMERÍA')
     lookout(s,877.313,64.16,.037)
   })
-  beachBlock(world,96,143,s=>{
-    cabin(s,117.25,10.447,6.076,3.357,0)
-    cabin(s,113.341,15.77,6.343,3.551,-Math.PI*.5)
-    cabin(s,121.637,15.687,6.277,3.474,Math.PI*.5)
-  })
+  banoPalmeral(world)
   beachBlock(world,506,552,s=>cabin(s,532.82,15.026,6.264,3.533,.061))
   beachBlock(world,-943,-737,s=>lookout(s,-840.94,28.31,.021))
   beachBlock(world,-459,-228,s=>lookout(s,-367.15,20.009,-.017))

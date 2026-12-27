@@ -55,9 +55,7 @@ const corners={
   'Costacabana':[
     ['Calle Río de la Plata',[6727.86,635.58],[6741.32,639.56],-.062],
     ['Carretera de la Universidad',[7153.52,1037.41],[7143.56,1049.08],-.142]],
-  'Barranco Caballar':[
-    ['Faro de San Telmo',[-2505,1261],[-2515,1282],-.183,[-2464,1171]],
-    17],
+  'Barranco Caballar':17,
   'El Puche':60,
   'Araceli':[
     ['Calle Mosto',[1012.55,-1707.92],[1015.6,-1722.06],-.062],
@@ -129,8 +127,8 @@ export function districtVisit(city,item){
     const roomId=city.rooms?.has(view)?view:undefined
     // La entrada compartida puede quedar en un jardín peatonal. En
     // ese caso conservar el camino a pie sin heredar el id del hito.
-    const llegada=ref.continueOnFoot && ref.streetWalk && !ref.roadside?
-      {streetWalk:ref.streetWalk,continueOnFoot:true}:null
+    const llegada=ref.continueOnFoot && ref.streetWalk && (!ref.roadside || ref.streetWalk.leadIn)?
+      {streetWalk:ref.streetWalk,continueOnFoot:true,roadside:ref.roadside}:null
     return {...item,description:name.split(' · ').at(-1),p:access||p,access:access||p,face,pitch,carAccess,roomId,...llegada}
   }
   const [description,access,face,pitch,carAccess]=view

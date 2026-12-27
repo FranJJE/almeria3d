@@ -1913,9 +1913,12 @@ verify('Se recorren la subida a San Telmo, las escaleras del Mesón Gitano y la 
   const points=city.net.edges.find(e=>e.road.climb).road.points
   const view=(name,key)=>sim.resolve(districtEntry(name,key))
   const terrace=view('San Miguel','Terraza')
+  const mirador=view('Barranco Caballar')
+  const ramal=sim.routeTo(mirador,points.at(-1))
+  assert.ok(ramal && distance(ramal.points.at(-1),mirador.access)<.01)
   const downhill=offset(terrace.access,0,-8.07,heading(terrace.access,terrace.face))
   const climbs=[
-    [...points,view('Barranco Caballar').access],
+    [...points,...ramal.points.slice(1)],
     [view('La Chanca','Escalera').access,meson(39.41,-8.4)],
     [downhill,terrace.access]
   ]

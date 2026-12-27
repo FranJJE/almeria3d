@@ -270,6 +270,16 @@ Al llegar a [El Zapillo](https://almeria3d.es/?real&offline&barrio=El%20Zapillo)
 
 El paseo largo mide 598 m en el plano aproximado. En el parque puedes entrar en la [zona de juegos](https://almeria3d.es/?real&offline&barrio=El%20Zapillo&vista=Juegos) y probar los [columpios](https://almeria3d.es/?real&offline&barrio=El%20Zapillo&vista=Columpio). Para volver a los accesos anteriores elige [Arena y paseo marítimo](https://almeria3d.es/?real&offline&barrio=El%20Zapillo&vista=Calle) o [Auditorio Maestro Padilla](https://almeria3d.es/?real&offline&barrio=Nueva%20Almer%C3%ADa&vista=Calle).
 
+### Del Zapillo a la playa de El Palmeral
+
+Empieza [frente a las Tres Torres](https://almeria3d.es/?real&offline&plan=PaseoZapillo), vuelve desde la arena al paseo de Carmen de Burgos y sigue las flechas hasta la siguiente pasarela. Al fondo encontrarás un toldo junto al mar. Son 309 m en el mapa incluido y 340 m en el aproximado. Para parar a mitad de paseo, prueba [el café de Santa Clara](https://almeria3d.es/?real&offline&plan=El+Zapillo-TerrazaSantaClara). En la terraza, pulsa **F**, **A** en el mando o el botón de sentarte.
+
+Desde [la columnata del Maestro Padilla](https://almeria3d.es/?real&offline&plan=PaseoAuditorio) hay 81 m hasta las puertas, 82 m en el plano aproximado. Cruza el patio de palmeras y bordea la plaza de Alfredo Kraus hasta la marquesina. Puedes entrar por cualquiera de las cinco puertas.
+
+### Al otro lado de la bahía
+
+Sigue [la subida a San Telmo](https://almeria3d.es/?real&offline&plan=PaseoSanTelmo) hasta la reja del fortín. Son 216 m en el mapa incluido y 195 m en el plano aproximado. La torre se ve desde fuera. A la vuelta, toma el ramal de la rosa de los vientos para [mirar con los prismáticos](https://almeria3d.es/?real&offline&lugar=17&vista=Prismaticos). Para ver el conjunto, prueba el [vuelo sobre el faro](https://almeria3d.es/?real&offline&lugar=17&vuelo).
+
 ### Travesía de la faluca
 
 [![La faluca a vela frente a la costa](docs/capturas/galBahiaPadilla.jpg)](https://almeria3d.es/?real&offline&barrio=El%20Zapillo&vista=Travesia)

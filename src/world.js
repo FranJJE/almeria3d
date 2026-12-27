@@ -45,7 +45,6 @@ import { guitarMuseum } from './museo-guitarra.js'
 import { cervantes } from './cervantes.js'
 import { delfin } from './delfin.js'
 import { lookout } from './san-telmo.js'
-import { ascent } from './subida.js'
 import { meson } from './meson.js'
 import { fishMarket, quemadero } from './puestos.js'
 import { drawScale } from './fruteria.js'
@@ -144,10 +143,9 @@ export class World {
     city.restoreBuildings()
     yield [70,'Situando los portales y los comercios…']
     yield* linkPortals(city)
-    lookout(this)
+    yield* lookout(this)
     yield
     if(city.survey){
-      yield* ascent(this)
       azanaStreet(this)
       yield
       yield* cervantes(this)

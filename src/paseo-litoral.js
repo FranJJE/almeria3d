@@ -2,6 +2,7 @@ import { offset, along } from './math.js'
 import { alongBeach } from './carmen-plan.js'
 import { palmeral } from './paseo-mar.js'
 import { districtEntry } from './rincones.js'
+import { paseoAuditorio } from './paseo-auditorio.js'
 import { connectStreet, faceWalk, gardenPath, walkingPath } from './paseos.js'
 
 const west='El Zapillo',east='Nueva Almería'
@@ -142,6 +143,8 @@ export function* connectShore(city){
   stern.parkWalk=plaza.parkWalk=doors
   plan.links.push({access:stern.access,goal:districtEntry(east,'Plaza'),label:'GPS a la plaza de Alfredo Kraus'},
     {access:plaza.access,goal:districtEntry(east,'Popa'),label:'GPS a la popa de la faluca'})
+  yield
+  yield* paseoAuditorio(city,patio,plaza)
   yield
 }
 

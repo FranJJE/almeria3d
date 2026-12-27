@@ -1,5 +1,7 @@
 import { alongBeach, promenadeOrigin } from './carmen-plan.js'
+import { banoPalmeral } from './salvamento.js'
 import { palmeral, palmeralRamp } from './paseo-mar.js'
+import { explanadaPadilla, jardinFaluca } from './plaza-alfredo-kraus.js'
 import { flag } from './brisa.js'
 import { forecourt } from './forecourt.js'
 import { cradle } from './faluca.js'
@@ -69,6 +71,7 @@ function exhibit(site){
   }
   tree(-22.67,-9.156,'tree',7.981)
   tree(-20.081,-10.48,'palm',11.27)
+  jardinFaluca(site)
 }
 
 // Dos hileras de palmeras apoyadas en el lateral oeste del Auditorio.
@@ -104,7 +107,9 @@ export function* padillaGardens(world){
   const {city}=world,plan=city.litoral,room=city.rooms.get(15)
   if(!plan?.ship || !room)return
   const first=city.streetProps.length
-  const {p}=forecourt(world,plan.ship,exhibit,28,338)
+  const {p}=forecourt(world,plan.ship,exhibit,42,338)
+  yield
+  explanadaPadilla(world,room)
   yield
   const colonnade=city.survey?[...room.point(-34.8,1),room.yaw]:[1737.2,1764.25,0]
   const {p:q}=forecourt(world,colonnade,patio,43,421)
@@ -166,7 +171,10 @@ export function linkHarbours(world){
   const west=city.districtViews?.get('El Zapillo'),east=city.districtViews?.get('Nueva Almería')
   const ship=east?.angles.find(v=>v.key==='Faluca')
   if(!west || !ship)return
-  if(!city.survey)palmeralRamp(world)
+  if(!city.survey){
+    palmeralRamp(world)
+    banoPalmeral(world)
+  }
   const {p,sign,counter}=forecourt(world,[...alongBeach(palmeral,16.627),promenadeOrigin[2]],beachHut,12,227)
   const beach={carAccess:city.survey?[1515.26,1725.42]:[1592.6,1752.8],key:'Palmeral',description:'Pasarela de El Palmeral',access:p(-.066,-3.95),face:p(.17,4.2),pitch:.043}
   if(city.collision(...beach.access,.411))return

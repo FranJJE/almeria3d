@@ -608,10 +608,10 @@ export function surveyRoads(map){
       (road.name==='Plaza Bendicho' || road.name==='Calle los Olmos'))
       return {...road,width:3.21,kerbs:[-1,-1]}
     // Los primeros metros de la subida a San Telmo quedan entre el pie
-    // de los escalones y un nodo de la carretera. Completar solo a pie.
+    // de los escalones y un nodo de la carretera. El último punto de OSM
+    // ya es la reja del fortín. El paseo al mirador se bifurca antes.
     if(road.hw==='steps' && road.points.length===27 && Math.hypot(road.points[0][0]+2579.05,road.points[0][1]-1220.6)<.04){
-      return {...road,climb:true,points:[[-2599.78,1208.11],[-2599.81,1213.94],...road.points,
-        [-2510.96,1274.904],[-2495.237,1274.904],[-2495.237,1282.382]]}
+      return {...road,climb:true,points:[[-2599.78,1208.11],[-2599.81,1213.94],...road.points]}
     }
     // The paths within the Andarax enclosure are promenades. Keep cars
     // and taxi drop-offs at the public entrances on the outer streets.

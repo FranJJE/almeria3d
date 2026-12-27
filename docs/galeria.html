@@ -101,7 +101,7 @@ const groups=[
  ['Avenida del Mediterráneo','Mediterráneo',[[67,'Fuente del Rafael Florido'],[67,'Surtidores iluminados','Surtidores'],[68,'Cruce con Montserrat','Montserrat'],[68,'Glorieta de Sierra Alhamilla'],[69,'Lentisco y Alpujarras'],[69,'Aro de luz de Lentisco','Anillo']]],
  ['Transporte urbano','Transporte',[[73,'Surbus L3 · Parque Carrefour'],[73,'L11 articulada · Parque Carrefour','Articulado'],[74,'L19 · Estadio Mediterráneo'],[74,'L30 hacia el centro','CentroBus'],[75,'Parada de taxis · La Intermodal'],[76,'Patinete en la avenida del Mediterráneo']]],
  ['Ciudad Jardín y El Zapillo','Ciudad Jardín',[[70,'Estadio de la Juventud'],[70,'Recta del Emilio Campra','Campra'],[71,'Pabellón Antonio Rivera'],[71,'Pista de baloncesto','Rivera'],[72,'IES Maestro Padilla'],[72,'Patio del instituto','Instituto']]],
- ['Del casco histórico a la costa','Centro y costa',[[3,'Plaza de la Catedral'],[3,'Nave de la Catedral','Interior3'],[7,'Plaza Vieja'],[15,'Auditorio Maestro Padilla'],[15,'Patio de butacas','Interior15'],[0,'Alcazaba'],[31,'Muro de la Vela'],[14,'Mercado Central'],[2,'Puerta de Purchena']]],
+ ['Del casco histórico a la costa','Centro y costa',[[3,'Plaza de la Catedral'],[3,'Nave de la Catedral','Interior3'],[7,'Plaza Vieja'],[0,'Alcazaba'],[31,'Muro de la Vela'],[14,'Mercado Central'],[2,'Puerta de Purchena']]],
  ['Al volante y a bordo','Al volante',[[75,'Taxi · Estación Intermodal','Taxista'],[30,'L3 · Salida de Carrefour','Conducir3'],[30,'L11 · Articulado','Conducir11'],[30,'L11 · Al volante','Cabina11'],[0,'L1 · Conducir el microbús','Conducir1'],[0,'L1 · A bordo en la Alcazaba','Surbus1'],[74,'L19 · Hacia la Universidad','Conducir19'],[74,'L30 · Avenida de Manuel Azaña','Conducir30']]],
  ['Modelos del garaje','Garaje',[
   [-1,'Coupé deportivo','Garaje0',0],
@@ -152,7 +152,6 @@ const groups=[
   [25,"Leroy Merlin","LeroyMerlin"]
  ]],
  ["El paseo marítimo y el Auditorio","El Zapillo",[
-  [4,"Playa del Zapillo"],
   [4,"Patinete hacia El Palmeral","PatineteMar"],
   [4,"Patinete hacia San Miguel","PatineteOeste"],
   [4,"Patinete de noche","PatineteLuz"],
@@ -166,7 +165,6 @@ const groups=[
   [4,"El Sevillano","Sevillano"],
   [4,"Ipanema","Ipanema"],
   [4,"Tío Pepe","TioPepe"],
-  [4,"Paseo a la altura del Auditorio","PaseoPadilla"],
   [4,"Atardecer en la playa","Atardecer"],
   [12,"Fuentes de la avenida","GlorietaFamilias"],
   [15,"Fuente de la Sirena","Sirena"],
@@ -353,6 +351,33 @@ const cine=[
   ['La Loma','La Casa del Cine al anochecer','JardinCine'],
 ]
 groups.push(['Casa del Cine y jardines del Cortijo Romero','Casa del Cine',cine])
+const litoral=[
+  ['El Zapillo','Playmar desde el paseo','Playmar'],
+  ['El Zapillo','Isla Cristina hacia la playa','IslaCristina'],
+  ['El Zapillo','Las Tres Torres','TresTorres'],
+  ['El Zapillo','Café en Santa Clara','TerrazaSantaClara'],
+  [4,'Playa del Zapillo'],
+  ['El Zapillo','Pasarela de El Palmeral','Palmeral'],
+  ['El Zapillo','Punto de playa accesible','PasarelaBano'],
+  ['El Zapillo','Bajo el toldo de El Palmeral','BanoPalmeral'],
+  [4,'Playas desde el paseo','PaseoPadilla'],
+  ['Nueva Almería','Jardín de la faluca Almariya','JardinFaluca',''],
+  ['Nueva Almería','Plaza de Alfredo Kraus','PlazaAuditorio','Plaza'],
+  [15,'Auditorio Maestro Padilla'],
+  ['Nueva Almería','Patio de palmeras del Auditorio','PatioPadilla','Patio'],
+  ['Nueva Almería','Patio lateral del Maestro Padilla','ColumnataPadilla'],
+  ['Nueva Almería','Marquesina y cinco entradas','PuertasPadilla'],
+  [15,'Patio de butacas','Interior15','Interior'],
+  ['Barranco Caballar','Subida al faro','Subida'],
+  [17,'Faro de San Telmo'],
+  [17,'La reja del fortín','Reja'],
+  ['Barranco Caballar','Rosa de los vientos','SanTelmo',''],
+  [17,'Hacia la Alcazaba desde San Telmo','BahiaFaro','Bahia'],
+  [17,'Prismáticos del mirador','PrismaticosFaro','Prismaticos'],
+  [17,'El fortín desde el aire','VueloFaro','Vuelo'],
+  ['Barranco Caballar','La luz del faro','LuzFaro'],
+]
+groups.push(['Las Tres Torres, El Palmeral, Maestro Padilla y San Telmo','Paseo y faro',litoral])
 // Los destinos numéricos conservan su número de lugar. Los demás son
 // accesos de barrio y no necesitan un número de descubrimiento.
 const walks=[
@@ -437,8 +462,6 @@ const walks=[
   ['El Diezmo','Columpios frente a la pérgola','Columpio','Columpio'],
   ['La Chanca','Cuevas del Mesón Gitano','Meson'],
   ['Pescadería','Pesqueros junto a la lonja','Flota','Flota'],
-  ['Barranco Caballar','Subida al faro','Subida','Subida'],
-  ['Barranco Caballar','Mirador de San Telmo','SanTelmo'],
   ['Puerto de Almería','Grúa amarilla de Ribera I','Grua'],
   ['Puerto de Almería','Pasarela de Ribera I','Ribera','Mirador'],
   ['Puerto de Almería','Descarga del granelero','Descarga','Carga'],
@@ -451,17 +474,13 @@ const walks=[
   ['El Zapillo','Plaza de las Madres de la Plaza de Mayo','Madres','Madres'],
   ['El Zapillo','Parque infantil de El Palmeral','JuegosMadres','Juegos'],
   ['El Zapillo','Columpios frente a El Palmeral','ColumpioMadres','Columpio'],
-  ['El Zapillo','Pasarela de El Palmeral','Palmeral','Palmeral'],
   ['El Zapillo','Travesía en la faluca Almariya','BahiaPadilla','Travesia'],
   ['El Zapillo','Al timón de la faluca','Timon','Timon'],
   ['El Zapillo','Luces en la bahía','NocheFaluca','TravesiaLuz'],
-  ['Nueva Almería','Jardín de la faluca Almariya','JardinFaluca'],
   ['Nueva Almería','La proa y el cartel del timón','Faluca','Faluca'],
   ['Nueva Almería','Desde cubierta hacia El Palmeral','Cubierta','Cubierta'],
   ['Nueva Almería','Las boyas de El Palmeral','Arribo','Travesia'],
   ['Nueva Almería','Popa de la faluca','Popa','Popa'],
-  ['Nueva Almería','Plaza de Alfredo Kraus','PlazaAuditorio','Plaza'],
-  ['Nueva Almería','Patio de palmeras del Auditorio','PatioPadilla','Patio'],
   ['Nueva Almería','Piano de cola del Maestro Padilla','PianoPadilla','Piano'],
   ['El Puche','Molino de la Torre','Molino'],
   ['El Puche','Sala de molienda','Muelas','Interior'],
@@ -473,7 +492,7 @@ groups.push(['Paseos por los barrios','Barrios',walks])
 const el=s=>document.querySelector(s),viewer=el('dialog'),mode=el('#mode'),list=groups.flatMap(g=>g[2])
 const src=id=>'capturas/gal'+id+'.jpg'
 const walking=new Map(walks.map(([id,,name,angle])=>[name,{id,angle}]))
-for(const [id,,name,angle=name] of [...centro,...poniente,...parque,...ferrocarril,...cine])walking.set(String(name??id),{id,angle,street:true})
+for(const [id,,name,angle=name] of [...centro,...poniente,...parque,...ferrocarril,...cine,...litoral])walking.set(String(name??id),{id,angle,street:true})
 // Visitas de barrio que comparten sección con lugares numerados, como
 // las dos casetas de La Goleta. El GPS sigue hasta la mesa al aparcar.
 for(const [id,,name] of list)if(typeof id==='string' && !walking.has(name))
@@ -487,7 +506,7 @@ function href(id,image=id){
   const stop=walking.get(String(image))
   if(stop){
     const key=Number.isInteger(stop.id)?'lugar':'barrio'
-    const angle=stop.angle?'&vista='+encodeURIComponent(stop.angle):''
+    const angle=stop.angle==='Vuelo'?'&vuelo':stop.angle?'&vista='+encodeURIComponent(stop.angle):''
     const view=stop.street?angle+car:car||angle
     return '../Almeria.html?real&offline&'+key+'='+encodeURIComponent(stop.id)+view
   }
@@ -497,7 +516,7 @@ function href(id,image=id){
 let current=0
 groups.forEach(([title,label,items],i)=>{
   const link=document.createElement('a')
-  const anchor=items===walks?'barrios':items===centro?'centro':items===poniente?'poniente':items===parque?'parque':items===ferrocarril?'ferrocarril':items===cine?'cine':'grupo'+i
+  const anchor=items===walks?'barrios':items===centro?'centro':items===poniente?'poniente':items===parque?'parque':items===ferrocarril?'ferrocarril':items===cine?'cine':items===litoral?'litoral':'grupo'+i
   link.textContent=label;link.href='#'+anchor
   el('nav').insertBefore(link,el('nav label'))
   const section=document.createElement('section')

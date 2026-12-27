@@ -1,8 +1,8 @@
 # Lugares emblemáticos de Almería
 
-Esta lista sirve para continuar el modelado por calles. [El registro de avances](../ESTADO.md) indica la última publicación y dónde retomar. Arranca `npm start` y abre los enlaces de la tabla. Usan la cartografía incluida y no necesitan red. Las columnas de revisión describen trabajo pendiente incluso cuando el edificio principal ya existe.
+Esta lista sirve para continuar el modelado por calles. [El registro de avances](../ESTADO.md) indica la última publicación y dónde retomar. Arranca `npm start` y abre los enlaces de la tabla. Usan la cartografía incluida y no necesitan red. La primera tabla resume lo que ya se puede visitar. La segunda recoge las próximas revisiones, incluso en los lugares donde el edificio principal ya existe.
 
-## Ronda en curso
+## Lugares revisados
 
 | Orden | Punto de partida | Qué revisar a pie | Estado |
 | --- | --- | --- | --- |
@@ -25,6 +25,8 @@ Esta lista sirve para continuar el modelado por calles. [El registro de avances]
 | 17 | [Cable Inglés](http://127.0.0.1:4173/?real&offline&lugar=1) y [Almadrabillas](http://127.0.0.1:4173/?real&offline&lugar=34) | Comprobar la entrada, los apoyos del cargadero, el monumento a los deportados y la vista desde el tablero. | Lista la [rampa hasta las vías](http://127.0.0.1:4173/?real&offline&plan=lugar-1), con cancela, luces y miradores. El [paseo a la cala](http://127.0.0.1:4173/?real&offline&plan=PaseoAlmadrabillas) rodea el monumento |
 | 18 | [Antigua estación de ferrocarril](http://127.0.0.1:4173/?real&offline&lugar=8) | Revisar el reloj, las vidrieras, el andén y el itinerario hacia la Intermodal. | Listos los dos frentes, el reloj, las lunetas y el andén con su forja. El [paseo a taquillas](http://127.0.0.1:4173/?real&offline&plan=PaseoEstaciones) une ambas terminales. También se puede ver [la estación iluminada](http://127.0.0.1:4173/?real&offline&barrio=Oliveros&vista=EstacionNoche) |
 | 19 | [Casa del Cine](http://127.0.0.1:4173/?real&offline&lugar=18) | Contrastar la portada, el jardín y las fachadas del Cortijo Romero. Revisar cómo llegar desde la ruta de las estrellas. | Listos Camino Romero, los dos niveles del jardín y el porche. El [paseo de 69 m](http://127.0.0.1:4173/?real&offline&plan=PaseoRomero) llega a la puerta. Dentro puedes subir al [mirador](http://127.0.0.1:4173/?real&offline&plan=MiradorCine) y [proyectar ocho postales](http://127.0.0.1:4173/?real&offline&plan=Postales). El interior es una adaptación. |
+| 20 | [Zapillo](http://127.0.0.1:4173/?real&offline&lugar=4) y [Auditorio Maestro Padilla](http://127.0.0.1:4173/?real&offline&lugar=15) | Recorrer el paseo marítimo hasta la faluca. Revisar terrazas, accesos a la playa y los jardines del auditorio. | Listos los paseos de las [Tres Torres a El Palmeral](http://127.0.0.1:4173/?real&offline&plan=PaseoZapillo) y de la [columnata al Auditorio](http://127.0.0.1:4173/?real&offline&plan=PaseoAuditorio). Hay [café en Santa Clara](http://127.0.0.1:4173/?real&offline&plan=El+Zapillo-TerrazaSantaClara). En la cartografía incluida también se ven Isla Cristina y Playmar. |
+| 21 | [Faro de San Telmo](http://127.0.0.1:4173/?real&offline&lugar=17) | Comprobar la subida, la silueta del faro y la vista de la bahía hacia el puerto. | Lista la [subida hasta la reja](http://127.0.0.1:4173/?real&offline&plan=PaseoSanTelmo). El desvío de la [rosa de los vientos](http://127.0.0.1:4173/?real&offline&lugar=17&vista=Bahia) lleva a los prismáticos. El fortín se ve [desde el aire](http://127.0.0.1:4173/?real&offline&lugar=17&vuelo). |
 
 La [foto de la calle en 2022](https://commons.wikimedia.org/wiki/File:Paseo_de_la_fama_de_Almer%C3%ADa_01.jpg) y la [entrega de 2026 junto a la balaustrada](https://www.lavozdealmeria.com/galerias/703539/productor-enrique-cerezo-descubre-estrella-paseo-fama-almeria-mejores-imagenes.html) permiten comparar las dos filas del Paseo de la Fama. Para La Goleta, consultar el [plano del Ayuntamiento de 2026 publicado por Europa Press](https://www.europapress.es/andalucia/almeria-00350/noticia-nuevo-mapa-feria-almeria-2026-calles-casetas-recinto-ferial-vega-aca-20260821105947.html) y la [portada montada](https://commons.wikimedia.org/wiki/File:Portada_Feria_2026_02.jpg). Las [referencias del juego](referencias.md) recogen las medidas y las decisiones de cada modelo.
 
@@ -32,8 +34,17 @@ La [foto de la calle en 2022](https://commons.wikimedia.org/wiki/File:Paseo_de_l
 
 | Orden | Desde dónde salir | Próxima comprobación |
 | --- | --- | --- |
-| 20 | [Zapillo](http://127.0.0.1:4173/?real&offline&lugar=4) y [Auditorio Maestro Padilla](http://127.0.0.1:4173/?real&offline&lugar=15) | Recorrer el paseo marítimo hasta la faluca. Revisar terrazas, accesos a la playa y los jardines del auditorio. |
-| 21 | [Faro de San Telmo](http://127.0.0.1:4173/?real&offline&lugar=17) | Comprobar la subida, la silueta del faro y la vista de la bahía hacia el puerto. |
+| 22 | [Marqués de Heredia](http://127.0.0.1:4173/?real&offline&buscar=Marques+de+Heredia+8) y [Cervantes](http://127.0.0.1:4173/?real&offline&barrio=Centro) | Rodear la plaza de los Burros. Comparar quiosco, banco, terrazas, portales y la salida por Lachambre. |
+| 23 | [Casa Puga](http://127.0.0.1:4173/?real&offline&barrio=Centro&vista=CasaPuga) y [calle de las Tiendas](http://127.0.0.1:4173/?real&offline&plan=PaseoTiendas) | Revisar el encuentro de Azara, Tiendas, Real y Jovellanos. Distinguir las fachadas de las esquinas y los cambios de local. |
+| 24 | [San Sebastián](http://127.0.0.1:4173/?real&offline&barrio=Centro&vista=Sebastian) | Comparar torre, portada y plaza. Comprobar la salida desde Murcia y los pasos a Alcalde Muñoz y González Garbín. |
+| 25 | [Mercado Central](http://127.0.0.1:4173/?real&offline&lugar=14) y [puesto de abastos](http://127.0.0.1:4173/?real&offline&barrio=Centro&vista=NaveMercado) | Revisar las cuatro entradas y el recorrido comercial por Aguilar de Campoo, García Alix, Juan Leal y la circunvalación del Mercado. |
+| 26 | [Plaza de Toros](http://127.0.0.1:4173/?real&offline&lugar=11) y [Restoy](http://127.0.0.1:4173/?real&offline&plan=Restoy) | Comprobar el frente de Vilches, la secuencia de puertas y el paso por el túnel. Seguir las aceras hacia el barrio de El Quemadero. |
+| 27 | [Museo de Almería](http://127.0.0.1:4173/?real&offline&barrio=Altamira) y [salas de arqueología](http://127.0.0.1:4173/?real&offline&plan=sala-1001) | Examinar la llegada de Carretera de Ronda, las texturas de la plaza, el acceso público y las vistas desde la acera de enfrente. |
+| 28 | [Exteriores del ferial](http://127.0.0.1:4173/?real&offline&lugar=63&coche) | Volver por el lado occidental. Contrastar los puestos de comida, el borde del aparcamiento y las conexiones a pie con el real. |
+| 29 | [Plaza de Barcelona](http://127.0.0.1:4173/?real&offline&lugar=27) y [antigua estación de autobuses](http://127.0.0.1:4173/?real&offline&lugar=27&vista=Langle) | Comparar el edificio de Guillermo Langle, las galerías de la plaza, los pasos del carril bici y los accesos desde la avenida. |
+| 30 | [Parque de las Familias](http://127.0.0.1:4173/?real&offline&lugar=12) | Recorrer las zonas de juego desde las puertas del parque, comprobar la escala de los hitos y la conexión peatonal con la playa. |
+| 31 | [Parque del Andarax](http://127.0.0.1:4173/?real&offline&lugar=21) | Verificar los caminos del estanque y del templete. Comprobar accesos desde la Vega de Acá y continuidad de la sombra. |
+| 32 | [Universidad de Almería](http://127.0.0.1:4173/?real&offline&lugar=19) | Comparar el frente de la biblioteca y el aulario con las plazas actuales. Revisar la llegada de autobuses y el paseo marítimo del campus. |
 
 ## Cómo cerrar cada tramo
 
