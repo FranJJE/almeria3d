@@ -432,14 +432,18 @@ export class Traffic {
   }
   hitCar(x,z,radius,busRadius=radius,skip=null) {
     if(!this.enabled) return false
-    return this.cars.some(a=>{
-      if(a===skip)return false
-      const dx=x-a.x,dz=z-a.z
-      if(a.bus)return dx*dx+dz*dz<289 && busHit(a,x,z,busRadius)
-      if(dx*dx+dz*dz>16)return false
+    for(const a of this.cars){
+      if(a===skip)continue
+      const dx=x-a.x,dz=z-a.z,d2=dx*dx+dz*dz
+      if(a.bus){
+        if(d2<289 && busHit(a,x,z,busRadius))return true
+        continue
+      }
+      if(d2>16)continue
       const nx=Math.sin(a.yaw),nz=-Math.cos(a.yaw)
-      return Math.abs(dx*nx+dz*nz)<radius+1.26 && Math.abs(dx*nz-dz*nx)<radius
-    })
+      if(Math.abs(dx*nx+dz*nz)<radius+1.26 && Math.abs(dx*nz-dz*nx)<radius)return true
+    }
+    return false
   }
   hitPerson(x,z,radius,from){
     if(this.neighbours?.blocks(x,z,radius,from))return true
@@ -497,7 +501,9 @@ export class Traffic {
       const bypass=a.pass?.parked || parked?avoidParked(this.city,a,a.pass?.parked||car):0
       let space=0
       const opposite=car.bus && near<29?[...this.cars,car]:this.cars
-      for(const other of opposite)if(other!==a && Math.cos(other.yaw-a.yaw)<-.835){
+      for(const other of opposite){
+        if(other===a || !(a.bus && other.bus) && (other.x-a.x)**2+(other.z-a.z)**2>200 ||
+          Math.cos(other.yaw-a.yaw)>=-.835)continue
         if(a.bus && other.bus && other!==car){
           const gain=passingCoaches(a,other)
           space=Math.max(space,gain)
@@ -523,6 +529,8 @@ export class Traffic {
       // Car following and a shared light phase for opposing approaches.
       let waitForTail=false,crossing=Infinity
       const following=(o,buffer,halfWidth)=>{
+        // Ni el hueco más largo ni la caja más ancha llegan a esta distancia.
+        if((o.x-a.x)**2+(o.z-a.z)**2>500)return
         if(a.bus){buffer+=a.line===1?1.948:a.articulated?3.235:3.721;halfWidth+=a.line===1?.061:.256}
         if(o.bus)halfWidth+=o.line===1?.076:.294
         const x=o.x-a.x,z=o.z-a.z
@@ -891,7 +899,11 @@ export class Traffic {
     a.phase+=a.speed*dt*cadence(a.speed)
     a.y=a.e?.vado?cotaPista(this.city.land,a.x,a.z)-.027:
       (walk?this.city.stepAt(a.x,a.z):null)??this.city.land.base(a.x,a.z)+(walk?pathLevel(this.city.net,a.x,a.z)??-.094:a.hire && a.odometer<5?.034-.0032*a.odometer:.018)
-    if(!walk){
+    // De lejos no se aprecia la inclinación de cada metro. Medirla en uno
+    // de cada cuatro pasos y conservar entretanto la anterior.
+    if(!walk && near>75 && a.pitch!=null && (a.inclina=(a.inclina||0)+1)%4){
+      if(a.articulated)followHitch(a,this.city)
+    }else if(!walk){
       const h=(dx,dz)=>a.e?.vado?cotaPista(this.city.land,a.x+dx,a.z+dz):this.city.land.base(a.x+dx,a.z+dz)
       a.pitch=Math.atan2(h(nx,nz)-h(-nx,-nz),2)
       a.roll=Math.atan2(h(-nz,nx)-h(nz,-nx),2)
