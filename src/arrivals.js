@@ -107,6 +107,8 @@ export function galleryEntry(options){
   // Estas fotos tienen tramo a pie propio desde la parada del coche.
   if(p.id===8 && (name==='Reloj' || name==='Anden'))return {...p,variant:name}
   if(p.id===17 && ['Subida','Reja','Bahia','Prismaticos'].includes(name))return districtEntry('Barranco Caballar',name)
+  if(p.id===11 && (name==='Sol' || name==='Sombra' || name==='Ruedo' && options.has('coche')))
+    return districtEntry('Plaza de Toros',name==='Sombra'?undefined:name)
   if(p.id===33 && Object.hasOwn(miradoresCable,name))return {...p,...miradoresCable[name],variant:name}
   if(options.has('coche') && !(p.id===9 && ['Barrera','ParkingEstadio'].includes(name)))return p
   if((p.id===36 || p.id===70) && (name==='Cien' || name==='Vuelta'))return {...p,trial:name==='Vuelta'?400:100}
@@ -310,6 +312,8 @@ export function otherViews(item,city,traffic){
     if(place)choices.push({name:'Coger una bicicleta',place})
   }
   if(id===30 && city.survey && city.docks?.length)choices.push({name:'Coger patinete junto a los carros',place:pick('Recogida')})
+  if(id===11 && city.districtViews?.get('Plaza de Toros')?.angles.some(v=>v.key==='Sol'))
+    for(const key of ['Sombra','Sol'])choices.push({name:'Puerta de '+key,place:pick(key)})
   if(id===33)for(const [key,view] of Object.entries(miradoresCable))
     choices.push({name:view.description,place:pick(key)})
   if(id===17)for(const view of city.districtViews?.get('Barranco Caballar')?.angles||[])

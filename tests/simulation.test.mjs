@@ -1008,7 +1008,12 @@ test('Los enlaces de la galería identifican cada vista y conservan la llegada e
     const q=name==='CentroBus'?[access[0]+7.82,access[1]+20]:
       name==='Articulado'?[access[0]-8.756,access[1]]:access
     close(distance(at(sim.player),q),0,.05)
-    assert.equal(opt(key+'&coche'),places[id])
+    const coche=opt(key+'&coche')
+    if(name==='Ruedo'){
+      assert.ok(coche.district && coche.corner===name)
+      assert.deepEqual(sim.resolve(coche).access,sim.resolve(p).access)
+      assert.ok(sim.visit(coche,true) && sim.drive && sim.walkPreview?.total<60)
+    }else assert.equal(coche,places[id])
   }
 })
 
@@ -1046,7 +1051,7 @@ import { otherView } from '../src/arrivals.js'
 test('Entrar desde la calle y volver al exterior mantiene el coche y el GPS',()=>{
   const sim=new Simulation(city)
   const lugares=[3,8,15,18,30,49]
-  assert.deepEqual([...city.rooms.keys()].sort((a,b)=>a-b),[...lugares,districtRooms.theatre,districtRooms.refugio,districtRooms.climbbox,districtRooms.o3])
+  assert.deepEqual([...city.rooms.keys()].sort((a,b)=>a-b),[...lugares,districtRooms.museum,districtRooms.theatre,districtRooms.refugio,districtRooms.climbbox,districtRooms.o3])
   for(const id of lugares){
     const r=city.rooms.get(id)
     sim.visit(places[id],false)

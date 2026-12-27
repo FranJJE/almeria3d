@@ -437,6 +437,41 @@ const abastos=[
   ['Centro','Bar Habibi y García Alix','Habibi'],
 ]
 groups.push(['De San Sebastián al Mercado Central','Abastos',abastos])
+const toros=[
+  [11,'Puerta Grande · Avenida de Vilches'],
+  [11,'La Plaza de Toros desde el aire','TorosAlto','Vuelo'],
+  [11,'Puerta de Sol · Usandizaga','PuertaSol','Sol'],
+  [11,'En el ruedo','Ruedo','Ruedo'],
+  [11,'Paso de Sombra al albero','PuertaSombra','Sombra'],
+  ['Plaza de Toros','La fachada de los Palcos desde Calvario','Palcos'],
+  ['Plaza de Toros','Santa Matilde · Restoy 72','SantaMatilde'],
+  ['Plaza de Toros','Oficina de Ygabsa','Ygabsa'],
+  ['Plaza de Toros','Carnicería Sáez','Saez'],
+  ['Plaza de Toros','El 107 de Restoy','Restoy107'],
+  ['Plaza de Toros','Rejas de la calle Calvario','Calvario61'],
+  ['Plaza de Toros','Calvario 75','Calvario75'],
+  ['Plaza de Toros','Portón y ventanas de Calvario 83','Calvario83'],
+  ['Plaza de Toros','Calle Beata Soledad Torres Acosta 44','Beata44'],
+  ['Plaza de Toros','Esquina con Usandizaga','Usandizaga2'],
+  ['Plaza de Toros','Manuel de Falla 1','Falla1'],
+  ['Plaza de Toros','Tomás Bretón 1','Breton1'],
+  ['Plaza de Toros','Avenida de Vilches 29','Vilches29'],
+  ['Plaza de Toros','Siempre Bella · Vilches 31','SiempreBella'],
+  ['Plaza de Toros','Heladería Cafetería Jijona','Jijona'],
+  ['Plaza de Toros','Junto a la plaza, un café en Jijona','CafeJijona'],
+  ['Plaza de Toros','Los pares de Vilches desde el 42','Vilches42'],
+  ['Plaza de Toros','Vilches 46 y 50','Vilches46'],
+  ['Altamira','Museo de Almería · Hermanos Pinzón','MuseoExterior',''],
+  ['Altamira','La plaza de las palmeras','PlazaMuseo'],
+  ['Altamira','Fachada del museo en Carretera de Ronda','RondaMuseo'],
+  ['Altamira','La Nube de Siret y la columna de estratos','Museo','Interior'],
+  ['Altamira','Primera planta · Los Millares','LosMillares'],
+  ['Altamira','Segunda planta · El Argar','ElArgar'],
+  ['Altamira','La galería de Roma y Al-Mariyya','RomaAlmeria'],
+  ['Altamira','Azorín 36 · Cafetería Los Pacos','PacosMuseo'],
+  ['Altamira','Hermanos Pinzón 26 · Clave Informática','ClaveMuseo'],
+]
+groups.push(['Las puertas de la Plaza de Toros y las salas del Museo de Almería','Toros y Museo',toros])
 // Los destinos numéricos conservan su número de lugar. Los demás son
 // accesos de barrio y no necesitan un número de descubrimiento.
 const walks=[
@@ -448,7 +483,6 @@ const walks=[
   ['Casco histórico','Guitarra suspendida','Guitarra','Interior'],
   ['Casco histórico','Tocar la guitarra','Tocar','Tocar'],
   ['Casco histórico','Taller de guitarras','Taller','Taller'],
-  ['Altamira','Museo de Almería','Museo','Interior'],
   ['Ciudad Jardín','San Antonio de Padua','SanAntonio'],
   ['Ciudad Jardín','El pórtico de la plaza de España','Portico','Portico'],
   ['Ciudad Jardín','El campanario desde el banco','BancoJardin','Banco'],
@@ -460,8 +494,6 @@ const walks=[
   ['Barrio Alto','Depósitos de Santa Isabel','Aljibes','Interior'],
   ['El Quemadero','Puestos del mercado','Mercado'],
   ['El Quemadero','El peso justo','Balanza','Balanza'],
-  ['Plaza de Toros','Desde la Puerta de Sol','PuertaSol'],
-  ['Plaza de Toros','En el ruedo','Ruedo','Ruedo'],
   ['Los Ángeles','Observatorio Geofísico','Observatorio'],
   ['Araceli','Bajo las pérgolas de Araceli','Pergola','Banco'],
   ['Piedras Redondas','Iglesia de San Ignacio','SanIgnacio'],
@@ -551,13 +583,31 @@ groups.push(['Paseos por los barrios','Barrios',walks])
 const el=s=>document.querySelector(s),viewer=el('dialog'),mode=el('#mode'),list=groups.flatMap(g=>g[2])
 const src=id=>'capturas/gal'+id+'.jpg'
 const walking=new Map(walks.map(([id,,name,angle])=>[name,{id,angle}]))
-for(const [id,,name,angle=name] of [...centro,...poniente,...parque,...ferrocarril,...cine,...litoral,...calles,...abastos])walking.set(String(name??id),{id,angle,street:true})
+for(const [id,,name,angle=name] of [...centro,...poniente,...parque,...ferrocarril,...cine,...litoral,...calles,...abastos,...toros])walking.set(String(name??id),{id,angle,street:true})
 // Visitas de barrio que comparten sección con lugares numerados, como
 // las dos casetas de La Goleta. El GPS sigue hasta la mesa al aparcar.
 for(const [id,,name] of list)if(typeof id==='string' && !walking.has(name))
   walking.set(name,{id,angle:name,street:true})
 const garageImages=new Map(list.filter(v=>Number.isInteger(v[3])).map(([id,,name,c])=>[name,'../Almeria.html?garaje='+id+'&color='+c]))
 const shops=new Map([
+  ['SantaMatilde','Portal Restoy 72'],
+  ['Ygabsa','Ygabsa'],
+  ['Saez','Carnicería Sáez'],
+  ['Restoy107','Portal Restoy 107'],
+  ['Calvario61','Portal Calvario 61'],
+  ['Calvario75','Portal Calvario 75'],
+  ['Calvario83','Portal Calvario 83'],
+  ['Beata44','Portal Calle Beata Soledad Torres Acosta 44'],
+  ['Usandizaga2','Portal Usandizaga 2'],
+  ['Falla1','Portal Manuel de Falla 1'],
+  ['Breton1','Portal Tomás Bretón 1'],
+  ['Vilches29','Portal Vilches 29'],
+  ['SiempreBella','Siempre Bella Nails'],
+  ['Jijona','Heladería Jijona'],
+  ['Vilches42','Portal Vilches 42'],
+  ['Vilches46','Portal Vilches 46'],
+  ['PacosMuseo','Los Pacos'],
+  ['ClaveMuseo','Clave Informática'],
   ['BarBarea','Café Bar Barea'],
   ['Sagredo','Sagredo'],
   ['SantanderSebastian','Banco Santander San Sebastián 2'],
@@ -620,7 +670,7 @@ function href(id,image=id){
 let current=0
 groups.forEach(([title,label,items],i)=>{
   const link=document.createElement('a')
-  const anchor=items===walks?'barrios':items===centro?'centro':items===poniente?'poniente':items===parque?'parque':items===ferrocarril?'ferrocarril':items===cine?'cine':items===litoral?'litoral':items===calles?'calles':items===abastos?'abastos':'grupo'+i
+  const anchor=items===walks?'barrios':items===centro?'centro':items===poniente?'poniente':items===parque?'parque':items===ferrocarril?'ferrocarril':items===cine?'cine':items===litoral?'litoral':items===calles?'calles':items===abastos?'abastos':items===toros?'toros':'grupo'+i
   link.textContent=label;link.href='#'+anchor
   el('nav').insertBefore(link,el('nav label'))
   const section=document.createElement('section')

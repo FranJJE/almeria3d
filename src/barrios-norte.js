@@ -13,6 +13,7 @@ import { refineriaRomero } from './barrios-norte-romero.js'
 import { sanJoseBarrioAlto } from './barrios-norte-san-jose.js'
 import { torreCardenas } from './barrios-norte-torre.js'
 import { villaCecilia } from './barrios-norte-villa.js'
+import { entornoToros } from './toros-entorno.js'
 
 // Hitos de los barrios situados entre la Rambla de Belén y Torrecárdenas.
 export function* barriosNorte(world){
@@ -22,6 +23,7 @@ export function* barriosNorte(world){
   refineriaRomero(world)
   yield
   yield* parqueBernardino(world)
+  yield* entornoToros(world)
   if(world.city.survey){
     villaCecilia(world)
     yield

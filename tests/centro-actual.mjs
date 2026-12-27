@@ -28,6 +28,7 @@ import { checkMercadoCentral } from './mercado-central.mjs'
 import { checkPurchena } from './purchena.mjs'
 import { checkSebastian } from './sebastian.mjs'
 import { checkVelas } from './plaza-velas.mjs'
+import { checkMuseo } from './museo.mjs'
 
 const comunes=[
   ['Centro','CompaniaMaria Orbera Apolo EMMA FuentePurchena Amalia TenorIribarne Diputacion NavarroRodrigo ReyesCatolicos Educador Banesto Ficus Hacienda CasinoCultural FuenteCircular PaseoFama EstrellasCervantes'],
@@ -243,6 +244,7 @@ export function checkCentroActual(check,city,world,plan){
   checkMercadoCentral(check,city,plan)
   checkVelas(check,city,world,plan)
   checkSebastian(check,city,world,plan)
+  checkMuseo(check,city,plan)
   if(!city.survey)return
   check(plan+' · Centro y Rambla apoyan las ocho pistas escolares y sus porterías sobre los patios',()=>{
     // Centros, orientaciones y longitudes de las pistas en la ortofoto,

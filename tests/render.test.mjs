@@ -238,7 +238,9 @@ test('All destinations generate complete near and distant scenery with valid ver
     assert.ok(sim.room===room,'Se esperaba '+room.name+' y se entró en '+sim.room?.name)
     const scene=world.visible(sim.viewpoint(.5),Infinity)
     const moving=scene.filter(piece=>piece.model)
-    assert.equal(scene.length-moving.length,room.polished||room.glazed?3:2) // sala, cubierta y posible suelo pulido o cristal
+    // El museo reúne suelo pulido y acristalamiento, además de la sala y la cubierta.
+    const extra=id===districtRooms.museum?2:room.polished||room.glazed?1:0
+    assert.equal(scene.length-moving.length,2+extra)
     if(room.railway){
       // Agujas, palanca, cuatro coches, ocho ejes, enganches y bielas.
       assert.equal(moving.length,4+1+4+8+3+2)
@@ -263,6 +265,11 @@ test('All destinations generate complete near and distant scenery with valid ver
         assert.ok(piezas.every(o=>o.mesh.count>0 && o.model.every(Number.isFinite)))
         assert.ok(sim.interact())
       }
+    }else if(id===districtRooms.museum){
+      assert.equal(moving.length,21)
+      assert.ok(moving.every(piece=>piece.model.every(Number.isFinite)))
+      assert.equal(scene.filter(piece=>piece.floor).length,1)
+      assert.equal(scene.filter(piece=>piece.blend && !piece.floor).length,1)
     }else if(id===districtRooms.theatre){
       // Dos hojas del telón, el sol, el pesquero y tres filas de olas.
       assert.equal(moving.length,2+1+1+3)

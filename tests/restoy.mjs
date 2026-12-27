@@ -13,11 +13,13 @@ import { districtEntry, districtOptions } from '../src/rincones.js'
 import { Simulation, at } from '../src/simulation.js'
 import { Traffic } from '../src/traffic.js'
 import { advance, follow } from './a-pie.mjs'
+import { checkToros } from './toros.mjs'
 
 const market=districtEntry('El Quemadero'),ring=districtEntry('Plaza de Toros')
 const sand=districtEntry(ring.name,'Ruedo'),stall=districtEntry(market.name,'Balanza')
 
 export function checkRestoy(check,city,plan){
+  checkToros(check,city,plan)
   const title=plan+' · Restoy · '
   check(title+'Las visitas conservan las calles, los bancos, el acceso principal y el ruedo',()=>{
     const sim=new Simulation(city)
@@ -35,7 +37,8 @@ export function checkRestoy(check,city,plan){
         assert.ok(distance(at(sim.player),sim.resolve(place).access)<.01)
         assert.ok(!city.collision(...at(sim.player),.35))
         assert.equal(!!sim.weighing,place.corner==='Balanza')
-        assert.equal(!!sim.walker.bench,place.corner==='Banco')
+        assert.equal(!!sim.walker.bench,place.corner==='Banco' || place.corner==='CafeJijona')
+        if(place.corner==='CafeJijona')assert.equal(sim.walker.bench.seat,sim.resolve(place).seat)
         assert.ok(sim.visit(place,true))
         const {x,z,yaw}=sim.car
         assert.ok(sim.drive && !sim.weighing && !sim.walker.bench)
@@ -105,7 +108,7 @@ export function checkRestoy(check,city,plan){
     }
   })
 
-  check(title+'El GPS entra desde la calle hasta el puesto y atraviesa la Puerta de Sol',()=>{
+  check(title+'El GPS entra desde la calle hasta el puesto y atraviesa la Puerta de Sombra',()=>{
     const sim=new Simulation(city)
     const walk=activityMatches(activities(sim),['restoy'],'walk',at(sim.player))[0]
     assert.equal(walk.activity,'Restoy')

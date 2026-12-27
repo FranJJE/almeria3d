@@ -154,8 +154,9 @@ export class World {
       yield
       yield* delfin(this)
       yield
-      museum(this)
-      yield
+    }
+    if(city.survey || city.map.source==='local')yield* museum(this)
+    if(city.survey){
       guitarMuseum(this)
       yield
     }
@@ -255,7 +256,7 @@ export class World {
     stopEntrances(city)
     clearEntrances(city)
     if(city.survey)centreEntrances(city)
-    connectRestoy(city)
+    yield* connectRestoy(city)
     yield
     yield [78,'Marcando los aparcamientos…']
     yield* addBays(city)

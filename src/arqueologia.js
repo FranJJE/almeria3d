@@ -4,6 +4,7 @@ import { letters } from './lettering.js'
 import { panel } from './viviendas.js'
 import { districtRooms, registerRoom } from './rooms.js'
 import { archaeology } from './museo-plan.js'
+import { escenaVitrina } from './vitrinas-museo.js'
 
 const {depth,galleries,ceiling,level,drawPlan,rise,width}=archaeology
 
@@ -16,26 +17,35 @@ function cloud(r){
   const rng=random(885)
   r.mobiles=[]
   for(let i=0;i<21;i++){
-    const u=(i%7-3)*1.61,z=2.43+Math.floor(i/7)*2.42
+    const u=(i%7-3)*1.61+.221*Math.sin(i),z=2.43+Math.floor(i/7)*2.42+.433*Math.cos(1.861*i)
     const [x,v]=r.point(u,z)
-    const drop=8.53+1.346*Math.sin(i*.827)+rng()*.818
+    const drop=8.224+1.412*Math.sin(i*.827)+rng()*.818
     const m=new Mesh(128)
+    m.box(0,-drop/2,0,.012,drop,.012,metal,M.metal)
+    const tinta=i%3?0x613618:0x432d19
+    const fondo=[0xc9a16c,0xecc890,0xc79962,0xe3b977][i%4]
     const line=(a,b,c,d,w=.017)=>{
-      for(const s of [-1,1])m.tube([a,-drop+b,s*.026],[c,-drop+d,s*.026],w,w,bronze,M.iroko,4,false)
+      for(const s of [-1,1])m.tube([a,b,s*.026],[c,d,s*.026],w,w,tinta,M.iroko,4,false)
     }
-    m.box(0,-drop,0,.961,1.261,.032,i%3?0xffe6be:0xf2ce92,M.plaster)
-    m.box(0,.29-drop/2,0,.011,drop-.58,.011,metal,M.metal)
-    m.box(0,-drop+.604,0,.326,.071,.065,bronze,M.metal)
     const silhouette=i%3===0?[[0,.472],[.156,.116],[.224,-.124],[.09,-.182],[.12,-.384],[0,-.441]]:
       i%3===1?[[.18,.415],[.09,.247],[.339,.137],[.302,-.161],[.079,-.44],[0,-.44]]:
         [[0,.269],[.356,.269],[.269,.083],[.064,.012],[.064,-.311],[.231,-.366],[0,-.366]]
-    for(let j=1;j<silhouette.length;j++)for(const s of [-1,1]){
-      const [a,b]=silhouette[j-1],[c,d]=silhouette[j]
-      line(a*s,b,c*s,d)
-    }
-    if(i%3===1)line(-.18,.415,.18,.415)
-    for(let k=0;k<4;k++)line(-.391,-.527+k*.038,-.163+k*.014,-.527+k*.038,.006)
-    const phase=rng()*TAU,angle=r.yaw+.582*Math.sin(i*3.86)
+    // Cada lámina tiene su inclinación de reposo y gira sobre el punto
+    // de suspensión. Las varillas conservan el anclaje en la cubierta.
+    m.at(pose(0,-drop,0,0,.81+.644*Math.sin(i*2.08),.217*Math.cos(i*1.831)),()=>{
+      m.box(0,0,0,.982,1.296,.032,fondo,M.plaster)
+      for(const s of [-1,1]){
+        m.box(s*.471,0,0,.038,1.298,.066,bronze,M.metal)
+        m.box(0,s*.627,0,.981,.041,.067,bronze,M.metal)
+      }
+      for(let j=1;j<silhouette.length;j++)for(const s of [-1,1]){
+        const [a,b]=silhouette[j-1],[c,d]=silhouette[j]
+        line(a*s,b,c*s,d)
+      }
+      if(i%3===1)line(-.18,.415,.18,.415)
+      for(let k=0;k<4;k++)line(-.391,-.527+k*.038,-.163+k*.014,-.527+k*.038,.006)
+    })
+    const phase=rng()*TAU,angle=r.yaw+.806*Math.sin(i*3.86)
     const motion=t=>pose(x,r.y+15.03,v,angle+.193*Math.sin(phase+t*.707),.016*Math.sin(t*.981+phase),.021*Math.cos(t+phase))
     r.mobiles.push({mesh:m,motion})
   }
@@ -65,7 +75,16 @@ function strata(m,r){
         }
       }
       for(const s of [-1,1])m.box(s*len*.5,6.712,.009,.138,12.989,.147,metal,M.metal)
-      m.box(-len*.5+.143,6.712,.101,.038,12.924,.031,0xffdba1,M.light)
+      // Testigo de escala en cada cara, con el nivel más reciente arriba.
+      const borde=-len*.5+.261
+      m.box(borde,6.712,.108,.397,12.924,.12,metal,M.metal)
+      for(let j=0;j<16;j++){
+        const y=.809+j*.801
+        panel(m,borde,y-.36,.176,.346,.724,j%2?0x696b58:0x465840,M.plaster)
+        letters(m,String(16-j),[borde,y,.183],[1,0],.299,.32,ivory)
+        for(let k=1;k<4;k++)panel(m,borde+.127,y-.412+k*.186,.187,.079,.014,warm)
+      }
+      m.box(borde+.202,6.712,.176,.023,12.924,.024,0xffdba1,M.light)
       letters(m,'ESTRATIGRAFÍA',[0,.246,d*.056+.113],[1,0],len-.16,.319,ivory)
     })
   }
@@ -115,8 +134,9 @@ function casework(m,r,glass,x,z,a,kind){
   m.at(pose(x,y,z,a),()=>{
     m.box(0,.384,0,w,.768,d,kind===2?metal:umber,M.iroko)
     m.box(0,.819,0,w+.071,.108,d+.071,warm,M.marble)
+    const planta=Math.round(y/rise),escena=escenaVitrina(m,planta,kind)
     if(wide)m.at(pose(0,.928,0),()=>millares(m))
-    else for(let j=0;j<3;j++){
+    else if(!escena)for(let j=0;j<3;j++){
       const u=(j-1)*1.218,h=j===1?.107:.194
       m.box(u,.861+h*.5,0,1.01,h,.87,ivory,M.marble)
       m.at(pose(u,.863+h,0,.281),()=>vessel(m,j===1?1.269:.921,kind+j))
@@ -130,7 +150,9 @@ function casework(m,r,glass,x,z,a,kind){
       m.box(s*w/2,(h+.84)/2,t*d/2,.045,h-.84,.04,metal,M.metal)
     m.box(0,h,0,w+.11,.099,d+.11,metal,M.metal)
     m.box(0,h-.061,d*.39,w-.129,.032,.081,0xffefbf,M.light)
-    letters(m,wide?'LOS MILLARES':kind===2?'EL ARGAR':'CERÁMICA',[0,.505,d/2+.033],[1,0],w-.39,.492,ivory)
+    const titulo=escena||(wide?'LOS MILLARES':kind===2?'EL ARGAR':kind===6?'CÍRCULO DE LA VIDA':'CERÁMICA')
+    letters(m,titulo,[0,.505,d/2+.033],[1,0],w-.39,.448,ivory)
+    if(wide)letters(m,'SANTA FE DE MONDÚJAR',[0,.223,d/2+.034],[1,0],w-.36,.169,warm)
   })
   for(const s of [-1,1])glass.at(pose(x,y,z,a+(s<0?Math.PI:0)),()=>{
     panel(glass,0,.871,d/2,w,wide?.993:1.675,0x82968e,M.autoGlass)
@@ -153,13 +175,20 @@ function hall(m,r,roof,tiles){
     }
   }
   roof.box(0,15.076,0,13.211,.154,36.043,0xd2e5e9,M.light)
-  for(let i=-6;i<=6;i++){
-    const v=i*2.878
-    m.box(0,14.71,v,13.482,.55,.211,wood,M.iroko)
+  // La luz filtrada por los dientes de sierra tiene debajo una segunda
+  // celosía plegada. Se alternan el canto tostado y el reverso de madera.
+  for(let i=-8;i<=8;i++){
+    const v=i*2.079
     for(const s of [-1,1]){
-      m.tube([0,14.934,v],[s*6.66,13.931,v],.121,.122,wood,M.iroko,6)
-      m.box(5.617*s,13.938,v,.687,.068,.134,0xffe1b4,M.light)
+      const z=v+s*.641,claro=s===1
+      roof.quad([-6.563,14.991,z],[-6.563,13.868,v],[6.563,13.868,v],[6.563,14.991,z],
+        claro?0xc47841:0x99512f,M.iroko,[0,0,8.116,1],[0,-.478,.879*s])
+      for(const x of [-6.536,-3.273,0,3.273,6.536])
+        roof.tube([x,14.989,z],[x,13.854,v],.036,.036,bronze,M.iroko,5,false)
+      m.box(6.152*s,13.741,v,.218,.14,.172,metal,M.metal)
+      m.box(6.152*s,13.669,v,.146,.039,.127,0xffe1b4,M.light)
     }
+    roof.box(0,13.826,v,13.172,.104,.127,0x743c26,M.iroko)
   }
   for(let i=0;i<3;i++){
     const c=[blue,red,umber][i],y=rise*i
@@ -173,7 +202,7 @@ function hall(m,r,roof,tiles){
       r.block(0,17.42,width*2,1.16,3.86)
       m.at(pose(0,y,17.704,Math.PI),()=>{
         m.box(0,1.933,0,width*2-.22,3.829,.38,c,M.plaster)
-        letters(m,i===1?'EDAD DEL COBRE':'EDAD DEL BRONCE',[0,3.247,.221],[1,0],12.831,1.026,ivory)
+        letters(m,i===1?'EDAD DEL COBRE':'ROMA Y AL-MARIYYA',[0,3.247,.221],[1,0],12.831,1.026,ivory)
         for(let j=-5;j<=5;j++){
           const x=j*1.72
           m.box(x,1.378,.253,1.45,1.76,.126,warm,M.marble)
@@ -198,10 +227,10 @@ function visit(m,r,roof,tiles,glass){
   cloud(r)
   strata(m,r)
   for(const [level,x,z,yaw,kind] of [
-    [0,-5.64,-15.71,0,3],[0,2.86,-15.71,0,4],[0,-4.41,1.37,Math.PI/2,5],
+    [0,-5.64,-15.71,0,3],[0,2.86,-15.71,0,4],[0,-4.41,1.37,-Math.PI/2,5],
     [1,0,-14.481,0,1],[1,-5.53,-16.22,0,6],[1,5.53,-16.22,0,3],
     [2,-4.26,-15.861,0,7],[2,.627,-15.861,0,2],[2,5.487,-15.861,0,8],
-    [2,3.456,16.217,Math.PI,2],[2,-3.334,16.217,Math.PI,5]]){
+    [2,3.456,16.217,Math.PI,9],[2,-3.334,16.217,Math.PI,10]]){
     r.storey=level*rise
     casework(m,r,glass,x,z,yaw,kind)
   }
@@ -213,12 +242,19 @@ function visit(m,r,roof,tiles,glass){
   r.storey=null
 }
 
-export function museumRoom(city,point,y,yaw){
+export function museumRoom(city,point,y,yaw,puerta){
   const site=[...point(0,-depth),1,yaw]
   registerRoom(city,districtRooms.museum,site,y,{
     name:'Museo de Almería',label:'Museo',title:'Arqueología',w:width,d:depth,h:15.01,stacked:true,polished:true,
-    doors:[[-2.176,depth+1.62,4.42]],entry:[-1.27,6.55,.09,-.362],exit:[0,17.91],
+    doors:[[puerta,depth+1.607,city.survey?4.293:2.408]],entry:[-1.27,6.55,.09,-.362],exit:[0,17.91],
     exitAt:(x,z,y)=>y<.08 && z>15.814 && Math.abs(x)<4.419?0:null,exitLabels:['Salir a la plaza'],
+    // Los dos rellanos miran al frente de las colecciones. Volviendo
+    // por el lado sur, la última galería reúne Roma y Al-Mariyya.
+    arrivals:{
+      LosMillares:[2.437,-11.738,-.578,.094,rise],
+      ElArgar:[-1.742,-11.493,.462,.037,2*rise],
+      RomaAlmeria:[1.526,11.374,Math.PI+.284,.027,2*rise]
+    },
     level,ceiling,drawPlan,draw:visit
   })
 }

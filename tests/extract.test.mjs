@@ -513,7 +513,8 @@ verify('Los accesos rápidos de Carrefour, el Estadio y la Intermodal usan vehí
 })
 verify('De la entrada al césped, al ruedo y a la colina de los toboganes',()=>{
   const sim=new Simulation(city)
-  for(const [id,t] of [[61,11.3],[70,13.8],[11,9.12]]){
+  // La carrera de Vilches empieza en la isleta, a 57 m del centro.
+  for(const [id,t] of [[61,11.3],[70,13.8],[11,9.85]]){
     assert.ok(sim.visit(places[id],false))
     tick(sim,t,{run:true,forward:1})
     // The side entrance at Los Molinos lines up outside the goalposts.
