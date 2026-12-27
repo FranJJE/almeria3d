@@ -12,12 +12,15 @@ const iron=0x184044,gold=0xe6a13d,cream=0xffefc6
 // punta de la flecha se alinea con el siguiente tramo del recorrido.
 function arrow(m,title,angle,y,paint){
   m.at(pose(0,y,0,angle-Math.PI/2),()=>{
-    m.box(.173,0,0,1.671,.414,.075,paint,M.metal)
+    // Las dos caras sobresalen del mástil de 11 cm. Así queda libre
+    // el centro de los nombres desde ambos sentidos de marcha.
+    const fondo=.126
+    m.box(.173,0,0,1.671,.414,fondo,paint,M.metal)
     for(const s of [-1,1]){
-      const z=s*.038
+      const z=s*fondo*.5
       m.tri([1,-.207,z],[1,.207,z],[1.281,0,z],paint,M.plaster,[0,0,s])
       const a=[1.007,s*.196,0]
-      m.box(.173,s*.198,0,1.671,.021,.081,cream,M.metal)
+      m.box(.173,s*.198,0,1.671,.021,fondo+.006,cream,M.metal)
       m.tube(a,[1.281,0,0],.021,.021,cream,M.metal,6)
       letters(m,title,[.211,0,z*1.033],[s,0],1.29,.274,cream)
       m.post(-.557,-.024,z,.048,.024,gold,M.metal,7)
@@ -135,8 +138,7 @@ function* signRoute(world,plan,labels=plan){
   const bird=labels.icon==='bird'
   function place(p,back,next,spacing){
     if(labels.icon==='market' && distance(p,points.at(-1))<52)return
-    // En el rellano de la taquilla se ve la rueda completa. La última
-    // flecha queda antes del carril bici, fuera de la vista del hito 64.
+    // Mantener las flechas fuera de la vista de la noria (hito 64).
     if(labels.icon==='wheel' && distance(p,points.at(-1))<33)return
     if(signs.some(s=>distance([s.x,s.z],p)<spacing))return
     if(labels.group?.some(w=>w!==plan && w.signs?.some(s=>distance([s.x,s.z],p)<10.5)))return
@@ -155,7 +157,12 @@ function* signRoute(world,plan,labels=plan){
     const p=points[i],back=heading(p,points[i-1]),next=heading(p,points[i+1])
     if(Math.cos(back-next)<(bird?-.385:-.69))continue
     if(labels.icon==='flower' && (distance(points[0],p)<18 || distance(points.at(-1),p)<16))continue
-    if(place(p,back,next,25))yield
+    // La primera nota musical queda ya en el paseo que baja a Cabo
+    // de Gata, para ver la rueda completa desde el mirador y la cabina.
+    if(labels.icon==='music' && i===1 && city.survey){
+      const q=along(p,points[i+1],.151)
+      if(place(q,heading(q,p),next,25))yield
+    }else if(place(p,back,next,25))yield
   }
   if(bird)return
   let next=58
@@ -169,9 +176,16 @@ function* signRoute(world,plan,labels=plan){
   }
 }
 
+export function* senalesFeria(world){
+  const vistas=world.city.vistasBarrio?.get('La Goleta')
+  const feria=vistas?.get('PortadaFeria')?.parkWalk
+  const musica=vistas?.get('Atracciones')?.parkWalk
+  const group=[feria,musica].filter(Boolean)
+  yield* signRoute(world,feria,{from:'Portada',to:'Noria',icon:'wheel',group})
+  yield* signRoute(world,musica,{from:'Noria',to:'Conciertos',icon:'music',group})
+}
+
 export function* walkingSigns(world){
-  const feria=world.city.vistasBarrio?.get('La Goleta')?.get('PortadaFeria')?.parkWalk
-  yield* signRoute(world,feria,{from:'Portada',to:'Noria',icon:'wheel'})
   const group=Object.values(world.city.nueva?.walks||{})
   for(const plan of group){
     const {from,to,icon}=plan

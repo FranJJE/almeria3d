@@ -59,11 +59,11 @@ function esquina(site){
   city.land.solado(3028.9,280.47,8.678,25.32,-.364)
 }
 
-function pasos(site){
+export function pasosFeria(site,cruces){
   // Los bordillos de la calle van a la cota de su propia malla. La
   // pintura termina en el asfalto y queda por debajo de las aceras.
   const {x,z,patch}=site
-  for(const [u,v,a] of [[2925.9,236,-.012],[2971.58,236,-.016],[3020.176,257.31,1.587],[3049.35,286.54,-.315]]){
+  for(const [u,v,a] of cruces){
     for(let i=-2;i<=2;i++){
       const dx=-.749*i*Math.sin(a),dz=.749*i*Math.cos(a)
       patch(u-x+dx,v-z+dz,3.719,.393,0xfff9e9,M.stripe,.042,4,a)
@@ -83,7 +83,8 @@ export function* callePuestos(world){
     yield ()=>forecourt(world,[2978,236,0],site=>puestos(site,tramos),61.3,441)
     if(city.survey){
       yield ()=>forecourt(world,[3024,258,0],esquina,43,345)
-      yield ()=>forecourt(world,[2989,259,0],pasos,75,243)
+      const cruces=[[2925.9,236,-.012],[2971.58,236,-.016],[3020.176,257.31,1.587]]
+      yield ()=>forecourt(world,[2975,247,0],site=>pasosFeria(site,cruces),56,243)
     }
   }
   for(const dibujar of dibujos()){

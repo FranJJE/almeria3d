@@ -5,6 +5,7 @@ import { casetaMunicipal, laPita, montarCaseta } from './casetas-feria.js'
 import { M, Mesh } from './mesh.js'
 import { TAU, pose, offset, random, seedAt, inside, outOfView } from './math.js'
 import { plant } from './landscape.js'
+import { guirnalda } from './guirnalda.js'
 import { bulbs } from './portada.js'
 import { letters } from './lettering.js'
 
@@ -200,16 +201,16 @@ export class Fairground {
       add(platform,x,z,0,0,536,0,y)
       add(draw,x,z,0,0,536,draw===carousel?.41:.806,y)
     }
-    const string=(x,z,a,j)=>{
+    const string=(x,z,a,j,draw=festoon)=>{
       const sides=[-1,1].map(s=>offset([x,z],s*6.461,0,a))
       if(sides.some(p=>city.collision(...p,.355) || city.net.surface(...p,.521)))return
       const y=city.land.base(x,z)
       if(sides.some(p=>Math.abs(city.land.base(...p)-y)>1.39))return
       for(const p of sides){
-        city.prop('wall',...p,a,.156,7.14)
+        city.prop('wall',...p,a,.156,draw===guirnalda?8.5:7.14)
         if(j%2===0)plant(city,...offset(p,0,2.138,a),'lamp',5.81,a)
       }
-      add(festoon,x,z,a,j%2,256)
+      add(draw,x,z,a,j%2,256)
     }
     const r=random(seedAt(2940,415))
     for(const s of [-1,1]){
@@ -222,19 +223,28 @@ export class Fairground {
         stand(x,311+10.111*s,a,(Math.floor(x/8)+s+3)%6)
       }
       for(const z of [157,165,173,181,189,197,205,213,260,268,277,286,294,324,332,340,348,356,364,372,380]){
-        stand(2938+s*10.214,z,s*TAU*.25,Math.floor(r()*6))
+        const tipo=Math.floor(r()*6)
+        if(city.survey && s>0 && z<218)continue
+        stand(2938+s*10.214,z,s*TAU*.25,tipo)
       }
     }
     yield
     yield* callePuestos(world)
     if(!city.survey)for(let i=11;i<17;i++)string(2907+i*11.781,236,TAU*.25,i)
     // Mantener despejados los ejes de la portada y de la taquilla.
-    for(let i=0;i<33;i++)if(i!==7)string(2938,151+i*12.193,0,i)
-    for(let i=0;i<22;i++)if(i!==11)string(3036,152+i*12.193,0,i)
+    if(city.survey){
+      const luces=[274,290,306,322,338,352,375,391,407,423,439,454,474,490,506,522,535,555,571,587,603,619]
+      for(const [i,z] of luces.entries())string(2938,z,0,i,guirnalda)
+    }else{
+      for(let i=0;i<33;i++)if(i!==7)string(2938,151+i*12.193,0,i)
+    }
+    for(let i=0;i<(city.survey?16:22);i++)if(i!==11)
+      string(3036,152+i*12.193,0,i,!city.survey && i>13?guirnalda:festoon)
     for(let i=0;i<11;i++)string(2949+i*11.534,287,TAU*.25,i)
     for(const x of [2938,3036]){
       for(let j=0;j<21;j++)for(const s of [-1,1]){
         const v=392+20.55*j
+        if(city.survey && x===3036 && v<636)continue
         if(city.solarFerial && inside(x+s*7.737,v,city.solarFerial))continue
         plant(city,x+s*7.737,v,'palm',6.85+r()*3.51)
         if(j%2===0 && !(city.solarFerial && inside(x+s*6.67,v+8.331,city.solarFerial)))
@@ -261,13 +271,21 @@ export class Fairground {
     else ride(3086,369,chairs)
     ride(2973,369,carousel)
     yield
-    for(const [x,z,n,a,tipos] of [[2883,188,2,0,[casetaMunicipal,laPita]],[2986,345,2,0,[5,3]],
+    const norte=[2883,188,2,0,[casetaMunicipal,laPita]]
+    const filas=city.survey?[norte,[2883,154,2,Math.PI,[0,4]],[2948.7,136,3,TAU*.25,[2,0,4]],
+        [3010,343,1,0,[3]],[3049,435,1,TAU*.25,[5]],
+        [3069,486,1,TAU*.25,[1]],[3072,511.472,1,TAU*.25,[5]],
+        [3072,564,3,TAU*.25,[3,1,5]],[3103,612,1,-TAU*.25,[3]],
+        [3072,660,2,TAU*.25,[1,3]],[3107,660,2,TAU*.25,[5,3]],
+        [3072,729,1,TAU*.25,[5]],[3107,729,1,TAU*.25,[1]]]:
+      [norte,[2986,345,2,0,[5,3]],
         [2914,430,4,-TAU*.25],[2963,430,4,TAU*.25],
         [3010,430,4,-TAU*.25],[3062,430,4,TAU*.25],[2915,559,3,-TAU*.25],[2964,559,3,TAU*.25],
-        [3009,559,3,-TAU*.25],[3062,559,3,TAU*.25],[2915,679,5,-TAU*.25],[3061,679,5,TAU*.25]]){
+        [3009,559,3,-TAU*.25],[3062,559,3,TAU*.25],[2915,679,5,-TAU*.25],[3061,679,5,TAU*.25]]
+    for(const [x,z,n,a,tipos] of filas){
       const inicio=Math.floor(r()*6)
       for(let j=0;j<n;j++){
-        const [u,v]=offset([x,z],(a<0?-1:1)*j*26.472,0,a)
+        const [u,v]=offset([x,z],(a<0 || a===Math.PI?-1:1)*j*26.472,0,a)
         house(u,v,a,tipos?.[j]??(inicio+j)%6)
         yield
       }

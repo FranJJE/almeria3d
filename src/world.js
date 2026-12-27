@@ -28,6 +28,7 @@ import { jardinesSanMiguel } from './san-miguel.js'
 import { parqueOliveros } from './oliveros.js'
 import { gloriaFuertes } from './gloria-fuertes.js'
 import { jardinesGoleta } from './parque-goleta.js'
+import { callesFeria } from './real-feria.js'
 import { recintoConciertos } from './recinto-conciertos.js'
 import { encuentros } from './encuentros.js'
 import { plazaTagarete } from './plaza-tagarete.js'
@@ -58,7 +59,7 @@ import { parkTrails } from './andarax-sur.js'
 import { connectVega } from './paseo-vega.js'
 import { connectParks } from './paseo-pajaros.js'
 import { connectRestoy } from './paseo-restoy.js'
-import { walkingSigns } from './senales-paseos.js'
+import { walkingSigns, senalesFeria } from './senales-paseos.js'
 import { dogPark } from './pista-canina.js'
 import { bizet } from './bizet.js'
 import { connectShore } from './paseo-litoral.js'
@@ -234,6 +235,7 @@ export class World {
       yield* gloriaFuertes(this)
       yield* jardinesGoleta(this)
       yield* recintoConciertos(this)
+      if(city.survey)yield* callesFeria(this)
       plazaTagarete(this)
       yield
       plazaCajal(this)
@@ -260,10 +262,11 @@ export class World {
     yield
     yield* addCycleParking(city)
     yield
-    yield* paseoFeria(city)
     yield* walkingSigns(this)
     yield* prepareBikeVisits(city)
     yield* encuentros(this)
+    yield* paseoFeria(city)
+    yield* senalesFeria(this)
     swingStops(city)
     yield* seatNeighbours(city)
     prepareDepartures(city)

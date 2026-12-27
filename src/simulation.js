@@ -524,7 +524,8 @@ export class Simulation {
   resumeFrom(previous) {
     const {car,walker,goal,drive,camera}=previous
     let outside=previous.outside || previous.player
-    if(!drive && !previous.city)outside=recuperarEmbarque(this.city,outside)
+    if(!drive && (previous.ride || !previous.city))
+      outside=recuperarEmbarque(this.city,outside,!!previous.ride)
     const access=drive && !previous.city && (goal || previous.tour) && previousParking(this.city,car)
     const relocated=access && this.travel(...access,true)
     if(!relocated)this.travel(outside.x,outside.z,drive)

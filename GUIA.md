@@ -391,9 +391,11 @@ En **M → Qué hacer → Café y descanso**, busca «caseta» y elige una de la
 
 Si llegas [en coche](https://almeria3d.es/?real&offline&barrio=La%20Goleta&vista=Caseta&coche), baja en la calle Árbol del Paraíso. El GPS continúa a pie hasta la mesa.
 
-Para recorrer [el paseo de la Feria](https://almeria3d.es/?real&offline&plan=PaseoFeria), cruza la portada y sigue los arcos de luces hasta el final de los puestos. Gira a la derecha y busca las señales con una rueda en miniatura. Junto a [la taquilla](https://almeria3d.es/?real&offline&barrio=La%20Goleta&vista=Taquilla) pulsa **F**, **A** o el botón de subir. También puedes [empezar en una cabina](https://almeria3d.es/?real&offline&plan=noria). Tienes 45 segundos para mirar el Estadio y la ciudad desde arriba. Cambia de cámara con **V**, **Y** o el botón de la vista. Puedes bajar en cualquier momento.
+Para recorrer [el paseo de la Feria](https://almeria3d.es/?real&offline&plan=PaseoFeria), cruza la portada y gira a la derecha al ver la primera señal con una rueda. Sigue bajo las guirnaldas doradas hasta la última fila de palmeras y dobla a la izquierda hacia la noria. En el plano aproximado el giro a la derecha queda al final de los puestos.
 
-En la zona de conciertos, busca al [Cantante Internacional](https://almeria3d.es/?real&offline&plan=Cantante) delante del escenario.
+Junto a [la taquilla](https://almeria3d.es/?real&offline&barrio=La%20Goleta&vista=Taquilla) pulsa **F**, **A** o el botón de subir. También puedes [empezar en una cabina](https://almeria3d.es/?real&offline&plan=noria). Tienes 45 segundos para mirar el Estadio y la ciudad desde arriba. Cambia de cámara con **V**, **Y** o el botón de la vista. Puedes bajar en cualquier momento.
+
+El [camino de la noria a los conciertos](https://almeria3d.es/?real&offline&plan=PaseoConciertos) empieza frente a la rueda. Sigue las señales con la nota musical. En el mapa incluido, cruza Cabo de Gata, sigue la valla de la derecha y pasa bajo el letrero de **Conciertos**. En el plano aproximado rodearás las casetas hasta el arco de entrada. Busca al [Cantante Internacional](https://almeria3d.es/?real&offline&plan=Cantante) delante del escenario.
 
 ## Del Carrefour al Estadio en patinete
 

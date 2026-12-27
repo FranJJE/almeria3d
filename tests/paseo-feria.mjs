@@ -24,7 +24,7 @@ export function checkPaseoFeria(check,city,world,plano){
     assert.ok(beginActivity(sim,plan))
     assert.ok(sim.hour>21 && sim.route.guidedWalk)
     const {points,total}=sim.route,{signs,onCrossing}=plan.parkWalk
-    assert.ok(signs.length && Math.abs(total-(city.survey?229:234))<1)
+    assert.ok(signs.length && Math.abs(total-(city.survey?533:234))<1)
     assert.ok(distance(points[1],places[63].p)<.1)
     assert.deepEqual(points.at(-1),city.wheel.entry)
     for(let i=1;i<points.length;i++){
@@ -50,6 +50,43 @@ export function checkPaseoFeria(check,city,world,plano){
     assert.ok(!copia.goal && distance(at(copia.player),plan.access)<.16)
   })
 
+  check(titulo+'desde la noria hasta la pista, con guardado, regreso y desvío a primera fila',()=>{
+    const sim=new Simulation(city),plan=activityEntry(sim,'PaseoConciertos')
+    assert.ok(beginActivity(sim,plan))
+    const {total,points}=sim.route
+    assert.ok(plan.parkWalk.signs.length && Math.abs(total-(city.survey?141:491))<1)
+    assert.ok(sim.hour>21 && sim.route.guidedWalk)
+    for(let i=1;i<points.length;i++){
+      const a=points[i-1],b=points[i]
+      paso(city,a,b)
+      const n=Math.ceil(distance(a,b)/.19)
+      for(let j=0;j<=n;j++){
+        const p=along(a,b,j/n)
+        if(city.net.surface(...p,.33,true))assert.ok(plan.parkWalk.onCrossing(...p),'Fuera del paso en '+p)
+      }
+    }
+    follow(sim,points.slice(1,3))
+    const copia=reanudar(sim)
+    assert.equal(copia.goal.corner,'Conciertos')
+    assert.ok(copia.route.guidedWalk && copia.route.total<total)
+    follow(copia,copia.route.points.slice(1))
+    assert.ok(!copia.goal && distance(at(copia.player),points.at(-1))<.17)
+    copia.target(vista('Atracciones'))
+    assert.ok(copia.route.guidedWalk && Math.abs(copia.route.total-total)<.33)
+    follow(copia,copia.route.points.slice(1))
+    assert.ok(!copia.goal && distance(at(copia.player),plan.access)<.16)
+    const noria=activityEntry(sim,'noria'),canta=activityEntry(sim,'Cantante')
+    assert.ok(sim.travel(...noria.access,false))
+    for(const meta of [canta,noria]){
+      sim.target(meta)
+      assert.ok(Math.abs(sim.route.total-(city.survey?170:531))<1)
+      follow(sim,sim.route.points.slice(1))
+      advance(sim,.31)
+      assert.ok(!sim.goal && distance(at(sim.player),meta.access)<.16)
+    }
+    assert.ok(sim.canRide)
+  })
+
   check(titulo+'la vista del lugar 64 encuadra la corona y el acceso de frente',()=>{
     const sim=new Simulation(city)
     assert.ok(sim.visit(places[64],false))
@@ -64,15 +101,15 @@ export function checkPaseoFeria(check,city,world,plano){
     assert.ok(sim.canRide)
   })
 
-  check(titulo+'desde el coche se cruza la portada y se llega a la taquilla sin rodear el recinto',()=>{
+  check(titulo+'desde el coche se llega a la taquilla por el acceso más cercano',()=>{
     const sim=new Simulation(city),plan=activityEntry(sim,'noria')
     assert.equal(plan.access,city.wheel.entry)
     assert.ok(sim.visit(vista('Taquilla'),true) && sim.drive)
     assert.equal(sim.goal.corner,'Taquilla')
     sim.target(plan)
     advance(sim,.33)
-    assert.ok(sim.walkPreview.total>250 && sim.walkPreview.total<293)
-    assert.ok(sim.walkPreview.points.some(p=>distance(p,places[63].p)<.1))
+    assert.ok(Math.abs(sim.walkPreview.total-(city.survey?188:280))<1)
+    assert.ok(sim.walkPreview.points.some(p=>distance(p,city.survey?[2938,625.9]:places[63].p)<.1))
     sim.interact()
     advance(sim,1.56)
     const copia=reanudar(sim)
@@ -87,6 +124,26 @@ export function checkPaseoFeria(check,city,world,plano){
     assert.ok(distance(at(copia.walker),plan.access)<.17)
   })
 
+  check(titulo+'al cambiar de plano en una cabina se baja en la estación de destino',()=>{
+    const sim=new Simulation(city)
+    assert.ok(beginActivity(sim,activityEntry(sim,'noria')))
+    advance(sim,3.8)
+    const [x,z]=city.survey?[3054.89,287]:[2999.63,615.54]
+    const datos=snapshot(sim)
+    Object.assign(sim.outside,{x,z})
+    const otra=new Simulation(city)
+    otra.resumeFrom(sim)
+    assert.ok(otra.ride && otra.ride.index===sim.ride.index)
+    otra.interact()
+    assert.ok(otra.canRide && distance(at(otra.walker),city.wheel.entry)<.01)
+    if(!city.survey)return
+    for(const dx of [0,-.8]){
+      datos.walker={x:x+dx,z,yaw:1.55}
+      otra.resumeFrom(restorable(datos,city.map))
+      assert.ok(distance(at(otra.walker),dx?[x+dx,z]:city.wheel.entry)<.01)
+    }
+  })
+
   check(titulo+'las dos mesas se enlazan con la noria sin volver a la portada',()=>{
     const sim=new Simulation(city),planes=activities(sim)
     const noria=planes.find(v=>v.activity==='noria')
@@ -96,7 +153,7 @@ export function checkPaseoFeria(check,city,world,plano){
       for(const meta of [noria,mesa]){
         sim.target(meta)
         const {points,total}=sim.route
-        assert.ok(total>224 && total<268)
+        assert.ok(city.survey?total>545 && total<571:total>224 && total<268)
         assert.ok(points.every(p=>p[0]>=2882 && distance(p,places[63].p)>6))
         follow(sim,points.slice(1))
         advance(sim,.31)
@@ -108,13 +165,15 @@ export function checkPaseoFeria(check,city,world,plano){
 
   check(titulo+'los paseantes giran antes del bordillo y los puestos y las sillas quedan fuera del cauce',()=>{
     const tramos=city.promenades.filter(t=>t.x>2930 && t.x<3020 && Math.abs(t.z-236)<.32)
-    assert.ok(tramos.length>=2)
+    if(city.survey)tramos.push(...city.promenades.filter(t=>t.x===2938 && t.z>258))
+    assert.ok(tramos.length>=(city.survey?6:2))
     for(const tramo of tramos)for(let d=0;d<tramo.lap;d+=.14){
       const {x,y,z}=sidewalkPose(tramo,d)
       assert.ok(!city.collision(x,z,.37) && !city.net.surface(x,z,.33,true))
       assert.ok(Math.abs(walkLevel(city,x,z)-y)<.006)
     }
     const {objects}=world.fair
+    if(city.survey)assert.equal(objects.filter(o=>o.far===685).length,21)
     assert.ok(objects.filter(o=>o.speed).length>=3)
     for(const {x,y,z,yaw,far,speed} of objects){
       if(far!==374 && !speed)continue

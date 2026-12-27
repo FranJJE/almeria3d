@@ -2,19 +2,20 @@ import { Mesh } from './mesh.js'
 import { offset, pose, TAU, len2, heading } from './math.js'
 import { precinct } from './precinct.js'
 import { places } from './almeria.js'
-import { distanciaEmbarque, wheel } from './goleta-plan.js'
+import { distanciaEmbarque, parcelaNoria, wheel } from './goleta-plan.js'
 import { count, radius, hub, floor, spacing, corona, tiras, panoramica, cristales, silueta } from './noria-panoramica.js'
 import { estacionNoria } from './noria-taquilla.js'
 
 const period=45,rate=TAU/period
 
 export function fairWheel(world){
-  const [ox,oz,yaw]=wheel
+  const parcela=world.city.survey?parcelaNoria:wheel
+  const [ox,oz,yaw]=parcela
   // El vuelo de la rueda no ocupa suelo a ambos lados de la estación.
   // Medir por separado la plataforma y las rampas, junto al vial oblicuo.
   const {city}=world
-  const cabe=city.site(ox,oz,18.65,11.72,yaw,0) && city.site(...offset(wheel,0,7.74,yaw),8.56,4.46,yaw,0)
-  const p=cabe?wheel:city.site(ox,oz,34.38,15.675,yaw,23)
+  const cabe=city.site(ox,oz,18.65,11.72,yaw,0) && city.site(...offset(parcela,0,7.74,yaw),8.56,4.46,yaw,0)
+  const p=cabe?parcela:city.site(ox,oz,34.38,15.675,yaw,23)
   if(!p)return
   const [x,z]=p
   const level=city.land.base(...offset(p,0,9.3,yaw))
@@ -77,13 +78,20 @@ function embarque(sim,w){
   return {x,z,yaw}
 }
 
-// Una partida guardada en la antigua taquilla (eje X=3078) puede caer
-// dentro del nuevo chasis. Conservar cualquier ubicación que siga libre.
-export function recuperarEmbarque(city,p){
+// En plena vuelta se puede cambiar de plano. Al bajar, usar la estación
+// de la rueda que se ve ahora. La partida de disco sólo guarda los pies,
+// así que trasladamos la ventanilla antigua, no a quien paseaba por allí.
+export function recuperarEmbarque(city,p,enCabina=false){
   const w=city.wheel
-  if(!w || w.x!==wheel[0] || w.z!==wheel[1] ||
-    len2(p.x-3067.888,p.z-287)>5.89 || !city.collision(p.x,p.z,.33))return p
-  return {...p,x:w.entry[0],z:w.entry[1]}
+  if(!w)return p
+  const lejos=enCabina && len2(p.x-w.entry[0],p.z-w.entry[1])>5.89
+  const antes=w.x===parcelaNoria[0] && w.z===parcelaNoria[1] &&
+    len2(p.x-wheel[0]+distanciaEmbarque,p.z-wheel[1])<.018
+  // En el plano local el eje inicial estaba en X=3078. Su antigua
+  // taquilla puede caer dentro del chasis nuevo.
+  const chasis=w.x===wheel[0] && w.z===wheel[1] &&
+    len2(p.x-3067.888,p.z-287)<=5.89 && city.collision(p.x,p.z,.33)
+  return lejos || antes || chasis?{...p,x:w.entry[0],z:w.entry[1]}:p
 }
 
 export function startWheel(sim,silent=false){

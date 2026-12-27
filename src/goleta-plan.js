@@ -1,8 +1,11 @@
 // West edge of the fairground, south of the access to Preferencia.
 // The festival walks and the organisation of the stands are an interpretation
 // of the night fair, kept separate from the public driving network.
-// La estación queda entre el vial del ferial y la mota del Andarax.
+// El plano aproximado conserva los paseos fundacionales. En el mapa
+// incluido la parcela A-14 abre hacia La Chanca – Pescadería, al norte
+// del cruce con Cabo de Gata y junto a las otras atracciones de adultos.
 export const gate=[2894,236,Math.PI/2],wheel=[3065,287,Math.PI/2]
+export const parcelaNoria=[3009.743,615.54,Math.PI/2]
 export const distanciaEmbarque=10.112
 // El paseo y la calzada comparten el mismo cruce. Redondear el extremo
 // del paseo por separado deja la conexión peatonal a unos décimos de mm.
