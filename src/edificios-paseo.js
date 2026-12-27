@@ -16,6 +16,7 @@ import { paseoGoya } from './paseo-goya.js'
 import { plazaSuizos } from './plaza-suizos.js'
 import { paseo33 } from './paseo-33.js'
 import { paseo39 } from './paseo-39.js'
+import { frenteVillaespesa } from './frente-villaespesa.js'
 
 export function* edificiosPaseo(world){
   const {city}=world
@@ -50,6 +51,7 @@ export function* edificiosPaseo(world){
     yield
     paseo39(city)
     yield
+    yield* frenteVillaespesa(city)
   }
   edificio(city,{barrio:'Centro',key:'Banesto',nombre:'Edificio Banesto',
     descripcion:'Casa de los Rodríguez · Edificio Banesto',aliases:['Casa de los Rodríguez'],

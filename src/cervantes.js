@@ -6,7 +6,7 @@ import { along, distance, offset, pose, TAU } from './math.js'
 import { M } from './mesh.js'
 import { districtView } from './parcelas.js'
 import { connectStreet } from './paseos.js'
-import { villaespesa } from './poeta-villaespesa.js'
+import { aticoCirculo, rincon, villaespesa } from './poeta-villaespesa.js'
 import { districtRooms } from './rooms.js'
 import { walkLevel } from './suelo.js'
 import { theatreRoom } from './teatro.js'
@@ -41,12 +41,12 @@ function lamp(m,x){
   }
 }
 
-function balustrade(m,x,y,z,width,count){
-  for(const [h,w] of [[.078,.177],[.873,.164],[.94,.085]])m.box(x,y+h,z,width,w,.237,ivory,M.plaster)
+function balustrade(m,x,y,z,width,count,tono=cream,tapa=ivory){
+  for(const [h,w] of [[.078,.177],[.873,.164],[.94,.085]])m.box(x,y+h,z,width,w,.237,tapa,M.plaster)
   for(let i=0;i<count;i++){
     const u=x+((i+.5)/count-.5)*width
-    m.post(u,y+.166,z,.35,.056,cream,M.marble,6,.086)
-    m.post(u,y+.516,z,.287,.086,cream,M.marble,6,.04)
+    m.post(u,y+.166,z,.35,.056,tono,M.marble,6,.086)
+    m.post(u,y+.516,z,.287,.086,tono,M.marble,6,.04)
   }
 }
 
@@ -219,6 +219,8 @@ function shell(m,city,b,y,mid,top,upper){
       panel(m,0,base-y,0,w,height-base,upper?0xf0dfc7:0xd9bf9f,M.plaster,[0,0,w/4.2,(height-base)/4.2])
       if(rows || points!==ring || w<4.2)return
       if(i===0 || i===ring.length-1 || i===4)return
+      // Los dos paños del rincón de la terraza, en las dos plantas.
+      if(upper?(i===7 || i===8):(i===5 || i===6))return
       const start=upper?5.622:.837
       windows(m,w,start,false)
       if(upper)for(const h of [5.16,10.779,top-y])
@@ -283,7 +285,10 @@ export function* cervantes(world){
   const puerta=-16.72
   const planta=ring.slice()
   planta[4]=paseo(-17.387,-fondoCirculo)
-  planta[5]=paseo(17.387,-fondoCirculo)
+  // La diagonal del Catastro incluye parte de la terraza. Hacer que la
+  // planta baja siga el quiebro del balcón libera la salida a Villaespesa.
+  planta[5]=paseo(13.749,-fondoCirculo)
+  planta.splice(6,0,contorno(upper)[8])
   lower.points=lower.outer=planta
   for(const t of lower.facades?.get(4)||[]){
     t.wall=paseo(-8.106,-4.535)
@@ -305,9 +310,15 @@ export function* cervantes(world){
   const altura=terrazaCirculo(m,city,paseo,este.yaw,balustrade)
   const [x,z]=paseo(0,-fondoCirculo)
   m.at(pose(x,altura,z,este.yaw),()=>{
-    for(const s of [-1,1])m.at(pose(13.762*s,0,0),()=>windows(m,6.745,.741,false))
+    m.at(pose(-13.762,0,0),()=>windows(m,6.745,.741,false))
+    m.at(pose(12.021,0,0),()=>windows(m,3.285,.741,false))
     facade(m)
   })
+  m.at(pose(x,umbral,z,este.yaw),()=>aticoCirculo(m))
+  for(const i of [5,6]){
+    const f=frente(planta,i)
+    m.at(pose(f.x,umbral,f.z,f.yaw),()=>rincon(m,f.w,i===6))
+  }
   city.solid(...paseo(0,-4.993),20.828,.796,este.yaw,15.285)
   lower.modelled=upper.modelled=true
   world.attachLandmark(lower.cx,lower.cz,m,73,841,.61)

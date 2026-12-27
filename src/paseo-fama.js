@@ -1,13 +1,14 @@
 import { cervantesLocal } from './cervantes.js'
 import { homenajes, placa } from './estrellas.js'
 import { forecourt } from './forecourt.js'
+import { casasFamaLocal } from './frente-villaespesa.js'
 import { Grid, heading, offset, pose } from './math.js'
 import { M } from './mesh.js'
 import { papelera } from './mobiliario.js'
 import { nivelPaseo } from './paseo.js'
 import { connectStreet, walkingPath } from './paseos.js'
 import { villaespesaLocal } from './plazas-plan.js'
-import { paving, surface } from './suelo.js'
+import { paving, ribbon, surface } from './suelo.js'
 import { rotuloPasaje, vistaBarrio } from './vistas-barrio.js'
 
 // Desde el Paseo de Almería hacia Pablo Cazard. U crece al oeste y V
@@ -29,9 +30,31 @@ function posicion(i,local){
 function solar(site,local){
   const borde=local?[[8.9,5.04],[69.55,5.04],[75.77,-2.38],[75.77,-7.2],[8.9,-7.2]]:
     [[1.51,4.52],[45.78,4.52],[46.53,4.5],[58.11,4.5],[77.4,4.5],
-      [77.87,.12],[65.48,-6.97],[11.04,-6.48],[5.42,-7.87],[1.51,-7.87]]
+      [77.87,.12],[65.48,-6.97],[11.04,-6.48],[10.98,-8.11],[5.42,-7.87],[1.51,-7.87]]
   paving(site,borde,0xbac4cc,M.tile,nivel,6.75,[],1.147)
   surface(site,borde,nivel)
+}
+
+// Las bandas del pavimento cambian de dirección en la boca de la
+// plaza. La acera del número 8 sigue el chaflán hasta Martínez Campos.
+function encuentro(site,local){
+  const borde=local?[[52.392,4.935],[63.863,4.935],[62.819,10.741],[52.456,10.578]]:
+    [[46.29,4.373],[77.417,4.373],[77.437,8.587],[74.13,9.808],[69.578,22.099],[42.131,21.35]]
+  paving(site,borde,0xd4c4ae,M.paving,.029,5.276,[],1.133)
+  surface(site,borde,.029)
+  const banda=(a,b)=>ribbon(site,[a,b],.652,0x928982,M.marble,.043)
+  if(local){
+    banda([52.798,7.872],[63.212,8.107])
+    // En el plano reducido la torre está retranqueada respecto del
+    // Paseo. Llevar las baldosas hasta el cristal del cajero.
+    const acera=[[12.143,13.21],[14.137,13.21],[14.137,25.072],[12.143,25.072]]
+    paving(site,acera,0xdbc0a5,M.tile,.046,3.8,[],.982)
+    surface(site,acera,.046)
+    return
+  }
+  for(const [a,b] of [
+    [[45.893,6.998],[77.339,7.836]],[[44.508,12.41],[72.921,13.182]],[[43.112,17.844],[70.824,18.596]]
+  ])banda(a,b)
 }
 
 function arbolado({city,p,a,m,h,prop,y}){
@@ -143,12 +166,14 @@ export function* paseoFama(world){
   const p=(u,v)=>offset(origen,u,v,origen[2])
   forecourt(world,origen,site=>{
     solar(site,local)
+    encuentro(site,local)
     arbolado(site)
     horquillas(site,local?13.17:3.71)
     if(!local)macetasCirculo(site)
   },86,266)
   yield
   if(local){
+    yield* casasFamaLocal(city,p)
     forecourt(world,origen,site=>cervantesLocal(site,nivel),81,629)
     yield
   }

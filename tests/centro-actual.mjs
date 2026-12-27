@@ -1005,6 +1005,14 @@ export function checkCentroActual(check,city,world,plan){
     paso(city,a,d)
     sim.placeWalker(...a,heading(a,b))
     follow(sim,[b,c,d])
+    // Desde Poeta Villaespesa, un peldaño entre los dos pilares dorados.
+    const calle=p(19.447,-6.804),giro=p(14.457,-6.804),mesas=p(14.457,-3.54)
+    const recorrido=[calle,giro,mesas,c,d]
+    for(let i=1;i<recorrido.length;i++)paso(city,recorrido[i-1],recorrido[i])
+    assert.equal(walkLevel(city,...giro),walkLevel(city,...c))
+    assert.ok(city.collision(...p(17.207,-9.613),.31))
+    sim.placeWalker(...calle,heading(calle,giro))
+    follow(sim,recorrido.slice(1).concat(recorrido.slice(0,-1).reverse()))
     const teatro=city.rooms.get(districtRooms.theatre)
     assert.equal(teatro.doors.length,2)
     for(const [x,z,,giro] of teatro.doors){

@@ -1,11 +1,14 @@
 import assert from 'node:assert/strict'
 import { accessWalk } from '../src/acceso-pie.js'
 import { activityEntry, beginActivity } from '../src/actividades.js'
+import { drawBuilding } from '../src/buildings.js'
 import { stopChoices } from '../src/choices.js'
+import { carCollision } from '../src/driving.js'
+import { sobreZocalo } from '../src/fincas.js'
 import { footAccess } from '../src/enlaces-pie.js'
 import { placa } from '../src/estrellas.js'
 import { addressEntry } from '../src/map-fronts.js'
-import { distance } from '../src/math.js'
+import { along, distance, heading, offset } from '../src/math.js'
 import { M, Mesh, STRIDE } from '../src/mesh.js'
 import { restorable, snapshot } from '../src/partida.js'
 import { districtCorners, districtEntry, districtOptions } from '../src/rincones.js'
@@ -13,6 +16,7 @@ import { districtRooms } from '../src/rooms.js'
 import { cornerMatches, terms } from '../src/search.js'
 import { Simulation, at } from '../src/simulation.js'
 import { walkLevel } from '../src/suelo.js'
+import { follow } from './a-pie.mjs'
 import { paso } from './aceras-centro.mjs'
 
 export function checkEstrellas(check,city,plan){
@@ -95,6 +99,60 @@ export function checkEstrellas(check,city,plan){
     assert.ok(sim.visit(districtEntry('Centro','Palco'),false))
     assert.equal(sim.room?.id,districtRooms.theatre)
     assert.ok(sim.room.deck>0)
+  })
+
+  check(plan+' · Paseo de la Fama · El 52 deja libre la esquina del 54 con Poeta Villaespesa 2',()=>{
+    const sim=new Simulation(city),desde=city.vistasBarrio.get('Centro').get('PaseoFama').access
+    const busca=nombre=>addressEntry(city,nombre,desde)
+    const banco=busca('Deutsche Bank'),torre=busca('Catalana Occidente')
+    const paseo=busca('Paseo de Almería 54'),poeta=busca('Poeta Villaespesa 2'),plaza=busca('Marqués de Heredia 8')
+    const casa=local=>city.buildingAt(...local.premise.wall,.074)
+    assert.ok(casa(paseo)===casa(poeta) && casa(torre)===casa(banco) && casa(banco)!==casa(paseo))
+    assert.equal(casa(torre).levels,12)
+    assert.equal(banco.premise.street,'Paseo de Almería')
+    assert.ok(city.frontage.filter(t=>t.title==='Deutsche Bank').length===1)
+    if(city.survey)assert.equal(banco.premise.id,13)
+    for(const [local,num] of [[banco,'52'],[torre,'52'],[paseo,'54'],[poeta,'2'],[plaza,'8']]){
+      const t=local.premise
+      assert.equal(t.number,num)
+      assert.ok(city.frontage[t.id]===t && typeof t.modelo==='function')
+      assert.ok(sim.visit(local,true) && !carCollision(city,sim.car.x,sim.car.z,sim.car.yaw),local.name)
+      assert.ok(sim.visit(local,false) && distance(at(sim.player),local.access)<.06,local.name)
+      const puerta=offset(t.wall,0,.643,Math.atan2(t.dz,t.dx)),ruta=accessWalk(city,local)
+      assert.ok(ruta && distance(ruta.points.at(-1),local.access)<.03,local.name)
+      const puntos=ruta.points.concat([puerta])
+      for(let j=1;j<puntos.length;j++)paso(city,puntos[j-1],puntos[j],j===puntos.length-1)
+      for(let i=0;i<=24;i++){
+        const p=along(local.access,puerta,i/24)
+        assert.ok(walkLevel(city,...p)>city.land.base(...p),local.name+' · '+p)
+      }
+      sim.placeWalker(...puntos[0],heading(puntos[0],puntos[1]))
+      follow(sim,puntos.slice(1).concat(puntos.slice(0,-1).reverse()))
+    }
+  })
+
+  check(plan+' · Paseo de la Fama · Las tres casas conservan rótulos, miradores y barandillas al alejarse',()=>{
+    const m=new Mesh()
+    for(const [nombre,material] of [['Deutsche Bank',M.glass],['Poeta Villaespesa 2',M.rail],['Marqués de Heredia 8',M.rail]]){
+      const visita=addressEntry(city,nombre,[25,285]),b=city.buildingAt(...visita.premise.wall,.1)
+      const partes=b.plinth?[b,...sobreZocalo(city,b)]:[b]
+      assert.equal(partes.length,nombre.endsWith('8')?2:1)
+      let anterior=0
+      for(const detalle of [false,true]){
+        m.clear()
+        for(const t of partes)drawBuilding(m,t,city,detalle)
+        assert.ok(m.count>anterior,nombre)
+        anterior=m.count
+        const tipos=new Set()
+        for(let i=0;i<m.n;i++){
+          const j=i*7
+          assert.ok(Number.isFinite(m.floats[j]+m.floats[j+1]+m.floats[j+2]),nombre)
+          tipos.add(m.bytes[i*STRIDE+15])
+        }
+        assert.ok(tipos.has(material) && tipos.has(M.window),nombre)
+        if(detalle)assert.ok(tipos.has(M.decal),nombre)
+      }
+    }
   })
 
   if(city.survey)check('Paseo de la Fama · El granito y el bronce cubren la losa de 85 cm sin huecos ni caras invertidas',()=>{
