@@ -1,3 +1,4 @@
+import { piesVidriera } from './estacion-vidriera.js'
 import { letters } from './lettering.js'
 import { modelRailway } from './maqueta.js'
 import { pose, TAU } from './math.js'
@@ -114,6 +115,7 @@ function draw(m,r,roof,tiles){
   for(const s of [-1,1]){
     const a=s>0?Math.PI:0
     m.at(pose(0,0,s*d,a),()=>glassHall(m,s>0?'PLAZA':'ANDÉN'))
+    piesVidriera(r,s)
     const [x,z]=r.point(0,s*(d-.464))
     for(const minute of [true,false]){
       r.mobiles.push({mesh:clockHand(radius,minute),motion:(time,state,frame)=>

@@ -1071,8 +1071,12 @@ verify('En la plaza de Barcelona la bici deja terminar el giro del coche y sigue
   const sim=game()
   sim.traffic.quality=2
   sim.visit(places[27],false)
-  let stopped=false,passed=false,where,turning
-  for(let i=0;i<30*18;i++){
+  // La cola puede encadenar varios giros. Mantenemos el límite para
+  // ceder el paso y medimos aparte lo que tarda en retomar el carril
+  // cuando ya ha pasado el último coche.
+  const limite=30*18,reanudar=30*4
+  let stopped=false,passed=false,where,turning,ultimo
+  for(let i=0;i<limite+reanudar;i++){
     sim.update(1/30,{})
     for(const a of sim.traffic.riders.list)if(a.cycle){
       for(const v of sim.traffic.cars)if(distance(at(a),at(v))<(v.bus?14:5)){
@@ -1081,7 +1085,14 @@ verify('En la plaza de Barcelona la bici deja terminar el giro del coche y sigue
       if(!stopped && a.cycle.apoyo>.965 && (a.crossing || a.waitFor)){
         stopped=true;turning=a;where=at(a)
       }
-      if(a===turning && a.speed>3 && a.cycle.apoyo<.02 && distance(where,at(a))>8)passed=true
+      if(a!==turning || passed)continue
+      if(a.crossing || a.waitFor){
+        assert.ok(i<limite,'La bici sigue cediendo el paso al terminar la maniobra')
+        ultimo=i
+      }else if(a.speed>3 && a.cycle.apoyo<.02 && distance(where,at(a))>8){
+        assert.ok(i-ultimo<=reanudar,'La bici tarda en volver al carril')
+        passed=true
+      }
     }
   }
   assert.ok(stopped && passed)

@@ -104,11 +104,18 @@ function arco(m){
   }
 }
 
+// El zócalo de cada montante sobresale junto a las esquinas de la sala.
+// Los dos lados comparten el perfil de la vidriera y su límite a pie.
+const eje=(bay+vidrio)/2,anchoPie=bay-vidrio+.158,fondoPie=.718
+export function piesVidriera(sala,lado){
+  for(const s of [-1,1])sala.block(s*eje,lado*(sala.d-.069),anchoPie,fondoPie,2.117)
+}
+
 function montante(m,s,interior){
-  const w=bay-vidrio,x=(bay+vidrio)/2*s
+  const w=bay-vidrio,x=eje*s
   m.box(x,5.531,.052,w,12.213,.467,verde,M.metal)
-  m.box(x,.446,.09,w+.158,2.337,.558,caliza,M.ashlar)
-  for(const [h,a,g,c] of [[1.428,.193,.718,piedra],[1.711,.341,.615,hierro],
+  m.box(x,.446,.09,anchoPie,2.337,.558,caliza,M.ashlar)
+  for(const [h,a,g,c] of [[1.428,.193,fondoPie,piedra],[1.711,.341,.615,hierro],
     [2.044,.161,.673,verde],[11.051,.174,.688,hierro],[11.372,.345,.75,verde],[11.718,.231,.916,hierro]])
     m.box(x,h,.069,w+g*.39,a,g,c,M.metal)
   for(const u of [-.79,.79])panel(m,x+u,2.117,.295,.06,8.928,hierro)

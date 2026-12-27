@@ -113,6 +113,8 @@ Los puntos 17 y 18 tienen [galería conjunta](docs/galeria.html#ferrocarril). El
 
 `src/paseo-almadrabillas.js` y `src/estacion-enlace.js` reúnen los accesos desde la calle. `src/partida.js` conserva la vista del destino, si la tiene. Al reabrir, `src/simulation.js` comprueba que exista en el plano. Las partidas anteriores, sin vista, siguen llegando a la entrada principal. En `tests/cable.mjs` y `tests/estacion-ferrocarril.mjs` se comprueban altura, recorridos, salida del coche y recuperación de la ruta.
 
+Los pies de piedra de las vidrieras de `a4c47a3` ocupan también las cuatro esquinas del plano de colisiones del vestíbulo. En la prueba de la plaza de Barcelona se distingue el tiempo de paso de la cola de coches del que tarda la bici en retomar el carril.
+
 Sigue por los puntos 19 a 21, [Casa del Cine](http://127.0.0.1:4173/?real&offline&lugar=18), [Zapillo](http://127.0.0.1:4173/?real&offline&lugar=4), [Maestro Padilla](http://127.0.0.1:4173/?real&offline&lugar=15) y [faro de San Telmo](http://127.0.0.1:4173/?real&offline&lugar=17). En otra visita a la plaza de los Burros quedarán por contrastar el quiosco de los Refugios, las terrazas y los locales del 1, 6 y 7 antes de seguir por Martínez Campos.
 
 ## Gente de Almería · 26 de diciembre de 2026
