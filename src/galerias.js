@@ -1,10 +1,12 @@
 import { M } from './mesh.js'
-import { offset, pose, TAU, random } from './math.js'
+import { offset, pose, random } from './math.js'
 import { letters } from './lettering.js'
 import { registerRoom } from './rooms.js'
 import { broadleaf } from './forecourt.js'
 import { vitrines } from './escaparates.js'
 import { rise, passages, galleryHeight, conveyor, galleryCeiling, paintPassages } from './pasarelas.js'
+import { centro, compra, entrada, extremo, fondo, frente, planoAlcampo, semiancho, vano, vistasAlcampo } from './alcampo-plan.js'
+import { alcampo } from './alcampo.js'
 
 const white=0xf5f2eb,steel=0xa9b0ae,ink=0x202126,granite=0x605752
 const wood=0x96432d,copper=0xc25a33,blue=0x15426a,led=0xdbefff
@@ -26,7 +28,7 @@ function ceiling(m,r,roof){
       }
     }
     for(let i=1;i<16;i++){
-      const v=79.042-i*9.874
+      const v=extremo-i*vano
       m.post(10.811*s,-.002,v,rise,.245,0xd1c4ab,M.marble,10)
       m.post(10.811*s,.035,v,.28,.284,steel,M.metal,10)
       r.storey=0
@@ -78,6 +80,27 @@ function vestibule(m,v,s){
 }
 const silver=0xdcdedc
 
+// Dejar la cinta a un lado y seguir por la planta baja. A la altura de
+// los arcos, las dos caras de la señal apuntan a la misma puerta.
+function indicaciones(m){
+  const puerta=centro-entrada
+  for(const z of [65.722,puerta,-12.131,-61.113]){
+    const girar=z===puerta,x=girar?-6.907:-7.423,y=girar?3.954:3.625,w=girar?3.142:4.52
+    m.box(x,y,z,w,.823,.087,white,M.metal)
+    m.box(x,y-.391,z,w+.013,.062,.1,blue,M.metal)
+    for(const s of [-1,1]){
+      m.box(x+(w/2-.397)*s,(4.744+y+.398)/2,z,.024,4.744-y-.398,.025,steel,M.metal)
+      const fuera=(z-puerta)*s<0
+      const c=fuera?0x176744:0xc72239
+      const u=x-(w/2-.427)*s,v=z+s*.057
+      letters(m,fuera?'SALIDA':girar?'ALCAMPO':'ALCAMPO · 109',[x+.384*s,y,v],[s,0],w-1.058,.689,c)
+      const flecha=(a,b)=>girar?[u-b,y+a,v]:[u+a,y+b,v]
+      m.quad(flecha(-.061,-.237),flecha(.061,-.237),flecha(.061,.039),flecha(-.061,.039),c,M.metal)
+      m.tri(flecha(-.206,.037),flecha(.206,.037),flecha(0,.271),c,M.metal)
+    }
+  }
+}
+
 function directory(m,r,x,z,a,top=0){
   r.block(x,z,1.761,.566,2.396,a)
   m.at(pose(x,top,z,a),()=>{
@@ -90,7 +113,7 @@ function directory(m,r,x,z,a,top=0){
         for(const [i,t] of ['ALCAMPO','TIENDAS','CINES','RESTAURACIÓN','APARCAMIENTO'].entries()){
           const h=1.849-i*.292
           m.box(-.424,h,.162,.179,.172,.028,i%2?0xa64e33:blue,M.plaster)
-          letters(m,['0','0','1','1','-1'][i],[-.424,h,.186],[1,0],.147,.133,white)
+          letters(m,['0','0','1','1',r.underground?'-1':'0'][i],[-.424,h,.186],[1,0],.147,.133,white)
           letters(m,t,[.112,h,.18],[1,0],.813,.115,ink)
           m.box(0,h-.134,.173,1.041,.008,.01,silver)
         }
@@ -195,7 +218,7 @@ function furnishing(m,r){
   for(let i=0;i<15;i++){
     const v=72.343-i*9.927
     for(const s of [-1,1]){
-      if(s===-1 && i===2)continue
+      if(s===-1 && (i===2 || i===5))continue
       const x=s*8.554
       r.storey=0
       r.block(x,v,1.1,1.115,2.58)
@@ -214,8 +237,8 @@ function furnishing(m,r){
   directory(m,r,-3.791,-64.867,2.761,rise)
   for(let i=0;i<2;i++){
     r.storey=i*rise
-    for(const [x,v,a,id] of [[9.644,56.72,1.276,4],[-7.474,50.43,-1.386,6],[9.139,32.235,.169,2],
-      [-9.491,21.743,-2.433,1],[7.771,11.264,-1.87,5],[9.197,-17.131,2.664,3],[-7.638,-39.088,1.236,6],
+    for(const [x,v,a,id] of [[9.644,56.72,1.276,4],[-7.474,50.43,-1.386,6],[9.773,31.814,.169,2],
+      [-9.491,21.743,-2.433,1],[7.771,11.264,-1.87,5],[9.655,-17.966,2.664,3],[-7.638,-39.088,1.236,6],
       [-9.713,-58.162,-2.05,4],[5.361,-68.956,-.25,1],[5.932,-68.711,-1.948,2],[-7.916,-74.26,-.063,7]]){
       r.person(x,v+i*1.086,a,id)
     }
@@ -226,7 +249,21 @@ function furnishing(m,r){
 }
 
 function draw(m,r,roof,tiles,glazing){
-  tiles.floor(0,0,0,31.814,158.745,0xd0cec6,M.porcelain,[0,0,31.814/.894,158.745/.894])
+  // La crujía oeste se abre solo en planta baja, de pilar a pilar.
+  // Los tres cierres fuera de la T también limitan el giro de la cámara.
+  const extra=r.w-width
+  r.block(width+extra/2,0,extra,depth*2)
+  roof.box(width,6.532,0,.218,13.191,158.214,ink,M.plaster)
+  roof.box(-width,8.94,0,.218,8.451,158.214,ink,M.plaster)
+  for(const [a,b] of [[-depth,centro-semiancho],[centro+semiancho,depth]]){
+    r.block(-width-extra/2,(a+b)/2,extra,b-a)
+    roof.box(-width,2.351,(a+b)/2,.218,4.78,b-a,ink,M.plaster)
+  }
+  r.storey=rise
+  r.block(-width-extra/2,centro,extra,semiancho*2)
+  r.storey=null
+  const east=15.907
+  tiles.floor((east+frente)/2,0,0,east-frente,158.745,0xd0cec6,M.porcelain,[0,0,(east-frente)/.894,158.745/.894])
   for(const s of [-1,1]){
     m.floor(10.087*s,.013,0,.745,158.027,granite,M.marble)
     for(const k of [3.425,3.783])m.floor(s*k,.013,0,k>3.7?.147:.081,158.071,granite,M.marble)
@@ -234,17 +271,39 @@ function draw(m,r,roof,tiles,glazing){
       m.floor(0,.013,v,6.745,.179,granite,M.marble)
       m.floor(0,.016,v+.426,6.756,.079,granite,M.marble)
     }
-    roof.box(width*s,6.532,0,.218,13.191,158.214,ink,M.plaster)
     roof.box(0,6.471,depth*s,31.775,13.024,.175,white,M.plaster)
     vestibule(m,79.052*s,s)
   }
   ceiling(m,r,roof)
+  indicaciones(roof)
   passages(m,r,glazing)
   vitrines(m,r)
+  alcampo(m,r,roof,tiles,glazing)
   cinema(m,r)
   foodcourt(m,r)
   playCars(m,r)
   furnishing(m,r)
+}
+
+const entry=[-.911,73.317,0,-.153],north=[3.358,-72.344,Math.PI,-.145]
+function gallery(city,x,z,a,y,doors,underground){
+  registerRoom(city,23,[x,z,1,a],y,{
+    w:fondo-frente,d:depth,h:13.572,title:'Galería comercial',label:'Mediterráneo',
+    entry,exit:[0,78.66],doors,underground,front:doors[0][3],
+    arrivals:{...vistasAlcampo,Cines:[-.974,-66.48,0,-.128,rise],PlantaAlta:[-6.586,-28.143,.066,.059,rise],Tiendas:[2.24,2.949,-.525,-.186]},
+    exitAt:(u,v,h)=>underground && u< -8.192 && Math.abs(v-54.357)<4.158?2:h<1 && v>75.253?0:h<1 && v< -75.253?1:null,
+    exitLabels:underground?['Salir a la plaza','Salir al paseo','Bajar al aparcamiento']:['Salir a la avenida','Salir a la avenida'],
+    level:galleryHeight,conveyor,ceiling:galleryCeiling,
+    drawPlan(g,h,s){paintPassages(g,h);planoAlcampo(g,h,s)},
+    polished:true,stacked:true,aim:1.393,reach:.579,...compra,draw
+  })
+}
+
+// El centro del plano aproximado tiene dos puertas sobre la misma avenida
+// y aparcamiento en superficie. No tiene ascensor al sótano.
+export function galeriaLocal(city,x,z,y){
+  const door=(v,start)=>[44.15,v,6.65,-Math.PI/2,start]
+  gallery(city,x+33,z+4,0,y,[door(6.32,entry),door(-6.32,north)],false)
 }
 
 export function shoppingGallery(site,porch){
@@ -253,16 +312,8 @@ export function shoppingGallery(site,porch){
   const entrance=porch(0,2.549)
   const parking=offset([0,0],city.lift[0]-x,city.lift[1]-z,-a)
   const door=(u,v,r,angle,entry)=>[u-41.8,v-28.475,r,angle,entry]
-  const entry=[-.911,73.317,0,-.153],lift=[-6.731,54.293,.153,-.014]
-  const north=[3.358,-72.344,Math.PI,-.145]
-  registerRoom(city,23,[x,z,1,a],city.land.base(...p(...entrance)),{
-    w:width,d:depth,h:13.572,title:'Galería comercial',label:'Mediterráneo',
-    entry,exit:[0,78.66],doors:[door(...entrance,4.59,-.75466,entry),door(80.37,-46.41,4.49,0,north),
-      [...parking,3.21,0,lift]],
-    arrivals:{Cines:[-.974,-66.48,0,-.128,rise],PlantaAlta:[-6.586,-28.143,.066,.059,rise],Tiendas:[2.24,2.949,-.525,-.186]},
-    exitAt:(u,v,h)=>u< -8.192 && Math.abs(v-54.357)<4.158?2:h<1 && v>75.253?0:h<1 && v< -75.253?1:null,
-    exitLabels:['Salir a la plaza','Salir al paseo','Bajar al aparcamiento'],
-    level:galleryHeight,conveyor,ceiling:galleryCeiling,drawPlan:paintPassages,
-    polished:true,stacked:true,aim:1.393,reach:.579,draw
-  })
+  gallery(city,x,z,a,city.land.base(...p(...entrance)),[
+    door(...entrance,4.59,-.75466,entry),door(80.37,-46.41,4.49,0,north),
+    [...parking,3.21,0,[-6.731,54.293,.153,-.014]]
+  ],true)
 }

@@ -3,6 +3,7 @@ import { localCoast } from './litoral-plan.js'
 import { localMarket } from './quemadero-plan.js'
 import { goletaPlaces } from './goleta-plan.js'
 import { plazasLocales } from './plazas-plan.js'
+import { galenoLocal } from './galeno-plan.js'
 import { molinosPlaces, losMolinos } from './molinos-plan.js'
 import { regionesPlaces, regiones, sanLuis } from './regiones-plan.js'
 import { nuevaPlaces, nuevaAndalucia } from './nueva-plan.js'
@@ -232,6 +233,7 @@ export function fallbackMap() {
   walk('Calle Real',[[-107,97],[-144,170],[-171,236],[-208,329],fish[6]])
   way('Calle de la Reina',[[-309,11],[-329,78],[-396,241],[-485,368]],5.1)
   way('Calle de la Almedina',[[-471,354],[-514,248],[-578,158],[-594,54]],5.2)
+  galenoLocal(data)
   way('Calle Almanzor',[[-309,11],[-385,4],[-478,11],[-530,21],[-566,28],[-594,54],[-635,25],[-685,21]],4.6)
   way('Calle de la Unión',[[-845,234],[-794,161],[-700,131],[-578,158],[-421,202],[-305,242],[-171,236],[-62,233],[46,267]],4.9)
   way('Calle General Tamayo',[[-241,321],[-138,341],[-19,353],[57,355],[227,348]],5.7)

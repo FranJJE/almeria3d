@@ -1,4 +1,5 @@
 import { clamp, distance } from './math.js'
+import { places } from './almeria.js'
 import { tradeNames } from './locales.js'
 import { bikeStations } from './bicicleta.js'
 import { parkingPoints } from './patinetes.js'
@@ -112,6 +113,9 @@ export function addressEntry(city,query,here){
   if(!query?.trim())return
   const term=terms(query.slice(0,120))
   if(term.length){
+    // Alcampo tiene su propia puerta en la galería del centro comercial.
+    if(['alcampo','hipermercado alcampo','alcampo almeria'].includes(term.join(' ')) &&
+      city.rooms?.get(23)?.arrivals?.Hipermercado)return {...places[23],indoor:true,insideAt:'Hipermercado'}
     const corner=cornerMatches(term,city)[0]
     if(corner?.rank===0)return corner.item
     const local=localMatches(city,term,here)[0]

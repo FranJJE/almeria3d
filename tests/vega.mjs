@@ -11,6 +11,7 @@ import { restorable, snapshot } from '../src/partida.js'
 import { followPark } from '../src/paseo-vega.js'
 import { besideStop, boardingPlaces } from '../src/platforms.js'
 import { districtEntry, districtOptions } from '../src/rincones.js'
+import { districtRooms } from '../src/rooms.js'
 import { benchActor, sitPosture } from '../src/sentarse.js'
 import { Simulation, at } from '../src/simulation.js'
 import { Traffic } from '../src/traffic.js'
@@ -40,9 +41,10 @@ export function checkVega(check,city,plan){
         assert.ok(sim.visit(place,false))
         if(place.indoor){
           assert.ok(distance(at(sim.outside),access)<.01,place.corner)
-          const [u,v]=sim.room.arrivals[place.insideAt]
+          const [u,v]=sim.room.arrivals[place.insideAt]||sim.room.entry
           assert.ok(distance(at(sim.player),sim.room.point(u,v))<.01,place.insideAt)
-          assert.ok(sim.roomState.practica,place.insideAt)
+          if(place.corner==='PortalLaura')assert.equal(sim.room.id,districtRooms.voz)
+          else assert.ok(sim.roomState.practica,place.insideAt)
         }else assert.ok(distance(at(sim.player),access)<.01,place.corner)
         assert.ok(!city.collision(...access,.34),place.corner)
         assert.equal(!!sim.agility,place.corner==='Agility')

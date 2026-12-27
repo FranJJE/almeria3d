@@ -30,8 +30,7 @@ const parcelas=[
   [5439.39,-113.91,'',7,6.18],
   [1447.04,441.34,'',2,0,'olula'],
   [2574.59,-621.08,'Mi Home Almería',3],
-  [1517.94,-1090.45,'Avenida Hotel',5],
-  [1464.04,515.4,'La Voz de Almería',-1]
+  [1517.94,-1090.45,'Avenida Hotel',5]
 ]
 
 // En el plano local el tejido es aproximado y todas las parcelas son
@@ -52,7 +51,6 @@ const locales=[
   [2559.55,-649.89,'Mi Home Almería'],
   [961.04,-1397.44,'Dia'],
   [2019.63,1800.27,'Mercadona'],
-  [1469.4,485.89,'La Voz de Almería'],
   [271.51,504.7,''],[268.08,553.55,''],
   [220.47,598.67,'Centro Comercial Oliveros']
 ]

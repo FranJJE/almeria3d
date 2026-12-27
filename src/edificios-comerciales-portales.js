@@ -26,7 +26,6 @@ const cadenas=[
   [/^gmcash$/i,'GMcash',0x074571,blanco,0xc71e28],
   [/^kia automóviles robe/i,'KIA',0x22292c,blanco,0xce3032],
   [/^syrsa$/i,'Syrsa',0xf9f8ee,oscuro,0xe8c31e],
-  [/^la voz de almer[ií]a$/i,'La Voz de Almería',0x174575,blanco,0x709ac4],
   [/^centro comercial oliveros$/i,'Oliveros',0x1c4a60,blanco,0x7daca9],
   [/^cajamar$/i,'Cajamar',0x116698,blanco,0xc12b4e],
   [/^bbva$/i,'BBVA',0x113663,blanco,0x1689c2],

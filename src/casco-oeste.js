@@ -15,6 +15,7 @@ import { escalerasAlmedina } from './escaleras-almedina.js'
 import { casasAlmedina } from './casas-almedina.js'
 import { teteriasAlmedina } from './teterias-almedina.js'
 import { paseoAlmedina } from './paseo-almedina.js'
+import { plazaGaleno } from './plaza-galeno.js'
 import { laderaSaliente, rocaSaliente } from './rocas-saliente.js'
 import { esquinaAlmanzor } from './esquina-almanzor.js'
 import { solarAlmanzor } from './solar-almanzor.js'
@@ -31,6 +32,8 @@ export function* cascoOeste(world){
   yield* casasAlmedina(world.city)
   teteriasAlmedina(world.city)
   yield* paseoAlmedina(world)
+  yield
+  yield* plazaGaleno(world)
   yield
   yield* solarAlmanzor(world)
   yield

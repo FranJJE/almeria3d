@@ -17,6 +17,7 @@ import { Traffic } from '../src/traffic.js'
 import { SURFACE } from '../src/terrain.js'
 import { checkNorte } from './barrios-norte.mjs'
 import { checkInteriorNorte } from './interior-norte.mjs'
+import { checkAlcampo } from './alcampo.mjs'
 import { checkMolinosBarrio } from './molinos-barrio.mjs'
 import { checkDiezmoBarrio } from './diezmo-barrio.mjs'
 import { checkIndustriaCasi } from './industria-casi.mjs'
@@ -99,6 +100,7 @@ export function checkDistricts(check,city,world,plan){
   checkRestoy(check,city,plan)
   checkNorte(check,plan,city,world)
   checkInteriorNorte(check,city,world,plan)
+  checkAlcampo(check,city,plan)
   checkMolinosBarrio(check,city,world,plan)
   checkDiezmoBarrio(check,city,world,plan)
   checkIndustriaCasi(check,city,world,plan)
@@ -497,7 +499,7 @@ export function checkDistricts(check,city,world,plan){
   check(plan+' · Cada columpio mantiene las manos en las cadenas, los pies libres y el encuadre estable',()=>{
     const sim=new Simulation(city)
     const seats=city.swings.filter(o=>o.swingHeight)
-    assert.equal(seats.length,city.survey?42:38)
+    assert.equal(seats.length,city.survey?44:40)
     assert.equal(city.swingStops.get('Nueva Andalucía').seat.swingPark,'San Isidro')
     assert.equal(city.swingStops.size,city.survey?16:14)
     if(city.survey)assert.equal(city.swingStops.get('Altamira').seat.swingPark,'la Plaza de los Niños')

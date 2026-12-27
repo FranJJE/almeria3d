@@ -14,6 +14,7 @@ import { districtEntry } from '../src/rincones.js'
 import { at, Simulation } from '../src/simulation.js'
 import { walkLevel } from '../src/suelo.js'
 import { follow } from './a-pie.mjs'
+import { checkLaVoz } from './la-voz.mjs'
 
 const p=(u,v)=>offset([1735,658],u,v,-.111)
 
@@ -37,7 +38,7 @@ function edificio(city,x,z){
 }
 
 function accesos(city,real){
-  const claves=['MiradoresCajal','Albaida','Mujer','Coscoja','TalleresNogal','Tesoreria','Climbbox','O3']
+  const claves=['MiradoresCajal','Albaida','Mujer','Coscoja','TalleresNogal','Tesoreria','Climbbox','O3','LaVoz','PortalLaura']
   if(real)claves.push('Alcala','Dalias')
   const sim=new Simulation(city)
   for(const key of claves){
@@ -71,6 +72,7 @@ function accesos(city,real){
 }
 
 export function checkCortijoGrande(check,city,world,plan){
+  checkLaVoz(check,city,plan)
   const real=!!city.survey
   check(plan+' · Los accesos de Cortijo Grande conservan el paso, la cámara y la partida',()=>accesos(city,real))
 

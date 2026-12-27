@@ -4,7 +4,7 @@ import { Mesh } from './mesh.js'
 
 // Los recintos de barrio tienen su propio número de iluminación. No
 // ocupan posiciones en la lista de lugares descubiertos de la partida.
-export const districtRooms=Object.freeze({museum:1001,cistern:1002,theatre:1003,mill:1004,guitar:1005,refugio:1006,climbbox:1007,o3:1008,jayran:1009,puga:1010,apolo:1011})
+export const districtRooms=Object.freeze({museum:1001,cistern:1002,theatre:1003,mill:1004,guitar:1005,refugio:1006,climbbox:1007,o3:1008,jayran:1009,puga:1010,apolo:1011,voz:1012})
 
 // Interiors have their own collision space. They share the horizontal origin
 // and heading of the model on the street. On a smaller imported lot we still
@@ -155,7 +155,7 @@ class Interior {
       g.fillRect(-b.w,-b.d,b.w*2,b.d*2)
       g.restore()
     }
-    this.drawPlan?.(g,this.deck)
+    this.drawPlan?.(g,this.deck,sim.roomState)
     const [x,z,angle=0]=this.exit
     g.translate(x,z);g.rotate(angle);g.fillStyle='#61efb3'
     g.fillRect(-1.85,-.41,3.7,.82)

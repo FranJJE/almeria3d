@@ -73,6 +73,9 @@ const byName=new Map(entries.map(item=>[streetKey(item.name),item]))
 const rooms=[
   ['Cortijo Grande','Escalada','Escalar en Climbbox','Climbbox'],
   ['Cortijo Grande','CrossFit','Entrenar en O3','O3'],
+  ['Cortijo Grande','Redaccion','Visitar la redacción de La Voz','PortalLaura'],
+  ['Cortijo Grande','PortadaVoz','Elegir la portada de La Voz','PortalLaura'],
+  ['Cortijo Grande','RadioAlmeria','Estudio de SER Almería','PortalLaura'],
   ['Centro','Palco','Ver desde el palco'],
   ['Altamira','LosMillares','Primera planta · Los Millares'],
   ['Altamira','ElArgar','Segunda planta · El Argar'],

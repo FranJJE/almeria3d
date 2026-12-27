@@ -1019,6 +1019,15 @@ void main() {
         float ovalo=abs(length(vec2(uv.x*1.623,uv.y))-4.338);
         illumination+=vec3(.692,.536,.363)*luz*(.36+.643*(1.-smoothstep(2.31,5.1,escena)));
         illumination+=vec3(.762,.409,.143)*(moldura+.622*exp(-ovalo)*smoothstep(4.,8.,y));
+      }else if(uRoom==1012){
+        // Fluorescentes de la redacción y luz fría sobre la mesa de radio.
+        float studio=1.-smoothstep(-3.87,-3.22,uv.y);
+        float windowLight=smoothstep(3.2,8.52,abs(uv.x))*(1.-night);
+        float table=1.-smoothstep(1.37,3.98,length((uv+vec2(0.,6.775))*vec2(.73,1.19)));
+        float wall=1.-smoothstep(.41,2.38,uv.y+10.72);
+        vec3 desk=vec3(.183,.19,.207)*(.73+.27*hemi)+vec3(.207,.227,.232)*windowLight;
+        vec3 radio=vec3(.245,.284,.347)*table+vec3(.062,.194,.297)*wall;
+        illumination=illumination*(1.-.29*studio)+mix(desk,radio,studio);
       }else if(uRoom==1004){
         // Luz que pasa entre los barrotes de los cinco ventanales.
         float distanceToWall=7.682-uv.y;

@@ -45,6 +45,36 @@ test('La voz suena una vez por diálogo y se omite si solo hay texto',()=>{
   assert.deepEqual(spoken,[[false,'fosforito'],[false,'fosforito']])
 })
 
+test('La Voz · Los boletines siguen el reloj del estudio al pausar y cesan al salir',()=>{
+  const voice=new Announcements(),spoken=[]
+  const sim={time:1,room:{},roomState:{},car:{}}
+  let paradas=0
+  voice.say=(_,bus,keys,offset)=>{
+    spoken.push([bus,...keys,offset])
+    voice.speech={nodes:[{stop(){paradas++}}]}
+  }
+  for(const key of ['radioPuche','radioGaleno','radioAlcampo']){
+    const [,size,line,levels]=clips[key]
+    assert.match(line,/\.$/)
+    assert.ok(Math.abs(size/5000-levels.length/20)<.051)
+    assert.match(levels,/^[0-9]+$/)
+    sim.roomState.boletin={voice:key,start:sim.time}
+    voice.update(null,sim)
+    voice.arrive(null)
+    sim.time+=1.25
+    voice.update(null,sim)
+    assert.deepEqual(spoken,[[false,key,0]])
+    voice.stop(true)
+    voice.update(null,sim)
+    assert.deepEqual(spoken.pop(),[false,key,1.25])
+    spoken.length=0
+    sim.roomState={}
+    voice.update(null,sim)
+    assert.ok(!voice.speech)
+  }
+  assert.equal(paradas,6)
+})
+
 test('Un aviso al salir, sin repetirlo en los semáforos ni al subir y bajar la velocidad',()=>{
   const voice=new Announcements(),spoken=[]
   voice.say=(_,bus,keys)=>spoken.push([bus,...keys])

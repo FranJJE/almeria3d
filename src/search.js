@@ -72,7 +72,7 @@ const alternative = {
   'Mirador del Muro de la Vela':'jardines alcazaba campana',
   'Casa del Cine':'cortijo romero finca santa isabel',
   'Universidad de Almería':'ual campus la cañada',
-  'Centro Comercial Mediterráneo':'cc alcampo aparcamiento sotano parking gasolinera avenida del mediterraneo centro comercial',
+  'Centro Comercial Mediterráneo':'cc alcampo hipermercado supermercado frescos cajas tienda 109 aparcamiento sotano parking gasolinera avenida del mediterraneo centro comercial',
   'Hospital Universitario Torrecárdenas':'urgencias pediatria materno infantil princesa leonor hospital general consultas externas diagnostico bahia de almeria 061 ambulancias helipuerto',
   'Centro Comercial Torrecárdenas':'cc torrecardenas centro comercial plaza de las fuentes cine yelmo primark tiendas leroy merlin mediamarkt media markt kiwoko mercadona joma',
   'Estadio Juan Rojas':'antiguo campo municipal de futbol rugby franco navarro',

@@ -1,17 +1,17 @@
-import { M, tint } from './mesh.js'
+import { M } from './mesh.js'
 import { pose, random } from './math.js'
 import { letters } from './lettering.js'
 import { liftDoors } from './parking-hall.js'
 import { rise } from './pasarelas.js'
+import { extremo, frente, primero, vano, vanos } from './alcampo-plan.js'
 
-const ivory=0xf2eee6,iron=0x232527,bronze=0xad8a52,glass=0x4d6371,oak=0xba8552
+const ivory=0xf2eee6,iron=0x232527,bronze=0xad8a52,oak=0xba8552
 const colors=[0xf6e6c6,0x405a74,0x99473c,0x728149,0xc0ad9a,0x374245,0xc57949,0x383c70,0xb7bca9]
 // Directory names identify a selection of shop fronts. The division into
 // bays, the clothes, the displays and their arrangement are illustrative.
 const shops=[
   [
-    ['RITUALS',2],['DÉCIMAS',1],null,['MANGO',0],['ALCAMPO',4,0xc12434],
-    ['ALCAMPO',4,0xc12434],['ALCAMPO',4,0xc12434],['ALCAMPO',4,0xc12434],['ALCAMPO',4,0xc12434],['PANDORA',2],
+    ['RITUALS',2],['DÉCIMAS',1],null,['MANGO',0],['PANDORA',2],
     ['CORTEFIEL',3],['TOUS',2],['BOSTON',3],['MARYPAZ',1],['MANGO TEEN',0],['MISAKO',2]
   ],[
     ['GAME',1,0x832386],['NORMAL',2,0x258475],['MAYORAL',0],['JACK & JONES',3],['NEW ERA',1],
@@ -103,23 +103,13 @@ function shop(m,brand,index){
   m.box(0,3.669,-.096,9.884,.919,.296,paint,M.metal)
   m.floor(0,.037,-2.116,9.875,4.341,floor,M.iroko,[0,0,3.4,1.45])
   m.box(0,4.139,-2.149,9.941,.101,4.341,ivory,M.plaster)
-  if(style!==4 || index===5){
-    letters(m,name,[0,3.672,.074],[1,0],8.948,.832,ivory,null,M.backlit)
-  }
+  letters(m,name,[0,3.672,.074],[1,0],8.948,.832,ivory,null,M.backlit)
   if(style===5)counter(m,name)
   else {
-    const row=style===4?0:style
-    const top=style===4?.011:row*.25+.003,bot=style===4?.993:row*.25+.247
+    const top=style*.25+.003,bot=style*.25+.247
     m.quad([-4.967,.018,-4.11],[4.967,.018,-4.11],[4.967,4.106,-4.11],[-4.967,4.106,-4.11],
-      0xffffff,style===4?M.goods:M.retail,[index%2?0:1,top,index%2?1:0,bot])
-    if(style===4){
-      m.box(0,.517,-1.403,4.66,1.025,1.123,0xd42e35,M.metal)
-      m.box(0,1.066,-1.406,4.764,.136,1.164,iron,M.metal)
-      m.box(-1.345,1.412,-1.347,.67,.514,.074,glass,M.window)
-      m.post(.78,0,-1.845,2.443,.051,iron,M.metal)
-      m.box(.78,2.63,-1.845,.721,.631,.71,0xb91d27,M.metal)
-      letters(m,String(index*3),[.78,2.63,-1.472],[1,0],.657,.486,ivory)
-    }else merchandise(m,index,style,rng)
+      0xffffff,M.retail,[index%2?0:1,top,index%2?1:0,bot])
+    merchandise(m,index,style,rng)
   }
   for(const s of [-1,1]){
     m.box(4.895*s,2.228,-2.139,.182,4.428,4.388,0xddd3c1,M.plaster)
@@ -138,13 +128,15 @@ function shop(m,brand,index){
 
 const silver=0xd6d2c8
 export function vitrines(m,r){
-  const stride=9.874
   for(const [row,s] of [[0,-1],[1,1]]){
-    const x=s*11.286,turn=Math.PI*.5*s
+    const x=-s*frente,turn=Math.PI*.5*s
     for(let i=0;i<16;i++){
-      const v=79.042-(i+.5)*stride
-      const shopfront=shops[row][i]
-      if(!shopfront){
+      const v=extremo-(i+.5)*vano
+      // La planta alta cruza el frente abierto del hipermercado.
+      const hiper=row===0 && i>=primero && i<primero+vanos
+      const index=row===0 && i>=primero+vanos?i-vanos:i
+      const shopfront=shops[row][index]
+      if(!hiper && !shopfront && r.underground){
         for(const level of [0,1]){
           m.at(pose(x,level*rise,v,turn),()=>{
             m.box(0,2.387,-.093,9.876,4.841,.324,0x175e9f,M.plaster)
@@ -153,10 +145,10 @@ export function vitrines(m,r){
           })
         }
         r.storey=null
-        r.block(13.661*s,v,5.013,stride,9.96)
+        r.block(13.661*s,v,5.013,vano,9.96)
         continue
       }
-      m.at(pose(x,0,v,turn),()=>shop(m,shopfront,row*16+i))
+      if(!hiper)m.at(pose(x,0,v,turn),()=>shop(m,shopfront||['PERFUMERÍA',2],row*16+i))
       if(i>=12 || i===3 || i===4 || i===5){
         const offer=food[(i+row*4)%food.length]
         m.at(pose(x,rise,v,turn),()=>shop(m,offer,i+46+row*7))
@@ -168,19 +160,18 @@ export function vitrines(m,r){
           m.box(0,.594,.108,9.87,.046,.076,ivory,M.metal)
         })
       }
+      if(hiper)continue
       r.storey=0
-      r.block(s*17.96,v,4.967,stride,4.571)
-      r.block(s*13.369,v+stride*.5,4.299,.181,4.41)
-      if(shopfront[1]===4){
-        r.block(12.721*s,v,1.24,4.791,1.146)
-      }else for(const k of [-1,1]){
+      r.block(s*17.96,v,4.967,vano,4.571)
+      r.block(s*13.369,v+vano*.5,4.299,.181,4.41)
+      for(const k of [-1,1]){
         r.block(s*11.957,v+k*3.15,1.596,3.621,3.157)
       }
     }
   }
   // El tabique del último local no lleva otro escaparate detrás.
   r.storey=0
-  for(const s of [-1,1])r.block(s*13.425,79.042-16*stride,4.388,.27,4.45)
+  for(const s of [-1,1])r.block(s*13.425,extremo-16*vano,4.388,.27,4.45)
   r.storey=rise
   for(const s of [-1,1])r.block(s*16.51,0,10.43,158.2,5.08)
   r.storey=null

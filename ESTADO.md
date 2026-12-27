@@ -1,5 +1,16 @@
 # Almería · A tu aire
 
+## El Puche, Alcampo, plaza Galeno y La Voz · 27 de diciembre de 2026
+
+La [galería de las cuatro visitas](docs/galeria.html#visitas) abre los destinos a pie o en coche. Los paseos y los interiores funcionan en la cartografía incluida y en el plano aproximado.
+
+- [Centro vecinal de El Puche](http://127.0.0.1:4173/?real&offline&plan=PaseoPuche). Los 60 m de GPS unen los murales de Ítaca con la [grada](http://127.0.0.1:4173/?local&offline&plan=PartidoPuche). Los dos columpios quedan en el patio. `src/levante-puche-centro.js` enlaza los accesos y la pista. `src/pistas.js` mantiene un balón y un equipo por cancha. Las pruebas están en `tests/levante.mjs`.
+- [Alcampo](http://127.0.0.1:4173/?real&offline&lugar=23&vista=Hipermercado). Desde la [torre de la avenida](http://127.0.0.1:4173/?local&offline&lugar=23&vista=Alcampo) se distingue la aguja en los dos planos. La [galería local](http://127.0.0.1:4173/?local&offline&lugar=23&vista=Interior) también da acceso a la tienda 109. Los ascensores al aparcamiento pertenecen al mapa incluido. `src/alcampo-plan.js` comparte posiciones de productos y cajas con la malla, el radar y la compra. `tests/alcampo.mjs` recorre la galería, paga los tres artículos, recoge el tique y sale.
+- [Plaza Galeno](http://127.0.0.1:4173/?real&offline&plan=PaseoGaleno). La vista de Demóstenes parte de la acera de enfrente. Al aparcar, el GPS sigue por la [casa del número 38](http://127.0.0.1:4173/?real&offline&buscar=Calle+de+la+Almedina+38). Desde la bocacalle se rodea el jardín a pie y se puede buscar cada uno de los siete números. En el [plano aproximado](http://127.0.0.1:4173/?local&offline&plan=PaseoGaleno) la acera de la Almedina llega a la plaza. `src/galeno-plan.js` sitúa las fincas y `tests/galeno.mjs` verifica accesos y vuelta.
+- [Edificio Laura](http://127.0.0.1:4173/?real&offline&barrio=Cortijo%20Grande&vista=LaVoz). El número 159 da a la [redacción](http://127.0.0.1:4173/?real&offline&plan=PortadaVoz) y al [estudio](http://127.0.0.1:4173/?local&offline&plan=RadioAlmeria). `src/la-voz.js` conserva la ficha de la avenida. La sala 1012 se construye al entrar. `src/boletin.js` selecciona la portada y gobierna la emisión con el reloj de simulación. `tools/avisos.py` calcula niveles cada 50 ms a partir del audio. Ver `tests/la-voz.mjs`, `tests/voice.test.mjs` y `tests/render.test.mjs`.
+
+Los [créditos y referencias](docs/referencias.md) recogen las decisiones de escala y las partes recreadas. El mapa comprimido y las texturas se conservan.
+
 ## Lugares emblemáticos · 27 de diciembre de 2026
 
 **Para retomar el trabajo**

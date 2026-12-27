@@ -262,7 +262,7 @@ async function chooseCity(data) {
   await pause()
   const streetKey='almeria.vias.'+data.source
   traffic.enabled=prefs.traffic;traffic.quality=software?0:renderer.quality
-  const game=new Simulation(city,{traffic,announce:message=>hud.note(message),event:(name,value)=>{
+  const game=new Simulation(city,{traffic,announce:(message,duration)=>hud.note(message,duration),event:(name,value)=>{
     sound.effect(name,value)
     input.rumble(name,value)
     if(name==='finishSkate')syncSkate(game)

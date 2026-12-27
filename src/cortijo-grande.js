@@ -6,6 +6,7 @@ import { centroMujer } from './cortijo-grande-mujer.js'
 import { talleresNogal } from './cortijo-grande-nogal.js'
 import { coscoja } from './cortijo-grande-coscoja.js'
 import { navesDeporte } from './naves-deporte.js'
+import { laVoz } from './la-voz.js'
 
 // Bloques residenciales y avenidas de Cortijo Grande.
 export function* cortijoGrande(world){
@@ -22,6 +23,8 @@ export function* cortijoGrande(world){
   talleresNogal(world)
   yield
   coscoja(world)
+  yield
+  laVoz(world.city)
   yield
   yield* navesDeporte(world.city)
 }

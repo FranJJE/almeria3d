@@ -10,6 +10,7 @@ import { addressEntry } from '../src/map-fronts.js'
 import { contorno, frente } from '../src/levante-arquitectura.js'
 import { checkAlcazaba } from './alcazaba.mjs'
 import { checkAlmedina } from './almedina.mjs'
+import { checkGaleno } from './galeno.mjs'
 import { checkPuertaAlmeria } from './puerta-almeria.mjs'
 import { checkPlazaVieja } from './plaza-vieja.mjs'
 import { checkPaseosParque } from './paseos-parque.mjs'
@@ -30,6 +31,7 @@ export function checkCascoOeste(check,city,world,plan){
   checkHospital(check,city,plan,paseo)
   checkAlcazaba(check,city,plan,paseo)
   checkAlmedina(check,city,plan,paseo)
+  checkGaleno(check,city,plan)
   checkPuertaAlmeria(check,city,plan,paseo)
   checkPlazaVieja(check,city,plan,paseo)
   checkParqueSalmeron(check,city,plan,paseo)

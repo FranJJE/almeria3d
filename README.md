@@ -51,7 +51,7 @@ Recorre **34 barrios de Almería** desde el navegador. Busca tu calle, entra en 
   <tr>
     <td width="50%" valign="top">
       <a href="GUIA.md#visitas-interiores"><img src="docs/capturas/galInterior3.jpg" width="100%" alt="El protagonista en la nave central de la Catedral, frente al altar"></a>
-      <br><strong>Edificios para visitar por dentro.</strong> La Catedral y su claustro, el Teatro Cervantes, el Auditorio, los museos de Almería y de la Guitarra, la antigua estación, un hipermercado o un centro comercial con cines. Consulta las <a href="GUIA.md#visitas-interiores">visitas interiores</a>.
+      <br><strong>Edificios para visitar por dentro.</strong> Recorre el claustro de la Catedral, los teatros, los museos y la antigua estación. También puedes <a href="docs/galeria.html#visitas">hacer la compra en Alcampo o dar el boletín de radio</a> en el Edificio Laura. Consulta las <a href="GUIA.md#visitas-interiores">visitas interiores</a>.
     </td>
     <td width="50%" valign="top">
       <a href="https://almeria3d.es/?real&amp;offline&amp;plan=noria"><img src="docs/capturas/galNoria.jpg" width="100%" alt="La noria iluminada de la Feria de noche"></a>

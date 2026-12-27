@@ -7,6 +7,7 @@ import { contorno, frente, libre, maceta, paño, volumen } from './levante-arqui
 import { cal, crema, mata, naranjo } from './levante-jardin.js'
 import { asignarBloque, mairena, ventana } from './levante-puche-norte.js'
 import { cantores } from './levante-puche-parque.js'
+import { centroPuche } from './levante-puche-centro.js'
 import { vistaBarrio } from './vistas-barrio.js'
 
 const tonos=[0xfaf5e5,0xfef9f4,0xfdfdf2,0xf9eedf,0xf6f5ee,0xeee7d7]
@@ -74,13 +75,49 @@ function galeria(m,w,y,color,detail,seed){
   }
 }
 
+// En Mar de Alborán el frente al campo está escalonado en crujías
+// de 3,40 m, con huecos mucho más estrechos a ambos lados del balcón.
+function retranqueo(m,w,f,n,base,seed,detalle){
+  const balcon=w>2.322,metal=seed%2?0x789688:0x668495
+  for(let i=0;i<n;i++){
+    const y=i?i*f:base
+    const terraza=balcon && i===n-2
+    ventana(m,0,y+(terraza?1.163:1.739),balcon?1.562:w*.582,
+      terraza?2.104:balcon?1.374:1.109,seed+i,detalle,!i)
+    if(!terraza)continue
+    m.box(0,y-.066,.574,w-.094,.152,1.204,cal,M.plaster)
+    m.box(0,y+.391,1.123,w-.124,.766,.121,0xf3edda,M.plaster)
+    if(!detalle)continue
+    m.box(0,y+.881,1.125,w-.083,.068,.142,metal,M.metal)
+    for(const s of [-1,1]){
+      m.box(s*(w/2-.117),y+.391,.585,.129,.781,1.19,cal,M.plaster)
+      m.box(s*(w/2-.242),y+1.414,1.103,.072,2.822,.071,metal,M.metal)
+    }
+    if(seed%3===0){
+      for(let j=0;j<8;j++){
+        const x=w*((j+.5)/8-.5)
+        m.at(pose(x,y+2.704,.652,0,.219),()=>m.box(0,0,0,w/8,.067,1.328,j%2?cal:metal,M.cloth))
+      }
+    }else m.box(0,y+2.804,.591,w-.052,.143,1.253,cal,M.plaster)
+  }
+  if(!detalle)return
+  const alto=n*f+.313
+  m.box(0,alto-.072,.058,w+.037,.144,.186,cal,M.marble)
+  if(!balcon || seed%3===1)return
+  const x=w*.292,y=alto+1.489+(seed%5)*.167
+  m.box(x,alto+.153,-.553,.426,.466,.437,cal,M.plaster)
+  m.tube([x,alto,-.553],[x,y,-.553],.033,.028,0x645f55,M.metal,5)
+  for(let i=0;i<3;i++)m.box(x,y-.226*i,-.553,1.085-i*.191,.029,.048,0x706d6b,M.metal)
+}
+
 function duplex(m,b,city,detail){
   const seed=Math.abs(b.seed),c=seed%2?azul:0x436c60
-  const {libres,front,sector}=b.puche
+  const {libres,front,sector,retranqueos}=b.puche
   const n=Math.max(2,Math.round((b.height-.481)/3.18)),f=(b.height-.313)/n
   const doble=n>=4 && sector==='sur'
   return volumen(m,b,city,tonos[seed%tonos.length],({i,w,base,wall})=>{
     wall()
+    if(i!==front && (retranqueos & 1<<i))return retranqueo(m,w,f,n,base,seed+i,detail)
     if(!(libres & 1<<i))return
     const principal=i===front
     if(detail && (principal || w>6.88))m.box(0,b.height-.127,.058,w+.083,.247,.251,cal,M.plaster)
@@ -120,10 +157,16 @@ function duplex(m,b,city,detail){
 // de casa-patio se abren a las callejas peatonales y también a las placetas.
 function vivienda(city,b,sector){
   const pts=contorno(b)
-  let score=-Infinity,front=-1,libres=0
+  const mar=sector==='sur' && b.type==='apartments' && b.height>9 &&
+    city.net.nearest(b.cx,b.cz,{radius:26,filter:e=>e.road.name==='Calle Mar de Alborán'})
+  let score=-Infinity,front=-1,libres=0,retranqueos=0
   for(let i=0;i<pts.length;i++){
     const {x,z,w,yaw}=frente(pts,i)
-    if(w<2.287 || city.buildingAt(...offset([x,z],0,.518,yaw)))continue
+    if(w<(mar?1.171:2.287) || city.buildingAt(...offset([x,z],0,.518,yaw)))continue
+    if(mar && w<6.36 && Math.cos(yaw)*(mar.z-z)-Math.sin(yaw)*(mar.x-x)>.843*Math.hypot(mar.x-x,mar.z-z)){
+      retranqueos|=1<<i
+    }
+    if(w<2.287)continue
     libres|=1<<i
     let value=Math.min(w,14)*.393
     for(const e of city.net.grid.cell(x,z)){
@@ -135,7 +178,7 @@ function vivienda(city,b,sector){
     if(value>score){front=i;score=value}
   }
   if(front<0)return
-  b.puche={sector,libres,front}
+  b.puche={sector,libres,front,retranqueos}
   b.modelo=sector==='centro' && b.height<5?casaPatio:duplex
 }
 
@@ -176,13 +219,14 @@ function placeta(site){
 export function* elPuche(world){
   const {city}=world,real=city.survey
   let n=0
-  for(const b of city.blocks.scan(2730,-1159,3074,-426)){
+  for(const b of city.blocks.scan(2730,-1159,3074,real?-426:-412)){
     if(++n%36===0)yield
     const {cx:x,cz:z}=b
     if(b.monument || b.modelled || b.modelo || b.minHeight || b.name || b.holes || b.facades ||
       b.passages || b.party || b.plinth || !b.points || b.points.length>26)continue
     if(!real){
-      if(x<2800 || x>3003 || z< -1137 || z> -466 || b.type!=='yes' || b.height>13.7)continue
+      const juntoAPista=x>2910 && x<2968 && z< -412
+      if(x<2800 || x>3003 || z< -1137 || z> -466 && !juntoAPista || b.type!=='yes' || b.height>13.7)continue
       vivienda(city,b,z< -990?'norte':z< -738?'centro':'sur')
     }else if(z< -990 && z> -1155 && x>2777 && x<3059 && b.type==='yes' && b.levels===4 && b.points.length===8){
       asignarBloque(b)
@@ -203,4 +247,6 @@ export function* elPuche(world){
     access:[2964.2,-568.796],face:[2945.511,-577.385],pitch:-.239,hour:11.114})
   yield
   yield* cantores(world)
+  yield
+  yield* centroPuche(world)
 }

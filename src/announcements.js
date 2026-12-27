@@ -64,7 +64,7 @@ export class Announcements {
     for(const n of this.speech.nodes)n.stop()
     this.speech=null
   }
-  async say(sound,bus,keys){
+  async say(sound,bus,keys,offset=0){
     if(this.failed)return
     this.stop()
     const ctx=sound.ctx,message=this.speech={bus,nodes:[]}
@@ -81,8 +81,9 @@ export class Announcements {
       for(const buffer of data){
         const source=ctx.createBufferSource()
         source.buffer=buffer
-        source.connect(speaker);source.start(t)
-        t+=buffer.duration+.035
+        source.connect(speaker);source.start(t,offset)
+        t+=buffer.duration-offset+.035
+        offset=0
         message.nodes.push(source)
       }
       message.nodes.at(-1).onended=()=>{
@@ -101,8 +102,9 @@ export class Announcements {
     const p=sim.passenger,c=sim.car
     const driver=sim.drive && c.bus && c.work
     const bus=p?.bus?p:driver
-    const dialog=sim.neighbours?.message
-    const voice=dialog?.who.entry.voice
+    const bulletin=sim.roomState?.boletin
+    const dialog=bulletin||sim.neighbours?.message
+    const voice=bulletin?.voice||dialog?.who?.entry.voice
     const active=bus?this.busVoice:this.gpsVoice && !p && !sim.room && !sim.ride && (sim.drive || sim.bike || sim.scooter)
     const source=voice?dialog:active && (bus || sim.bike || sim.scooter || c)
     if(source!==this.source){
@@ -112,11 +114,12 @@ export class Announcements {
     }
     if(!source || this.failed)return
     if(voice){
-      // Cada saludo tiene su propio inicio, también al pulsar B. No
-      // reproducir a destiempo si se acaba de activar el sonido.
-      if(!this.last && sim.time-dialog.start<.52){
+      // Al recuperar el sonido el estudio continúa por el punto de la
+      // emisión que marca el reloj del juego. Evitar saludos a destiempo.
+      const age=sim.time-dialog.start
+      if(!this.last && (bulletin || age<.52)){
         this.last=voice
-        this.say(sound,false,[voice])
+        this.say(sound,false,[voice],bulletin?age:0)
       }
       return
     }
@@ -142,7 +145,7 @@ export class Announcements {
     }
   }
   arrive(sound){
-    if(!this.source || !this.gpsVoice || this.source.who || this.source.bus || this.source.kind==='bus')return
+    if(!this.source || !this.gpsVoice || this.source.who || this.source.voice || this.source.bus || this.source.kind==='bus')return
     this.say(sound,false,['arrive'])
     if(this.speech)this.speech.arrival=true
   }

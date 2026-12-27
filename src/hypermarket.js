@@ -8,9 +8,11 @@ const sign=(m,name,u,h,v,w,d,c=navy,ink=white)=>{
   m.box(u,h,v,w,d,.076,c,M.metal)
   for(const s of [-1,1])letters(m,name,[u,h,v+.045*s],[s,0],w-.22,d,ink)
 }
-function rack(m,r,x,z,n,index){
+// Un mismo módulo de 2,28 m para ambos hipermercados. El cartel cuelga
+// del techo de cada sala, más bajo en la galería del Mediterráneo.
+export function rack(m,r,x,z,n,index,paint=blue,ceiling=5.84){
   const half=n*1.14,top=2.16
-  const sideColor=index%3?blue:red
+  const sideColor=index%3?paint:red
   r.block(x,z,1.31,half*2+1.18,top)
   m.at(pose(x,0,z),()=>{
     m.floor(0,.004,0,1.55,half*2+1.31,0xb7b2a7)
@@ -32,8 +34,8 @@ function rack(m,r,x,z,n,index){
         m.quad([-.618,.115,.306],[.618,.115,.306],[.618,1.994,.306],[-.618,1.994,.306],white,M.goods,[left,.011,left+.5,.98])
         m.box(0,.144,.358,1.288,.085,.19,sideColor,M.metal)
         sign(m,index%3?'OFERTA':'3x2',0,2.19,.25,1.27,.383,sideColor,index%3?white:yellow)
-        for(const t of [-1,1])m.box(.292*t,4.63,.127,.013,2.42,.013,charcoal)
-        sign(m,String(index).padStart(2,'0'),0,3.291,.126,.762,.76,blue)
+        for(const t of [-1,1])m.box(.292*t,(ceiling+3.42)*.5,.127,.013,ceiling-3.42,.013,charcoal)
+        sign(m,String(index).padStart(2,'0'),0,3.291,.126,.762,.76,paint)
       })
     }
     m.box(0,top-.026,0,1.264,.078,half*2,white,M.metal)

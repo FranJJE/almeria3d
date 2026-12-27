@@ -8,6 +8,10 @@ function player(style,size=1,headScale=1){
   return {style,size,headScale,sport:true,speech:0}
 }
 
+function squad(){
+  return [12,10,11,13].map(style=>({...player(style),squad:true}))
+}
+
 // Una misma escena por partida. Los datos del corredor y de los balones
 // se calculan a partir del reloj de simulación, nunca al mover la cámara.
 export class Sports{
@@ -29,10 +33,18 @@ export class Sports{
       runner.motion={speed,run:smooth(2.139,4.84,speed),locks:[]}
     }
     if(court){
-      this.team=[12,10,11,13].map(style=>({...player(style),squad:true}))
+      this.team=squad()
       this.team[0].entry={p:courtPoint(court,3.68,0),line:'¡Veo fosforito!',voice:'fosforito',duration:1.02}
       this.ball={radius:.12}
     }
+    // Al viajar a mitad de un tiro, el origen del balón y los apoyos
+    // de los jugadores se conservan por separado en cada cancha.
+    if(city.pistaPuche)this.puche={team:squad(),ball:{radius:.12}}
+  }
+  match(court,{team,ball},sim){
+    pickup(court,team,ball,sim.time,sim)
+    this.actors.push(...team)
+    this.balls.push(ball)
   }
   update(sim,p=sim.player){
     const {city,time}=sim
@@ -57,10 +69,7 @@ export class Sports{
         this.actors.push(a)
       }
     }
-    if(this.team && near(court)){
-      pickup(court,this.team,this.ball,time,sim)
-      this.actors.push(...this.team)
-      this.balls.push(this.ball)
-    }
+    if(this.team && near(court))this.match(court,this,sim)
+    if(this.puche && near(city.pistaPuche))this.match(city.pistaPuche,this.puche,sim)
   }
 }

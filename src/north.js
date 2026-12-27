@@ -2,6 +2,11 @@ import { M, tint } from './mesh.js'
 import { LandmarkMesh } from './landmark-mesh.js'
 import { pose, random, TAU } from './math.js'
 import { letters } from './lettering.js'
+import { galeriaLocal } from './galerias.js'
+import { directorioAlcampo, nombreAlcampo } from './alcampo-rotulo.js'
+import { places } from './almeria.js'
+import { forecourt } from './forecourt.js'
+import { torreAlcampo } from './mediterraneo.js'
 
 const pearl=0xf7f4e9, silver=0x9ca6a6, metal=0x4e5e62, glass=0x305161
 function sign(m,word,x,y,z,w,h,bg,fg=0xffffff){
@@ -224,8 +229,8 @@ function mediterraneo(world){
         m.box(97.21*s,4.1,i*7.42,.61,2.84,5.78,glass,M.window)
       }
       const u=s*55-4
-      sign(m,'ALCAMPO',u,11.06,73.91,26,4.37,0xf6f2e7,0xcb252e)
-      for(let j=0;j<4;j++)m.box(u+16*s,11.08,73.72,4.24-j*1.07,5+j*.23,.16,0xba242c,M.metal)
+      m.box(u,11.06,73.91,26,5.25,.18,pearl,M.metal)
+      nombreAlcampo(m,u,11.06,74.035,22.4)
     }
     // Glazed lobby and the dark sign span the two front doors.
     m.box(-4,6.45,73.62,38.94,18.28,1.37,fascia,M.metal)
@@ -239,6 +244,7 @@ function mediterraneo(world){
       m.box(-4+s*17.98,7.27,75.98,2.29,18.85,4.74,0xb47c5b,M.brick)
       city.solid(x+76,z+4-s*17.98,4.74,2.29,0,17)
     }
+    directorioAlcampo(m,-4,3.139,74.883,2.845)
     m.box(-4,10.05,75.01,32.42,5.57,.58,fascia,M.metal)
     letters(m,'MEDITERRÁNEO',[-4,10.89,75.341],[1,0],25.3,3.67,0xeeeeea)
     letters(m,'CENTRO COMERCIAL',[-4,8.61,75.344],[1,0],18.8,1.5,0xeedcad)
@@ -269,6 +275,17 @@ function mediterraneo(world){
       }
     }
   }
+  // La vía de servicio separa la acera de la avenida del aparcamiento.
+  // Situar la torre en la isleta que deja libre el giro de la primera fila.
+  const torre=[1561.16,-1419.52]
+  forecourt(world,[...torre,0],site=>{
+    site.patch(0,0,12.67,7.56,0xcac0ad,M.paving)
+    torreAlcampo(site,0,0,-.31)
+  },36,833)
+  const Alcampo={description:'Torre y acceso desde la avenida',
+    access:[1580.62,-1374.86],face:torre,pitch:-.277}
+  city.entrances.set(23,{...places[23],views:{Alcampo}})
+  galeriaLocal(city,x,z,y)
   world.attachLandmark(x,z,m,187,949,.34)
 }
 

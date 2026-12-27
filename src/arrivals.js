@@ -93,6 +93,10 @@ const cabin=()=>{
   return {...place,access:[x-distanciaEmbarque,z],pitch:-.22,variant:'Cabina'}
 }
 const nuevaCorners=['Bicicleta','Vida','Quiosco','Churros','Estanque','Esfera','Juegos','Ocho','Monopatin','Padre','Conservatorio','Columpio']
+const galeriaMediterraneo={
+  Hipermercado:'Entrar en Alcampo',Frescos:'Alcampo · Mercado de frescos',Cajas:'Alcampo · Cajas',
+  Cines:'Taquillas de Kinépolis',Tiendas:'Paseo por las tiendas',PlantaAlta:'Planta de restauración'
+}
 // Las fichas del litoral comparten con su barrio el embarque y la salida.
 const coast={
   4:{district:'El Zapillo',pier:'Palmeral'},
@@ -120,6 +124,7 @@ export function galleryEntry(options){
     !(p.id===9 && ['Barrera','ParkingEstadio'].includes(name)))return p
   if((p.id===36 || p.id===70) && (name==='Cien' || name==='Vuelta'))return {...p,trial:name==='Vuelta'?400:100}
   if(name==='Bicicleta' && [4,8,15,19,27,30,49].includes(p.id))return {...p,variant:name}
+  if(p.id===23 && name==='Alcampo')return {...p,variant:name}
   if(p.id===30 && name==='Recogida')return {...p,variant:name}
   if(p.id===9 && name==='Penaltis')return {...p,variant:name}
   if(p.id===64 && name==='Noria')return {...p,variant:name}
@@ -130,7 +135,7 @@ export function galleryEntry(options){
   if(p.id===48 && nuevaCorners.includes(name))return districtEntry('Nueva Andalucía',name)
   const shore=coast[p.id]
   if(shore && (name===shore.pier || name==='Travesia'))return districtEntry(shore.district,name)
-  if(p.id===23 && ['Cines','PlantaAlta','Tiendas'].includes(name))return {...p,indoor:true,insideAt:name}
+  if(p.id===23 && Object.hasOwn(galeriaMediterraneo,name))return {...p,indoor:true,insideAt:name}
   if(Object.hasOwn(angles,name)){
     const [where,,access,face,pitch,survey]=angles[name]
     // Las visitas a los dos parques y la Plaza de Barcelona comparten
@@ -225,7 +230,6 @@ const angles={
   GradaRojas:[26,'Vista desde Preferencia',[1703.365,-2453.164],[1637.216,-2469.862],.176,true],
   TunelRojas:[26,'Túnel desde la avenida',[1712.147,-2438.923],[1689.535,-2445.13],-.074,true],
   EscaleraRojas:[26,'Subir a la grada',[1679.648,-2420.443],[1693.148,-2416.737],-.278,true],
-  Alcampo:[23,'Torre y acceso desde la avenida',[1544.134,-1358.04],[1539.781,-1399.789],-.311,true],
   PaseoComercial:[23,'Paseo de palmeras',[1563,-1489.755],[1566.484,-1601.065],-.148,true],
   Ascensor:[23,'Ascensores del aparcamiento',[1517.619,-1460.321],[1518.376,-1467.039],.036,true],
   PaseoNorte:[23,'Puerta norte',[1568.728,-1587.931],[1571.051,-1602.563],-.13,true],
@@ -333,7 +337,7 @@ export function otherViews(item,city,traffic){
   }
   if(id===17)for(const view of city.districtViews?.get('Barranco Caballar')?.angles||[])
     choices.push({name:view.description,place:pick(view.key)})
-  if(id===8)for(const [key,view] of Object.entries(city.entrances?.get(id)?.views||{}))
+  if(id===8 || id===23)for(const [key,view] of Object.entries(city.entrances?.get(id)?.views||{}))
     choices.push({name:view.description,place:pick(key)})
   if(id===8 && city.rooms?.has(8))choices.push({name:'Tren en miniatura',place:pick('Maqueta')})
   if(id===15 && city.rooms?.get(15)?.arrivals?.Piano)choices.push({name:'Tocar el piano de cola',place:pick('Piano')})
@@ -350,7 +354,8 @@ export function otherViews(item,city,traffic){
   if(shore)for(const {key,description} of city.districtViews?.get(shore.district)?.angles||[]){
     if(key===shore.pier || key==='Travesia')choices.push({name:description,place:pick(key)})
   }
-  if(id===23 && city.rooms?.has(23))for(const [key,name] of [['Cines','Taquillas de Kinépolis'],['Tiendas','Paseo por las tiendas'],['PlantaAlta','Planta de restauración']])choices.push({name,place:pick(key)})
+  if(id===23)for(const [key,name] of Object.entries(galeriaMediterraneo))
+    if(city.rooms?.get(23)?.arrivals?.[key])choices.push({name,place:pick(key)})
   for(const [key,[where,name,,,,survey]] of Object.entries(angles)){
     if(where!==id || survey && !city.survey || city.map.source!=='local'&&!city.entrances.has(id))continue
     choices.push({name,place:pick(key)})

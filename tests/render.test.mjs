@@ -238,9 +238,9 @@ test('All destinations generate complete near and distant scenery with valid ver
     assert.ok(sim.room===room,'Se esperaba '+room.name+' y se entró en '+sim.room?.name)
     const scene=world.visible(sim.viewpoint(.5),Infinity)
     const moving=scene.filter(piece=>piece.model)
-    // El museo reúne suelo pulido y acristalamiento, además de la sala y la cubierta.
+    // Varias salas combinan suelo pulido y acristalamiento.
     // Los depósitos usan una tercera malla para el agua del segundo vaso.
-    const extra=id===districtRooms.museum || id===districtRooms.guitar?2:room.polished||room.glazed||room.pool!=null?1:0
+    const extra=[districtRooms.museum,districtRooms.guitar,districtRooms.voz,23].includes(id)?2:room.polished||room.glazed||room.pool!=null?1:0
     assert.equal(scene.length-moving.length,2+extra)
     if(room.railway){
       // Agujas, palanca, cuatro coches, ocho ejes, enganches y bielas.
@@ -277,6 +277,29 @@ test('All destinations generate complete near and distant scenery with valid ver
       assert.ok(moving.every(piece=>piece.model.every(Number.isFinite)))
       assert.equal(scene.filter(piece=>piece.floor).length,1)
       assert.equal(scene.filter(piece=>piece.blend && !piece.floor).length,1)
+    }else if(id===districtRooms.voz){
+      assert.equal(moving.length,1)
+      const piezas=()=>world.visible(sim.viewpoint(.01),Infinity).filter(o=>o.model)
+      const hojas=new Set()
+      sim.placeWalker(...room.point(...room.arrivals.PortadaVoz),room.yaw)
+      for(let i=0;i<3;i++){
+        const [hoja]=piezas()
+        assert.deepEqual(hoja.model,moving[0].model)
+        hojas.add(hoja.mesh)
+        assert.ok(sim.interact())
+      }
+      assert.equal(hojas.size,3)
+      sim.placeWalker(...room.point(...room.arrivals.RadioAlmeria),room.yaw)
+      assert.ok(sim.interact())
+      assert.equal(piezas().length,2)
+      for(let i=0;i<7;i++)sim.update(1/60,{})
+      const mesa=piezas()
+      assert.equal(new Set(mesa.map(o=>o.mesh)).size,3)
+      assert.ok(mesa.length>4 && mesa.every(o=>o.model.every(Number.isFinite)))
+      assert.deepEqual(piezas(),mesa)
+      assert.ok(sim.interact())
+      assert.equal(piezas().length,1)
+      sim.placeWalker(...room.point(...room.entry),room.yaw)
     }else if(id===districtRooms.cistern){
       // El espejo reutiliza la cubierta y refleja a la altura del agua.
       assert.equal(moving.length,1)

@@ -1,4 +1,6 @@
 import assert from 'node:assert/strict'
+import { activityEntry, beginActivity } from '../src/actividades.js'
+import { courtPoint } from '../src/baloncesto.js'
 import { drawBuilding } from '../src/buildings.js'
 import { terrainMesh } from '../src/ground.js'
 import { along, distance, heading, offset } from '../src/math.js'
@@ -8,6 +10,10 @@ import { campusFrame } from '../src/ual-plan.js'
 import { jardinSal } from '../src/levante-campus-local.js'
 import { arabeOrigen } from '../src/levante-agua.js'
 import { contorno, frente } from '../src/levante-arquitectura.js'
+import { restorable, snapshot } from '../src/partida.js'
+import { districtEntry } from '../src/rincones.js'
+import { at, Simulation } from '../src/simulation.js'
+import { advance, follow } from './a-pie.mjs'
 
 function comprobarModelo(city,b){
   assert.equal(typeof b?.modelo,'function')
@@ -28,6 +34,7 @@ export function checkLevante(check,city,world,plan){
   check(plan+' · Levante conserva las vistas, las huellas y el detalle de las fachadas',()=>{
     const vistas=[
       ['La Cañada','CasaTorres'],['El Puche','MadreDeDios'],['El Puche','Placeta'],['El Puche','Cantores'],
+      ['El Puche','Itaca'],['El Puche','MuralPuche'],['El Puche','PistaPuche'],
       ['Universidad','Matematicas'],['Costacabana','Chales'],['La Cañada','Bobar'],['Vega de Acá','Ecomuseo'],
       ['Universidad','CiteV'],['Universidad','HistoriaNatural'],['Universidad','Sal'],
       ['Costacabana','Jairan'],['Costacabana','Garona']
@@ -176,6 +183,101 @@ export function checkLevante(check,city,world,plan){
       }
       assert.ok(Math.abs(city.stepAt(...q(0,2.284))-city.stepAt(...q(0,2.671))-.168)<.001)
     }
+  })
+
+  check(plan+' · El Puche conecta la calle, los murales de Ítaca y los peldaños de la grada',()=>{
+    const pista=city.pistaPuche
+    assert.ok(city.courts.includes(pista))
+    const p=(u,v)=>offset(at(pista),u,v,pista.yaw)
+    for(const x of [-9,6])comprobarModelo(city,city.buildingAt(...p(x,-27)))
+    const bloque=city.buildingAt(...(real?p(-18.39,-60.32):p(12.42,-55.62)))
+    assert.equal(bloque.puche.sector,'sur')
+    if(real)assert.ok(bloque.puche.retranqueos)
+    comprobarModelo(city,bloque)
+    const columpios=city.swings.filter(o=>distance(at(o),p(-21.166,-27.562))<2)
+    assert.equal(columpios.length,2)
+    assert.ok(columpios.every(o=>o.swingHeight>.47 && o.swingHeight<.64))
+    for(const s of [-1,1]){
+      assert.equal(walkLevel(city,...p(s*19.89,-9.991)),pista.y)
+      assert.ok(city.collision(...p(s*20,1.5),.34))
+      assert.ok(city.collision(...p(s*25.55,0),.34))
+    }
+    const zona=city.vistasBarrio.get('El Puche')
+    const inicio=zona.get('Itaca'),mural=zona.get('MuralPuche'),grada=zona.get('PistaPuche')
+    assert.ok(inicio.nombres.includes('El Puche'))
+    assert.ok(inicio.parkWalk.points.includes(mural.access))
+    assert.ok(grada.seat.y-pista.y>.58)
+    for(const v of [inicio,mural,grada]){
+      const camara=offset(v.access,0,3.46,heading(v.access,v.face))
+      assert.ok(!city.collision(...camara,.385))
+    }
+    const sim=new Simulation(city)
+    assert.ok(sim.visit(districtEntry('El Puche','PistaPuche'),true))
+    advance(sim,.35)
+    assert.ok(sim.drive && distance(sim.walkPreview.points.at(-1),grada.access)<.05)
+    sim.interact()
+    advance(sim,1.75)
+    assert.ok(!sim.drive && sim.route?.guidedWalk)
+    const {points}=sim.route
+    for(let i=1;i<points.length;i++){
+      const a=points[i-1],b=points[i],n=Math.ceil(distance(a,b)/.12)
+      let anterior=walkLevel(city,...a)
+      for(let j=1;j<=n;j++){
+        const q=along(a,b,j/n),nivel=walkLevel(city,...q)
+        assert.ok(!city.collision(...q,.361) && Math.abs(anterior-nivel)<.204)
+        anterior=nivel
+      }
+    }
+    follow(sim,points.slice(1))
+    advance(sim,.3)
+    assert.ok(!sim.goal && sim.nearbyBench?.seat===grada.seat)
+  })
+
+  check(plan+' · El Puche reanuda el paseo a media pista y regresa al centro vecinal',()=>{
+    const sim=new Simulation(city),paseo=activityEntry(sim,'PaseoPuche')
+    assert.ok(paseo && beginActivity(sim,paseo))
+    assert.equal(sim.goal.corner,'PistaPuche')
+    const {points,total}=sim.route
+    assert.ok(sim.route.guidedWalk && total>50)
+    follow(sim,points.slice(1,5))
+    const vuelta=new Simulation(city)
+    vuelta.resumeFrom(restorable(snapshot(sim),city.map))
+    assert.ok(vuelta.route?.guidedWalk && vuelta.route.total<total-15)
+    follow(vuelta,vuelta.route.points.slice(1))
+    advance(vuelta,.3)
+    assert.ok(!vuelta.goal && distance(at(vuelta.player),points.at(-1))<.32)
+    vuelta.target(paseo.start)
+    assert.ok(vuelta.route?.guidedWalk)
+    follow(vuelta,vuelta.route.points.slice(1))
+    advance(vuelta,.3)
+    assert.ok(!vuelta.goal && distance(at(vuelta.player),points[0])<.32)
+  })
+
+  check(plan+' · El Puche permite ver el partido sentado y conserva el balón de cada cancha',()=>{
+    const sim=new Simulation(city),partido=activityEntry(sim,'PartidoPuche')
+    assert.ok(partido && beginActivity(sim,partido))
+    advance(sim,2.1)
+    assert.equal(sim.walker.bench?.seat,city.vistasBarrio.get('El Puche').get('PistaPuche').seat)
+    const {sports}=sim
+    assert.equal(sports.actors.length,4)
+    assert.equal(sports.balls.length,1)
+    const balon=sports.balls[0]
+    // Cambiar de barrio durante el vuelo del balón. Las dos jugadas
+    // coinciden en el tiempo, pero la salida del tiro es distinta.
+    sim.time=5.1
+    sports.update(sim)
+    const tiro=[...at(balon),balon.y]
+    sports.update(sim,city.pickup)
+    assert.notEqual(sports.balls[0],balon)
+    assert.ok(distance(at(sports.balls[0]),at(city.pickup))<20)
+    assert.deepEqual([...at(balon),balon.y],tiro)
+    sim.time=5.82
+    sports.update(sim)
+    assert.equal(sports.balls[0],balon)
+    assert.ok(distance(at(balon),courtPoint(city.pistaPuche,0,0))<.001)
+    assert.ok(Math.abs(balon.y-city.pistaPuche.rimY)<.001)
+    sports.update(sim,{x:0,z:0})
+    assert.ok(!sports.balls.includes(balon))
   })
 
   check(plan+' · Levante mantiene separados los nueve pedestales del Jardín de los Matemáticos',()=>{
