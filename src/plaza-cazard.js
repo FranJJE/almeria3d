@@ -2,6 +2,7 @@ import { letters } from './lettering.js'
 import { paño } from './levante-arquitectura.js'
 import { M, tint } from './mesh.js'
 import { pose } from './math.js'
+import { pasoPeatones } from './mobiliario.js'
 import { plaza, visita } from './plazas.js'
 import { paving, ribbon, surface } from './suelo.js'
 
@@ -108,25 +109,6 @@ function señales({m,at,prop},u,v){
   prop(u,v,.103,3.546)
 }
 
-// Carteles azules del paso de General Tamayo, a la derecha de cada
-// sentido de circulación. El del Instituto va pegado al bordillo.
-function pasoPeatones({m,at,prop},u,v,giro){
-  at(u,v,giro,()=>{
-    m.post(0,-.106,-.047,2.638,.044,acero,M.metal,7)
-    m.box(0,2.491,0,.678,.678,.038,cal,M.metal)
-    m.box(0,2.491,-.021,.651,.651,.014,acero,M.metal)
-    m.box(0,2.491,.022,.638,.638,.014,0x245798,M.plain)
-    m.tri([-.294,2.236,.034],[.294,2.236,.034],[0,2.771,.034],cal,M.plain)
-    for(let i=-2;i<=2;i++)m.box(i*.092,2.265,.042,.062,.032,.009,gris)
-    m.ellipsoid(.031,2.583,.047,.034,.033,.019,gris,M.metal,6,4)
-    const pie=(x,y)=>[x,2.49+y,.05]
-    for(const [a,b,c,d] of [[.021,.049,-.018,-.073],[-.018,-.073,-.123,-.193],
-      [-.018,-.073,.089,-.193],[-.057,.006,.105,-.051],[-.057,.008,-.099,-.078]])
-      m.tube(pie(a,b),pie(c,d),.019,.019,gris,M.metal,5)
-  })
-  prop(u,v,.05,2.838)
-}
-
 function mobiliario(site){
   const {m,tree,at,prop}=site
   ascensor(site)
@@ -134,6 +116,7 @@ function mobiliario(site){
     farola(site,u,v)
   flores(site,-5.96,12.432)
   señales(site,-4.302,14.373)
+  // A la derecha de cada sentido de circulación en General Tamayo.
   pasoPeatones(site,-5.614,20.697,-1.568)
   pasoPeatones(site,-9.78,26.345,1.574)
   for(const [u,v,yaw] of [[1.062,13.619,0],[3.711,-4.312,-1.569],[7.954,-9.455,-1.569],[-14.376,14.979,1.909]]){

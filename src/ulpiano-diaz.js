@@ -1,5 +1,8 @@
 import { forecourt } from './forecourt.js'
 import { mercado } from './mercado-central.js'
+import { localesUlpiano } from './locales-ulpiano.js'
+import { entradaMercado } from './entrada-mercado.js'
+import { veladoresMercado } from './terrazas-mercado.js'
 import { M } from './mesh.js'
 import { piedraPaseo } from './paseo.js'
 import { paving, surface } from './suelo.js'
@@ -22,6 +25,12 @@ function pavimento(site){
   suelo([[35.671,19.303],[35.671,27.977],[4.651,28.456],[4.651,35.676],[-5.17,35.676],
     [-5.17,26.313],[-43.99,26.313],[-43.99,19.303]])
   suelo([[-43.99,-19.303],[-35.671,-19.303],[-35.671,19.303],[-43.99,19.303]])
+  // En las cuatro ochavas el pavimento se mete bajo los chaflanes.
+  // Se pisa la acera, a cota inferior al suelo de la nave.
+  for(const s of [-1,1]){
+    suelo([[-35.671,19.303*s],[-33.953,19.303*s],[-35.671,16.963*s]])
+    suelo([[35.671,19.303*s],[(s===1?32.178:30.713),19.303*s],[35.671,(s===1?15.322:13.925)*s]])
+  }
   // Aguilar de Campoo prolonga los adoquines del Paseo de Almería.
   // El despiece anterior queda en el anillo y en Martínez de Castro.
   suelo([[-78.706,-5.074],[-43.99,-5.074],[-43.99,3.577],[-78.706,3.577]],piedraPaseo)
@@ -55,10 +64,10 @@ function entorno(site){
     patch(-.418+s*2.236,-35.233,.077,20.697,acero,M.metal,nivel+.031)
     maceton(site,-41.421,s*5.647)
     maceton(site,-37.608,s*8.157)
-    for(const x of [-23.583,21.866]){
-      const pos=p(x,s*20.757)
+    for(const x of s<0?[8.634,21.866]:[-9.073,28.359]){
+      const pos=p(x,s*21.001)
       if(!city.collision(...pos,1.261)){
-        const banco=city.prop('bench',...pos,a+(s===1?0:Math.PI),.461,.936)
+        const banco=city.prop('bench',...pos,a+(s===1?Math.PI:0),.461,.936)
         banco.finish={family:'forja',paint:0x374846}
         banco.y=city.land.base(...pos)+nivel
       }
@@ -74,9 +83,18 @@ function entorno(site){
 export function* ulpianoDiaz(world){
   const {city}=world
   if(!city.halls.some(h=>h.name==='Mercado Central' && h.floor!=null))return
+  localesUlpiano(city)
+  yield
   forecourt(world,mercado,pavimento,83,292)
   yield
   const {p}=forecourt(world,mercado,entorno,82,226)
+  yield
+  forecourt(world,mercado,entradaMercado,54,164)
+  yield
+  for(const norte of [false,true]){
+    forecourt(world,mercado,site=>veladoresMercado(site,norte),54,146)
+    yield
+  }
   vistaBarrio(city,'Centro',{key:'AguilarCampoo',description:'Aguilar de Campoo · Casa de Pedro Plaza',
     aliases:['Casa de Pedro Plaza','Guillermo Langle','Aguilar de Campoo 1'],
     access:p(-80.731,-.132),face:p(-72.216,-4.988),carAccess:[3.76,-184.18],pitch:-.439,hour:13.392})

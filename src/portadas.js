@@ -87,18 +87,6 @@ export function acceso(m,x,y,z,r,h,c,detalle,puerta=0x59372a){
   }
 }
 
-function esfera(m,y,z,r,detalle){
-  oculo(m,0,y,z,r,bronce,0xf6e8ce,detalle)
-  if(detalle){
-    for(let j=0;j<12;j++){
-      const a=j*TAU/12
-      m.at(pose(Math.sin(a)*r*.77,y+Math.cos(a)*r*.77,z+.034,0,0,-a),()=>{
-        m.box(0,0,0,.043,.182,.047,bronce)
-      })
-    }
-  }
-}
-
 // Cuerpo hueco. Los arcos dejan ver la campana y el cielo entre los pilares.
 export function campanario(m,x,y,z,w,c,detalle,forma){
   const r=w*.5,h=w*(forma==='gemela'?1.119:.947),oct=forma!=='cuadro',a=oct?8:4
@@ -125,7 +113,6 @@ export function campanario(m,x,y,z,w,c,detalle,forma){
           m.box(0,.248,0,ancho,.2,.434,pardo,M.marble)
         }
       }
-      if(forma==='reloj' && i%2===0)esfera(m,-w*.16,.056,w*.107,detalle)
     })
   }
   m.box(x,base+.568*h,z,w*.63,.21,.23,bronce)

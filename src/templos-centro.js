@@ -43,63 +43,6 @@ function cornisa(m,w,h,c,detalle){
   }
 }
 
-function retablo(m,y,detalle){
-  acceso(m,0,y,.09,1.684,3.929,paja,detalle)
-  for(const s of [-1,1]){
-    m.box(s*3.189,y+3.377,.119,.872,6.937,.331,paja,M.ashlar)
-    columna(m,s*2.824,y,.372,6.565,.274,crema,detalle)
-    if(detalle){
-      m.post(s*2.863,y+6.701,.292,.821,.278,crema,M.marble,7,.166)
-      m.ellipsoid(s*2.863,y+7.631,.291,.226,.319,.226,sombra,M.marble,7,5)
-    }
-  }
-  m.box(0,y+6.238,.201,7.806,.282,.795,tierra,M.marble)
-  m.box(0,y+6.543,.186,8.084,.34,.943,crema,M.marble)
-  hornacina(m,0,y+8.441,.201,detalle)
-}
-
-// Portada principal a la plaza, torre del reloj a la izquierda y segundo
-// acceso en el largo muro de Alcalde Muñoz.
-export function sebastian(m,b,city,detalle,puerta,s){
-  return volumen(m,b,city,crema,({i,w,wall,base,low})=>{
-    wall(-w/2,w/2,low,b.height,i===puerta?0xf0d4ae:paja,i===puerta?M.plaster:M.ashlar)
-    if(w<5)return
-    if(i===puerta){
-      aEscala(m,0,b.height,0,s,()=>{
-        tejado(m,0,-.013,city.survey?-19:-10.69,18.79,city.survey?36.7:20.9,3.265,detalle)
-        campanario(m,-7.21,0,-3.83,6.261,rosa,detalle,'reloj')
-        cornisa(m,21.88,0,paja,detalle)
-        m.box(0,.274,.087,8.143,.733,.569,paja,M.ashlar)
-        cruz(m,0,.628,.11,1.937)
-        for(const u of [-10.306,-4.633,4.633,10.306]){
-          m.box(u,-8.007,.06,1.082,15.797,.27,rosa,M.ashlar)
-          for(const y of [-15.317,-1.62,-1.3])m.box(u,y,.123,1.461,.207,.406,crema,M.marble)
-        }
-        for(const u of [-7.415,7.415]){
-          for(const y of [-11.733,-5.535])vano(m,u,y,1.395,2.38,detalle)
-          if(detalle)for(const y of [-13.212,-3.867])m.box(u,y,.052,3.775,.143,.241,rosa,M.marble)
-        }
-        oculo(m,0,-5.021,.067,2.072,rosa,0x523e36,detalle,true)
-        m.box(0,-5.032,.172,5.992,.266,.391,crema,M.marble)
-      })
-      aEscala(m,0,base,0,s,()=>retablo(m,0,detalle))
-    }else{
-      cornisa(m,w,b.height,rosa,false)
-      const n=Math.floor(w/7)
-      for(let j=0;j<n;j++){
-        const x=w*((j+.5)/n-.5)
-        if(w>14)oculo(m,x,b.height-3.372,.062,.741,crema,0x634736,false)
-        if(j>0)m.box(x-w*.5/n,b.height*.5,.076,.624,b.height,.24,rosa,M.ashlar)
-      }
-      if(city.survey && i===1){
-        acceso(m,-5.336,base,.061,1.312,3.32,crema,detalle)
-        fronton(m,-5.336,base+5.516,.121,5.092,1.32,crema,paja,detalle)
-        for(const d of [-1,1])columna(m,-5.336+2.113*d,base,.22,5.431,.223,crema,detalle)
-      }
-    }
-  })
-}
-
 export function sanPedro(m,b,city,detalle,puerta,s){
   return volumen(m,b,city,rosa,({i,w,wall,base,low})=>{
     wall(-w/2,w/2,low,b.height,rosa,M.ashlar)

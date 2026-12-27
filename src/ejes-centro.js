@@ -1,5 +1,6 @@
 import { offset } from './math.js'
 import { andenNorte } from './ejes-rambla.js'
+import { aceraSebastian } from './sebastian-plan.js'
 
 // Eje del andén entre Paco Aquino y la Plaza de las Velas. La abscisa
 // mide la distancia al centro y la ordenada crece hacia el puerto.
@@ -53,6 +54,7 @@ export function sueloRambla(x,z,margen=0){
 // calzadas son de sentido único y las casas quedan a la derecha de ambas.
 // La acera interior termina antes del carril bici y de los jardines.
 export function aceraCentro(e,real){
+  if(real && e.road.sebastian)return aceraSebastian(e)
   const {name}=e.road
   if(real && e.road.foot){
     if(name==='Calle de las Tiendas'){
@@ -206,7 +208,11 @@ export function aceraCentro(e,real){
     // Las bicicletas comparten la calzada en sentido a la Rambla.
     // El bajo de la farmacia queda a 7,7 m del eje junto al chaflán.
     e.ciclocalle=true
-    if(e.a[0]>446){
+    if(e.a[0]<157){
+      e.pavement=[2.876,2.862]
+      e.luzEnFachada=true
+      e.terrazo=0xd4c4ae
+    }else if(e.a[0]>446){
       e.pavement=[4.236,6.042]
       e.terrazo=0xc4c6c6
     }

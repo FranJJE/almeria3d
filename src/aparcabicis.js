@@ -48,6 +48,10 @@ function filaCentro(x,z){
   if(len2(x-5.93,z+161.07)<.142)return {u:0,v:0,desnivel:.111}
   // Las dos filas de la Escuela de Arte se apoyan en Pablo Cazard.
   if(len2(x+25.83,z-334.81)<.142 || len2(x+22.75,z-321.57)<.142)return {u:0,v:0,desnivel:.111}
+  // Las horquillas del santuario están sobre las losas de la plaza.
+  // El paso de Jovellanos desplazó la fila junto a Mariana unos 64 cm.
+  if(len2(x+93.23,z-320.11)<.142)return {u:0,v:0,desnivel:.062}
+  if(len2(x+228.58,z+56.48)<.142)return {u:0,v:0,anteriores:[{x:-229.266,z:-56.274}]}
   // En Juan Lirola las horquillas siguen el bordillo de Orberá.
   // Las partidas de la primera versión peatonal guardaban el giro
   // de la bocacalle. Asociar cada bici a su soporte anterior.
@@ -178,15 +182,17 @@ function aguilar(city,[x,z,n]){
 export function* addCycleParking(city){
   const anchors=places.map(p=>(city.entrances.get(p.id)||p).access||p.p)
   if(city.map.source==='local')yield* localBays(city,anchors)
-  let count=0,mercado
+  let count=0,mercado,santuario
   for(const [x,z,n] of city.map.racks||[]){
     if(city.survey && len2(x-1753,z+161)<31)continue
     if(city.survey && len2(x-60.38,z+29.3)<.142)mercado=[x,z,n]
+    else if(city.survey && len2(x+93.23,z-320.11)<.142)santuario=[x,z,n]
     else stand(city,x,z,n,anchors)
     if(++count%12===0)yield
   }
   // Mantener los índices de las bicicletas de las partidas anteriores.
   if(mercado)aguilar(city,mercado)
+  if(santuario)stand(city,...santuario,anchors)
 }
 
 export function drawStand(m,o){

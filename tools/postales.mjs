@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url'
 import sharp from 'sharp'
 
 const root=fileURLToPath(new URL('../',import.meta.url))
-const galeria=['Estacion','InicioAlcazaba','PlazaEspana','BahiaPadilla','Mercado','Costa','InicioBahia','Noria']
+const galeria=['Estacion','InicioAlcazaba','PlazaEspana','BahiaPadilla','14','Costa','InicioBahia','Noria']
 const width=512,height=256
 const capas=await Promise.all(galeria.map(async (nombre,i)=>({
   input:await sharp(root+'docs/capturas/gal'+nombre+'.jpg').resize(width,height).png().toBuffer(),

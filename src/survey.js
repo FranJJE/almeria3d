@@ -1,6 +1,7 @@
 // Fine adjustments for the complete OSM extract. The separate, simplified
 // street plan uses its own control points. Keep imported data immutable.
 import { huellaHoya } from './hoya-plan.js'
+import { callesSebastian } from './sebastian-plan.js'
 import { northPavement } from './azana-via.js'
 import { callesAlmanzor } from './almanzor-plan.js'
 import { calleManuelLuque, pasosBendicho } from './bendicho-plan.js'
@@ -699,6 +700,7 @@ export function surveyRoads(map){
   acerasSantiago(roads)
   juntoAlConvento(roads)
   calzadaReal(roads)
+  callesSebastian(roads)
   calleManuelLuque(roads)
   callesAlmanzor(roads)
   // Entrada desde Gerona. El eje pasaba a 2,56 m de las viviendas.

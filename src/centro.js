@@ -1,5 +1,3 @@
-import { offset } from './math.js'
-import { contorno, frente } from './levante-arquitectura.js'
 import { edificio } from './fincas.js'
 import { circular } from './plaza-circular.js'
 import { colegiosCentro } from './colegios-centro.js'
@@ -16,6 +14,7 @@ import { toldosCentro } from './entoldado.js'
 import { jovellanos } from './jovellanos.js'
 import { realTiendas } from './real-tiendas.js'
 import { paseosCentro } from './paseos-centro.js'
+import { paseoMercado } from './paseo-mercado.js'
 import { frentesCentro } from './frentes-centro.js'
 import { edificiosPaseo } from './edificios-paseo.js'
 import { edificiosOrbera } from './edificios-orbera.js'
@@ -45,7 +44,12 @@ import { santoDomingo } from './santo-domingo.js'
 import { plazaCazard } from './plaza-cazard.js'
 import { fondoCazard } from './tamayo-cazard.js'
 import { sanAnton, sanJuan } from './almedina.js'
-import { sebastian, sanPedro, santiago } from './templos-centro.js'
+import { sanSebastian } from './sebastian-portada.js'
+import { plazaSebastian } from './plaza-sebastian.js'
+import { frenteNorte } from './sebastian-murcia.js'
+import { casasAntiguas } from './sebastian-posada.js'
+import { portalesPlaza } from './sebastian-portales.js'
+import { sanPedro, santiago } from './templos-centro.js'
 import { lasTiendas } from './las-tiendas.js'
 import { plazaFlores } from './plaza-flores.js'
 import { tenorIribarne } from './tenor-iribarne.js'
@@ -55,15 +59,8 @@ export function* centro(world){
   const {city}=world
   teatroApolo(world)
   yield
-  const reloj=edificio(city,{barrio:'Centro',key:'Sebastian',nombre:'Iglesia de San Sebastián',
-    real:[141.65,-238.94,0,[-13.19,21.8,-.348]],local:[135.28,-241.4,0,[-3.23,14.2,-.311]],
-    ancho:21.88,alto:16.073,dibuja:sebastian,hora:16.09})
-  if(reloj){
-    const f=frente(contorno(reloj),0),s=f.w/21.88
-    const [x,z]=offset([f.x,f.z],-7.21*s,-3.83*s,f.yaw)
-    const w=6.261*s,y=city.land.base(reloj.cx,reloj.cz)+reloj.height+.196*w
-    for(let i=0;i<4;i++)world.clock(x,y,z,w*.5+.115*s,f.yaw+i*Math.PI/2,w*.107)
-  }
+  const sebastian=sanSebastian(world)
+  yield
   edificio(city,{barrio:'Centro',key:'SanPedro',nombre:'Parroquia San Pedro',descripcion:'Iglesia de San Pedro · Plaza',
     real:[-54.7,27.97,25,[-7,25.22,-.325]],local:[-57.05,10.29,1,[-7.87,15.72,-.338]],
     ancho:13.33,alto:15.849,dibuja:sanPedro,hora:16.22})
@@ -143,6 +140,14 @@ export function* centro(world){
     yield* casasSolis(world,finca)
     yield* calleGravina(world,finca)
   }
+  if(city.survey && sebastian){
+    const finca=fincasCentro(city)
+    yield* plazaSebastian(world,sebastian)
+    yield* frenteNorte(world,finca,sebastian)
+    yield* casasAntiguas(city,finca)
+    yield* portalesPlaza(city,finca)
+  }
   yield* frentesCentro(city)
   paseosCentro(city)
+  if(city.survey)yield* paseoMercado(city)
 }

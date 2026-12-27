@@ -101,7 +101,7 @@ const groups=[
  ['Avenida del Mediterráneo','Mediterráneo',[[67,'Fuente del Rafael Florido'],[67,'Surtidores iluminados','Surtidores'],[68,'Cruce con Montserrat','Montserrat'],[68,'Glorieta de Sierra Alhamilla'],[69,'Lentisco y Alpujarras'],[69,'Aro de luz de Lentisco','Anillo']]],
  ['Transporte urbano','Transporte',[[73,'Surbus L3 · Parque Carrefour'],[73,'L11 articulada · Parque Carrefour','Articulado'],[74,'L19 · Estadio Mediterráneo'],[74,'L30 hacia el centro','CentroBus'],[75,'Parada de taxis · La Intermodal'],[76,'Patinete en la avenida del Mediterráneo']]],
  ['Ciudad Jardín y El Zapillo','Ciudad Jardín',[[70,'Estadio de la Juventud'],[70,'Recta del Emilio Campra','Campra'],[71,'Pabellón Antonio Rivera'],[71,'Pista de baloncesto','Rivera'],[72,'IES Maestro Padilla'],[72,'Patio del instituto','Instituto']]],
- ['Del casco histórico a la costa','Centro y costa',[[3,'Plaza de la Catedral'],[3,'Nave de la Catedral','Interior3'],[7,'Plaza Vieja'],[0,'Alcazaba'],[31,'Muro de la Vela'],[14,'Mercado Central'],[2,'Puerta de Purchena']]],
+ ['Del casco histórico a la costa','Centro y costa',[[3,'Plaza de la Catedral'],[3,'Nave de la Catedral','Interior3'],[7,'Plaza Vieja'],[0,'Alcazaba'],[31,'Muro de la Vela'],[2,'Puerta de Purchena']]],
  ['Al volante y a bordo','Al volante',[[75,'Taxi · Estación Intermodal','Taxista'],[30,'L3 · Salida de Carrefour','Conducir3'],[30,'L11 · Articulado','Conducir11'],[30,'L11 · Al volante','Cabina11'],[0,'L1 · Conducir el microbús','Conducir1'],[0,'L1 · A bordo en la Alcazaba','Surbus1'],[74,'L19 · Hacia la Universidad','Conducir19'],[74,'L30 · Avenida de Manuel Azaña','Conducir30']]],
  ['Modelos del garaje','Garaje',[
   [-1,'Coupé deportivo','Garaje0',0],
@@ -242,15 +242,12 @@ const centro=[
   ['Centro','Casino Cultural','CasinoCultural'],
   ['Centro','Fuente de la plaza Circular','FuenteCircular'],
   ['Oliveros','Museo de Arte Doña Pakyta · Calle Gerona','Pakyta'],
-  ['Centro','Aguilar de Campoo y la Casa de Pedro Plaza','AguilarCampoo'],
-  ['Centro','Entre los puestos del Mercado Central','NaveMercado'],
   ['Centro','Juan Leal y El Quinto Toro','JuanLeal'],
   ['Centro','Palacio de la Diputación Provincial','Diputacion'],
   ['Centro','Escalinata de la Diputación · Navarro Rodrigo','NavarroRodrigo'],
   ['Centro','Los cinco balcones de Navarro Rodrigo, 28','CasaNavarro28'],
   ['Centro','Calle Reyes Católicos','ReyesCatolicos'],
   ['Centro','San Nicolás · Antigua capilla de la Sagrada Familia','SanNicolas'],
-  ['Centro','Obispo Orberá y el Mercado Central','MercadoOrbera'],
   ['Centro','Escuela Municipal de Música y Artes · Luces de la EMMA','EMMA'],
   ['Centro','Teatro Apolo · Obispo Orberá','Apolo'],
   ['Centro','Compañía de María','CompaniaMaria'],
@@ -404,6 +401,42 @@ const calles=[
   ['Centro','Fuente de la bola y veladores de Jovellanos','BolaJovellanos'],
 ]
 groups.push(['De Marqués de Heredia a Jovellanos','Calles',calles])
+const abastos=[
+  ['Centro','Plaza de San Sebastián y portada de la iglesia','Sebastian'],
+  ['Centro','La Espera, de Javier Huecas','Espera'],
+  ['Centro','Granada 2 · Bar Barea','BarBarea'],
+  ['Centro','Café en la terraza de Barea','CafeBarea'],
+  ['Centro','Joyería Sagredo','Sagredo'],
+  ['Centro','La torre del Banco Santander','SantanderSebastian'],
+  ['Centro','Calle Murcia · Despacho parroquial','ParroquiaMurcia'],
+  ['Centro','El chaflán del Edificio San Sebastián','EdificioSebastian'],
+  ['Centro','Cenvet · Puerta de Purchena','VeterinarioSebastian'],
+  ['Centro','Modas J. González','ModasGonzalez'],
+  ['Centro','Koopera','Koopera'],
+  ['Centro','Como en Casa','ComoEnCasa'],
+  ['Centro','Obispo Orberá y el Mercado Central','MercadoOrbera'],
+  ['Centro','Aguilar de Campoo y la Casa de Pedro Plaza','AguilarCampoo'],
+  [14,'Mercado Central · Portada de la Abundancia'],
+  ['Centro','Bajo las cerchas del Mercado Central','NaveMercado'],
+  ['Centro','Café junto a los puestos','CafeMercado'],
+  ['Centro','Terraza de La Bodeguilla','TerrazaMercado'],
+  ['Centro','Maldita Rita · Ulpiano Díaz 1','MalditaRita'],
+  ['Centro','Santa Madonna','SantaMadonna'],
+  ['Centro','Dry Martina y La Bodeguilla','DryMartina'],
+  ['Centro','La Bodeguilla del Medio de la Calle','Bodeguilla'],
+  ['Centro','Joyería Díaz','JoyeriaDiaz'],
+  ['Centro','Sixtina 13','Sixtina'],
+  ['Centro','Grosella y Menta','GrosellaMenta'],
+  ['Centro','Jamonería Cruz y Cafés Ortega Andújar','Jamoneria'],
+  ['Centro','Motel Club','MotelClub'],
+  ['Centro','Modas Maribel','ModasMaribel'],
+  ['Centro','Bar Tomate · Antiguo Spar','TomateBar'],
+  ['Centro','Bazar Martínez y Joyería Bretones','BazarMartinez'],
+  ['Centro','Arango · La Esquinica','Arango'],
+  ['Centro','Camerino','Camerino'],
+  ['Centro','Bar Habibi y García Alix','Habibi'],
+]
+groups.push(['De San Sebastián al Mercado Central','Abastos',abastos])
 // Los destinos numéricos conservan su número de lugar. Los demás son
 // accesos de barrio y no necesitan un número de descubrimiento.
 const walks=[
@@ -518,13 +551,37 @@ groups.push(['Paseos por los barrios','Barrios',walks])
 const el=s=>document.querySelector(s),viewer=el('dialog'),mode=el('#mode'),list=groups.flatMap(g=>g[2])
 const src=id=>'capturas/gal'+id+'.jpg'
 const walking=new Map(walks.map(([id,,name,angle])=>[name,{id,angle}]))
-for(const [id,,name,angle=name] of [...centro,...poniente,...parque,...ferrocarril,...cine,...litoral,...calles])walking.set(String(name??id),{id,angle,street:true})
+for(const [id,,name,angle=name] of [...centro,...poniente,...parque,...ferrocarril,...cine,...litoral,...calles,...abastos])walking.set(String(name??id),{id,angle,street:true})
 // Visitas de barrio que comparten sección con lugares numerados, como
 // las dos casetas de La Goleta. El GPS sigue hasta la mesa al aparcar.
 for(const [id,,name] of list)if(typeof id==='string' && !walking.has(name))
   walking.set(name,{id,angle:name,street:true})
 const garageImages=new Map(list.filter(v=>Number.isInteger(v[3])).map(([id,,name,c])=>[name,'../Almeria.html?garaje='+id+'&color='+c]))
 const shops=new Map([
+  ['BarBarea','Café Bar Barea'],
+  ['Sagredo','Sagredo'],
+  ['SantanderSebastian','Banco Santander San Sebastián 2'],
+  ['ParroquiaMurcia','Casa parroquial San Sebastián'],
+  ['EdificioSebastian','Edificio San Sebastián'],
+  ['VeterinarioSebastian','Cenvet'],
+  ['ModasGonzalez','Modas J. González'],
+  ['Koopera','Koopera'],
+  ['ComoEnCasa','Como en Casa'],
+  ['MalditaRita','Maldita Rita'],
+  ['SantaMadonna','Santa Madonna'],
+  ['DryMartina','Dry Martina'],
+  ['Bodeguilla','La Bodeguilla del Medio de la Calle'],
+  ['JoyeriaDiaz','Joyería Díaz'],
+  ['Sixtina','Sixtina 13'],
+  ['GrosellaMenta','Grosella y Menta'],
+  ['Jamoneria','Jamoneria Cruz'],
+  ['MotelClub','Motel Club'],
+  ['ModasMaribel','Modas Maribel'],
+  ['TomateBar','Bar Tomate'],
+  ['BazarMartinez','Bazar Martínez'],
+  ['Arango','Arango'],
+  ['Camerino','Camerino'],
+  ['Habibi','Bar Habibi'],
   ['Telepizza','Telepizza Manuel Azaña'],
   ['Portal127','Manuel Azaña 127'],
   ['PortalHeredia','Marqués de Heredia 8'],
@@ -563,7 +620,7 @@ function href(id,image=id){
 let current=0
 groups.forEach(([title,label,items],i)=>{
   const link=document.createElement('a')
-  const anchor=items===walks?'barrios':items===centro?'centro':items===poniente?'poniente':items===parque?'parque':items===ferrocarril?'ferrocarril':items===cine?'cine':items===litoral?'litoral':items===calles?'calles':'grupo'+i
+  const anchor=items===walks?'barrios':items===centro?'centro':items===poniente?'poniente':items===parque?'parque':items===ferrocarril?'ferrocarril':items===cine?'cine':items===litoral?'litoral':items===calles?'calles':items===abastos?'abastos':'grupo'+i
   link.textContent=label;link.href='#'+anchor
   el('nav').insertBefore(link,el('nav label'))
   const section=document.createElement('section')

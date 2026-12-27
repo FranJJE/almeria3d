@@ -24,7 +24,9 @@ import { Traffic } from '../src/traffic.js'
 import { follow } from './a-pie.mjs'
 import { checkAcerasCentro, paso } from './aceras-centro.mjs'
 import { checkJovellanos } from './jovellanos.mjs'
+import { checkMercadoCentral } from './mercado-central.mjs'
 import { checkPurchena } from './purchena.mjs'
+import { checkSebastian } from './sebastian.mjs'
 import { checkVelas } from './plaza-velas.mjs'
 
 const comunes=[
@@ -238,7 +240,9 @@ export function checkCentroActual(check,city,world,plan){
     }
   })
 
+  checkMercadoCentral(check,city,plan)
   checkVelas(check,city,world,plan)
+  checkSebastian(check,city,world,plan)
   if(!city.survey)return
   check(plan+' · Centro y Rambla apoyan las ocho pistas escolares y sus porterías sobre los patios',()=>{
     // Centros, orientaciones y longitudes de las pistas en la ortofoto,
@@ -575,6 +579,7 @@ export function checkCentroActual(check,city,world,plan){
   check(plan+' · Centro y Rambla apoyan los aparcabicis de las plazas, el Parque Nuevo y Levante en las losas',()=>{
     const sim=new Simulation(city)
     for(const [x,z,n,calle] of [
+      [-93.23,320.11,8,'Plaza Virgen del Mar'],
       [5.93,-161.07,4,'Puerta de Purchena'],[84.55,593.55,6,'Avenida Reina Regente'],
       [-120.11,565.22,6,'Parque Nicolás Salmerón'],[-58.41,771.72,4,'Calle Nicolás Salmerón']
     ]){
@@ -612,6 +617,8 @@ export function checkCentroActual(check,city,world,plan){
     // ediciones del mapa. La posición distingue las distintas filas.
     for(const [id,x,z,a,b] of [[116,83.913,594.663,83.913,594.663],
       [116,180.638,-61.789,182.636,-61.001],[117,182.489,-63.933,180.339,-62.657],
+      [29,-229.266,-56.274,-228.81,-56.717],[86,-94.379,319.559,-94.379,319.559],
+      [90,-90.123,321.6,-90.123,321.6],
       [108,-118.312,566.519,-118.312,566.519],[109,-119.843,565.413,-119.843,565.413],
       [372,-59.298,773,-59.298,773],[377,545.36,-295.003,546.169,-294.728],[435,59.645,-28.738,59.645,-28.738]]){
       const s=reabrir(id,x,z)

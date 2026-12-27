@@ -1,4 +1,6 @@
 import { edificio } from './fincas.js'
+import { vueltaOrbera } from './locales-ulpiano.js'
+import { lateralArango } from './tiendas-ulpiano.js'
 import { inicioOrbera } from './inicio-orbera.js'
 import { orberaJavierSanz } from './orbera-javier-sanz.js'
 import { balconera, escaparates, vuelo } from './escaparates-centro.js'
@@ -14,8 +16,9 @@ function esquinaMercado(m,b,city,detalle,frente){
   const alto=b.height
   return volumen(m,b,city,0xf2e5d0,({i,w,base,wall})=>{
     wall()
-    if(w<2.97)return
-    escaparates(m,w,()=>base,3.64,b.facades?.get(i),b.seed,detalle)
+    if(w<2.97 && !b.facades?.has(i))return
+    if(i===0 && b.facades?.has(1))lateralArango(m,w,base,detalle)
+    else escaparates(m,w,()=>base,3.64,b.facades?.get(i),b.seed,detalle)
     const n=Math.round(w/3.927)
     for(const y of [3.667,6.946,alto-.43])m.box(0,y,.148,w+.33,.234,.51,piedra,M.marble)
     for(let j=0;j<n;j++){
@@ -88,7 +91,8 @@ function miradores(m,b,city,detalle,frente){
 export function* edificiosOrbera(city){
   escuelaMusica(city)
   yield
-  edificio(city,{nombre:'',real:[130.37,-73.89,2],local:[116.84,-91.44,0],dibuja:esquinaMercado,alto:10.99})
+  const esquina=edificio(city,{nombre:'',real:[130.37,-73.89,2],local:[116.84,-91.44,0],dibuja:esquinaMercado,alto:10.99})
+  if(city.survey)vueltaOrbera(city,esquina)
   edificio(city,{nombre:'',real:[68.16,-118.96,2],local:[102.72,-123.06,1],dibuja:miradores,alto:19.17})
   if(city.survey){
     inicioOrbera(city)

@@ -266,6 +266,7 @@ export function casaLirola(m,b,city,detalle){
   const {cota,perfil}=b.palacio,y=city.land.base(b.cx,b.cz)
   volumen(m,{...b,outer:perfil},city,piedra,o=>{
     m.at(pose(0,cota,0),()=>ala(m,o,cota,city.survey,detalle))
+    if(o.i===5)b.traseraMercado?.(m,o.w,o.base,detalle)
   },b.height,0xbba38a)
   if(b.facades)for(const rows of b.facades.values())drawFronts(m,rows,city,y+b.height,y+5.623,detalle)
   return true
