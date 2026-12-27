@@ -445,6 +445,8 @@ En **M → Qué hacer → Café y descanso**, busca «caseta» y elige una de la
 
 Si llegas [en coche](https://almeria3d.es/?real&offline&barrio=La%20Goleta&vista=Caseta&coche), baja en la calle Árbol del Paraíso. El GPS continúa a pie hasta la mesa.
 
+Si vienes del Estadio, abre [el paseo a la Feria infantil](https://almeria3d.es/?real&offline&plan=PaseoInfantil). Sigue las flechas del patito amarillo desde la caseta del aparcamiento. Pasa bajo la portada y gira a la derecha junto a la [churrería](https://almeria3d.es/?real&offline&plan=ChurrosFeria). Puedes sentarte en una de las cuatro sillas a tomar un café con churros. **V** cambia a primera persona. Sigue por los puestos de patitos, globos y tómbola hasta el castillo hinchable. Las barracas y los montajes infantiles forman parte del decorado.
+
 Para recorrer [el paseo de la Feria](https://almeria3d.es/?real&offline&plan=PaseoFeria), cruza la portada y gira a la derecha al ver la primera señal con una rueda. Sigue bajo las guirnaldas doradas hasta la última fila de palmeras y dobla a la izquierda hacia la noria. En el plano aproximado el giro a la derecha queda al final de los puestos.
 
 Junto a [la taquilla](https://almeria3d.es/?real&offline&barrio=La%20Goleta&vista=Taquilla) pulsa **F**, **A** o el botón de subir. También puedes [empezar en una cabina](https://almeria3d.es/?real&offline&plan=noria). Tienes 45 segundos para mirar el Estadio y la ciudad desde arriba. Cambia de cámara con **V**, **Y** o el botón de la vista. Puedes bajar en cualquier momento.

@@ -1,3 +1,4 @@
+import { pato } from './barracas-feria.js'
 import { forecourt } from './forecourt.js'
 import { paw } from './pista-canina.js'
 import { songbird } from './laminas.js'
@@ -82,6 +83,8 @@ function marker(world,[x,z],back,next,{from,to,icon}){
           m.tube([s*.158,-.079,-.096],[s*.158,-.079,.096],.057,.057,cream,M.rubber,9)
         }
       })
+    }else if(icon==='duck'){
+      pato(m,0,3.073,0,.393,next+Math.PI)
     }else if(icon==='music'){
       m.at(pose(0,3.235,0,next-Math.PI/2),()=>{
         for(const s of [-1,1]){
@@ -180,9 +183,11 @@ export function* senalesFeria(world){
   const vistas=world.city.vistasBarrio?.get('La Goleta')
   const feria=vistas?.get('PortadaFeria')?.parkWalk
   const musica=vistas?.get('Atracciones')?.parkWalk
-  const group=[feria,musica].filter(Boolean)
+  const infantil=vistas?.get('AparcamientoFeria')?.parkWalk
+  const group=[feria,musica,infantil].filter(Boolean)
   yield* signRoute(world,feria,{from:'Portada',to:'Noria',icon:'wheel',group})
   yield* signRoute(world,musica,{from:'Noria',to:'Conciertos',icon:'music',group})
+  yield* signRoute(world,infantil,{from:'Estadio',to:'Infantil',icon:'duck',group})
 }
 
 export function* walkingSigns(world){

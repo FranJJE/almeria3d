@@ -30,6 +30,10 @@ import { parqueOliveros } from './oliveros.js'
 import { gloriaFuertes } from './gloria-fuertes.js'
 import { jardinesGoleta } from './parque-goleta.js'
 import { callesFeria } from './real-feria.js'
+import { meriendaFeria } from './merienda-feria.js'
+import { aparcamientoFeria } from './aparcamiento-feria.js'
+import { calleInfantil } from './calle-infantil.js'
+import { vallaFeria } from './valla-feria.js'
 import { recintoConciertos } from './recinto-conciertos.js'
 import { encuentros } from './encuentros.js'
 import { plazaTagarete } from './plaza-tagarete.js'
@@ -237,6 +241,12 @@ export class World {
       yield* jardinesGoleta(this)
       yield* recintoConciertos(this)
       if(city.survey)yield* callesFeria(this)
+      meriendaFeria(this)
+      yield
+      aparcamientoFeria(this)
+      yield
+      yield* calleInfantil(this)
+      yield* vallaFeria(this)
       plazaTagarete(this)
       yield
       plazaCajal(this)

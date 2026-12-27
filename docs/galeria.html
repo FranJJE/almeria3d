@@ -472,6 +472,28 @@ const toros=[
   ['Altamira','Hermanos Pinzón 26 · Clave Informática','ClaveMuseo'],
 ]
 groups.push(['Las puertas de la Plaza de Toros y las salas del Museo de Almería','Toros y Museo',toros])
+const infantil=[
+  ['La Goleta','Ventanilla del aparcamiento','AparcamientoFeria'],
+  ['La Goleta','Salida sur del Estadio','ParkingSur','AparcamientoFeria'],
+  ['La Goleta','Salida este del Estadio','ParkingEste','AparcamientoFeria'],
+  ['La Goleta','Las luces de la portada desde el paso de peatones','PortadaCoche','PortadaFeria'],
+  ['La Goleta','Los puestos y el arco de luces','PuestosFeria'],
+  ['La Goleta','Vinos y barricas','VinosFeria','PuestosFeria'],
+  ['La Goleta','La churrería, de frente','ChurreriaFeria','ChurrosFeria'],
+  ['La Goleta','Una mesa junto a la portada','ChurrosFeria'],
+  ['La Goleta','Café con churros en primera persona','DesayunoFeria','ChurrosFeria'],
+  ['La Goleta','Pesca de patos, globos y tómbola','BarracasFeria'],
+  ['La Goleta','La piscina de patitos','PatitosFeria','BarracasFeria'],
+  ['La Goleta','El puesto de globos','GlobosFeria','BarracasFeria'],
+  ['La Goleta','La ruleta de la tómbola','TombolaFeria','BarracasFeria'],
+  ['La Goleta','Sigue las flechas del patito','FlechaPatito','FeriaInfantil'],
+  ['La Goleta','Los coches de los peques','CochesPeques','FeriaInfantil'],
+  ['La Goleta','Las camas elásticas','CamasFeria','FeriaInfantil'],
+  ['La Goleta','La calle infantil de noche','FeriaInfantil'],
+  ['La Goleta','El castillo hinchable de día','CastilloFeria','FeriaInfantil'],
+  ['La Goleta','El acceso de la Goleta','PasoGoleta','FeriaInfantil'],
+]
+groups.push(['Desde el aparcamiento hasta la calle infantil','Feria infantil',infantil])
 // Los destinos numéricos conservan su número de lugar. Los demás son
 // accesos de barrio y no necesitan un número de descubrimiento.
 const walks=[
@@ -583,7 +605,7 @@ groups.push(['Paseos por los barrios','Barrios',walks])
 const el=s=>document.querySelector(s),viewer=el('dialog'),mode=el('#mode'),list=groups.flatMap(g=>g[2])
 const src=id=>'capturas/gal'+id+'.jpg'
 const walking=new Map(walks.map(([id,,name,angle])=>[name,{id,angle}]))
-for(const [id,,name,angle=name] of [...centro,...poniente,...parque,...ferrocarril,...cine,...litoral,...calles,...abastos,...toros])walking.set(String(name??id),{id,angle,street:true})
+for(const [id,,name,angle=name] of [...centro,...poniente,...parque,...ferrocarril,...cine,...litoral,...calles,...abastos,...toros,...infantil])walking.set(String(name??id),{id,angle,street:true})
 // Visitas de barrio que comparten sección con lugares numerados, como
 // las dos casetas de La Goleta. El GPS sigue hasta la mesa al aparcar.
 for(const [id,,name] of list)if(typeof id==='string' && !walking.has(name))
@@ -670,7 +692,7 @@ function href(id,image=id){
 let current=0
 groups.forEach(([title,label,items],i)=>{
   const link=document.createElement('a')
-  const anchor=items===walks?'barrios':items===centro?'centro':items===poniente?'poniente':items===parque?'parque':items===ferrocarril?'ferrocarril':items===cine?'cine':items===litoral?'litoral':items===calles?'calles':items===abastos?'abastos':items===toros?'toros':'grupo'+i
+  const anchor=items===walks?'barrios':items===centro?'centro':items===poniente?'poniente':items===parque?'parque':items===ferrocarril?'ferrocarril':items===cine?'cine':items===litoral?'litoral':items===calles?'calles':items===abastos?'abastos':items===toros?'toros':items===infantil?'infantil':'grupo'+i
   link.textContent=label;link.href='#'+anchor
   el('nav').insertBefore(link,el('nav label'))
   const section=document.createElement('section')

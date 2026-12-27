@@ -1,4 +1,6 @@
 import { porLaPortada } from './accesos-feria.js'
+import { pasoAparcamiento, salidaAparcamiento } from './aparcamiento-feria.js'
+import { enlacesInfantiles, pasoInfantil, porLasBarracas } from './calle-infantil.js'
 import { places } from './almeria.js'
 import { linkFootpaths } from './enlaces-pie.js'
 import { gate, parcelaNoria, wheel } from './goleta-plan.js'
@@ -12,8 +14,9 @@ const desvio=[2986,parcelaNoria[1]]
 
 // La red del plano real conserva las calzadas de servicio. Una partida
 // puede reanudarse en un paso, pero no se corta por el medio de la calle.
-function cruce(x,z){
-  return Math.abs(z-236)<2.1 && Math.abs(x-2925.91)<3.87 ||
+function cruce(x,z,real){
+  return pasoAparcamiento(x,z,real) || pasoInfantil(x,z,real) ||
+    Math.abs(z-236)<2.1 && Math.abs(x-2925.91)<3.87 ||
     Math.abs(x-2942)<2.1 && Math.abs(z-256.8)<3.87 ||
     Math.abs(x-3003.66)<2.1 && Math.abs(z-462.5)<3.88 ||
     Math.abs(x-2938)<2.1 && [363.6,462.3,543].some(v=>Math.abs(z-v)<3.87) ||
@@ -25,8 +28,7 @@ function cruce(x,z){
 
 function paseo(origen,destino,ruta,activity,from,to,hint,aliases){
   const {points,edges}=ruta
-  origen.parkWalk=destino.parkWalk={points,edges,activity,from,to,hint,aliases,
-    hour:origen.hour,onCrossing:cruce}
+  origen.parkWalk=destino.parkWalk={points,edges,activity,from,to,hint,aliases,hour:origen.hour}
   return origen.parkWalk
 }
 
@@ -71,6 +73,18 @@ function desdePortada(city,entrada,inicio,noria,fin){
     'Pasa bajo los balcones, sigue los arcos de luces y gira a la derecha al final de los puestos'
   return paseo(inicio,fin,ruta,'PaseoFeria',inicio.description,fin.description,hint,
     'recinto ferial puestos atracciones farolillos La Goleta')
+}
+
+// La salida del aparcamiento y la calle infantil forman parte del mismo
+// paseo. Se puede volver a la mesa desde las barracas por el cruce común.
+function hastaElCastillo(city,entrada,inicio,fin){
+  const ruta=walkingPath(inicio.access)
+  ruta.leg(...salidaAparcamiento(city,entrada))
+  ruta.leg('Portada de la Feria',entrada.p)
+  porLasBarracas(ruta)
+  return paseo(inicio,fin,ruta,'PaseoInfantil','Aparcamiento del Estadio','Feria infantil',
+    'Sigue las flechas del patito. Cruza la portada y gira a la derecha junto a la churrería para llegar al castillo.',
+    'feria infantil barracas patitos hinchable tómbola puestos Estadio de los Juegos Mediterráneos')
 }
 
 function hastaConciertos(city,mirador,escenario){
@@ -165,6 +179,11 @@ export function* paseoFeria(city){
   else rotuloPasaje(city,barrio,'Atracciones',[3036,236],noria.access,4.15)
   yield
   const calles=[streetWalk,...casetas.map(v=>v?.streetWalk).filter(Boolean)]
+  const enlaces=enlacesInfantiles(city)
+  for(const k of ['PuestosFeria','ChurrosFeria','AparcamientoFeria','BarracasFeria','FeriaInfantil']){
+    const tramo=vistas.get(k)?.streetWalk
+    if(tramo)calles.push(tramo)
+  }
   if(city.latigoFerial)puestosDeAdultos(city,fin,calles)
   const paseos=[ruta],escenario=vistas.get('Conciertos')
   if(escenario?.streetWalk){
@@ -178,6 +197,10 @@ export function* paseoFeria(city){
     if(cantante?.streetWalk)calles.push(cantante.streetWalk)
     yield
   }
-  yield* linkFootpaths(city,paseos,[],calles,cruce)
+  const aparcamiento=vistas.get('AparcamientoFeria'),infantil=vistas.get('FeriaInfantil')
+  if(aparcamiento && infantil)paseos.push(hastaElCastillo(city,entrada,aparcamiento,infantil))
+  const onCrossing=(x,z)=>cruce(x,z,city.survey)
+  for(const paseo of paseos)paseo.onCrossing=onCrossing
+  yield* linkFootpaths(city,paseos,enlaces,calles,onCrossing)
   noria.streetWalk.canJoin=streetWalk.canJoin
 }

@@ -45,6 +45,7 @@ import { checkActivities } from './actividades.mjs'
 import { checkGente } from './gente.mjs'
 import { checkCasetas } from './casetas-feria.mjs'
 import { checkPaseoFeria } from './paseo-feria.mjs'
+import { checkPuestosFeria } from './puestos-feria.mjs'
 import { checkAutoescuela } from './autoescuela.mjs'
 import { checkAndarax } from './andarax.mjs'
 import { checkAthletes } from './paso-pista.mjs'
@@ -67,6 +68,7 @@ export function checkDistricts(check,city,world,plan){
   checkGente(check,city,plan)
   checkCasetas(check,city,world,plan)
   checkPaseoFeria(check,city,world,plan)
+  checkPuestosFeria(check,city,world,plan)
   checkAutoescuela(check,city,plan)
   checkAndarax(check,city,plan)
   checkNueva(check,city,plan)

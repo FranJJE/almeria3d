@@ -5,6 +5,8 @@ import { escenario, escenarioFerial } from './escenario-ferial.js'
 import { casetaMunicipal, laPita, montarCaseta } from './casetas-feria.js'
 import { M, Mesh } from './mesh.js'
 import { TAU, pose, offset, random, seedAt, inside, outOfView } from './math.js'
+import { mostradorFeria, puestoFeria, ventaFeria } from './puestos-feria.js'
+import { parcelasFeria } from './parcelas-feria.js'
 import { plant } from './landscape.js'
 import { guirnalda } from './guirnalda.js'
 import { bulbs } from './portada.js'
@@ -12,7 +14,6 @@ import { letters } from './lettering.js'
 
 const white=0xfff4dd,cream=0xffd470,gold=0xf9aa22,ink=0x143046
 const shades=[0xbc2437,0x0d8056,0xf67b20,0x196ab4,0xbe2265,0x1a958d]
-const snacks=['CHURROS','PATATAS','TURRÓN','ALGODÓN','GOFRES','HELADOS']
 
 // A mark on the ground, one support at each verge, then lanterns on a
 // suspended cable. Adjacent runs alternate two sets of coloured paper.
@@ -30,48 +31,6 @@ function festoon(m,variant){
     const color=i%2?variant?0xff443d:0x78ded0:0xffdd9d
     m.loft([[y-.401,.095,.095,x,z],[y-.237,.187,.187,x,z],[y-.118,.171,.171,x,z],[y,.082,.082,x,z]],color,M.lamp,7)
     if(i%2===0)m.tri([a[0],a[1],0],[b[0],b[1],0],[x,y-.721,0],shades[i%5],M.cloth)
-  }
-}
-
-// Counters, individual products, canvas awnings and a lit fascia. All the
-// places serving food have their own lettering and a vendor behind the bar.
-function stall(m,i){
-  const c=shades[i]
-  // El faldón llega al pavimento en la bajada de Nueva Andalucía.
-  m.box(0,.081,0,6.42,2.041,4.35,c,M.metal)
-  m.box(0,1.137,0,6.59,.131,4.61,white,M.metal)
-  m.box(0,2.025,-2.131,6.397,1.714,.146,0xf3cb87,M.plaster)
-  m.box(0,2.867,0,6.87,.203,4.89,white,M.metal)
-  m.box(0,3.376,1.832,6.64,.832,.273,c,M.plaster)
-  bulbs(m,0,3.771,1.991,6.592,.109,cream)
-  bulbs(m,0,3.02,1.991,6.592,.112,white)
-  letters(m,snacks[i],[0,3.401,1.99],[1,0],5.91,.866)
-  for(const s of [-1,1]){
-    m.post(3.127*s,1.176,2.037,1.827,.054,c,M.metal)
-    m.post(3.127*s,1.17,-2.024,1.786,.118,c,M.metal,5)
-    m.box(s*2.35,1.372,1.849,1.385,.37,.617,0xc0c9cc,M.metal)
-    m.box(s*2.35,1.7,1.849,1.342,.307,.602,i%2?0xa9d3e2:0xff9446,M.glass)
-    m.box(s*2.35,1.899,1.849,1.461,.091,.69,i%2===0&&s>0?cream:white,M.lamp)
-  }
-  for(let j=0;j<16;j++){
-    const x=(j-8)*.438,b=x+.438,t=j%2?white:c
-    m.quad([x,2.855,1.82],[b,2.855,1.82],[b,2.524,3.261],[x,2.524,3.261],t,M.cloth)
-    m.quad([x,2.524,3.261],[b,2.524,3.261],[b,2.311,3.261],[x,2.311,3.261],t,M.cloth)
-    m.tri([x,2.314,3.261],[b,2.314,3.261],[x+.219,2.22,3.261],t,M.cloth)
-    m.box(x+.219,.518,2.179,.438,.89,.053,t,M.plaster)
-    m.post((j-7.5)*.37,1.29,-1.744,.633,.13,j%3?cream:c,M.plaster,5,.084)
-  }
-  m.box(0,1.263,-1.735,6.02,.083,.392,ink,M.metal)
-  m.box(0,2.705,1.706,6.133,.08,.134,white,M.lamp)
-  for(let k=0;k<6;k++){
-    const x=(k-2.5)*.432
-    if(i===3||i===5){
-      m.post(x,1.208,1.92,.291,.051,cream,M.plaster,5,.092)
-      m.ellipsoid(x,1.624,1.92,.163,.186,.166,k%2?0xf9b4cf:0x84e1de,M.cloth,5,4)
-    }else{
-      m.box(x,1.268,1.94,.37,.128,.471,0xd99047,M.plaster)
-      m.box(x,1.332,1.96,.29,.035,.43,k%2?0xecd26a:0xb15b30,M.plaster)
-    }
   }
 }
 
@@ -189,7 +148,10 @@ export class Fairground {
     const stand=(x,z,yaw,i)=>{
       if(!cabe(x,z,7.1,6.56,yaw) || !solid(x,z,6.51,4.52,yaw,3.376))return
       const y=city.land.platform(x,z,3.31,2.32,yaw,2.52)
-      add(stall,x,z,yaw,i,374,0,y)
+      const tipo=ventaFeria(x,z,i)
+      add(puestoFeria,x,z,yaw,tipo,374,0,y)
+      add(mostradorFeria,x,z,yaw,tipo,46,0,y)
+      city.fixture(offset([x,z],0,2.426,yaw),y+2.581,.428)
       const [u,v]=offset([x,z],i%2?.661:-.311,.81,yaw)
       city.vendors.push({x:u,z:v,y:y+.227,yaw:yaw+Math.PI,style:1+(i+3)%7,phase:x%12,gait:0,speed:0})
     }
@@ -223,6 +185,7 @@ export class Fairground {
       for(const x of [2949,2957,2965,2973,2981,2989,2997,3005,3013,3021]){
         stand(x,311+10.111*s,a,(Math.floor(x/8)+s+3)%6)
       }
+      yield
       for(const z of [157,165,173,181,189,197,205,213,260,268,277,286,294,324,332,340,348,356,364,372,380]){
         const tipo=Math.floor(r()*6)
         if(city.survey && s>0 && z<218)continue
@@ -308,6 +271,7 @@ export class Fairground {
         yield
       }
     }
+    yield* parcelasFeria(city,add,solid)
     explanada(world)
   }
   draw(list,{eye,time=0},dx,dz,cutoff){

@@ -2,6 +2,7 @@ import { M, UP } from './mesh.js'
 import { letters } from './lettering.js'
 import { forecourt } from './forecourt.js'
 import { paving,ribbon } from './suelo.js'
+import { reservasFeria } from './aparcamiento-feria.js'
 
 // Calle Acebo runs obliquely to the long parking aisles. Their southern
 // segments are progressively shorter as they approach the fountain.
@@ -26,7 +27,7 @@ function island(site,x,z,lamp,gap){
     else for(const s of [-1,1])m.ellipsoid(.045,.125,.721*s,.43,.183,.284,0x7d8c49,M.grass,5,3)
   })
 }
-function lane(site,left,right,from,to,key){
+function lane(site,left,right,from,to,key,salida=0){
   const {bays}=site
   const n=Math.floor((to-from)/2.455)
   if(n<2)return
@@ -42,6 +43,8 @@ function lane(site,left,right,from,to,key){
   for(const s of [-1,1]){
     bays(mid+s*(gap*.5-5.01),center,-s*Math.PI*.5,n,pitch,rate)
   }
+  // Desde el extremo más próximo a cada salida del Estadio.
+  if(salida)reservasFeria(site,mid,start+(salida>0?.5:n-.5)*pitch,pitch*salida,gap*.5-5.01)
 }
 function wayfinding(site,x,z,turn,number){
   const {m,prop,at,p,city}=site
@@ -68,10 +71,10 @@ function lot(site){
   ribbon(site,roadEdge,.185,0xe3dac4,M.plaster,-.075,true,.127)
   for(const [i,[a,b,v]] of north.entries()){
     for(const [low,high] of [[v,-90.46],[-85.95,-45.51],[-38.86,3.54],[7.34,51.25]]){
-      lane(site,a,b,low,high,i)
+      lane(site,a,b,low,high,i,i===north.length-1 && low>0?1:0)
     }
   }
-  for(const [i,[a,b,v,end]] of south.entries())lane(site,a,b,v+2.35,end-1.144,i)
+  for(const [i,[a,b,v,end]] of south.entries())lane(site,a,b,v+2.35,end-1.144,i,i===south.length-1?-1:0)
   for(const z of [-88.28,5.29]){
     ribbon(site,[[-1.88,z],[102.22,z]],2.244,0xdedacc,M.tile,.014)
     for(const x of [.21,16.18,32.355,52.14,70.18,86.1,102.21]){
