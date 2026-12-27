@@ -18,14 +18,14 @@ export function dock(city,x,y,z,yaw,finish){
   return stop
 }
 
-function allowed(city,p,yaw,anchors,margen=.557,plaza=false){
+function allowed(city,p,yaw,anchors,margen=.557,desnivel=0){
   for(const d of [0,.781,-.781]){
     const [x,z]=offset(p,.051,d,yaw)
     if(city.net.surface(x,z,margen,true) || city.net.surface(x,z,.117) || city.collision(x,z,.48))return false
     // Los aparcamientos en plaza se apoyan de extremo a extremo
     // en sus losas. Mantener el veto a escaleras, rampas y tarimas.
     const piso=city.stepAt(x,z)
-    if(plaza?piso==null || Math.abs(piso-city.land.base(x,z))>.111:piso!=null)return false
+    if(desnivel?piso==null || Math.abs(piso-city.land.base(x,z))>desnivel:piso!=null)return false
   }
   for(const q of anchors)if(Math.abs(q[0]-p[0])<4.2 && distance(q,p)<4.156)return false
   for(const lane of city.promenades||[]){
@@ -38,11 +38,16 @@ function allowed(city,p,yaw,anchors,margen=.557,plaza=false){
 // Las distancias siguen el eje de la fila. Conservar la semilla del
 // nodo cartográfico, la orientación y el orden de los préstamos.
 function filaCentro(x,z){
+  // Las dos filas existentes descansan en el pavimento de los nuevos
+  // andenes. El borde del Parque Nuevo gana hasta 24 cm respecto a la
+  // rasante de la manzana. Conservar los soportes y los préstamos.
+  if(len2(x+120.11,z-565.22)<.142)return {u:0,v:0,desnivel:.25}
+  if(len2(x+58.41,z-771.72)<.142)return {u:0,v:0,desnivel:.111}
   // Las Velas, paralela al carril bici y al oeste de los parterres.
-  if(len2(x-86.35,z-594.54)<.142)return {u:0,v:-2.081,plaza:true}
-  if(len2(x-5.93,z+161.07)<.142)return {u:0,v:0,plaza:true}
+  if(len2(x-86.35,z-594.54)<.142)return {u:0,v:-2.081,desnivel:.111}
+  if(len2(x-5.93,z+161.07)<.142)return {u:0,v:0,desnivel:.111}
   // Las dos filas de la Escuela de Arte se apoyan en Pablo Cazard.
-  if(len2(x+25.83,z-334.81)<.142 || len2(x+22.75,z-321.57)<.142)return {u:0,v:0,plaza:true}
+  if(len2(x+25.83,z-334.81)<.142 || len2(x+22.75,z-321.57)<.142)return {u:0,v:0,desnivel:.111}
   // En Juan Lirola las horquillas siguen el bordillo de Orberá.
   // Las partidas de la primera versión peatonal guardaban el giro
   // de la bocacalle. Asociar cada bici a su soporte anterior.
@@ -71,7 +76,7 @@ function stand(city,x,z,capacity,anchors,localName){
       for(let j=0;j<desired+4;j++){
         const d=(j-(desired+3)*.5)*pitch
         const p=offset(center,d,s,yaw)
-        if(!allowed(city,p,yaw,anchors,road.e.margenBici,ajuste?.plaza)){run=[];continue}
+        if(!allowed(city,p,yaw,anchors,road.e.margenBici,ajuste?.desnivel)){run=[];continue}
         run.push(p)
         if(run.length>desired)run.shift()
         if(run.length<2)continue

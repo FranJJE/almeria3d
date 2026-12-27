@@ -572,9 +572,12 @@ export function checkCentroActual(check,city,world,plan){
     }
   })
 
-  check(plan+' · Centro y Rambla apoyan los aparcabicis de Purchena y las Velas en las losas de las plazas',()=>{
+  check(plan+' · Centro y Rambla apoyan los aparcabicis de las plazas, el Parque Nuevo y Levante en las losas',()=>{
     const sim=new Simulation(city)
-    for(const [x,z,n,calle] of [[5.93,-161.07,4,'Puerta de Purchena'],[84.55,593.55,6,'Avenida Reina Regente']]){
+    for(const [x,z,n,calle] of [
+      [5.93,-161.07,4,'Puerta de Purchena'],[84.55,593.55,6,'Avenida Reina Regente'],
+      [-120.11,565.22,6,'Parque Nicolás Salmerón'],[-58.41,771.72,4,'Calle Nicolás Salmerón']
+    ]){
       const cerca=p=>distance([x,z],p)<3.6
       const soportes=city.streetProps.filter(o=>o.type==='bikeStand' && cerca(at(o)))
       assert.equal(soportes.length,n,calle)
@@ -609,7 +612,8 @@ export function checkCentroActual(check,city,world,plan){
     // ediciones del mapa. La posición distingue las distintas filas.
     for(const [id,x,z,a,b] of [[116,83.913,594.663,83.913,594.663],
       [116,180.638,-61.789,182.636,-61.001],[117,182.489,-63.933,180.339,-62.657],
-      [377,545.36,-295.003,546.169,-294.728],[435,59.645,-28.738,59.645,-28.738]]){
+      [108,-118.312,566.519,-118.312,566.519],[109,-119.843,565.413,-119.843,565.413],
+      [372,-59.298,773,-59.298,773],[377,545.36,-295.003,546.169,-294.728],[435,59.645,-28.738,59.645,-28.738]]){
       const s=reabrir(id,x,z)
       assert.ok(s.bike && !s.bike.lights && s.bike.speed===0)
       assert.ok(distance(at(city.bicycles[s.bike.home]),[a,b])<.1)
