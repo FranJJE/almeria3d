@@ -3,6 +3,7 @@ import { contorno, frente, paño, volumen } from './levante-arquitectura.js'
 import { along, bounds, distance, offset } from './math.js'
 import { M } from './mesh.js'
 import { alturaPalacio, alzada, anchoAcceso, cajaEscalera, casaLirola, dintel, distribucionPalacio, huella, peldanos } from './palacio-provincial.js'
+import { connectStreet } from './paseos.js'
 import { mesaCalle } from './terrazas-centro.js'
 import { walkLevel } from './suelo.js'
 import { vistaBarrio } from './vistas-barrio.js'
@@ -146,4 +147,18 @@ export function* diputacion(world){
   vistaBarrio(city,'Centro',{key:'NavarroRodrigo',description:'Portada de la Diputación · Navarro Rodrigo',
     aliases:real?['Calle Navarro Rodrigo']:['Calle Navarro Rodrigo','Juan Leal'],access:real?p(1.194,2.284):p(3.887,9.911),
     face:p(-.138,.102),hour:13.217,pitch:real?-.537:-.321})
+  // Desde el bordillo se encuadra el balcón con las banderas. Al
+  // subir por el eje del zaguán quedan libres los dos pasamanos.
+  const entrada={key:'ZaguanLirola',description:'Zaguán de la Diputación',aliases:['Cancela de Juan Lirola'],
+    access:p(0,.414),face:p(0,-cajaEscalera),hour:21.22,pitch:-.134,continueOnFoot:true}
+  if(real){
+    const calle=p(0,4.441)
+    entrada.carAccess=calle
+    connectStreet(city,entrada,calle,p(0,2.185))
+    const frente={key:'PortadaLirola',description:'Balcón de la Diputación · Navarro Rodrigo, 17',
+      access:p(0,2.364),face:p(0,.01),hour:13.217,pitch:-.481,carAccess:calle,continueOnFoot:true}
+    connectStreet(city,frente,calle)
+    vistaBarrio(city,'Centro',frente)
+  }else connectStreet(city,entrada,entrada.access)
+  vistaBarrio(city,'Centro',entrada)
 }

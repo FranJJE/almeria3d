@@ -4,7 +4,7 @@
 
 **Para retomar el trabajo**
 
-Están revisados 48 de los 50 lugares. La última ronda va desde el Museo de la Guitarra (36) hasta la [plaza de las Flores](#un-café-en-la-plaza-de-las-flores) (48). La próxima visita es [Diputación y Reyes Católicos](http://127.0.0.1:4173/?real&offline&barrio=Centro&vista=NavarroRodrigo). El [plan de la ciudad](docs/hitos.md) recoge los dos repasos pendientes.
+Están revisados los **50 lugares** del [plan de la ciudad](docs/hitos.md). La última ronda va desde el Museo de la Guitarra (36) hasta [Diputación, Reyes Católicos y los colegios](#diputación-reyes-católicos-y-los-cuatro-colegios) (49 y 50). Para la próxima sesión queda propuesto el [entorno del Kiosko Matías](docs/hitos.md#propuestas-para-continuar) en las 500 Viviendas, empezando por Darrícal y la farmacia.
 
 El [plan de 50 puntos](docs/hitos.md) enlaza cada lugar con el juego. La lista se publicó en `c99181a` tras Méndez Núñez y los accesos del ferial. Desde `bb52775` y `cc22b36` funciona en ambos planos el [Paseo de la Fama](http://127.0.0.1:4173/?real&offline&plan=PaseoFama). Para leer una estrella directamente, prueba [Eduardo Fajardo](http://127.0.0.1:4173/?real&offline&buscar=Eduardo+Fajardo) o [Paula Echevarría](http://127.0.0.1:4173/?local&offline&buscar=Paula+Echevarria), pulsa **F** y amplía con **V**. También hay botones táctiles y **A** e **Y** en el mando.
 
@@ -287,7 +287,15 @@ El Cortijo Fischer se publicó en `1800867` (web `f3eec6f`) con 1.454 pruebas su
 - `src/hoteles-flores.js` detalla los pilares de la entrada, los adornos, las luces y la barra tras el cristal. `src/plaza-flores.js` conserva las seis mesas y enlaza las tres llegadas a pie desde el coche. Las pruebas de `tests/aceras-centro.mjs` recorren los accesos, comprueban las doce sillas y recuperan la partida de pie junto al café.
 - Pasaron las 75 pruebas dirigidas y se revisaron las vistas de día y de noche en WebGL 2 y por software. El visor abrió los 701 enlaces de la [galería](docs/galeria.html#centro) a pie y en coche. Se comprobaron los 179 destinos del plan.
 
-**Próximo punto del [plan de 50 lugares](docs/hitos.md) · 49, [Diputación y Reyes Católicos](http://127.0.0.1:4173/?real&offline&barrio=Centro&vista=NavarroRodrigo).** Revisar el palacio desde Navarro Rodrigo y los locales y portales hasta Méndez Núñez. Después repetir el paseo de los colegios desde Obispo Orberá hasta las Jesuitinas (50).
+### Diputación, Reyes Católicos y los cuatro colegios
+
+La plaza de las Flores se publicó en `df7f03f` (web `77782b4`). Pasaron las 1.456 pruebas y se verificaron los 83 archivos. El HTML sin conexión abre las tres vistas en WebGL 2 y por software.
+
+- **Punto 49.** Desde [Navarro Rodrigo, 17](http://127.0.0.1:4173/?real&offline&barrio=Centro&vista=PortadaLirola) se ven las tallas de la piedra y el balcón. La visita al [zaguán iluminado](http://127.0.0.1:4173/?real&offline&barrio=Centro&vista=ZaguanLirola) existe en ambos planos. Subir los nueve peldaños, guardar ante la cancela y volver al bordillo. En la cartografía incluida el [paseo por Reyes Católicos](http://127.0.0.1:4173/?real&offline&plan=PaseoReyes) pasa entre el [chaflán de Méndez Núñez](http://127.0.0.1:4173/?real&offline&barrio=Centro&vista=MendezNunez) y el [24 de Reyes Católicos](http://127.0.0.1:4173/?real&offline&barrio=Centro&vista=Reyes24). Para modificar los relieves, consultar `src/portada-diputacion.js` y `src/palacio-provincial.js`. Los dos escaparates se reparten entre `src/mendez-nunez.js` y `src/reyes-28.js`.
+- **Punto 50.** El [paseo desde Orberá](http://127.0.0.1:4173/?real&offline&plan=PaseoColegios) conserva las vistas generales y los vuelos. Las cuatro vistas de cerca de `src/colegios-centro.js` comparten el eje de cada fachada. Se han revisado el portón de la Compañía de María, el balcón de La Salle, la reja del Celia Viñas y la puerta del Stella Maris. Al aparcar junto a las Jesuitinas, el último tramo se ha reducido de 150 m a 12 m en el mapa incluido.
+- Las 144 pruebas dirigidas incluyen la ida y vuelta por la escalera, la partida guardada y la llegada desde el coche a las entradas de ambos planos. Las vistas se revisaron de día y de noche en WebGL 2 y por software. El visor comprobó 709 fichas de la [galería](docs/galeria.html#centro) a pie y en coche.
+
+**Siguiente propuesta.** Recorrer [Darrícal desde el Kiosko Matías](http://127.0.0.1:4173/?real&offline&buscar=Kiosko+Matías) hasta la farmacia. En [el plan](docs/hitos.md#propuestas-para-continuar) quedan también la vuelta por Azara y la continuación de Méndez Núñez hacia Javier Sanz.
 
 ## Gente de Almería · 26 de diciembre de 2026
 
@@ -432,7 +440,7 @@ Después de cada commit en `master`, publica las dos ramas juntas con `npm run p
 
 ## Qué ha quedado integrado
 
-- **M → Lugares → Rincones de barrio** ofrece 433 vistas en la cartografía incluida y 287 en el plano aproximado. Se ordenan desde la posición del jugador. La [guía de paseos](GUIA.md#paseos-por-los-34-barrios) incluye accesos directos a los Refugios, la Escuela de Arte, la ballena de La Goleta, Nube y el circuito de educación vial.
+- **M → Lugares → Rincones de barrio** ofrece 440 vistas en la cartografía incluida y 292 en el plano aproximado. Se ordenan desde la posición del jugador. La [guía de paseos](GUIA.md#paseos-por-los-34-barrios) incluye accesos directos a los Refugios, la Escuela de Arte, la ballena de La Goleta, Nube y el circuito de educación vial.
 - Los 34 barrios tienen llegada a pie o en coche y un banco disponible en ambos planos. Se mantienen los 79 lugares del recorrido, el guardado y los controles de teclado, mando y pantalla táctil.
 - Hay animaciones de descanso, lectura, conversación, café, pedaleo, columpios, bandadas, ropa al viento y navegación. Se revisaron las fachadas, las farolas, los bancos, los cruces con ciclistas y el menú en pantallas bajas.
 - Ambos planos incluyen el Teatro Cervantes. El mapa incluido incorpora además los museos de Almería y de la Guitarra, los depósitos de Santa Isabel y el Molino de la Torre. Se puede tocar la guitarra, manejar la compuerta del molino y ver la función desde el palco.

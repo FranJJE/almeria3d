@@ -105,8 +105,15 @@ function galeria({m,i,b,w,base,top,nivel,detalle}){
     return
   }
   m.box(x,y+.109,.506,ancho+.167,.517,.188,negro,M.metal)
-  letters(m,'COINBROKER, S.L.',[x,y+.211,.613],[1,0],3.344,.382,blanco)
-  if(detalle)letters(m,'CORREDURÍA DE SEGUROS',[x,y-.017,.613],[1,0],2.991,.146,blanco)
+  const rotulo=Math.min(3.344,ancho-.743)
+  letters(m,'COINBROKER, S.L.',[x+.215,y+.199,.613],[1,0],rotulo,.284,blanco)
+  if(detalle){
+    letters(m,'CORREDURÍA DE SEGUROS',[x+.215,y-.036,.613],[1,0],rotulo*.956,.139,blanco)
+    const u=x-rotulo*.5-.129
+    m.ellipsoid(u,y+.109,.615,.212,.212,.025,blanco,M.metal,14,4)
+    for(const s of [-1,1])m.ellipsoid(u+s*.063,y+.109,.638,.105,.165,.016,s<0?0x2a7668:0xb73453,M.metal,10,4)
+    m.box(x,y-.154,.55,ancho+.164,.042,.149,bronce,M.metal)
+  }
 }
 
 function oficinas(datos){
@@ -123,7 +130,15 @@ function oficinas(datos){
     paño(m,u,nivel-h*.5-.294,.095,vitrina,h-.849,0xf3eeeb,M.showcase,[.084,.755,.835,.996])
     if(detalle){
       for(const s of [-1,1])m.box(u+s*vitrina*.5,nivel-h*.5-.294,.119,.078,h-.856,.123,0xdedbd6,M.metal)
-      if(i===4)letters(m,'TUCTUC',[x+1.537,nivel-h*.5,.062],[1,0],3.511,.798,azul)
+      if(i===4){
+        letters(m,'TUCTUC',[x+1.537,nivel-h*.5,.062],[1,0],3.511,.798,azul)
+        // Registro empotrado y zócalo del lateral de Méndez Núñez.
+        const b=cota(x),a=x-.626
+        paño(m,a,b+.687,.052,.754,.933,bronce,M.metal)
+        paño(m,a,b+.687,.061,.724,.908,blanco,M.metal)
+        m.box(a+.269,b+.716,.076,.031,.093,.027,negro,M.metal)
+        m.box(x+1.453,b+.095,.066,5.542,.193,.112,piedra,M.marble)
+      }
     }
   }
   if(!chaflan){

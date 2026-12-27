@@ -22,6 +22,7 @@ import { ceremoniaRueda } from './rueda-lopez.js'
 import { paresRueda } from './pares-rueda.js'
 import { pasajeAvenida } from './pasaje-avenida.js'
 import { paseo49 } from './paseo-49.js'
+import { connectStreet } from './paseos.js'
 import { vistaBarrio } from './vistas-barrio.js'
 import { zaragoza } from './reyes-12.js'
 
@@ -66,11 +67,18 @@ export function* reyesCatolicos(world){
   if(real)yield* comercios(world)
   yield* mobiliarioReyes(world)
   yield
-  const vista=(key,description,access,face,pitch,hour)=>vistaBarrio(city,'Centro',{
-    key,description,access,face,pitch,hour,
-    carAccess:real?[121.18,240.1]:[131.02,258.31]
-  })
+  const vista=(key,description,access,face,pitch,hour)=>{
+    const punto={key,description,access,face,pitch,hour,carAccess:real?[121.18,240.1]:[131.02,258.31]}
+    if(real && key!=='ReyesCatolicos'){
+      punto.continueOnFoot=true
+      connectStreet(city,punto,access)
+    }
+    vistaBarrio(city,'Centro',punto)
+  }
   vista('ReyesCatolicos','Calle Reyes Católicos',real?[144.71,153.63]:[129.17,178.32],
     real?[140.22,114.69]:[128.24,150.67],-.146,13.52)
-  if(real)vista('MendezNunez','Reyes Católicos con Méndez Núñez',[147.825,152.221],[138.417,147.037],-.255,11.31)
+  if(real){
+    vista('MendezNunez','Reyes Católicos con Méndez Núñez',[147.825,152.221],[138.417,147.037],-.255,11.31)
+    vista('Reyes24','Reyes Católicos, 24 · Esquina de Méndez Núñez',[145.353,149.618],[136.27,161.24],-.127,12.682)
+  }
 }

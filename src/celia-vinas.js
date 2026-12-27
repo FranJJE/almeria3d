@@ -234,6 +234,22 @@ export function celia(m,w,detalle){
     }
   }
   for(const v of [1.191,4.897,5.893])m.box(0,v,.171,4.26,.106,.131,hierro,M.metal)
+  if(detalle){
+    // Franja superior de vidrio, travesaños y cuadrantes de forja
+    // detrás del fuste estriado. La zanca de la rampa sigue libre.
+    paño(m,0,5.396,.245,4.132,.876,0x43535c,M.window)
+    for(let i=-4;i<=4;i++)m.box(i*.509,5.396,.265,.042,.955,.042,hierro,M.metal)
+    for(const s of lados){
+      m.box(s*1.07,1.007,.224,2.013,.655,.051,0x302a2a,M.metal)
+      m.box(s*1.07,3.942,.241,2.004,.063,.074,hierro,M.metal)
+      for(const x of [.566,1.57]){
+        const v=a=>[s*x+.374*Math.cos(a),4.413+.373*Math.sin(a),.247]
+        for(let i=0;i<12;i++)m.tube(v(i*TAU/12),v((i+1)*TAU/12),.021,.021,hierro,M.metal,5,false)
+      }
+    }
+    paño(m,-3.657,2.203,.251,.421,.327,0x7f6d59,M.metal)
+    for(let i=0;i<3;i++)paño(m,-3.657,2.141+i*.067,.265,.317,.014,crema,M.metal)
+  }
   m.box(0,6.622,.348,7.779,.729,.953,cal,M.marble)
   letters(m,'I.E.S. CELIA VIÑAS',[.024,6.576,.84],[1,0],5.73,.588,0x7d5326)
   letters(m,'I.E.S. CELIA VIÑAS',[0,6.604,.849],[1,0],5.73,.588,0xd19633)

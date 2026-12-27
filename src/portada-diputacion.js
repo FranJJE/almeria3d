@@ -23,6 +23,26 @@ export function palmeta(m,x,y,z){
   paño(m,x,y+.015,z+.056,.213,.047,oro)
 }
 
+// La cinta de piedra se enrolla por parejas sobre los dinteles.
+// Las rosetas centrales quedan por delante de las puntas de las hojas.
+export function roleos(m,y,z){
+  const cara=[0,0,1]
+  for(const s of [-1,1]){
+    for(const [x,r] of [[.263,.132],[.646,.093]]){
+      const p=(j,d)=>{
+        const a=j*.515-1.947,b=r*(1-j/15)+d
+        return [s*(x+b*Math.cos(a)),y+.015+b*Math.sin(a),z]
+      }
+      for(let j=0;j<12;j++){
+        m.quad(p(j,0),p(j+1,0),p(j+1,.04),p(j,.04),j<6?crema:oro,M.marble,[0,0,1,1],cara)
+      }
+      m.tri([s*(x+.035),y-.079,z],[s*(x+.332),y-.128,z],[s*(x+.186),y+.061,z+.046],oro,M.marble,cara)
+    }
+  }
+  m.ellipsoid(0,y+.024,z,.092,.112,.064,oro,M.marble,7,4)
+  palmeta(m,0,y-.089,z+.056)
+}
+
 export function portadaTallada(m){
   for(const s of [-1,1]){
     circulo(m,s*1.478,3.073,.277,.162,.024,oro)
@@ -33,11 +53,13 @@ export function portadaTallada(m){
       m.tri([s*x-.069,4.011,.38],[s*x,3.914,.415],[s*x+.069,4.011,.38],crema,M.marble)
     }
   }
-  for(const s of [-1,1])for(let i=1;i<=3;i++){
-    const x=s*(i*.221-.095)
-    circulo(m,x,4.846,.379,.111-.012*i,.034,crema)
+  roleos(m,4.866,.386)
+  // Sobre la puerta, el montante lleva tres flores enmarcadas.
+  for(const x of [-.723,0,.723]){
+    circulo(m,x,3.981,.087,.113,.023,hierro,M.metal)
+    for(const u of [-.07,.07])circulo(m,x+u,3.981,.088,.034,.014,hierro,M.metal)
   }
-  circulo(m,0,3.996,.088,.096,.029,hierro,M.metal)
+  for(const h of [3.787,4.173])paño(m,0,h,.084,2.142,.022,hierro,M.metal)
 }
 
 export function rejaBaja(m,ancho){
@@ -65,6 +87,12 @@ export function cancela(m,alto,fondo){
     for(const d of [-.29,.29])paño(m,x+d,alto+1.092,fondo+.058,.035,1.717,dorado,M.iroko)
     for(const h of [.402,1.37,1.875])paño(m,x,alto+h,fondo+.062,.62,.042,dorado,M.iroko)
     m.box(s*.131,alto+1.041,fondo+.087,.037,.433,.064,0xc7994e,M.metal)
+  }
+  for(const s of [-1,1]){
+    const x=s*.401
+    paño(m,x,alto+.21,fondo+.052,.672,.345,0x51341f,M.iroko)
+    paño(m,x,alto+.21,fondo+.063,.534,.211,dorado,M.iroko)
+    paño(m,x,alto+1.179,fondo+.07,.04,1.437,madera,M.iroko)
   }
   const r=.824,y=3.331,z=fondo+.071
   arco(m,0,y,z,r,.048,dorado,18)

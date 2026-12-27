@@ -1,6 +1,7 @@
 import { distance, heading, offset, pose } from './math.js'
 import { M } from './mesh.js'
 import { contorno, frente, paño, volumen } from './levante-arquitectura.js'
+import { connectStreet } from './paseos.js'
 import { vistaBarrio } from './vistas-barrio.js'
 import { plant } from './landscape.js'
 import { compania, lateralCompania, tapiaCompania } from './compania-maria.js'
@@ -65,6 +66,15 @@ const nombres={
   Jesuitinas:['Jesuitinas','Jesuitina','Jesutina','Stella Maris','Colegio Stella Maris']
 }
 
+// Las puertas se miden desde el mismo eje que los alzados. No mover
+// las vistas generales que enlazan los paseos y los vuelos escolares.
+const portales={
+  CompaniaMaria:['PuertaCompania','Portón de la Compañía de María',-.377,4.676,-.293],
+  LaSalle:['BalconSalle','Balcón de La Salle',.33,5.106,-.433],
+  CeliaVinas:['PuertaCelia','Columnas del Celia Viñas',.384,3.18,-.354],
+  Jesuitinas:['PuertaStella','Portada del Stella Maris',0,4.134,-.143]
+}
+
 function visita(city,sede,barrio,key,description,aliases,toma,hour,vuelo){
   if(!sede)return
   const [u,v,pitch,t=0,carAccess]=toma
@@ -77,6 +87,13 @@ function visita(city,sede,barrio,key,description,aliases,toma,hour,vuelo){
     vista.panorama=[...centro,5,heading(camara,centro),distance(camara,centro),alto]
   }
   vistaBarrio(city,barrio,vista)
+  const [id,nombre,x,z,inclinacion]=portales[key]
+  const puerta={key:id,description:nombre,access:sede.punto(x,z),
+    face:sede.punto(0,0),pitch:inclinacion,hour,carAccess,continueOnFoot:true}
+  // En las Jesuitinas la vía más próxima es un ramal a pie que obliga
+  // a rodear la manzana. Entrar desde la Rambla entre los dos árboles.
+  connectStreet(city,puerta,city.survey && key==='Jesuitinas'?[260.93,348.59]:puerta.access)
+  vistaBarrio(city,barrio,puerta)
 }
 
 // En la acera de levante los árboles forman una sola hilera a seis

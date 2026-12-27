@@ -21,7 +21,7 @@ import { districtRooms } from '../src/rooms.js'
 import { at, Simulation } from '../src/simulation.js'
 import { walkLevel } from '../src/suelo.js'
 import { Traffic } from '../src/traffic.js'
-import { follow } from './a-pie.mjs'
+import { advance, follow } from './a-pie.mjs'
 import { checkAcerasCentro, paso } from './aceras-centro.mjs'
 import { checkJovellanos } from './jovellanos.mjs'
 import { checkBelen } from './belen.mjs'
@@ -33,13 +33,14 @@ import { checkVelas } from './plaza-velas.mjs'
 import { checkMuseo } from './museo.mjs'
 
 const comunes=[
-  ['Centro','CompaniaMaria Orbera Apolo EMMA FuentePurchena Amalia TenorIribarne Diputacion NavarroRodrigo ReyesCatolicos Educador Banesto Ficus Hacienda CasinoCultural FuenteCircular PaseoFama EstrellasCervantes'],
-  ['Altamira','LaSalle'],['Oliveros','CeliaVinas Jesuitinas Telamones Prevision Pakyta']
+  ['Centro','CompaniaMaria Orbera Apolo EMMA FuentePurchena Amalia TenorIribarne Diputacion NavarroRodrigo ZaguanLirola ReyesCatolicos Educador Banesto Ficus Hacienda CasinoCultural FuenteCircular PaseoFama EstrellasCervantes'],
+  ['Centro','PuertaCompania'],['Altamira','LaSalle BalconSalle'],
+  ['Oliveros','CeliaVinas PuertaCelia Jesuitinas PuertaStella Telamones Prevision Pakyta']
 ]
 const incluidas=[
   ['Centro','Obelisco SantosZarate MercadoOrbera AguilarCampoo NaveMercado CirculoMercantil Canillo JuanLeal PabloCazard'],
   ['Centro','VirgenMar Milagro Marimorena'],
-  ['Centro','MendezNunez SanNicolas TaxiOrbera TaxiTamayo RelojPaseo CasaSindical CasaNavarro28 Almericentro CasaLangle GranAvenida'],
+  ['Centro','MendezNunez Reyes24 PortadaLirola SanNicolas TaxiOrbera TaxiTamayo RelojPaseo CasaSindical CasaNavarro28 Almericentro CasaLangle GranAvenida'],
   ['Altamira','FuenteSalle CentenarioSalle PlazaRambla Artero Concordia PabellonSalle'],
   ['Barrio Alto','CascadaLateral'],
   ['Oliveros','CeliaRambla MiradorRambla Gamberro FuenteJesutina CaridadUniversal HermanosMachado PlazaVillaespesa Aplauso'],
@@ -186,6 +187,23 @@ export function checkCentroActual(check,city,world,plan){
     assert.ok(city.buildings.filter(b=>b.frentesCentro).length>100)
   })
 
+  check(plan+' · Dejar el coche y seguir hasta la Diputación y los cuatro portales de los colegios',()=>{
+    const puertas=[['Centro','ZaguanLirola',9],['Centro','PuertaCompania',37],['Altamira','BalconSalle',13],
+      ['Oliveros','PuertaCelia',6],['Oliveros','PuertaStella',14]]
+    if(city.survey)puertas.push(['Centro','PortadaLirola',5],['Centro','Reyes24',98],['Centro','MendezNunez',99])
+    for(const [barrio,key,tope] of puertas){
+      const sim=new Simulation(city),lugar=districtEntry(barrio,key)
+      assert.ok(sim.visit(lugar,true) && sim.drive,key)
+      assert.ok(sim.walkPreview?.total<tope,key)
+      advance(sim,.35)
+      sim.interact()
+      advance(sim,1.85)
+      assert.ok(!sim.drive && sim.route,key)
+      follow(sim,sim.route.points.slice(1))
+      assert.ok(distance(at(sim.player),sim.resolve(lugar).access)<.3,key)
+    }
+  })
+
   check(plan+' · Centro y Rambla abren el zaguán de la Diputación y conservan la calle ante los miradores',()=>{
     const b=city.buildings.find(o=>o.palacio)
     assert.ok(b?.modelo)
@@ -196,6 +214,14 @@ export function checkCentroActual(check,city,world,plan){
     const f=frente(b.palacio.perfil,2),p=(u,v)=>offset([f.x,f.z],u,v,f.yaw)
     paso(city,p(-f.w*.5,1.353),p(f.w*.5,1.353))
     const sim=new Simulation(city)
+    const zaguan=districtEntry('Centro','ZaguanLirola')
+    assert.ok(sim.visit(zaguan,false))
+    assert.ok(distance(at(sim.player),p(0,.414))<.04)
+    follow(sim,[p(0,-3.527)])
+    const regreso=new Simulation(city)
+    regreso.resumeFrom(restorable(snapshot(sim),city.map))
+    assert.ok(distance(at(regreso.player),p(0,-3.527))<.18)
+    follow(regreso,[p(0,2.052)])
     for(const u of [0,.632,-.632]){
       const calle=p(u,2.489),cancela=p(u,-3.527)
       paso(city,calle,cancela)

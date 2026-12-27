@@ -137,6 +137,22 @@ function portada(m,detalle){
   silleria(m,0,7.63,detalle)
   m.tri([-3.82,17.35,.221],[3.82,17.35,.221],[0,18.6,.221],caliza,M.marble)
   vano(m,0,-.196,4.52,.273,1.266,detalle,true)
+  if(detalle){
+    // Tablones y clavazón de las dos hojas. La imposta separa el
+    // medio punto de la parte rectangular del portón.
+    for(const s of lados){
+      for(let j=1;j<=6;j++)paño(m,s*.189*j,2.246,.322,.014,4.477,0x542f1f,M.iroko)
+      for(const y of [.762,2.599,3.587]){
+        m.box(s*.637,y,.336,1.195,.078,.042,0x78462b,M.iroko)
+        for(const x of [.141,.612,1.112])m.ellipsoid(s*x,y,.362,.033,.033,.021,bronce,M.metal,6,3)
+      }
+      m.box(s*.134,1.237,.349,.112,.341,.036,bronce,M.metal)
+      m.box(s*.134,1.296,.392,.052,.212,.088,0xb18550,M.metal)
+      m.box(s*2.174,1.453,.282,.209,.347,.122,bronce,M.metal)
+      for(let j=0;j<4;j++)paño(m,s*2.174,1.413+j*.046,.349,.137,.018,arenisca)
+    }
+    m.box(0,4.493,.34,2.538,.132,.153,0x613720,M.iroko)
+  }
   for(const r of [1.507,1.754,1.95])arco(m,0,4.52,.314+.118*r,r,.163,r===1.754?arenisca:caliza,22)
   for(const s of lados){
     const x=s*1.677

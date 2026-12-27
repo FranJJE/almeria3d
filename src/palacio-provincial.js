@@ -4,7 +4,7 @@ import { paño, volumen } from './levante-arquitectura.js'
 import { M } from './mesh.js'
 import { pose } from './math.js'
 import { forjaLirola, miradorLirola } from './miradores-diputacion.js'
-import { cancela, palmeta, portadaTallada, rejaBaja } from './portada-diputacion.js'
+import { cancela, palmeta, portadaTallada, rejaBaja, roleos } from './portada-diputacion.js'
 import { drawFronts } from './tiendas.js'
 
 const crema=0xf1dbb8,arena=0xceb087,ocre=0xb99c75,blanco=0xf6f3e7,hierro=0x302a25
@@ -112,7 +112,14 @@ function vano(m,{principal,distancia,centro,arco,detalle,sotano}){
     if(!arco){
       m.box(0,4.517,.123,2.153,.214,.359,arena,M.marble)
       m.box(0,4.651,.131,2.318,.084,.524,crema,M.marble)
-      if(detalle)for(let k=-2;k<=2;k++)
+      if(principal){
+        roleos(m,4.79,.215)
+        m.box(0,1.41,.131,2.056,.087,.447,crema,M.marble)
+        for(const s of lados){
+          m.box(s*.921,4.338,.263,.146,.267,.165,crema,M.marble)
+          palmeta(m,s*.921,4.125,.348)
+        }
+      }else for(let k=-2;k<=2;k++)
         m.ellipsoid(k*.173,4.721,.133,.107,.166-.036*Math.abs(k),.096,piedra,M.marble,6,3)
     }
     if(!arco && sotano){
@@ -200,7 +207,23 @@ function entrada(m,bajo,detalle){
     m.box(s*(medio+.05),2.073,-largo/2,.107,4.407,largo+.144,ocre,M.marble)
     m.tube([s*.921,1.019,-.034],[s*.921,2.197,-peldanos*huella],.037,.037,cobre,M.metal,7)
   }
+  // Perfiles de piedra y paños de mármol a ambos lados de la escalera.
+  for(const s of lados){
+    const x=s*(medio-.012)
+    for(let i=0;i<5;i++){
+      const z=-(i+.5)*largo/5,b=1.054+.17*i
+      m.box(x,b/2,z,.028,b,largo/5-.019,0x846c58,M.marble)
+      m.box(x,b+.043,z,.064,.076,largo/5,arena,M.marble)
+    }
+    for(const v of [.137,1.486,2.737]){
+      const y=1.019+1.178*(v-.034)/(peldanos*huella-.034)
+      m.tube([s*.92,y-.06,-v],[x,y-.158,-v],.022,.028,cobre,M.metal,6)
+    }
+  }
+  m.box(0,dintel-.062,-3.017,.394,.129,.394,cobre,M.metal)
+  m.box(0,dintel-.153,-3.017,.301,.083,.301,0xffdb9c,M.lamp)
   m.box(0,-.058,.113,2.158,.136,.351,crema,M.marble)
+  for(const v of [.017,.096,.175,.254])m.box(0,.015,v,2.133,.008,.024,ocre,M.marble)
   for(let i=1;i<=peldanos;i++){
     const y=i*alzada
     m.box(0,y-.078,-(i-.5)*huella,anchoAcceso,.157,huella,crema,M.marble)

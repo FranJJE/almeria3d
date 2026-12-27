@@ -200,6 +200,16 @@ export function laSalle(m,w,detalle){
     for(let i=-4;i<=4;i++)paño(m,.268*i,4.026,.396,.008,.68,0xd2c7b7)
     paño(m,0,4.026,.396,2.679,.009,0xd2c7b7)
     m.box(0,3.517,.227,2.648,.098,.28,marco,M.marble)
+    // El paño central del balcón es macizo, con un escudo entre los calados.
+    m.box(0,5.788,.548,.526,.566,.083,marco,M.marble)
+    m.ellipsoid(0,5.79,.596,.224,.247,.057,piedra,M.marble,12,5)
+    m.ellipsoid(0,5.79,.62,.193,.206,.063,cal,M.marble,12,5)
+    for(const s of lados){
+      m.box(s*1.572,4.618,.252,.714,.086,.626,marco,M.marble)
+      m.box(s*1.572,3.414,.247,.662,.1,.567,piedra,M.marble)
+      m.box(s*.131,1.251,.305,.038,.482,.082,oro,M.metal)
+    }
+    for(let i=-5;i<=5;i++)m.box(i*.239,4.581,.253,.123,.138,.26,piedra,M.marble)
   }
   letters(m,'LA SALLE',[.034,3.995,.405],[1,0],2.492,.671,oro)
   letters(m,'LA SALLE',[0,4.031,.422],[1,0],2.492,.671,azul)
@@ -232,6 +242,14 @@ function accesoStella(m,detalle){
   for(let i=0;i<10;i++)paño(m,-1.132+i*.11,1.112,.21,.019,2.313-i%2*.14,hierro,M.metal)
   for(const y of [.42,.507,1.27,1.354,2.049,2.152])
     paño(m,-.618,y,.222,1.197,.024,hierro,M.metal)
+  // La segunda verja y las hojas de vidrio se ven a través del paso derecho.
+  paño(m,.448,1.126,.148,.716,1.948,0x273b42,M.glass)
+  for(const s of lados){
+    m.box(s*1.287,1.282,.139,.064,2.548,.107,0x736059,M.metal)
+    for(const y of [1.667,1.88])paño(m,.45+s*.186,y,.189,.357,.026,0x809292,M.metal)
+  }
+  for(const y of [.565,1.428,1.946])m.box(.396,y,.184,.88,.041,.059,hierro,M.metal)
+  for(let j=0;j<5;j++)oculo(m,.084+j*.158,1.55,.191,.064,0x647783,hierro,true)
   m.box(.689,1.115,.234,.039,.461,.075,0xb2aca3,M.chrome)
   m.box(0,.012,.118,2.736,.286,.462,0xa59486,M.marble)
   m.box(1.524,2.371,.103,.213,.174,.059,0x333632,M.metal)

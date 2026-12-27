@@ -93,11 +93,23 @@ function peluqueria(m,t,w,h,detalle){
     if(detalle){
       for(const s of [-1,1])m.box(u+s*ancho*.5,1.247,.138,.059,2.434,.161,0xb7afa4,M.metal)
       m.box(u,.073,.139,ancho,.12,.258,0x776b58,M.marble)
-      if(i===1)m.box(u+.592,1.276,.248,.041,.884,.118,oro,M.chrome)
+      if(i===1){
+        m.box(u+.592,1.276,.248,.041,.884,.118,oro,M.chrome)
+        m.box(u,2.411,.145,ancho+.217,.058,.218,oro,M.metal)
+        paño(m,u-.49,1.674,.144,.386,.308,0xdedbc3)
+        paño(m,u-.49,1.736,.148,.327,.055,oro)
+      }else{
+        m.box(u,1.222,.136,.047,2.414,.108,0xb7afa4,M.metal)
+        for(let j=0;j<3;j++)m.box(u,2.258+j*.052,.131,ancho,.024,.021,oro,M.metal)
+      }
     }
   }
-  letters(m,'A&J',[0,3.368,.116],[1,0],2.467,1.17,oro)
-  letters(m,'PELUQUERÍA Y TALLER DE POSTICERÍA',[0,2.827,.114],[1,0],w-.834,.288,oro)
+  if(detalle){
+    for(let i=1;i<5;i++)paño(m,w*(i/5-.5),3.251,.049,.012,1.529,0xb29983)
+    for(const b of [2.614,3.744])paño(m,0,b,.049,w,.011,0xb29983)
+  }
+  letters(m,'A&J',[0,3.428,.116],[1,0],2.271,.894,oro)
+  letters(m,'PELUQUERÍA Y TALLER DE POSTICERÍA',[0,2.768,.114],[1,0],Math.min(5.916,w-.834),.261,oro)
   for(const s of [-1,1])m.box(s*(w/2-.157),1.904,.112,.257,4.37,.237,0xbfa182,M.marble)
   return true
 }
