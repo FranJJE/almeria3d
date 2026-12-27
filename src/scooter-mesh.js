@@ -1,6 +1,7 @@
 import { drawArm, drawLeg } from './limbs.js'
 import { M, Mesh } from './mesh.js'
 import { TAU, clamp, mix, mul, point, pose } from './math.js'
+import { jinete } from './golpes.js'
 import { riderPose } from './equilibrio.js'
 import { joint,bone } from './transfer.js'
 import { curvedLine, interp, patch, rounded, sample } from './surface.js'
@@ -217,6 +218,10 @@ export class ScooterView{
       const id=k+(s.lights?26:0)+(s.lane?52:0)
       if(!this.digits[id]){const m=new Mesh();display(m,k,s.lights,!!s.lane);this.digits[id]=this.r.upload(m)}
       draw(this.digits[id],mul(headset,screen))
+    }
+    if(s.golpe){
+      if(!inside && !hidden)this.people?.draw(items,jinete({...p,golpe:s.golpe,style},this.helmet),style,time)
+      return
     }
     // A planted right foot at rest. Lift it during push-off, then brace
     // both feet on the deck. Solve the knees and elbows after steering.

@@ -1,8 +1,11 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { avanzarGolpes,caidaPose,impulso,inercia,puntoContacto } from '../src/golpes.js'
+import { avanzarGolpes,caidaPose,impulso,inercia,jinete,puntoContacto } from '../src/golpes.js'
 import { chassis,contact,standing } from '../src/contactos.js'
 import { bodySpec,coupe,trafficSpec } from '../src/body-spec.js'
+import { moveBus } from '../src/bus-control.js'
+import { bikeStep,newBike } from '../src/bicicleta.js'
+import { newScooter,scooterStep } from '../src/scooter.js'
 import { driveCar } from '../src/driving.js'
 import { newDriver } from '../src/simulation.js'
 import { Traffic } from '../src/traffic.js'
@@ -156,7 +159,9 @@ test('Quien va en bici o patinete vuelca hacia el lado del golpe y vuelve a roda
   const a={id:3,x:.4,z:-6,y:0,yaw:Math.PI/2,speed:4,style:2,steer:0,lean:0,e:s.e,dist:20}
   s.traffic.riders.list.push(a)
   s.tick(1.5,0,{brake:true})
-  assert.ok(Math.abs(a.lean)>1.2)
+  // Empujado hacia su izquierda desde el sur, y el balanceo positivo
+  // tumba hacia la izquierda.
+  assert.ok(a.golpe.lado===-1 && a.lean>1.2,a.lean)
   s.tick(7,0,{brake:true})
   assert.equal(a.golpe,null)
   assert.equal(a.lean,0)
@@ -184,4 +189,116 @@ test('El cuerpo tendido se dibuja a ras de calzada y dentro de su huella',()=>{
     p.golpe.ang=0
     cerca(point(caidaPose(p),[0,0,0])[1],.5,1e-6)
   }
+})
+
+function autobus(line=3,speed=9){
+  const s=escena()
+  s.car.x=0;s.car.z=0
+  const {car}=s
+  Object.assign(car,{bus:true,line,articulated:line===11,speed,door:0,yaw:0,steer:0,lean:0,dive:0,odometer:0,
+    work:{assist:false,trip:0,s:0,blocked:0}})
+  s.sim.traffic.neighbours=null
+  const tick=(t,forward=0,extra={})=>{
+    for(let i=0;i<Math.round(t*120);i++){
+      moveBus(s.sim,1/120,{forward,right:0,...extra})
+      avanzarGolpes(s.traffic,1/120,car,car)
+      s.sim.impact=Math.max(0,s.sim.impact-1.95/120)
+      s.sim.time+=1/120
+    }
+  }
+  return {...s,tick}
+}
+
+test('El Surbus aparta un turismo perdiendo poca velocidad y mantiene el rumbo',()=>{
+  for(const line of [1,3,11]){
+    const s=autobus(line),a=s.coche(.4,-9.5)
+    s.tick(.7,.3)
+    assert.ok(a.golpe && a.z< -9.7,line+' '+a.z)
+    assert.ok(s.car.speed>5.5 && s.car.speed<9,line+' '+s.car.speed)
+    assert.equal(s.car.x,0)
+    s.tick(3,0,{brake:true})
+    assert.equal(s.car.speed,0)
+  }
+  const turismo=escena({speed:9}),b=turismo.coche(.4,-5.5)
+  turismo.tick(.7)
+  assert.ok(turismo.car.speed<6 && b.golpe)
+})
+
+test('El Surbus derriba a quien alcanza y se detiene ante otro autobús o a paso lento',()=>{
+  const s=autobus(),p=s.persona(.5,-7)
+  s.tick(.6)
+  assert.ok(p.golpe && p.x>1)
+  s.tick(9,0,{brake:true})
+  assert.equal(p.golpe,null)
+  const otro=autobus(),b=otro.coche(0,-14,0,{bus:true,line:3})
+  otro.tick(1.5)
+  assert.equal(otro.car.speed,0)
+  assert.ok(!b.golpe)
+  const ayuda=autobus(),r=ayuda.persona(.5,-7)
+  Object.assign(ayuda.car.work,{assist:true,speedLimit:9,path:{total:300,corner:()=>0,frame:s=>({x:0,z:-s,yaw:0})}})
+  ayuda.tick(1,.3)
+  assert.ok(!r.golpe)
+  const lento=autobus(3,1.6),q=lento.persona(0,-6.6)
+  lento.tick(1)
+  assert.ok(!q.golpe)
+  assert.equal(lento.car.speed,0)
+})
+
+test('Al estrellarse sobre dos ruedas el jugador cae, se levanta y puede seguir',()=>{
+  for(const bici of [true,false])for(const hz of [60,120]){
+    const s=escena(),events=[],p={x:0,z:0,y:0,yaw:0,vx:0,vz:0,speed:0}
+    const sim={...s.sim,walker:p,car:{x:90,z:90,yaw:0},groundY:flat,distanceCycled:0,distanceScooted:0,event:n=>events.push(n)}
+    sim.city.collision=(x,z,r)=>z-r<-4?'wall':null
+    sim.city.buildingAt=()=>null
+    const v=bici?sim.bike=newBike({id:0,finish:0}):sim.scooter=newScooter()
+    const step=(t,forward)=>{for(let i=0;i<t*hz;i++)(bici?bikeStep:scooterStep)(sim,1/hz,{forward,right:0})}
+    v.speed=6.5
+    step(1,0)
+    assert.ok(v.golpe && Math.abs(v.lean)>1.1)
+    assert.equal(p.speed,0)
+    assert.deepEqual(events,['bump'])
+    const cuerpo=jinete({...v,...p,style:0})
+    assert.ok(Math.hypot(cuerpo.x-p.x,cuerpo.z-p.z)>.5)
+    step(3,0)
+    assert.equal(v.golpe,null)
+    assert.equal(v.lean,0)
+    const z=p.z
+    step(1.5,-1)
+    assert.ok(p.z>z+.5)
+    // Un toque suave no tira a nadie.
+    v.speed=0;p.z=-1
+    step(2,.25)
+    assert.ok(!v.golpe)
+  }
+})
+
+test('El freno de mano cruza el coche, sujeta en parado y no depende de los fotogramas',()=>{
+  const run=(run,hz=120,right=1)=>{
+    const s=escena({speed:16})
+    let max=0
+    for(let i=0;i<1.6*hz;i++){
+      s.tick(1/hz,0,{right,run:run && i<.8*hz},hz)
+      max=Math.max(max,Math.abs(s.car.chassis.side))
+    }
+    return {yaw:s.car.yaw,x:s.car.x,z:s.car.z,max}
+  }
+  const con=run(true),sin=run(false),fino=run(true,240)
+  assert.ok(con.yaw>1.2 && con.yaw>sin.yaw*1.6,con.yaw+' '+sin.yaw)
+  assert.ok(con.max>4 && sin.max<2)
+  for(const k of ['yaw','x','z'])cerca(con[k],fino[k],.12,k)
+  const recto=run(true,120,0)
+  cerca(recto.yaw,0,1e-6)
+  const izquierda=run(true,120,-1)
+  cerca(izquierda.yaw,-con.yaw,1e-6)
+  // Sujeta el coche aunque se acelere, sin encender las luces de freno.
+  const parado=escena({speed:4})
+  parado.tick(3,1,{run:true})
+  assert.equal(parado.car.speed,0)
+  assert.equal(parado.car.brake,false)
+  parado.tick(1,1)
+  assert.ok(parado.car.speed>3)
+  // Arrancar con la tecla de correr ya pulsada no bloquea las ruedas.
+  const arranque=escena()
+  arranque.tick(1.5,1,{run:true})
+  assert.ok(arranque.car.speed>5)
 })

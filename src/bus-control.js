@@ -1,3 +1,4 @@
+import { embestir } from './golpes.js'
 import { rollWheels } from './chassis.js'
 import { signalColor } from './network.js'
 import { coachLimit, crowded } from './bus-traffic.js'
@@ -366,6 +367,7 @@ export function moveBus(sim,dt,input){
     const candidate={...step,line:c.line,articulated:c.articulated,rearAxle:c.rearAxle}
     busFit(candidate,sim.city)
     const hit=busContact(sim.city,sim.traffic,candidate,c)
+    let blow
     if(!hit){
       const omega=angle(step.yaw-c.yaw)/dt
       Object.assign(c,candidate)
@@ -377,6 +379,15 @@ export function moveBus(sim,dt,input){
       sim.distanceDriven+=Math.abs(ds)
       if(assist)w.s=Math.min(assist.total,w.s+ds)
       w.blocked=0
+    // La asistencia frena a tiempo. Al conducir a mano, el golpe es tuyo.
+    }else if(!assist && (hit==='car' || hit==='pedestrian') && (blow=embestir(sim,c,candidate))){
+      // Lo que se empuja sale por delante. El autobús avanza en el
+      // siguiente paso, cuando ya le ha dejado sitio.
+      w.blocked=0
+      if(sim.impact<.1){
+        sim.event('bump',blow.persona?blow.cierre*.35:blow.cierre)
+        sim.impact=blow.persona?.14:clamp(blow.cierre/40,.16,.45)
+      }
     }else{
       c.speed=0
       c.braking=c.brake=true

@@ -1069,7 +1069,10 @@ export class Simulation {
     const target=this.camera.framed
     const preferred=target && Math.sin(this.camera.yaw-c.yaw)>0?1:-1
     c.speed=c.slide=c.steer=0
-    if(c.chassis)c.chassis.side=c.chassis.yawRate=0
+    if(c.chassis){
+      c.chassis.side=c.chassis.yawRate=c.chassis.derrape=0
+      c.chassis.deriva=c.chassis.mano=false
+    }
     this.exitRequested=false
     for (const side of [preferred,-preferred]) {
       const door=offset(at(c),side*(roadBody(c).w+.38),0,c.yaw)
@@ -1534,7 +1537,9 @@ export class Simulation {
     if (this.drive && !input.back && this.camera.manual<=0 && !this.camera.framed) {
       const speed=Math.abs(this.car.speed)
       const rate=this.view===2?24:clamp(speed*.93,3,11)
-      this.camera.yaw=turn(this.camera.yaw,this.car.yaw,rate,dt)
+      // En pleno derrape, mirar en parte hacia donde se desliza el coche.
+      const slip=this.view!==2 && this.car.chassis?.deriva && speed>1?clamp(angle(this.car.travel-this.car.yaw),-1.2,1.2)*.55:0
+      this.camera.yaw=turn(this.camera.yaw,this.car.yaw+slip,rate,dt)
       const target=this.car.bus?(this.view===2?.272:.227):.203
       this.camera.pitch=damp(this.camera.pitch,target,2.32,dt)
     }

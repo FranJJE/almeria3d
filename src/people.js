@@ -123,6 +123,7 @@ export class People {
   // With `staged`, the caller runs build() and may yield between figures.
   constructor(renderer,staged=false,appearance=0){
     this.scooters=new ScooterView(renderer)
+    this.scooters.people=this
     this.cycles=new CycleView(this)
     this.renderer=renderer
     this.far=[]
@@ -262,6 +263,7 @@ export class People {
     scaled(head,p.headScale)
     if(rig.head.cap)draw(rig.head.cap,head)
     draw(rig.head.animated(time,rest?.speech??p.speech),head)
+    if(p.casco)draw(p.casco,head)
     if(!hidden && !seated){
       const elevated=p.bench?.swing && ground
       const y=elevated?ground(p.x,p.z):p.y-(p.jump||0)

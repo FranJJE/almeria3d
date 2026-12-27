@@ -1,6 +1,6 @@
 import { clamp, damp, offset, smooth, spring } from './math.js'
 import { followCycleway } from './carril.js'
-import { atropellar } from './golpes.js'
+import { atropellar,caerse,levantarse,umbralCaida } from './golpes.js'
 import { movement, probe, slideContact, twoWheels } from './contactos.js'
 
 function wheelMotion(sim,p,spec,dt){
@@ -16,11 +16,22 @@ export function obstructed(sim,x,z,yaw,spec){
   return !!wheelMotion(sim,{x,z,yaw},spec,0)(x,z,yaw)
 }
 
+function tumbled(sim,s,spec,dt,input){
+  const p=sim.walker,d=levantarse(s,dt,input)
+  const [x,z]=offset([p.x,p.z],0,-d,p.yaw)
+  if(d && !wheelMotion(sim,p,spec,dt)(x,z,p.yaw)){p.x=x;p.z=z}
+  s.brake=true
+  s.accel=s.crouch=0
+  p.vx=p.vz=p.speed=0
+  return 0
+}
+
 // El patinete y la bici comparten el cálculo del giro, la pendiente,
 // el equilibrio y el seguimiento del carril. El avance se mide sobre
 // el pavimento, incluido el signo al retroceder.
 export function wheelStep(sim,s,spec,dt,input){
   const {rear,front,radius,topSpeed}=spec,wheelbase=rear-front
+  if(s.golpe)return tumbled(sim,s,spec,dt,input)
   const p=sim.walker,axis=input.forward
   const assist=s.lane && followCycleway(sim,input,wheelbase,dt)
   const stop=s.exit || input.brake,v=s.speed,speed=Math.abs(v)
@@ -96,6 +107,7 @@ export function wheelStep(sim,s,spec,dt,input){
     if(speed>1.8 && hit?.hit!=='pedestrian'){sim.impact=Math.min(.57,speed*.08);sim.event('bump',speed)}
     next=0
     s.brake=true
+    if(speed>umbralCaida && hit?.hit!=='pedestrian')caerse(sim,s,v)
     if(s.mass && speed>1.8)s.mass.velocity=-Math.min(1.47,.229*speed)
   }else {
     p.x=x;p.z=z;p.yaw=yaw

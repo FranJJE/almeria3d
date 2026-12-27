@@ -341,6 +341,7 @@ export class Hud {
       document.body.classList.toggle('cockpit',display==='cockpit'||!!rider)
       document.body.classList.toggle('scooting',!!rider)
       byId('sprintBike').hidden=!sim.bike
+      byId('handbrake').hidden=!sim.drive || car.bus
       byId('bellTouch').hidden=walking
       byId('footStatus').hidden=!walking
       byId('meter').hidden=walking

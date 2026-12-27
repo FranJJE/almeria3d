@@ -246,9 +246,9 @@ export function bikeStep(sim,dt,input){
   const p=sim.walker,b=sim.bike
   const dist=wheelStep(sim,b,spec,dt,input)
   b.rest=input.forward<=.02 || b.speed>6.36 && !input.run
-  pedalear(b,dist,dt,p)
+  if(!b.golpe)pedalear(b,dist,dt,p)
   sim.distanceCycled+=Math.abs(dist)
-  if(b.exit && p.speed<.225)leaveBike(sim)
+  if(b.exit && !b.golpe && p.speed<.225)leaveBike(sim)
 }
 
 export function cyclist(p,b){

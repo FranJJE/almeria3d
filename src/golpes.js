@@ -1,10 +1,11 @@
 import { personal,roadBody,trafficSpec } from './body-spec.js'
-import { chassis,entersPlayer,entersScenery,trafficConflict } from './contactos.js'
+import { chassis,coachStrike,entersPlayer,entersScenery,trafficConflict } from './contactos.js'
 import { rollWheels } from './chassis.js'
 import { trackNear } from './carril.js'
 import { lanePoint } from './lane-space.js'
 import { isPaseo } from './paseo.js'
-import { angle,clamp,damp,len2,mix,mul,nearest,pose,smooth } from './math.js'
+import { design,trailer } from './bus-types.js'
+import { angle,clamp,damp,len2,mix,mul,nearest,offset,pose,smooth } from './math.js'
 
 // Velocidad de cierre (m/s) a partir de la cual un contacto reparte
 // impulso. Por debajo, el coche se detiene contra el obstáculo.
@@ -157,10 +158,7 @@ export function atropellar(sim,p,contacto,vx,vz,b){
   const cierre=-(vx*contacto.nx+vz*contacto.nz)
   if(cierre<umbralAtropello)return
   derribar(t,a,vx,vz,p)
-  if(sim.time-(t.avisoGolpe??-9)>4){
-    t.avisoGolpe=sim.time
-    sim.announce?.('Has derribado a alguien · Frena ante los peatones')
-  }
+  avisar(sim,t)
   // Fracción de velocidad que conserva quien empuja a esa persona.
   const masa=b?1/inercia(b).im:96
   return masa/(masa+pesoPeaton)
@@ -319,13 +317,30 @@ function caer(t,a,dt,player,car,rider){
   a.x=next.x;a.z=next.z
 }
 
+// Inclinación de la bici o el patinete, compartida con el jugador. El
+// manillar llega al suelo antes de los noventa grados.
+const volcado=1.24
+function inclinar(g,dt,tiempo){
+  if(g.sube){
+    g.sube=Math.min(1,g.sube+dt/tiempo)
+    g.ang=volcado*(1-smooth(.1,.95,g.sube))
+  }else g.ang=Math.min(volcado,g.ang+(1.2+5*g.ang)*dt)
+}
+function tumbar(a,g,dt){
+  // El balanceo positivo inclina hacia la izquierda.
+  a.lean=-g.lado*g.ang
+  a.speed=0
+  a.steer=damp(a.steer,g.lado*.4*Math.sin(g.ang),6,dt)
+  if(a.cycle){
+    a.cycle.apoyo=0
+    a.cycle.suelo=a.cycle.paso=null
+  }
+}
+
 function volcar(t,a,dt,player,car,rider){
   const g=a.golpe,{city}=t
-  if(g.sube){
-    g.sube=Math.min(1,g.sube+dt/1.4)
-    g.ang=1.38*(1-smooth(.1,.95,g.sube))
-  }else{
-    g.ang=Math.min(1.38,g.ang+(1.2+5*g.ang)*dt)
+  inclinar(g,dt,1.4)
+  if(!g.sube){
     arrastrar(g,5.2,dt)
     if(!g.vx && !g.vz){
       g.quieto+=dt
@@ -337,13 +352,7 @@ function volcar(t,a,dt,player,car,rider){
       else{a.x=next.x;a.z=next.z}
     }
   }
-  a.lean=g.lado*g.ang
-  a.speed=0
-  a.steer=damp(a.steer,g.lado*.4*Math.sin(g.ang),6,dt)
-  if(a.cycle){
-    a.cycle.apoyo=0
-    a.cycle.suelo=a.cycle.paso=null
-  }
+  tumbar(a,g,dt)
   if(g.sube===1){
     const via=trackNear({city,walker:a})
     if(via)Object.assign(a,{e:via.e,reverse:via.reverse,dist:via.t*via.e.len,next:null,buscar:true})
@@ -354,6 +363,76 @@ function volcar(t,a,dt,player,car,rider){
     a.lean=0
     a.golpe=null
   }
+}
+
+// El jugador también se cae si se estrella sobre dos ruedas. Elige el
+// lado con sitio para el cuerpo y conserva un pequeño rebote.
+export const umbralCaida=4.2
+export function caerse(sim,s,v){
+  const p=sim.walker
+  const libre=lado=>!sim.city.collision(...offset([p.x,p.z],lado*1.15,0,p.yaw),.3)
+  const lado=s.steer<-.02?-1:1
+  s.golpe={lado:libre(lado) || !libre(-lado)?lado:-lado,v:-.09*v,ang:0,quieto:0,sube:0}
+  s.lane=null
+}
+// Avance hacia atrás durante el rebote. Al acelerar se levanta antes.
+export function levantarse(s,dt,input){
+  const g=s.golpe
+  inclinar(g,dt,.95)
+  tumbar(s,g,dt)
+  g.v-=clamp(g.v,-2.6*dt,2.6*dt)
+  if(!g.sube && g.ang===volcado){
+    g.quieto+=dt
+    if(g.quieto>1.1 || g.quieto>.25 && (input.forward || input.right))g.sube=1e-6
+  }
+  if(g.sube===1){
+    s.golpe=null
+    s.lean=s.steer=0
+    s.bank={value:0,velocity:0}
+  }
+  return g.v*dt
+}
+
+// Quien cae se separa de la bici o el patinete. Al incorporarse vuelve
+// junto al cuadro, donde coincide con la postura de apoyo.
+export function jinete(a,casco){
+  const g=a.golpe,k=Math.sin(g.ang/volcado*Math.PI*.5),rumbo=a.yaw+g.lado*1.3
+  const [x,z]=offset([a.x,a.z],g.lado*.62*k,-.12*k,a.yaw)
+  const vuelo=g.sube?0:.16*Math.sin(Math.PI*g.ang/volcado)
+  return {x,y:a.y,z,yaw:a.yaw,style:a.style,phase:0,gait:0,speed:0,casco,
+    golpe:{ang:g.ang/volcado*Math.PI*.5,alto:vuelo,rumbo,sentido:-1,sube:g.sube}}
+}
+
+// El autobús sigue la calzada: pierde velocidad según lo que empuja,
+// pero ni el golpe ni el peso de un turismo le cambian el rumbo.
+export function embestir(sim,c,candidata){
+  const t=sim.traffic
+  if(!t?.golpes || t.enabled===false)return
+  const hit=coachStrike(t,candidata,c,a=>movible(t,a))
+  if(!hit)return
+  const sn=Math.sin(c.yaw),cs=Math.cos(c.yaw),vx=sn*c.speed,vz=-cs*c.speed
+  const cierre=-(vx*hit.nx+vz*hit.nz)
+  const b=design(c),largo=b.end-b.start+(c.articulated?trailer.end-trailer.start:0)
+  const masa=118*largo*b.width*2.95
+  if(hit.hit==='pedestrian'){
+    if(cierre<umbralAtropello)return
+    derribar(t,hit.actor,vx,vz,c)
+    avisar(sim,t)
+    c.speed*=masa/(masa+pesoPeaton)
+    return {persona:true,cierre}
+  }
+  if(cierre<umbralChoque)return
+  const a={x:c.x,z:c.z,vx,vz,w:0,im:1/masa,ii:0},q=cuerpo(hit.actor)
+  if(!impulso(a,q,hit.nx,hit.nz,...puntoContacto(hit.part,hit.obstacle)))return
+  soltar(t,hit.actor,q)
+  c.speed=a.vx*sn-a.vz*cs
+  return {cierre}
+}
+
+function avisar(sim,t){
+  if(sim.time-(t.avisoGolpe??-9)<=4)return
+  t.avisoGolpe=sim.time
+  sim.announce?.('Has derribado a alguien · Frena ante los peatones')
 }
 
 function arrastrar(g,roce,dt){

@@ -82,6 +82,6 @@ export function scooterStep(sim,dt,input){
   const dist=wheelStep(sim,s,spec,dt,input)
   s.push+=Math.abs(dist)*3.85
   sim.distanceScooted+=Math.abs(dist)
-  balance(p,s,dt,(x,z)=>sim.groundY(x,z))
-  if(s.exit && p.speed<.225)dismount(sim)
+  if(!s.golpe)balance(p,s,dt,(x,z)=>sim.groundY(x,z))
+  if(s.exit && !s.golpe && p.speed<.225)dismount(sim)
 }

@@ -229,18 +229,70 @@ function skid(sim,c,s,b,grip,brake,dt){
   s.derrape=Math.abs(s.side)<.4 && Math.abs(s.yawRate)<.3?0:Math.max(0,s.derrape-dt)
 }
 
+// Con el freno de mano las ruedas traseras se bloquean: su roce se opone
+// a todo el deslizamiento y ya no sujeta la zaga. Las delanteras siguen
+// dirigiendo. Se integra en la calle, porque el coche puede cruzarse del
+// todo, y se vuelve al modelo normal cuando la trasera deja de patinar.
+function drift(sim,c,s,b,model,gas,brake,hand,grip,dt){
+  const a=-b.front,r=b.rear,base=a+r,top=model?.max??45
+  let f=c.speed,l=s.side,w=s.yawRate
+  const capacity=grip*gravity,front=capacity*r/base,back=capacity*a/base
+  const lr=l-r*w,lf=l+a*w
+  let fx,rear
+  if(hand || brake){
+    const k=back*.84/Math.max(.7,len2(f,lr))
+    fx=-k*f;rear=-k*lr
+  }else{
+    const thrust=gas>0?gas*(model?.accel??7.93)*Math.max(0,1-.36*Math.abs(f)/top):gas*4.21
+    fx=clamp(thrust,-back*.9,back*.9)
+    rear=-tyre(Math.atan2(lr,Math.max(1.65,Math.abs(f))),65,back*Math.sqrt(1-(fx/back)**2))
+  }
+  const sa=Math.sin(c.steer),ca=Math.cos(c.steer)
+  const along=f*ca+lf*sa,lat=lf*ca-f*sa
+  const turnIn=-tyre(Math.atan2(lat,Math.max(1.65,Math.abs(along))),56,front*(brake?.74:1))
+  const stop=brake?-front*.62*clamp(along,-1,1):0
+  fx+=stop*ca-turnIn*sa-Math.sign(f)*Math.min(Math.abs(f),.235+.018*Math.abs(f)+.00217*f*f)-gravity*Math.sin(c.pitch)
+  const nose=turnIn*ca+stop*sa
+  f+=fx*dt
+  l+=(nose+rear-gravity*Math.sin(c.roll))*dt
+  w=clamp(w+(a*nose-r*rear)/(.235*base*base)*dt,-3.1,3.1)*Math.exp(-.45*dt)
+  if((hand || brake) && len2(f,l)<.45)f=l=w=0
+  c.speed=f;s.side=l;s.yawRate=w
+  const turn=w*dt,mid=c.yaw+turn*.5,sn=Math.sin(mid),cs=Math.cos(mid)
+  const hit=move(sim,c,s,b,(sn*f+cs*l)*dt,(sn*l-cs*f)*dt,turn,f*dt,dt)
+  if(!hit){
+    const u=Math.cos(turn),v=Math.sin(turn)
+    c.speed=f*u+l*v
+    s.side=l*u-f*v
+  }
+  c.slide=damp(c.slide,hand?len2(f,lr)*.8:Math.max(Math.abs(lr),Math.abs(lat)*.6),11,dt)
+  if(len2(f,l)<.8 || !hand && Math.abs(lr)<.5 && Math.abs(l)<1 && Math.abs(w)<1.2)s.deriva=false
+  return nose+rear
+}
+
 export function driveCar(sim,dt,input){
   const c=sim.car,b=roadBody(c),model=personal(c)
   const s=c.chassis?.body===b?c.chassis:fitChassis(c,sim.city)
   const old=c.speed,speed=Math.abs(old),gas=input.forward
   const brake=input.brake || sim.exitRequested
+  // Se acciona al pulsar con el coche en marcha. Quien arranca con la
+  // tecla de correr ya pulsada no se queda frenado sin saber por qué.
+  if(!input.run || c.work?.lane || sim.city.tunnel?.distance)s.mano=false
+  else if(!s.tirado && speed>2.2)s.mano=true
+  s.tirado=!!input.run
+  const hand=s.mano
   // El contacto puede invertir brevemente la velocidad. La petición
   // de marcha atrás dura hasta que el jugador suelte el control.
   c.backing=!brake && gas<-.16
   const grip=surface(sim.city,c,b)
-  const next=traction(c,s,model,gas,brake,grip,dt)
+  // Casi parado, el freno de mano sólo sujeta el coche. En marcha
+  // bloquea las ruedas traseras sin encender las luces de freno.
+  const next=traction(c,s,model,hand?0:gas,brake || hand,grip,dt)
+  if(hand && !brake)c.brake=false
+  if(hand && !(s.derrape>0) && speed>2.2)s.deriva=true
   c.speed=parkingSpeed(sim.city.land.carPark,c,beltLimit(sim.city.tunnel,next,dt),dt)
-  const maxAngle=.604/(1+speed*.034+.0053*speed*speed)
+  // Al derrapar hace falta más volante para contravolantear.
+  const maxAngle=.604/(s.deriva?1+speed*.022:1+speed*.034+.0053*speed*speed)
   const steer=damp(c.steer,input.right*maxAngle,Math.abs(input.right)>.08?8.3:12.3,dt)
   c.steer+=clamp(steer-c.steer,-3.76*dt,3.76*dt)
   if(c.signal){
@@ -249,9 +301,20 @@ export function driveCar(sim,dt,input){
   }
   if(s.derrape>0){
     c.speed=old
-    skid(sim,c,s,b,grip,brake,dt)
+    s.deriva=false
+    skid(sim,c,s,b,grip,brake || hand,dt)
     gearbox(c,s,gas,model?.max??45,dt)
     fitChassis(c,sim.city,dt,(c.speed-old)/dt,s.side*3)
+    if(sim.exitRequested && Math.abs(c.speed)<.15)sim.exitVehicle()
+    return
+  }
+  if(s.deriva){
+    c.speed=old
+    const locked=hand && c.wheels?.slice(2)
+    const lateral=drift(sim,c,s,b,model,gas,brake,hand,grip,dt)
+    if(locked && c.wheels)c.wheels.set(locked,2)
+    gearbox(c,s,hand?0:gas,model?.max??45,dt)
+    fitChassis(c,sim.city,dt,(c.speed-old)/dt,lateral)
     if(sim.exitRequested && Math.abs(c.speed)<.15)sim.exitVehicle()
     return
   }

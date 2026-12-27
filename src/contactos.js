@@ -242,6 +242,23 @@ export function coachContact(v,previous,list,pad){
   return false
 }
 
+// Primer coche, peatón o ciclista que alcanza la carrocería, con la
+// caja del autobús que lo toca y la normal para repartir el golpe.
+export function coachStrike(traffic,v,previous,movable){
+  const list=[],span=coachReach(v)+2.6
+  const near=(o,r)=>Math.abs(o.x-v.x)<span+r && Math.abs(o.z-v.z)<span+r
+  for(const a of traffic.cars)if(movable(a) && near(a,0))for(const b of vehicleParts(a)){
+    b.actor=a
+    list.push(b)
+  }
+  addPeople(list,traffic,null,near)
+  const parts=coachParts(v),before=coachParts(previous)
+  for(let i=0;i<parts.length;i++)for(const b of list){
+    const hit=b.actor && closing(before[i],parts[i],b,.05)
+    if(hit)return {...hit,part:parts[i],obstacle:b,actor:b.actor}
+  }
+}
+
 export function coachPeople(traffic,v,previous){
   const list=[],span=coachReach(v)+.041
   const near=(o,r)=>Math.abs(o.x-v.x)<span+r && Math.abs(o.z-v.z)<span+r
