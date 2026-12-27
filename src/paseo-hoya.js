@@ -57,7 +57,9 @@ export function* paseoHoya(city){
   Object.assign(fuente,coche,{streetWalk:alAgua})
   Object.assign(alberca,coche,{streetWalk:aLaAlberca})
   const lugar=places[29],alBancal=hasta(alDique,['Explanada de la Hoya',explanada.slice(0,5)])
-  city.entrances.set(29,{...lugar,...coche,face:enHoya(73.31,-40.126),pitch:-.119,hour:15.774,
+  // La ficha general del barrio y el hito 29 comparten la esquina de
+  // Patio Rey Moro. La de Hércules pertenece ya al casco histórico.
+  city.entrances.set(29,{...lugar,carAccess:[-497.4,4.52],continueOnFoot:true,face:enHoya(73.31,-40.126),pitch:-.119,hour:15.774,
     previousParking:lugar.carAccess,streetWalk:alBancal})
   const nueva=(key,description,acceso,frente,pitch,hour,streetWalk,aliases)=>
     vistaBarrio(city,'La Hoya',{key,description,aliases,access:mapear(acceso),face:mapear(frente),pitch,hour,...coche,streetWalk})

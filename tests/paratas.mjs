@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { places } from '../src/almeria.js'
+import { district, places } from '../src/almeria.js'
 import { aparcarHoya, bajaHoya, enHoya, ejeHoya, gradasHoya, mediaEscalera, paratas } from '../src/hoya-plan.js'
 import { along, distance, offset } from '../src/math.js'
 import { restorable, snapshot } from '../src/partida.js'
@@ -36,10 +36,10 @@ export function checkParatas(check,city){
     for(const k of puntos){
       const sim=new Simulation(city)
       assert.ok(sim.visit(entrada(k),true) && sim.drive)
-      assert.ok(distance(at(sim.player),aparcarHoya)<4.59)
+      assert.ok(distance(at(sim.player),k===29?vista(k).carAccess:aparcarHoya)<4.59)
       advance(sim,.35)
       ruta(sim.walkPreview,k)
-      if(k===29)assert.ok(Math.abs(sim.walkPreview.total-207)<1)
+      if(k===29)assert.ok(Math.abs(sim.walkPreview.total-239)<1)
       sim.interact()
       advance(sim,1.66)
       const copia=new Simulation(city)
@@ -50,6 +50,11 @@ export function checkParatas(check,city){
       advance(copia,.32)
       assert.ok(!copia.goal && distance(at(copia.player),vista(k).access)<.19,String(k))
     }
+    const barrio=new Simulation(city)
+    assert.ok(barrio.visit(districtEntry('La Hoya'),true) && barrio.drive)
+    assert.equal(district(...at(barrio.player)),'La Hoya')
+    ruta(barrio.walkPreview,29)
+    assert.ok(barrio.walkPreview.edges.some(e=>e.road.name==='Calle Patio Rey Moro'))
     const pista=city.net.nearest(...enHoya(80,16.5),{radius:3})?.e
     assert.ok(pista?.road.pistaHoya && pista.road.private && !pista.road.foot)
   })

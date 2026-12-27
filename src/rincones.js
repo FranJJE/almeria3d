@@ -127,7 +127,11 @@ export function districtVisit(city,item){
     if(option?.description)return {...item,...option,p:option.access}
     const {name,access,p,face,pitch,carAccess}=ref
     const roomId=city.rooms?.has(view)?view:undefined
-    return {...item,description:name.split(' · ').at(-1),p:access||p,access:access||p,face,pitch,carAccess,roomId}
+    // La entrada compartida puede quedar en un jardín peatonal. En
+    // ese caso conservar el camino a pie sin heredar el id del hito.
+    const llegada=ref.continueOnFoot && ref.streetWalk && !ref.roadside?
+      {streetWalk:ref.streetWalk,continueOnFoot:true}:null
+    return {...item,description:name.split(' · ').at(-1),p:access||p,access:access||p,face,pitch,carAccess,roomId,...llegada}
   }
   const [description,access,face,pitch,carAccess]=view
   return {...item,description,p:access,access,face,pitch,carAccess}
