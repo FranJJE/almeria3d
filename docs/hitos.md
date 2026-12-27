@@ -2,7 +2,7 @@
 
 Esta lista sirve para continuar el modelado por calles. [El registro de avances](../ESTADO.md) indica la última publicación y dónde retomar. Arranca `npm start` y abre los enlaces de la tabla. Usan la cartografía incluida y no necesitan red. La primera tabla resume lo que ya se puede visitar. La segunda recoge las próximas revisiones, incluso en los lugares donde el edificio principal ya existe.
 
-Además de estos 40 puntos, en las 500 Viviendas puedes visitar [el Kiosko Matías](http://127.0.0.1:4173/?real&offline&buscar=Kiosko+Matías) frente a la [farmacia](http://127.0.0.1:4173/?real&offline&buscar=Farmacia+500+Viviendas) y [tomar café](http://127.0.0.1:4173/?real&offline&plan=Matias) en su terraza. [Vistas desde Darrícal](galeria.html#quinientas).
+Además de estos 50 puntos, en las 500 Viviendas puedes visitar [el Kiosko Matías](http://127.0.0.1:4173/?real&offline&buscar=Kiosko+Matías) frente a la [farmacia](http://127.0.0.1:4173/?real&offline&buscar=Farmacia+500+Viviendas) y [tomar café](http://127.0.0.1:4173/?real&offline&plan=Matias) en su terraza. [Vistas desde Darrícal](galeria.html#quinientas).
 
 ## Lugares revisados
 
@@ -47,6 +47,7 @@ Además de estos 40 puntos, en las 500 Viviendas puedes visitar [el Kiosko Matí
 | 37 | [Refugios de la Guerra Civil](http://127.0.0.1:4173/?real&offline&plan=sala-1006) | Recorrer el acceso de la plaza Manuel Pérez García y la bajada desde el pabellón. Comparar la pasarela y el trazado de las galerías con el itinerario visitable. | [Pabellón de acero y vidrio](http://127.0.0.1:4173/?real&offline&barrio=Centro&vista=PabellonRefugios), muralla, galería y [salida en General Tamayo](http://127.0.0.1:4173/?real&offline&barrio=Centro&vista=SalidaRefugios). [Galería](galeria.html#refugios). |
 | 38 | [Depósitos de Santa Isabel](http://127.0.0.1:4173/?real&offline&plan=sala-1002) | Reconocer la llegada a los aljibes por el Barrio Alto. Contrastar el acceso, las bóvedas y el entorno de la Rambla. | [104 m desde Los Pinares](http://127.0.0.1:4173/?real&offline&plan=PaseoSantaIsabel) en el mapa incluido. Ambos planos permiten recorrer el vaso vacío y [ver el reflejo del segundo](http://127.0.0.1:4173/?real&offline&plan=SegundoVaso). [Galería](galeria.html#santaisabel). |
 | 39 | [Plaza de España](http://127.0.0.1:4173/?real&offline&barrio=Ciudad+Jardín&vista=Quiosco) | Revisar el paseo, la terraza y las casas bajas de Ciudad Jardín. Verificar las fuentes y la salida hacia la [avenida de Madrid](http://127.0.0.1:4173/?real&offline&barrio=Ciudad+Jardín&vista=Madrid). | El Lengüetas, las pérgolas y las casas bajas. [651 m por Lérida, Murcia y Zamora](http://127.0.0.1:4173/?real&offline&plan=PaseoCiudadJardin) en el mapa incluido. [Galería](galeria.html#ciudadjardin). |
+| 40 | [Teatro Apolo](http://127.0.0.1:4173/?real&offline&barrio=Centro&vista=Apolo) | Revisar los huecos, las puertas y la marquesina desde Obispo Orberá. Probar el recorrido hasta la plaza de San Sebastián. | [378 o 347 m desde San Sebastián](http://127.0.0.1:4173/?real&offline&plan=PaseoApolo). Marquesina, patio de butacas y anfiteatro. [Abrir el telón](http://127.0.0.1:4173/?real&offline&plan=TelonApolo) para ver La Chanca al atardecer. [Galería](galeria.html#apolo). |
 
 La [foto de la calle en 2022](https://commons.wikimedia.org/wiki/File:Paseo_de_la_fama_de_Almer%C3%ADa_01.jpg) y la [entrega de 2026 junto a la balaustrada](https://www.lavozdealmeria.com/galerias/703539/productor-enrique-cerezo-descubre-estrella-paseo-fama-almeria-mejores-imagenes.html) permiten comparar las dos filas del Paseo de la Fama. Para La Goleta, consultar el [plano del Ayuntamiento de 2026 publicado por Europa Press](https://www.europapress.es/andalucia/almeria-00350/noticia-nuevo-mapa-feria-almeria-2026-calles-casetas-recinto-ferial-vega-aca-20260821105947.html) y la [portada montada](https://commons.wikimedia.org/wiki/File:Portada_Feria_2026_02.jpg). Las [referencias del juego](referencias.md) recogen las medidas y las decisiones de cada modelo.
 
@@ -54,7 +55,16 @@ La [foto de la calle en 2022](https://commons.wikimedia.org/wiki/File:Paseo_de_l
 
 | Orden | Desde dónde salir | Próxima comprobación |
 | --- | --- | --- |
-| 40 | [Teatro Apolo](http://127.0.0.1:4173/?real&offline&barrio=Centro&vista=Apolo) | Revisar los huecos, las puertas y la marquesina desde Obispo Orberá. Probar el recorrido hasta la plaza de San Sebastián. |
+| 41 | [Monasterio de las Puras](http://127.0.0.1:4173/?real&offline&barrio=Casco+histórico&vista=Episcopal) | Subir por José Ángel Valente desde la Catedral. Comparar torre, portadas y el frente de la casa del poeta. |
+| 42 | [Biblioteca Francisco Villaespesa](http://127.0.0.1:4173/?real&offline&barrio=Oliveros&vista=Villaespesa) | Seguir Hermanos Machado desde la cancela hasta Diputación. Comprobar la curva de la fachada, el jardín y las rampas. |
+| 43 | [Museo de Arte Doña Pakyta](http://127.0.0.1:4173/?real&offline&barrio=Oliveros&vista=Pakyta) | Revisar la Casa Montoya desde Gerona, los cierres de madera, el jardín y la entrada desde la plaza Circular. |
+| 44 | [Plaza Circular y Casa de los Telamones](http://127.0.0.1:4173/?real&offline&barrio=Centro&vista=FuenteCircular) | Rodear la fuente de Emilio Pérez. Comparar los soportes del mirador, las esquinas de General Tamayo y el paso al Paseo. |
+| 45 | [Rambla de Belén](http://127.0.0.1:4173/?real&offline&barrio=Centro&vista=Obelisco) | Desde el obelisco, contrastar parterres, rampas, carril bici y fachadas hasta la plaza de los Niños. |
+| 46 | [San Juan de la Almedina](http://127.0.0.1:4173/?real&offline&barrio=Casco+histórico&vista=Almedina) | Comparar la portada, el entorno de la antigua mezquita y la salida hacia la calle de la Reina. |
+| 47 | [Cortijo Fischer](http://127.0.0.1:4173/?real&offline&barrio=Plaza+de+Toros&vista=VillaCecilia) | Revisar el cerramiento de Villa Cecilia y las galerías del jardín. Enlazar con la calle Granada y la plaza de Toros. |
+| 48 | [Plaza de las Flores](http://127.0.0.1:4173/?real&offline&barrio=Centro&vista=PlazaFlores) | Comprobar el hotel, los balcones y las terrazas del paseo hasta el acceso de la calle de las Tiendas. |
+| 49 | [Diputación y Reyes Católicos](http://127.0.0.1:4173/?real&offline&barrio=Centro&vista=NavarroRodrigo) | Volver al palacio por el frente de Navarro Rodrigo. Revisar locales y portales hasta Méndez Núñez con las fotos más recientes. |
+| 50 | [Colegios del centro](http://127.0.0.1:4173/?real&offline&plan=PaseoColegios) | Repetir el paseo de Orberá a las Jesuitinas. Comparar verjas, pasos escolares y las entradas de Compañía de María, La Salle y el Celia Viñas. |
 
 ## Cómo cerrar cada tramo
 

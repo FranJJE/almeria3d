@@ -54,11 +54,18 @@ function cartel(m,x,detalle){
   paño(m,x,2.636,.279,.932,1.514,0x31343b,M.metal)
   paño(m,x,2.636,.294,.851,1.394,0xdedbc3)
   if(!detalle)return
-  letters(m,'APOLO',[x,2.102,.314],[1,0],.706,.163,rojo)
-  m.tri([x-.28,2.604,.307],[x+.28,2.604,.307],[x,3.174,.307],rojo,M.plaster)
-  for(const s of lados){
-    paño(m,x+s*.238,2.357,.319,.223,.227,0x364238)
+  // El programa anuncia el decorado que se descubre al abrir el telón.
+  letters(m,'APOLO',[x,3.171,.317],[1,0],.702,.162,rojo)
+  for(let i=0;i<4;i++)paño(m,x,2.913-.147*i,.316,.761,.148,[0x503673,0xb14b73,0xec6a56,0xef9944][i])
+  m.tube([x-.141,2.751,.318],[x-.141,2.751,.326],.128,.128,0xffcb71,M.plaster,18)
+  for(let k=0;k<8;k++){
+    const u=x+(k-3.5)*.094
+    paño(m,u,2.499+.052*Math.sin(k*2),.333,.094,.2,[0xffd697,0xd95622,0x166c84][k%3])
+    paño(m,u,2.449+.052*Math.sin(k*2),.338,.037,.103,0x4a2d3f)
   }
+  paño(m,x,2.361,.345,.767,.039,0x292f43)
+  letters(m,'LA CHANCA',[x,2.188,.317],[1,0],.746,.11,0x39263c)
+  for(const i of [0,1])paño(m,x,2.067-i*.051,.318,.568-i*.083,.016,metal)
 }
 
 export function puertasApolo(m,x,y,w,tope,detalle){
@@ -70,7 +77,11 @@ export function puertasApolo(m,x,y,w,tope,detalle){
   m.box(x,y+.031,.147,w+.19,.122,.326,cal,M.marble)
   if(!detalle)return
   paño(m,x,y+h*.058,.114,w-.104,.233,0x6a2c2d)
-  for(const s of lados)m.box(x+s*.12,y+1.062,.172,.037,.459,.093,metal,M.chrome)
+  for(const s of lados){
+    m.box(x+s*.12,y+1.062,.172,.037,.459,.093,metal,M.chrome)
+    for(const dy of [.863,1.267])m.box(x+s*.12,y+dy,.141,.032,.027,.059,metal,M.chrome)
+    for(const j of [.168,.477,.832])m.box(x+s*(w/2-.022),y+h*j,.154,.032,.102,.056,metal,M.metal)
+  }
 }
 
 // Desde el eje de los tres arcos, con la taquilla y la cartelera
@@ -135,7 +146,7 @@ export function aticoApolo(m,detalle){
   }
   ojo(m,0,9.114,.503,10.451,detalle,true)
   m.box(0,10.399,.146,6.011,.133,.252,crema,M.marble)
-  letters(m,'TEATRO APOLO',[0,10.738,.163],[1,0],3.626,.436,0xffddb1)
+  letters(m,'TEATRO APOLO',[0,10.738,.163],[1,0],3.626,.436,0xffddb1,null,M.backlit)
   fronton(m,0,11.132,.134,6.214,1.462,piedra,rojo,detalle)
   for(const s of lados){
     const p=[s*3.06,11.127,-.038],q=[0,12.552,-.038]

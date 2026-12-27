@@ -48,7 +48,7 @@ function banco({city,p,a},u,v){
 }
 
 // La maceta de chapa del teatro queda a poniente del paso de cebra.
-function jardineraApolo({m,at,prop},u,v){
+export function jardineraApolo({m,at,prop},u,v){
   prop(u,v,.864,1.336)
   at(u,v,0,()=>{
     m.loft([[-.041,.583,.583],[.22,.759,.759],[.585,.869,.869],[.832,.856,.856],

@@ -29,11 +29,13 @@ import { checkCascoOeste } from './casco-oeste.mjs'
 import { checkPoniente } from './poniente.mjs'
 import { checkPonienteLocal } from './poniente-local.mjs'
 import { checkComerciosNorte } from './comercios-norte.mjs'
+import { checkSalaApolo } from './sala-apolo.mjs'
 import { checkGuitarra } from './museo-guitarra.mjs'
 import { checkMatias } from './kiosko-matias.mjs'
 import { checkCampus } from './campus-ual.mjs'
 import { checkPuertoSur } from './puerto-sur.mjs'
 import { checkIntermodal } from './intermodal.mjs'
+import { checkPaseoApolo } from './paseo-apolo.mjs'
 import { checkBarcelona } from './barcelona.mjs'
 import { checkCortijoGrande } from './cortijo-grande.mjs'
 import { checkCasaCine } from './casa-cine.mjs'
@@ -104,8 +106,10 @@ export function checkDistricts(check,city,world,plan){
   checkCampus(check,city,plan)
   checkMatias(check,city,plan)
   checkGuitarra(check,city,plan)
+  checkSalaApolo(check,city,plan)
   checkPuertoSur(check,city,world,plan)
   checkIntermodal(check,city,world,plan)
+  checkPaseoApolo(check,city,plan)
   checkBarcelona(check,city,world,plan)
   checkCortijoGrande(check,city,world,plan)
   checkCasaCine(check,city,world,plan)

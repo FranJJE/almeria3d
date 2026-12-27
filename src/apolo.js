@@ -1,11 +1,17 @@
 import { orbera } from './ejes-centro.js'
 import { aEscala, edificio, replantear } from './fincas.js'
+import { forecourt } from './forecourt.js'
+import { horquillas } from './horquillas.js'
 import { letters } from './lettering.js'
 import { contorno, frente, paño, parcela, volumen } from './levante-arquitectura.js'
 import { offset, pose } from './math.js'
 import { M, Mesh } from './mesh.js'
 import { aticoApolo, portadaApolo, puertasApolo } from './portada-apolo.js'
 import { oculo } from './portadas.js'
+import { jardineraApolo } from './orbera.js'
+import { connectStreet } from './paseos.js'
+import { salaApolo } from './sala-apolo.js'
+import { vistaBarrio } from './vistas-barrio.js'
 import { ventana } from './ventanas.js'
 
 const rojo=0x853331,cal=0xeee7d9,piedra=0xe6cfb2,metal=0xa9a7a5
@@ -34,7 +40,19 @@ function marquesina(m,cota,detalle){
     m.box(x,3.946,.674,.066,.059,1.219,rojo,M.metal)
   }
   if(detalle){
-    letters(m,'ENTRADA DE PÚBLICO',[u,3.702,.086],[1,0],4.387,.19,rojo)
+    for(const [i,t] of ['ENTRADA','DE','PÚBLICO'].entries())
+      letters(m,t,[u+paso*(i-1),3.688,.092],[1,0],i===1?.43:1.291,.184,rojo)
+    // Casquillos de anclaje y herrajes sobre el canto del vidrio.
+    for(const i of [-1.5,-.5,.5,1.5]){
+      const x=u+paso*i
+      m.box(x,4.939,.104,.11,.327,.088,metal,M.metal)
+      m.box(x,3.899,1.356,.092,.218,.048,0x622128,M.metal)
+      for(const h of [3.844,3.963])m.tube([x,h,1.374],[x,h,1.406],.022,.022,metal,M.metal,6)
+    }
+    for(const x of [-paso,0,paso]){
+      m.box(u+x,3.961,.678,1.565,.045,.045,metal,M.metal)
+      m.box(u+x,3.82,.313,.684,.043,.115,0xffe6c6,M.lamp)
+    }
     for(let i=0;i<4;i++)m.box(u+(i-1.5)*1.677,8.434,.072,.054,.887,.059,rojo,M.metal)
     m.box(u,8.866,.067,5.181,.05,.057,metal,M.metal)
   }
@@ -48,7 +66,7 @@ function cristales(world,f){
   g.at(pose(x,y,z,yaw),()=>aEscala(g,0,0,0,s,()=>{
     for(let i=-1;i<=1;i++){
       const a=ala+(i-.5)*paso,b=a+paso
-      g.quad([a,3.964,1.268],[b,3.964,1.268],[b,4.987,.075],[a,4.987,.075],0x8db5a8,M.autoGlass)
+      g.quad([a,3.964,1.268],[b,3.964,1.268],[b,4.987,.075],[a,4.987,.075],0xa6c2ac,M.balustrade)
       paño(g,ala+1.645*i,4.9,.168,1.142,.594,0x9dbeb6,M.autoGlass)
       paño(g,ala+1.677*i,8.448,.064,1.594,.754,0xb0c3c0,M.autoGlass)
     }
@@ -110,5 +128,33 @@ export function teatroApolo(world){
     const f=frente(contorno(b),city.survey?4:1)
     b.height+=city.land.base(f.x,f.z)-city.land.base(b.cx,b.cz)
     cristales(world,f)
+    entradaApolo(world,f)
   }
+}
+
+// El público accede por la marquesina de la derecha. La vista general
+// conserva su acera al otro lado de Orberá y el paso de San Leonardo.
+function entradaApolo(world,f){
+  const {city}=world,real=!!city.survey
+  const p=(u,v)=>offset([f.x,f.z],u*f.w/ancho,v,f.yaw)
+  const access=p(ala,1.661),carAccess=real?orbera(254.5,-.151):[147,-36]
+  if(!real)forecourt(world,[f.x,f.z,f.yaw],site=>{
+    // En el trazado simplificado la explanada se prolonga hasta el Mercado.
+    site.patch(-1.322,10.206,21.173,20.649,0xc3896e,M.tile,-.065,3.512)
+    site.patch(-1.322,1.779,17.294,3.342,0xdcae97,M.paving,-.032,4.785)
+    horquillas(site,-7.062,4,5.494,-.065)
+    jardineraApolo(site,-.93,5.615)
+  },30,325)
+  if(city.collision(...access,.36))return
+  const sala=salaApolo(city,access,f.yaw)
+  const vista={key:'MarquesinaApolo',description:'Entrada de público · Teatro Apolo',roomId:sala.id,access,
+    face:p(ala,-3.107),pitch:-.28,hour:20.64,carAccess,continueOnFoot:true,
+    nombres:['Marquesina del Apolo','Entrada del Teatro Apolo','Teatro Apolo de Almería']}
+  if(real)connectStreet(city,vista,carAccess,orbera(254.5,-7.315),orbera(194.77,-7.315))
+  else connectStreet(city,vista,carAccess,p(7.5,6.99))
+  vistaBarrio(city,'Centro',vista)
+  Object.assign(sala,{streetWalk:vista.streetWalk,carAccess,continueOnFoot:true})
+  for(const u of [-4.81,0,4.81])city.fixture(p(centro+u,.625),city.land.base(...p(centro+u,0))+4.938,1.771)
+  city.fixture(p(centro,1.173),city.land.base(...access)+9.509,1.472)
+  city.fixture(p(ala,.789),city.land.base(...access)+3.471,2.489)
 }

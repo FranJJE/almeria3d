@@ -284,6 +284,9 @@ test('All destinations generate complete near and distant scenery with valid ver
       assert.equal(moving[0].model[5],-1)
       assert.ok(Math.abs(moving[0].model[13]-2*(room.y+room.pool))<.0001)
       assert.equal(scene.filter(piece=>piece.blend).length,1)
+    }else if(id===districtRooms.apolo){
+      assert.equal(moving.length,2)
+      assert.ok(moving.every(piece=>piece.model.every(Number.isFinite)))
     }else if(id===districtRooms.theatre){
       // Dos hojas del telón, el sol, el pesquero y tres filas de olas.
       assert.equal(moving.length,2+1+1+3)

@@ -1012,6 +1012,13 @@ void main() {
         illumination+=vec3(.817,.54,.239)*(balcony*.719+.53*rosette);
         illumination+=vec3(.716,.558,.423)*stage*(.372+.92*beam+.62*foot);
         illumination+=vec3(.223,.278,.33)*spot*stage;
+      }else if(uRoom==1011){
+        float luz=1.-smoothstep(-7.12,-4.55,uv.y);
+        float escena=length(vec2(uv.x*.932,(y-3.018)*1.1));
+        float moldura=exp(-abs(y-4.1)*.745)*exp(-abs(5.2-abs(uv.x))*.86);
+        float ovalo=abs(length(vec2(uv.x*1.623,uv.y))-4.338);
+        illumination+=vec3(.692,.536,.363)*luz*(.36+.643*(1.-smoothstep(2.31,5.1,escena)));
+        illumination+=vec3(.762,.409,.143)*(moldura+.622*exp(-ovalo)*smoothstep(4.,8.,y));
       }else if(uRoom==1004){
         // Luz que pasa entre los barrotes de los cinco ventanales.
         float distanceToWall=7.682-uv.y;
