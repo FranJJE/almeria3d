@@ -118,6 +118,20 @@ export function checkTrenTuristico(check,city,plan){
     assert.ok(distance(at(sim.walker),primera.p)<.05)
     assert.deepEqual(at(sim.car),coche)
   })
+  check(titulo+'La máquina espera antes del cruce y vuelve a arrancar al despejar la calzada',()=>{
+    const sim=salir(city)
+    assert.ok(sim.interact())
+    const {tren}=sim,maquina=tren.coches[0]
+    const cruce=puntoTren(tren.ruta,tren.s+20)
+    sim.placeWalker(...cruce,maquina.yaw)
+    for(let i=0;i<30*23;i++)sim.update(1/30)
+    assert.ok(tren.recorrido>2 && tren.recorrido<7.5)
+    assert.equal(maquina.speed,0)
+    assert.ok(distance(at(maquina),cruce)>cochesTren[0].largo/2+1.6)
+    sim.placeWalker(...tren.stop.p,maquina.yaw)
+    for(let i=0;i<30*6;i++)sim.update(1/30)
+    assert.ok(tren.recorrido>20 && maquina.speed>0)
+  })
   check(titulo+'Tres cámaras, ruedas y enganches sin adelantar ni un segundo al repetir el dibujo',()=>{
     const sim=salir(city)
     let uploads=0

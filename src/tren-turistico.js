@@ -129,13 +129,22 @@ const avisosLocales=[
   [2723,'Antigua estación de ferrocarril'],[3480,'Regreso a Reina Regente']
 ]
 
-// Una vez que el viajero baja, la máquina sigue por la misma curva. Si
-// se queda delante del tren o en la vía con el coche, esperar a que pase.
-function pasoOcupado(sim,tren){
+// El tren vacío también cede el paso. Mirar por delante del morro siguiendo
+// la curva para dejar sitio a quien cruza, incluso a la salida de un giro.
+function pasoLibre(sim,tren){
   const w=sim.player
   const propia=vehicleParts(sim.car,true)
   if(!sim.drive && !w.onDeck)propia.push(person(w,sim.rider?1:.34))
-  return tren.coches.some(c=>propia.some(b=>contact(c.huella,b,.36)))
+  if(tren.coches.some(c=>propia.some(b=>contact(c.huella,b,.31))))return 0
+  const locomotora=cochesTren[0]
+  const frente=tren.s+locomotora.avance+locomotora.largo/2
+  for(let d=0;d<=12;d+=1.2){
+    const [x,z]=puntoTren(tren.ruta,frente+d)
+    const paso=person({x,z},2.12)
+    // La distancia de frenado es proporcional al cuadrado de la velocidad.
+    if(propia.some(b=>contact(paso,b)))return Math.sqrt(Math.max(0,d-1.2)/10.8)
+  }
+  return 1
 }
 
 export function moverTren(sim,dt){
@@ -146,12 +155,16 @@ export function moverTren(sim,dt){
     if(stop && !sim.traffic?.cars?.some(a=>a.bus && a.invited))estacionar(sim,stop)
     return
   }
+  let ritmo=1
   if(!p){
     if(sim.room || sim.passenger || distance(aqui(sim.player),aqui(tren.coches[2]))>146){
       retirar(sim)
       return
     }
-    if(tren.tiempo+dt>=0 && pasoOcupado(sim,tren))return
+    if(tren.tiempo+dt>=0){
+      ritmo=tren.ritmo=Math.min(pasoLibre(sim,tren),(tren.ritmo??1)+dt*.55)
+      dt*=ritmo
+    }
   }
   const {tramo}=tren
   tren.tiempo+=dt
@@ -178,6 +191,6 @@ export function moverTren(sim,dt){
       sim.event('arrived')
     }
   }
-  situar(sim,tren,s===tren.ruta.total?0:s,speed)
+  situar(sim,tren,s===tren.ruta.total?0:s,speed*ritmo)
   reservar(sim,tren)
 }
