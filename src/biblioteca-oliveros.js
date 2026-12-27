@@ -4,7 +4,7 @@ import { parcela } from './levante-arquitectura.js'
 import { pose } from './math.js'
 import { vistaBarrio } from './vistas-barrio.js'
 import { formaBiblioteca } from './biblioteca-forma.js'
-import { anexos, biblioteca } from './biblioteca-chapa.js'
+import { anexo, biblioteca } from './biblioteca-chapa.js'
 import { entradaBiblioteca } from './biblioteca-entrada.js'
 import { jardinBiblioteca } from './biblioteca-jardin.js'
 import { paseoBiblioteca } from './biblioteca-paseo.js'
@@ -19,16 +19,22 @@ function edificio(city,forma){
   if(!b)return
   const auxiliar=real && parcela(city,283.2,450.6,'')
   const matriz=pose(origen[0],cota+.473,origen[1],origen[2])
+  // El pabellón de poniente linda con el volumen principal. Dibujarlo
+  // con él para conservar el mismo límite de visibilidad en cada tesela.
   const modelo=dibuja=>(m,b,city,detalle)=>{
-    m.at(matriz,()=>dibuja(m,forma,detalle))
+    m.at(matriz,()=>dibuja(m,detalle))
     return true
   }
+  const principal=(m,detalle)=>{
+    biblioteca(m,forma,detalle)
+    if(auxiliar)anexo(m,oeste,detalle)
+  }
   replantear(city,b,planta)
-  Object.assign(b,{height:17.416,modelo:modelo(biblioteca),name:nombre})
+  Object.assign(b,{height:17.416,modelo:modelo(principal),name:nombre})
   if(auxiliar){
     replantear(city,auxiliar,mapa(trasera))
     city.solidShape(mapa(oeste),4.61)
-    Object.assign(auxiliar,{height:4.372,modelo:modelo(anexos)})
+    Object.assign(auxiliar,{height:4.372,modelo:modelo((m,detalle)=>anexo(m,trasera,detalle))})
   }
   return b
 }

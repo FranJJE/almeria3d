@@ -175,10 +175,8 @@ export function biblioteca(m,forma,detalle){
   if(detalle)azotea(m,forma)
 }
 
-export function anexos(m,forma,detalle){
-  for(const puntos of [forma.trasera,forma.oeste]){
-    volumen(m,puntos,4.356,laca,detalle,(i,w,h,decorar)=>{
-      if(decorar && w>7.5)for(let j=-2;j<3;j++)rasgo(m,j*w*.15,.853,h,detalle,i+j)
-    })
-  }
+export function anexo(m,puntos,detalle){
+  volumen(m,puntos,4.356,laca,detalle,(i,w,h,decorar)=>{
+    if(decorar && w>7.5)for(let j=-2;j<3;j++)rasgo(m,j*w*.15,.853,h,detalle,i+j)
+  })
 }

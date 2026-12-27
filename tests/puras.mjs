@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict'
 import { activityEntry, beginActivity } from '../src/actividades.js'
 import { places } from '../src/almeria.js'
+import { codoValente } from '../src/valente-plan.js'
+import { bodySpec } from '../src/body-spec.js'
 import { carCollision } from '../src/driving.js'
 import { addressEntry } from '../src/map-fronts.js'
 import { along, distance, heading, offset } from '../src/math.js'
@@ -51,7 +53,12 @@ export function checkPuras(check,city,plan){
     }
     // Al girar bajo la torre, el morro barre el borde del atrio y la
     // trasera se acerca a la esquina de los balcones. Probar ambos lados.
-    const [antes,despues]=tramos.slice(-2),codo=antes.b
+    const [antes,recorte,despues]=tramos.slice(-3),codo=codoValente
+    assert.ok(recorte.len>3 && recorte.len<4)
+    for(let i=0;i<=60;i++){
+      const p=along(recorte.a,recorte.b,i/60)
+      assert.ok(!carCollision(city,...p,recorte.yaw,null,bodySpec(7)))
+    }
     for(const d of [4,6]){
       const a=offset(codo,0,d,antes.yaw),b=offset(codo,0,-d,despues.yaw)
       for(let j=0;j<=36;j++){

@@ -1,5 +1,6 @@
 // Fine adjustments for the complete OSM extract. The separate, simplified
 // street plan uses its own control points. Keep imported data immutable.
+import { codoValente, recorteValente } from './valente-plan.js'
 import { huellaHoya } from './hoya-plan.js'
 import { callesSebastian } from './sebastian-plan.js'
 import { northPavement } from './azana-via.js'
@@ -416,12 +417,21 @@ function calleValente(roads){
     distance(t.points[0],[-408.63,68.81])<.08)
   if(!primer)return
   const inicio=primer.points[4],fin=primer.points[5]
+  const ultimo=roads.find(t=>t.name===calle && t!==primer && distance(t.points[0],fin)<.02)
+  if(!ultimo)return
+  const cruce=[-353.044,110.493]
+  const cortar=(p,d)=>along(codoValente,p,d/distance(codoValente,p))
+  const antes=cortar(cruce,recorteValente[0]),despues=cortar(ultimo.points[1],recorteValente[1])
   for(const [i,t] of roads.entries()){
     if(t.name!==calle && t.name!=='Calle Gutiérrez de Cárdenas')continue
-    const points=t.points.map(p=>distance(p,inicio)<.02?[-353.044,110.493]:
-      distance(p,fin)<.02?[-327.58,124.47]:p)
-    roads[i]=t.name===calle?{...t,points,lanes:1,kerbs:[-1,-1],enrasada:true,casco:true,
-      enlosado:true,width:t===primer?2.312:2.978}:{...t,points}
+    const points=t.points.map(p=>distance(p,inicio)<.02?cruce:
+      distance(p,fin)<.02?despues:p)
+    if(t===primer)points.splice(-1,0,antes)
+    if(t.name===calle)roads[i]={...t,points,lanes:1,kerbs:[-1,-1],enrasada:true,casco:true,
+      enlosado:true,width:t===primer?2.312:2.978}
+    // En el tramo que desemboca en Valente, dejar margen a la furgoneta
+    // en el lado de los balcones sin mover el cruce ante el convento.
+    else if(points.includes(cruce))roads[i]={...t,points,width:4.156}
   }
 }
 

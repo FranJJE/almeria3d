@@ -1,4 +1,5 @@
 import { fincasCentro } from './locales-centro.js'
+import { codoValente } from './valente-plan.js'
 import { offset } from './math.js'
 import { connectStreet, walkingPath } from './paseos.js'
 import { vistaBarrio } from './vistas-barrio.js'
@@ -15,10 +16,11 @@ const acera=e=>(v,u=0)=>offset(e.a,u,-v,e.yaw)
 function ruta(city){
   if(city.survey){
     const tramos=city.net.names.get('Calle José Angel Valente')?.edges
-    if(tramos?.length!==6)return
-    const [poeta,tapia,nave]=tramos.slice(3).map(acera)
+    if(tramos?.length!==7)return
+    const [poeta,tapia]=tramos.slice(3,5).map(acera)
+    const nave=acera({a:codoValente,yaw:tramos.at(-1).yaw})
     const paseo=walkingPath(nave(6.114,-4.227))
-    paseo.leg('Monasterio de las Puras',nave(4.413,-3.427),nave(4.413,2.331),nave(1.644,2.123))
+    paseo.leg('Monasterio de las Puras',nave(4.413,-3.427),nave(4.413,2.331),tapia(25.898,1.727))
     paseo.leg(calle,tapia(23.843,1.685),tapia(5.046,1.773),tapia(2.473,2.315),tapia(.217,2.979),
       poeta(24.332,2.761),poeta(21.981,1.567),poeta(18.266,1.611),poeta(8.43,1.721))
     paseo.leg('Casa del Poeta',poeta(8.43,-2.241))
