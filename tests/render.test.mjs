@@ -4,6 +4,7 @@ import { Writable } from 'node:stream'
 import { finished } from 'node:stream/promises'
 import { Mesh, M, STRIDE } from '../src/mesh.js'
 import { point, pose } from '../src/math.js'
+import { Renderer } from '../src/render.js'
 import { SoftwareRenderer } from '../src/software.js'
 import { PlayerCar } from '../src/car.js'
 import { People, playerAppearance } from '../src/people.js'
@@ -150,6 +151,43 @@ test('El cielo por software cruza la costura del panorama sin mostrar el lado op
     assert.ok((color&255)>((color>>8)&255))
   }
 })
+test('A pie en primera persona el coche aparcado no activa los retrovisores por software',()=>{
+  const r=cpu(),car={...driver,reverse:.4},camera={...cam,inside:true}
+  const items=[{...quad(r,-2,0xaa2200),ownCar:true}]
+  r.render(items,camera,car,1,16,false)
+  assert.ok(!r.mirror && !r.backupView)
+  r.render(items,camera,car,2,16,true)
+  assert.equal(r.mirror.time,2)
+  assert.equal(r.mirror.reverse,true)
+  assert.ok(r.backupView && r.maps[M.dashboard]===r.backupMap)
+  r.render(items,camera,car,3,16,false)
+  assert.equal(r.mirror.time,2)
+  assert.notEqual(r.maps[M.dashboard],r.backupMap)
+  r.render(items,{...camera,passenger:true},car,4,16,true)
+  assert.equal(r.mirror.time,2)
+})
+
+test('WebGL conserva el reflejo de la pintura y reserva los espejos para la cabina',()=>{
+  const targets=[],shader={use(){},int(){},vec3(){},mat(){}}
+  const r={quality:1,width:160,height:90,faceSize:64,mirrorWidth:128,mirrorHeight:32,
+    gl:{enable(){},depthFunc(){},bindFramebuffer(_,id){targets.push(id)},clear(){},viewport(){},bindVertexArray(){},drawArrays(){}},
+    probeTarget:'pintura',mirrorTarget:'espejos',backupTarget:'trasera',
+    capture:shader,sky:shader,environment(){},draw(){},neighborhood(){return []}}
+  const car={...driver,reverse:.4},camera={...cam,inside:true}
+  const capture=cabin=>Renderer.prototype.captureSurroundings.call(r,[{ownCar:true}],camera,car,1,16,{},cabin)
+  capture(false)
+  assert.deepEqual(targets,[])
+  assert.equal(r.backup,null)
+  r.quality=2
+  capture(false)
+  assert.deepEqual(targets,['pintura'])
+  capture(true)
+  assert.deepEqual(targets,['pintura','espejos','trasera'])
+  capture(false)
+  assert.equal(r.backup,null)
+  assert.equal(targets.length,3)
+})
+
 test('Software path clips a triangle at the camera and can update the rear view independently',()=>{
   const r=cpu()
   const m=new Mesh()

@@ -188,6 +188,8 @@ export class SoftwareRenderer {
     this.mat=new Float64Array(12)
     this.flags=new Uint8Array(0)
     this.used=new Int32Array(0)
+    // Las imágenes se crean al entrar en la cabina o dar marcha atrás.
+    this.mirror=this.backupView=this.backupMap=this.navMap=null
   }
   setOrtho(image){
     this.maps[M.ortho]=image?mips(pixels(image),2048):null
@@ -232,9 +234,10 @@ export class SoftwareRenderer {
     gpu.c.set(mesh.data().vertices)
     gpu.bounds=batchBounds(gpu.v,gpu.idx,gpu.c)
   }
-  render(items,camera,car,time,hour){
-    const reverse=camera.inside && !camera.passenger && backing(car)
-    if(camera.inside && !camera.passenger && items.some(item=>item.ownCar && !item.hidden && !item.blend) &&
+  render(items,camera,car,time,hour,cabin=camera.inside){
+    const mirrors=cabin && !camera.passenger && items.some(item=>item.ownCar && !item.hidden && !item.blend)
+    const reverse=mirrors && backing(car)
+    if(mirrors &&
       (!this.mirror || reverse!==this.mirror.reverse || Math.abs(this.mirror.time-time)>(reverse?.074:.115) || Math.abs(this.mirror.hour-hour)>.1 ||
         Math.abs(car.x-this.mirror.x)+Math.abs(car.z-this.mirror.z)>5)){
       this.renderMirror(items,car,time,hour,camera)

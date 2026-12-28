@@ -1174,18 +1174,21 @@ function draw(dt,budget,preview=null) {
   if(takingPhoto)budget=Infinity
   else if(renderer.cityBudget)budget=renderer.cityBudget(camera,budget)
   const items=world.visible(camera,budget)
-  if(sim.drive && camera.inside && (dirty || Math.abs(dashboardTime-sim.time)>(Math.abs(sim.car.speed)>.05?.084:.5))){
+  // Hay cámara en primera persona también a pie, en bici y en patinete.
+  // Solo la cabina del vehículo utiliza las imágenes de sus retrovisores.
+  const cabin=!!(sim.drive && camera.inside)
+  if(cabin && (dirty || Math.abs(dashboardTime-sim.time)>(Math.abs(sim.car.speed)>.05?.084:.5))){
     renderer.setNavigation(atlas.dashboard(sim,software))
     dashboardTime=sim.time
   }
   if(!sim.room && !preview)huellas.draw(items,sim.huellas)
-  if(!sim.room || preview)car.draw(items,sim.car,sim.drive&&camera.inside,sim.drive&&camera.hideActor,sim.transfer)
+  if(!sim.room || preview)car.draw(items,sim.car,cabin,sim.drive&&camera.hideActor,sim.transfer)
   const context=preview?air.context():null
   if(!preview || context.near || camera.voyage)people.drawPlayer(items,sim,camera)
   if(preview && !context.near)people.drawSports(items,context.sports,camera,sim.time)
   trafficView.draw(items,context?.traffic??sim.traffic,context?.player??sim.player,sim.time,camera)
   if(!preview)hud.encounter()
-  renderer.render(items,camera,sim.car,sim.time,preview?camera.hour:sim.hour)
+  renderer.render(items,camera,sim.car,sim.time,preview?camera.hour:sim.hour,cabin)
   dirty=false
   if(takingPhoto){
     takingPhoto=false

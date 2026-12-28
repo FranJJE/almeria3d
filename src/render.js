@@ -492,24 +492,27 @@ export class Renderer {
     }
     if (transparent) {g.disable(g.BLEND);g.depthMask(true)}
   }
-  captureSurroundings(items,camera,car,time,hour,light) {
+  captureSurroundings(items,camera,car,time,hour,light,cabin=camera.inside) {
     const g=this.gl
     const inside=camera.inside && !camera.passenger && items.some(o=>o.ownCar && !o.hidden && !o.blend)
-    this.backup=inside && backing(car)?backupView(car):null
+    // Mantener el mismo detalle de la pintura en primera persona aunque
+    // el jugador esté fuera del coche y no necesite sus retrovisores.
+    const mirrors=inside && cabin
+    this.backup=mirrors && backing(car)?backupView(car):null
     const near=Math.hypot(car.x-camera.eye[0],car.z-camera.eye[2])<36
     const probe=near && this.neighborhood && this.quality>0 && (!inside || this.quality>=2)
     this.probeSize=probe?this.faceSize:0
-    if(!inside && !probe)return
+    if(!mirrors && !probe)return
     const old=this.lastProbe
     const refresh=probe && (!old || Math.abs(old.hour-hour)>.075 || time<old.time ||
       Math.hypot(old.x-car.x,old.z-car.z)>(this.quality===1?1.09:.38) || time-old.time>.35)
     // Se puede avanzar una calle sin volver a dibujar las seis caras del
     // reflejo. Actualizar también al terminar, incluso con el coche parado.
     const pending=probe && this.neighborhoodPending && !camera.studio
-    if(!refresh && !inside && !pending)return
+    if(!refresh && !mirrors && !pending)return
     const nearby=camera.studio||this.neighborhood?.(car.x,car.z)||[]
     const capture=refresh || pending && !this.neighborhoodPending
-    if(!capture && !inside)return
+    if(!capture && !mirrors)return
     const objects=nearby.concat(items.filter(o=>{
       if (!o.model || o.blend || o.hidden || o.ownCar || o.parked)return false
       const dx=o.model[12]-car.x,dz=o.model[14]-car.z
@@ -538,7 +541,7 @@ export class Renderer {
         this.draw(objects.filter(o=>inReflection(o.box,eye,dir)),shader,frustum(matrix,eye))
       }
     }
-    if(inside){
+    if(mirrors){
       g.bindFramebuffer(g.FRAMEBUFFER,this.mirrorTarget)
       g.clear(g.COLOR_BUFFER_BIT|g.DEPTH_BUFFER_BIT)
       const views=mirrorViews(car,camera,this.width/this.height)
@@ -579,7 +582,7 @@ export class Renderer {
     const center=shadowFocus(camera,unit(diff(camera.target,camera.eye)),50)
     return sameArea(kept,center,50)?ms*1.4:ms
   }
-  render(items,camera,car,time,hour) {
+  render(items,camera,car,time,hour,cabin) {
     const g=this.gl, w=this.width,h=this.height, light=lighting(hour,camera.room)
     this.drawCalls=this.triangles=0
     const {eye,target,fov}=camera
@@ -609,7 +612,7 @@ export class Renderer {
     this.bindTexture(3,null)
     this.bindTexture(4,null)
     this.bindTexture(5,null)
-    if(!camera.room)this.captureSurroundings(items,camera,car,time,hour,light)
+    if(!camera.room)this.captureSurroundings(items,camera,car,time,hour,light,cabin)
     g.enable(g.DEPTH_TEST)
     g.depthFunc(g.LEQUAL)
     if(!reuse){
