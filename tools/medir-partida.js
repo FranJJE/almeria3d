@@ -3,14 +3,34 @@
 import '../src/main.js'
 import { Renderer,presets } from '../src/render.js'
 import { SoftwareRenderer } from '../src/software.js'
+import { observarMallas } from './medir-mallas.mjs'
 import { times } from './tiempos.js'
+
+const webgl=observarMallas(Renderer.prototype)
+const software=observarMallas(SoftwareRenderer.prototype)
+const loading=document.getElementById('loading'),pause=document.getElementById('pause')
+const summary=document.createElement('small')
+summary.style.cssText='font-size:13px;line-height:1.45;color:var(--quiet);white-space:pre-line'
+const decimal=value=>value.toFixed(1).replace('.',',')
+const mib=bytes=>decimal(bytes/1048576)+' MiB'
+const ready=new MutationObserver(()=>{
+  if(!loading.hidden)return
+  ready.disconnect()
+  // Desde el inicio de la navegación, incluida la lectura del propio HTML.
+  const seconds=decimal(performance.now()/1000)
+  const stats=document.getElementById('planB').hidden?webgl:software
+  new MutationObserver(()=>{
+    if(!pause.hidden)summary.textContent='Carga inicial · '+seconds+' s\nMallas · '+mib(stats.bytes)+' · Pico '+mib(stats.peak)
+  }).observe(pause,{attributes:true,attributeFilter:['hidden']})
+})
+ready.observe(loading,{attributes:true,attributeFilter:['hidden']})
 
 const resume=document.querySelector('#pause .primary[data-action="resume"]')
 const button=document.createElement('button'),report=document.createElement('output')
 button.textContent='Medir 30 s de juego'
 report.style.cssText='font-size:14px;line-height:1.45;white-space:pre-line'
 report.textContent='Juega hasta que aparezca el aviso y vuelve a pausa para ver el resultado.'
-resume.after(button,report)
+resume.after(button,report,summary)
 
 function notify(){
   const notice=document.createElement('span')

@@ -63,15 +63,43 @@ Para comprobar la imagen desde el servidor local, abrir `?real&offline&webgl` y 
 ### 1.2. Acotar la memoria
 
 - [x] Añadir `npm run fluidez -- --dos-vueltas` para repetir los trayectos sin reiniciar la ciudad. La columna `mallasMiB` estima el máximo de vértices e índices en memoria al terminar cada muestra. Quedan fuera las texturas, las copias del controlador y la memoria de JavaScript.
-- [ ] Hacer dos vueltas por el mismo recorrido y alternar entre el garaje, interiores, la calle y la vista aérea. Registrar por separado la memoria de JavaScript, las mallas y los recursos de la gráfica.
-- [ ] Revisar qué teselas y modelos siguen en memoria al alejarse. Reutilizar los búferes de trabajo y comprobar que cambiar de mapa libera los anteriores.
-- [ ] Comparar el pico y la memoria retenida tras cada vuelta. Aceptar cambios cuando la memoria se estabilice y volver a una zona visitada siga siendo fluido.
+- [x] Hacer dos vueltas por el mismo recorrido y alternar entre el garaje, interiores, la calle y la vista aérea. Registrar por separado la memoria de JavaScript, las mallas y los recursos de la gráfica.
+- [x] Revisar qué teselas y modelos siguen en memoria al alejarse. Reutilizar los búferes de trabajo y comprobar que cambiar de mapa libera los anteriores.
+- [x] Comparar el pico y la memoria retenida tras cada vuelta. Aceptar cambios cuando la memoria se estabilice y volver a una zona visitada siga siendo fluido.
+
+#### Cómo repetir las dos vueltas
+
+Ejecutar los comandos por separado. El primero usa la cartografía incluida y el segundo, el plano aproximado. Para guardar el resultado de una prueba en JSON, añadir `--json` después de `--`, como en la tercera línea.
+
+```bash
+npm run memoria
+npm run memoria -- --local
+npm run --silent memoria -- --json
+```
+
+[La prueba](../tools/memoria.mjs) prepara la ciudad en Fluido y completa cada vista como al hacer una foto. Pasa por seis puntos de la calle con reflejos, muestra el exterior y la cabina de cada coche del garaje, sube a una vista aérea, visita todos los interiores y regresa al inicio. Repite el recorrido sin reiniciar el juego. Al final descarta primero lo que se puede reconstruir si falla el cambio de plano y después libera el escenario entero.
+
+| Columna | Qué mide en MiB |
+| --- | --- |
+| `js` y `búferes` | Objetos de JavaScript y memoria de los `ArrayBuffer` tras pedir a Node que recoja la basura. El mapa y los modelos comunes siguen disponibles al final. |
+| `mallas` y `pico` | Vértices e índices que se enviarían a WebGL, con el mismo empaquetado. El pico se reinicia al empezar cada vuelta y cuenta también las asignaciones transitorias. |
+| `teselas`, `edificios` e `interiores` | Partes de `mallas` que corresponden a calles, modelos singulares con carga diferida y salas visitadas. Ya están incluidas en el total. |
+
+El medidor de Node omite el dibujo, las texturas y las copias del controlador. Para contrastarlo en el navegador, comprobar por separado el espacio reservado con `bufferData`, lo liberado con `deleteBuffer` y las capas del atlas de texturas. En una gráfica integrada estas cifras pueden compartir memoria física. **No se deben sumar como si fueran mediciones de RAM independientes.**
+
+En **Almeria-fluidez.html**, abrir la pausa al regresar de cada vuelta y anotar **Mallas** y **Pico**. El primer valor recoge los vértices e índices activos al abrir el menú. El segundo conserva el máximo desde el arranque, también si se cambia de mapa. Ambos funcionan en WebGL y por software. Las cifras excluyen texturas, memorias de trabajo y copias del controlador.
 
 ### 1.3. Entrar antes en la partida
 
-- [ ] Medir el tiempo hasta que se puede mover el personaje en la primera apertura y al repetir con caché. Separar descarga, lectura del mapa, texturas, construcción de la ciudad y primera vista.
+- [x] Medir el tiempo hasta que se puede mover el personaje en la primera apertura y al repetir con caché. Separar descarga, lectura del mapa, texturas, construcción de la ciudad y primera vista.
 - [ ] Dividir las etapas de arranque que bloqueen el hilo más de 50 ms. Dar prioridad a lo visible desde la posición inicial o recuperada.
 - [ ] Validar el HTML portátil y la versión web, el mapa incluido y el plano aproximado. Comprobar que se puede actuar en cuanto desaparece la pantalla de carga.
+
+Para medir la entrada, usar un perfil nuevo del navegador y abrir dos veces la misma dirección con `?real&offline&inicio`. Mantener pulsada **W** en cuanto desaparezca la pantalla de carga. Apuntar cuándo desaparece y cuándo el contador llega al primer metro. En coche, anotar cuándo el velocímetro deja el cero. Alternar el orden de las versiones entre pasadas. Repetir con `?local&offline&inicio` y comprobar aparte la recuperación de una partida.
+
+En la copia de diagnóstico, **Carga inicial** indica los segundos desde que se abre la página hasta que desaparece la primera pantalla de carga. Para medir ese tiempo basta con abrir la pausa. No hace falta activar la prueba de 30 segundos. Mantener el navegador en primer plano durante la carga.
+
+La tabla de preparación de `npm run memoria` permite localizar el coste de cada generador. `máximo` mide el paso más largo entre dos cesiones al navegador y `>50` cuenta los que rebasan 50 ms. Los descansos de la prueba quedan fuera. En el navegador se suman otras tareas, como leer el HTML, analizar el JSON, preparar los sombreadores y dibujar la primera imagen. Parte de la carga del mapa y de las texturas ocurre a la vez.
 
 ### 1.4. Ajustar la calidad automática
 
@@ -152,3 +180,41 @@ Las [pruebas de teselas](../tests/teselas.test.mjs), [suelo](../tests/suelo-vias
 ```bash
 node --test --experimental-test-isolation=none tests/teselas.test.mjs tests/suelo-vias.test.mjs tests/memoria.test.mjs
 ```
+
+### Memoria y carga · 28 de diciembre de 2026
+
+Se comparó `7b72636` con `d38c728` en el mismo Intel Core 7 240H. Los tiempos dependen del equipo y de su carga. Se ejecutó una prueba por vez, a baja prioridad, con un núcleo para Node.js 22.23.2. En Chromium se usó la gráfica Intel integrada, un perfil temporal y un máximo de CPU equivalente a 1,2 núcleos.
+
+#### Dos vueltas sin reiniciar
+
+En Chromium con WebGL 2, Fluido, 960 × 540, tráfico y la cartografía incluida, se alternaron seis destinos, los 12 coches del garaje, la vista aérea de la Catedral y los 19 interiores. Se midió al regresar al punto de partida después de recoger la basura. Las mallas son los bytes solicitados al crear los búferes de WebGL que siguen activos. El pico es el máximo de esos bytes durante el recorrido. El atlas de texturas de 512 píxeles por lado reservó 49,33 MiB en ambas versiones, incluidas las reducciones de resolución.
+
+| Versión y vuelta | Objetos JS (MiB) | Búferes de JS (MiB) | Mallas (MiB) | Pico de mallas (MiB) |
+| --- | ---: | ---: | ---: | ---: |
+| Anterior, primera | 187,95 | 218,32 | 240,10 | 253,21 |
+| Anterior, segunda | 188,25 | 218,32 | 240,10 | 253,21 |
+| Optimizada, primera | 187,45 | 177,66 | 234,81 | 247,92 |
+| Optimizada, segunda | 187,83 | 177,66 | 234,81 | 247,92 |
+
+Se ahorraron **40,66 MiB de búferes de JavaScript y 5,29 MiB de mallas** al completar las dos vueltas. Los edificios guardan una vez los datos comunes a varias piezas. Las azoteas lejanas comparten el vértice central. Las animaciones de las salas ya no mantienen en memoria las copias de trabajo de las mallas. Las 23 capturas comparadas coincidieron píxel a píxel. También se compararon los 1.299 modelos singulares y, triángulo por triángulo, los 389 sectores del horizonte en WebGL y por software.
+
+La prueba de Node usa otras posiciones y completa también el entorno de los espejos en cada parada. En la segunda vuelta, los búferes pasaron de 224,37 a 175,92 MiB y el pico de mallas de 285,88 a 280,67 MiB. Los objetos de JavaScript pasaron de 324,76 a 326,66 MiB. Al regresar se conservaban 55,46 MiB de calles, 20,44 MiB de edificios con carga diferida y 59,56 MiB de interiores en ambas versiones.
+
+**Volver a una sala.** Se descartó expulsar las salas menos recientes. Durante el ensayo se ahorraban unos 42 MiB, pero cinco de las 19 entradas repetidas superaban 50 ms. Conservando las mallas, la media de la segunda visita fue de 0,13 ms antes y 0,14 ms después. Ninguna llegó a 1 ms. La primera visita sigue siendo costosa en algunas salas. En esa pasada hubo seis entradas de más de 50 ms antes y siete después.
+
+#### Cambio de mapa y recuperación
+
+El botón del álbum conservaba el ámbito de la primera partida. Tras las dos vueltas se cambió al plano aproximado, se entró en una sala y se volvió a la calle sin recargar la página. Aislando solo esa corrección, los objetos de JavaScript bajaron de 240,78 a 141,07 MiB y los búferes de 261,44 a 105,31 MiB. El mapa original sigue disponible para volver a elegirlo.
+
+Antes de construir el segundo escenario se sueltan las vistas que se pueden reconstruir. En la prueba de Node las mallas pasaron de 240,11 a 116,77 MiB en ese punto y quedaron 22,54 MiB de recursos compartidos al liberar la ciudad. En Chromium, al provocar un fallo tras construir el segundo escenario, se recuperaron la posición del coche y la misma imagen, incluidos los reflejos. Después se pudo cambiar de plano y abrir el álbum. El cambio aún necesita espacio para mantener los datos de las dos ciudades hasta confirmar que la nueva se ha abierto.
+
+#### Trabajo de arranque
+
+Con el mapa incluido se repartieron entre pasos los cruces, las pendientes, las manzanas y los grandes recintos. La pantalla de carga prepara el suelo y los edificios visibles con su detalle final. Si se agota el tiempo de precarga, sigue teniendo prioridad el suelo bajo el personaje.
+
+| Generador en Node | Tiempo anterior (ms) | Tiempo nuevo (ms) | Paso más largo antes y después (ms) | Pasos de más de 50 ms antes y después |
+| --- | ---: | ---: | ---: | ---: |
+| Calles y edificios | 3.238 | 3.004 | 124,65 → 49,74 | 3 → 0 |
+| Escenario | 7.715 | 7.442 | 130,50 → 74,40 | 13 → 2 |
+
+Estas cifras corresponden a una pasada por versión. En el plano aproximado, el reparto de los árboles, las señales y las paradas redujo el tramo más largo de esa tarea de 58 a 37 ms en la traza de preparación.

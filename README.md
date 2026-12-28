@@ -231,12 +231,15 @@ Los lanzadores [Jugar.command](Jugar.command) para Linux y macOS y [Jugar.cmd](J
 | Actualizar la cartografía empaquetada | `npm run mapa` |
 | Comprobar el paso de los autobuses | `npm run conduccion` |
 | Simular viajes en autobús y taxi | `npm run trayectos` |
+| Medir la preparación de la ciudad en movimiento | `npm run fluidez` |
+| Comprobar la carga y la memoria tras dos vueltas | `npm run memoria` |
+| Generar `Almeria-fluidez.html` con el medidor de juego | `npm run medir` |
 
 `Almeria.html`, `dist/`, el ZIP y `para-subir/` son resultados locales y quedan fuera de Git. Añade `?offline` a la dirección local para evitar descargas, `?local&offline` para el plano aproximado o `?real&offline` para la cartografía incluida. Las [opciones para desarrollo](GUIA.md#opciones-para-desarrollo) y las [comprobaciones de transporte](GUIA.md#comprobaciones-de-transporte) explican el resto de parámetros.
 
 ### Pruebas
 
-La [hoja de ruta](docs/hoja-de-ruta.md) recoge las prioridades de rendimiento, jugabilidad y gráficos. Ejecuta `npm run fluidez` para medir la preparación de la ciudad en cuatro recorridos sin conexión. Para medir 30 segundos de juego en un móvil o PC, `npm run medir` genera una copia local con un medidor en el menú de pausa.
+La [hoja de ruta](docs/hoja-de-ruta.md) recoge las prioridades de rendimiento, jugabilidad y gráficos. Explica cómo repetir los cuatro recorridos sin conexión, comparar el [consumo de memoria](docs/hoja-de-ruta.md#12-acotar-la-memoria) y medir 30 segundos de juego en un móvil o PC desde el menú de pausa de la copia de diagnóstico.
 
 `npm test` ejecuta la batería completa con el ejecutor de Node. Para iterar sobre una parte, indica los archivos.
 
