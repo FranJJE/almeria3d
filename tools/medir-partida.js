@@ -1,0 +1,63 @@
+// Entrada exclusiva de Almeria-fluidez.html. La partida normal y la web
+// no cargan este módulo. El informe solo vive en la pantalla de pausa.
+import '../src/main.js'
+import { Renderer,presets } from '../src/render.js'
+import { SoftwareRenderer } from '../src/software.js'
+import { times } from './tiempos.js'
+
+const resume=document.querySelector('#pause .primary[data-action="resume"]')
+const button=document.createElement('button'),report=document.createElement('output')
+button.textContent='Medir 30 s de juego'
+report.style.cssText='font-size:14px;line-height:1.45;white-space:pre-line'
+report.textContent='Juega hasta que aparezca el aviso y vuelve a pausa para ver el resultado.'
+resume.after(button,report)
+
+function notify(){
+  const notice=document.createElement('span')
+  notice.className='glass'
+  notice.setAttribute('role','status')
+  notice.style.cssText='position:absolute;top:25%;left:50%;transform:translateX(-50%);padding:10px 16px;width:max-content;max-width:90%;pointer-events:none'
+  notice.textContent='Medición lista · Consulta la pausa'
+  document.getElementById('hud').append(notice)
+  setTimeout(()=>notice.remove(),3500)
+}
+
+button.onclick=()=>{
+  const cpu=!document.getElementById('planB').hidden
+  const engine=(cpu?SoftwareRenderer:Renderer).prototype,original=engine.render
+  const intervals=[]
+  let first,previous
+  const cancel=()=>finish('Medición interrumpida. Juega 30 s sin abrir paneles ni cambiar de aplicación.')
+  const panels=new MutationObserver(()=>{
+    if(document.body.classList.contains('panelOpen'))cancel()
+  })
+  function finish(text){
+    engine.render=original
+    panels.disconnect()
+    document.removeEventListener('visibilitychange',cancel)
+    report.textContent=text
+  }
+  // Medir la cadencia entre dos dibujos de la partida. No forzar una
+  // lectura de la GPU ni contar los refrescos que se salta el limitador.
+  engine.render=function(...args){
+    const result=original.apply(this,args)
+    const now=performance.now()
+    if(first===undefined)first=now
+    else intervals.push(now-previous)
+    previous=now
+    const ms=now-first
+    if(ms>=30000){
+      const t=times(intervals),fps=(1000*t.muestras/ms).toFixed(1).replace('.',',')
+      const time=v=>v.toLocaleString('es-ES')+' ms'
+      const profile=presets[this.quality].name
+      finish((cpu?'Software':'WebGL 2')+' · '+profile+' · '+this.width+' × '+this.height+' al terminar\n'+
+        fps+' fps · '+t.muestras+' intervalos · '+t['>50']+' de más de 50 ms\n'+
+        'Mediana '+time(t.p50)+' · p95 '+time(t.p95)+' · p99 '+time(t.p99)+' · Máximo '+time(t.máximo))
+      notify()
+    }
+    return result
+  }
+  resume.click()
+  panels.observe(document.body,{attributes:true,attributeFilter:['class']})
+  document.addEventListener('visibilitychange',cancel)
+}

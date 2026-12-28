@@ -234,6 +234,8 @@ Los lanzadores [Jugar.command](Jugar.command) para Linux y macOS y [Jugar.cmd](J
 
 ### Pruebas
 
+La [hoja de ruta](docs/hoja-de-ruta.md) recoge las prioridades de rendimiento, jugabilidad y gráficos. Ejecuta `npm run fluidez` para medir la preparación de la ciudad en cuatro recorridos sin conexión. Para medir 30 segundos de juego en un móvil o PC, `npm run medir` genera una copia local con un medidor en el menú de pausa.
+
 `npm test` ejecuta la batería completa con el ejecutor de Node. Para iterar sobre una parte, indica los archivos.
 
 ```bash
