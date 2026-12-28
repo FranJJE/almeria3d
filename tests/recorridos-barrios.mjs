@@ -24,6 +24,7 @@ import { checkTagarete } from './tagarete.mjs'
 import { checkPaseoOliveros } from './paseo-oliveros.mjs'
 import { checkPaseoMirlo } from './paseo-mirlo.mjs'
 import { checkGalerias } from './paseo-galerias.mjs'
+import { checkCubillas } from './paseo-cubillas.mjs'
 import { checkInteriorNorte } from './interior-norte.mjs'
 import { checkAlcampo } from './alcampo.mjs'
 import { checkMolinosBarrio } from './molinos-barrio.mjs'
@@ -95,6 +96,7 @@ export function checkDistricts(check,city,world,plan){
   checkPaseoOliveros(check,city,plan)
   checkPaseoMirlo(check,city,plan)
   checkGalerias(check,city,plan)
+  checkCubillas(check,city,plan)
   checkDepositos(check,city,plan)
   checkBiblioteca(check,city,plan)
   checkCarAccess(check,city,plan)

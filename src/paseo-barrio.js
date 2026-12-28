@@ -22,5 +22,5 @@ export function paseoBarrio(city,barrio,hour){
     const paso=(x,z)=>cruces.some(t=>nearest(x,z,t[0],t.at(-1)).d<1.239)
     yield* linkFootpaths(city,[paseo],ramales,calles,paso)
   }
-  return {llegar,vista,enlazar}
+  return {llegar,vista,enlazar,calles}
 }

@@ -1,5 +1,11 @@
 # Almería · A tu aire
 
+## Entre los patios de Nueva Andalucía y la barra del Roypa · 28 de diciembre de 2026
+
+El [paseo de Cubillas](http://127.0.0.1:4173/?real&offline&plan=PaseoCubillas) sale del pasaje de Blas Otero y recorre 259 m hasta Padre Méndez. Pasa por el portal del 4 y deja a un lado el [banco de los naranjos](http://127.0.0.1:4173/?real&offline&barrio=Nueva%20Andaluc%C3%ADa&vista=BancoCubillas) antes de girar por Vicente Aleixandre y cruzar Santiago. Las tres torres en cruz tienen frentes de ladrillo claro, rejas y balcones de esquina. Diez bloques completan los tramos de los patios y las calles de alrededor.
+
+En el 111 de Padre Méndez hay [churros en la terraza](http://127.0.0.1:4173/?real&offline&plan=ChurrosRoypa). Se puede seguir hasta la barra, el asador de Santiago o el quiosco de la plaza. Los dos desayunos y el Conservatorio comparten indicaciones a pie. El [plano aproximado](http://127.0.0.1:4173/?local&offline&plan=PaseoCubillas) conserva los patios, el banco y la terraza en 174 m. [Imágenes del paseo](docs/galeria.html#capital).
+
 ## Desde los murales a las galerías de El Puche · 28 de diciembre de 2026
 
 El [paseo de las galerías](http://127.0.0.1:4173/?real&offline&plan=PaseoGalerias) recorre 441 m desde Ítaca hasta Santa María Madre de Dios. Cruza Mar de Alborán hacia los dúplex, entra en Malagueñas y pasa por Romances y Tangos. Siete pórticos dan a Mare Nostrum. Las lámparas quedan bajo las pasarelas. Desde los murales también se puede volver a la grada para [ver el partido](http://127.0.0.1:4173/?real&offline&plan=PartidoPuche).

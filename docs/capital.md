@@ -4,7 +4,7 @@
 
 ## Por dónde continuar
 
-Sigue por el eje de **Nueva Andalucía (E01)**. Después revisa **Puerta de Purchena (C03)** y el frente marítimo. Para los demás tramos de prioridad 1, comprueba dónde un frente pendiente, una calle o un paso permitirían combinar más visitas en la misma salida.
+Las ocho zonas de mayor densidad señaladas abajo ya tienen un primer tramo revisado. Sigue por **Puerta de Purchena (C03)** y el **frente marítimo del Zapillo (S01)**. Después revisa los accesos a las estaciones y la continuidad de las calles del casco histórico. Quedan frentes y conexiones por terminar en los barrios ya visitados.
 
 El objetivo es poder reconocer la capital también entre destinos. El punto de partida del inventario es la versión `62bdc2f`, con 34 entradas de barrio, 487 rincones en el mapa incluido y 315 en el aproximado. Hay muchos otros edificios, interiores y puntos del menú Lugares. Los barrios del menú agrupan varios barrios históricos. Por ejemplo, el Tagarete y las 500 Viviendas se encuentran en Ciudad Jardín. El inventario los separa sin cambiar las claves de la partida.
 
@@ -94,7 +94,7 @@ Arranca `npm start` y abre el mapa de trabajo o los enlaces de las tablas. Para 
 
 | ID | P | Zona | ✓ Visitable | □ Siguiente tramo | Comprobación | X, Z |
 | --- | --- | --- | --- | --- | --- | --- |
-| E01 | 1 | Nueva Andalucía y Padre Méndez | [Plaza, Conservatorio, Montserrat y colegios](http://127.0.0.1:4173/?real&offline&barrio=Nueva%20Andaluc%C3%ADa&vista=MusicaAsensio) | Rematar el corredor de comercios y esquinas entre los patios y la calle Santiago | Llegar andando a la churrería desde el Conservatorio sin cruzar la pista | 1100, 214 |
+| E01 | 2 | Nueva Andalucía y Padre Méndez | [Conservatorio, Montserrat, colegios, torres de Cubillas, patios y esquina del Roypa](http://127.0.0.1:4173/?real&offline&barrio=Nueva%20Andaluc%C3%ADa&vista=JardinCubillas) | Completar el lado este de Santiago hacia Arcipreste de Hita y el IES Azcona | Seguir desde el asador hasta la plaza y volver al Conservatorio por los patios | 1195, -43 |
 | E02 | 2 | Nueva Andalucía y San Isidro | [Parque Gloria Fuertes, jardines, juzgados y circuito canino](http://127.0.0.1:4173/?real&offline&barrio=Nueva%20Andaluc%C3%ADa&vista=GloriaFuertes) | Continuar las fachadas hasta la avenida de la Estación y los pasos de la parte baja | Ir de los juegos a la escalinata y volver desde las pasarelas | 1243, 353 |
 | E03 | 1 | Regiones Devastadas | [Casas de San Isidro, mercado y tráfico infantil](http://127.0.0.1:4173/?real&offline&barrio=Regiones%20Devastadas&vista=CasasRegiones) | Revisar los pórticos, tiendas y plaza de la iglesia de San Isidro Labrador | Llevar el recorrido desde el mercado al acceso de la pista | 1211, -551 |
 | E04 | 2 | El Diezmo | [Arco, patio de títeres y plaza de los Niños](http://127.0.0.1:4173/?real&offline&barrio=El%20Diezmo&vista=ArcoDiezmo) | Continuar la calle del patio hasta su conexión con San Gabriel y las tiendas | Pasar bajo el arco, salir de la función y alcanzar la plaza | 1684, -518 |

@@ -46,14 +46,14 @@ function outward(lane,p,road,x,z){
 
 // Al retomar a mitad de camino la conexión con el paseo también debe ser
 // transitable, sin cortar una tapia ni cruzar en mitad de la calzada.
-function clear(city,onCrossing,p,q,leaving=false){
+function clear(city,onCrossing,p,q,leaving=false,atajo=false){
   const n=Math.ceil(distance(p,q)/.1)
   let level=walkLevel(city,...p)
   let lane=leaving && !onCrossing(...p) && city.net.surface(...p,.33,true)
   for(let i=1;i<=n;i++){
     const [x,z]=along(p,q,i/n),next=walkLevel(city,x,z)
-    if(Math.abs(level-next)>.22 || city.collision(x,z,.36))return false
-    const road=city.net.surface(x,z,.33,true)
+    if(Math.abs(level-next)>.22 || city.collision(x,z,atajo?.4:.36))return false
+    const road=city.net.surface(x,z,atajo?.4:.33,true)
     if(!road || onCrossing(x,z))lane=null
     else if(!outward(lane,p,road,x,z))return false
     level=next
@@ -163,7 +163,9 @@ export function linkedWalk(city,start,end,extended=false){
     if(!to)continue
     const d=distance(start,end)
     let route
-    if(d<17 && link.canJoin(start,end))route=makeRoute([start,end],false,[to.e])
+    // Al cortar una esquina se necesita algo más de holgura que al
+    // alcanzar la acera, incluso en los últimos centímetros del paso.
+    if(d<17 && clear(city,link.onCrossing,start,end,true,true))route=makeRoute([start,end],false,[to.e])
     else{
       const from=anchor(city,link,start,true,true)
       const leg=from && link.net.path(from,to,false)
