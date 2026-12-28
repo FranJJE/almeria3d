@@ -718,6 +718,9 @@ const portales=[
 ]
 groups.push(['La calle Ferrocarril y el 27 del Paseo de Almería','Portales',portales])
 const capital=[
+  ['Casco histórico','Al pie de la Alcazaba, frente a la tetería','PortalBaraka'],
+  ['TeMoruno','El té a la altura de la cenefa dorada','TeMoruno'],
+  ['sala-1016','El patio, la fuente y los faroles de Almedina Baraka','PatioBaraka'],
   ['Centro','La plaza desde los arcos de las Claras','SoportalClaras'],
   ['Centro','Entrada al centro bajo los arcos del Pósito','PuertaCIP'],
   ['MiradorCIP','Desde el mirador del CIP hacia la Alcazaba','MiradorCIP'],
@@ -1145,6 +1148,7 @@ for(const [id,,foto] of list)if(typeof id==='string' &&
 for(const [id,,foto] of capital)if(id===foto)planes.set(foto,id)
 for(const key of ['Hipermercado','Frescos','Cajas','PortadaVoz','RadioAlmeria','Chicles','CafeMendez',
   'RiegoVillamaria','RiegoEsmeralda','RiegoAntoniaMerce'])planes.set(key,key)
+planes.set('PatioBaraka','sala-1016')
 planes.set('Redaccion','sala-1012')
 planes.set('PistaPuche','PartidoPuche')
 function href(id,image=id){

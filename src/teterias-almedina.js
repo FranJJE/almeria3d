@@ -67,12 +67,12 @@ function baraka(m,b,city,detalle){
       return
     }
     if(i!==b.teteria)return
-    const nivel=3.625
+    const nivel=3.625,estrecha=w<8
     paño(m,0,(low+1.084)/2,.016,w,1.084-low,piedra,M.ashlar,[0,0,3.8,.634])
     m.box(0,1.046,.044,w,.089,.129,piedra,M.plaster)
     const q={curva:false,marco:cal,madera:caoba,detalle}
     for(const s of [-1,0,1]){
-      const u=s*3.251,y=.033+s*.174,d=s?1.693:2.661
+      const u=s*(estrecha?2.176:3.251),y=.033+s*.174,d=s?(estrecha?1.041:1.693):2.661
       if(s)puerta(m,u,y,d,2.91-y,caoba,detalle)
       else{
         for(const lado of [-1,1])puerta(m,lado*.811,.107,1.163,2.76,caoba,detalle,lado<0)
@@ -80,15 +80,16 @@ function baraka(m,b,city,detalle){
       }
       m.box(u,2.959,.117,d+.33,.138,.336,piedra,M.marble)
       ventana(m,u,nivel,d,2.437,q,1,true)
-      if(detalle && s){
+      if(detalle && s && !estrecha){
         maceta(m,u+s*.981,y-.071,.409,.248,s<0?0xc44066:cal)
         banderola(m,s*(w/2-.157),5.381,s<0?'RESTAURANTE':'TETERÍA',granate)
       }
     }
-    for(const [x,texto,ancho] of [[-3.257,'RESTAURANTE',2.499],[0,'ALMEDINA BARAKA',3.786],[3.307,'TETERÍA',2.091],[4.606,'27',.367]])
+    if(estrecha)letters(m,'ALMEDINA BARAKA',[0,3.248,.102],[1,0],4.176,.367,caoba)
+    else for(const [x,texto,ancho] of [[-3.257,'RESTAURANTE',2.499],[0,'ALMEDINA BARAKA',3.786],[3.307,'TETERÍA',2.091],[4.606,'27',.367]])
       letters(m,texto,[x,3.248,.102],[1,0],ancho,.316,0x56303a)
     if(!detalle)return
-    carta(m,4.608,1.864)
+    if(!estrecha)carta(m,4.608,1.864)
     almenillas(m,w,7.982)
     for(const s of [-1,1]){
       const x=s*1.584
@@ -100,7 +101,7 @@ function baraka(m,b,city,detalle){
     // La azotea mira a la torre del Saliente. Todas las mesas quedan
     // dentro del primer cuerpo de la parcela, antes del quiebro del fondo.
     m.at(pose(0,azotea+.005,-2.066,0),()=>{
-      for(let j=0;j<4;j++)m.at(pose(2.211*(j-1.5),0,0,.044*(j-2)),()=>table(m,azul,0,1,j%2?cal:azul))
+      for(let j=estrecha?1:0;j<(estrecha?3:4);j++)m.at(pose(2.211*(j-1.5),0,0,.044*(j-2)),()=>table(m,azul,0,1,j%2?cal:azul))
     })
   },azotea,0xcd9576)
 }
@@ -183,7 +184,21 @@ function mirador(m,b,city,detalle){
 const botella=0x29605b
 
 export function teteriasAlmedina(city){
-  if(!city.land.ascent)return
+  if(!city.land.ascent){
+    // La manzana de Almanzor del plano aproximado deja un frente de
+    // seis metros junto al acceso peatonal. Conservar su propia huella.
+    if(city.map.source!=='local')return
+    const f=fincaAlmedina(city,-544.507,28.429)
+    if(!f)return
+    const {b,x,z,i,yaw}=f
+    const h=city.land.base(x,z)
+    b.height=8.205+h-city.land.base(b.cx,b.cz)
+    const fachada={...b,teteria:i,datum:[x,z],height:8.205}
+    b.modelo=(m,edificio,city,detalle)=>baraka(m,fachada,city,detalle)
+    city.baraka={fachada:[x,z],yaw}
+    for(const s of [-1,1])city.fixture(offset([x,z],s*2.013,.533,yaw),h+2.339,1.612)
+    return
+  }
   for(const [x,z,nombre,modelo,altura] of [
     [-527.21,10.98,'Almedina Baraka',baraka,8.205],
     [-466.8,77.49,'Almedina Teashop',almedina,7.168],
@@ -201,6 +216,7 @@ export function teteriasAlmedina(city){
     const fachada={...b,datum:[x,z],height:altura}
     b.modelo=(m,edificio,city,detalle)=>modelo(m,fachada,city,detalle)
     if(modelo===baraka){
+      city.baraka={fachada:[x,z],yaw}
       local.aliases='Tetería Almedina Baraka Joaquín Santiesteban'
       local.arrival={access:p(-.857,1.981),face:p(-.812,.141),pitch:-.234,carAccess:[-527,5.11]}
       connectStreet(city,local.arrival)

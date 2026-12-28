@@ -27,6 +27,7 @@ import { checkGalerias } from './paseo-galerias.mjs'
 import { checkCubillas } from './paseo-cubillas.mjs'
 import { checkCostaSol } from './paseo-costa-sol.mjs'
 import { checkPreventorio } from './paseo-preventorio.mjs'
+import { checkAlmanzor } from './paseo-almanzor.mjs'
 import { checkSoportales } from './paseo-soportales.mjs'
 import { checkGranada } from './paseo-granada.mjs'
 import { checkInteriorNorte } from './interior-norte.mjs'
@@ -105,6 +106,7 @@ export function checkDistricts(check,city,world,plan){
   checkCostaSol(check,city,plan)
   checkPreventorio(check,city,plan)
   checkSoportales(check,city,plan)
+  checkAlmanzor(check,city,plan)
   checkDepositos(check,city,plan)
   checkBiblioteca(check,city,plan)
   checkCarAccess(check,city,plan)

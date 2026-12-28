@@ -553,6 +553,15 @@ test('All destinations generate complete near and distant scenery with valid ver
       assert.ok(sim.interact())
       assert.equal(piezas().length,1)
       sim.placeWalker(...room.point(...room.entry),room.yaw)
+    }else if(id===districtRooms.baraka){
+      assert.equal(moving.length,1)
+      const [x,z]=room.arrivals.TeMoruno
+      sim.placeWalker(...room.point(x,z),room.yaw)
+      assert.ok(sim.interact())
+      sim.update(.05,{})
+      const piezas=world.visible(sim.viewpoint(.01),Infinity).filter(o=>o.model)
+      assert.equal(piezas.length,3)
+      assert.ok(piezas.every(o=>o.mesh.count>0 && o.model.every(Number.isFinite)))
     }else if(id===districtRooms.arte){
       // Cada vela de Tres vientos tiene su propio corte y giro alrededor del eje.
       assert.equal(moving.length,3)

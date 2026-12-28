@@ -5,8 +5,8 @@ import { walkingPath } from './paseos.js'
 // Desde el centro del segundo remolque. Tanto el dibujo como los contactos
 // y el enganche usan las mismas medidas. Frente en −Z, ejes a ±batalla/2.
 export const cochesTren=[
-  {avance:9.55,ancho:1.88,largo:3.88,batalla:2.43,radio:.388},
-  ...[4.84,0,-4.84].map(avance=>({avance,ancho:1.82,largo:3.94,batalla:2.62,radio:.327}))
+  {avance:9.55,ancho:1.88,largo:3.88,batalla:2.43,radio:.388,techo:2.47},
+  ...[4.84,0,-4.84].map(avance=>({avance,ancho:1.82,largo:3.94,batalla:2.62,radio:.327,techo:2.284}))
 ]
 const rutas=new WeakMap()
 
