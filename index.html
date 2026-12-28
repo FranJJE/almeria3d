@@ -1226,7 +1226,7 @@ body.padNav :focus {outline:2px solid var(--accent);outline-offset:3px}
 }
 
 /* Los instrumentos ocupan el centro entre las dos bandas de controles. */
-body.playing #hud>:not(#salaDeporte,#penaltis,#rayuela,#balanza,#instrument,#percussion,#piano,#batuta,.utilities,#byline),
+body.playing #hud>:not(#salaDeporte,#penaltis,#rayuela,#balanza,#damas,#instrument,#percussion,#piano,#batuta,.utilities,#byline),
 body.playing .utilities time,body.playing #available,body.playing #toast {display:none!important}
 #instrument {position:absolute;inset:0;--b:clamp(42px,6.1vh,54px);font-size:15px;font-weight:650}
 #instrument .glass {border-radius:13px}
@@ -1728,6 +1728,59 @@ body.skating #available,body.skating #touch .actions,body.skating #touch .pedals
 }
 
 /* El peso justo. Dejar libres los platillos entre el pedido y las frutas. */
+#damas {position:absolute;inset:0;height:100dvh;font-size:14px;font-weight:650}
+#damas .glass {border-radius:14px;background:#10292bf7;box-shadow:0 6px 21px #0004,inset 0 0 0 1px #fff3}
+#damas button {touch-action:manipulation}
+#casillasDamas {position:absolute;left:50%;top:50%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:0}
+#casillasDamas:focus-visible {outline:none}
+.damasTools {position:absolute;top:calc(var(--edge)*.83);left:var(--edge);display:flex;gap:6px}
+.damasTools button {min-width:42px;height:42px;padding:0 12px}
+.damasMarcador,.damasTurno {position:absolute;left:50%;transform:translateX(-50%);text-align:center}
+.damasMarcador {display:flex;align-items:center;gap:14px;top:clamp(7px,2.4vh,30px);padding:10px 15px}
+.damasMarcador>div,.damasMarcador strong {display:flex;align-items:center;gap:6px}
+.damasMarcador i {width:15px;height:15px;border-radius:50%;background:#ffefd2;border:2px solid #ffefd2;box-shadow:inset 0 0 0 1px #925131}
+.damasMarcador>div:last-child i {background:#20343b;border-color:#76a5a9;box-shadow:none}
+.damasMarcador small {font-size:13px;font-weight:500}
+.damasMarcador b {font-size:17px}
+.damasMarcador strong {color:#ffd27a;border-inline:1px solid #ffffff36;padding:0 14px}
+.damasTurno {bottom:calc(max(20px,2.1vh) + env(safe-area-inset-bottom));display:grid;justify-items:center;gap:4px;
+  width:max-content;max-width:92vw;padding:10px 19px;font-size:16px}
+.damasTurno small {font-size:13px;font-weight:500;color:#e0e9e9}
+.damasTurno small:empty {display:none}
+.damasTurno button {padding:8px 15px;border-radius:8px;background:var(--accent);color:#182929;font-size:14px}
+@media (max-width:960px) {
+  .damasTools button {gap:4px;padding:0 8px}
+  .damasTools .keyCap,.damasTools .padCap {display:none}
+  .damasMarcador {gap:9px;padding:9px 11px}
+  .damasMarcador strong {padding:0 9px}
+}
+@media (max-aspect-ratio:1/1) and (min-height:521px) {
+  .damasMarcador {top:max(64px,7vh)}
+  .damasTurno {bottom:calc(max(36px,6vh) + env(safe-area-inset-bottom))}
+}
+@media (min-aspect-ratio:162/100) and (max-height:740px) {
+  .damasMarcador,.damasTurno {top:50%;bottom:auto;transform:translateY(-50%);width:calc(50vw - 48vh);
+    padding:13px 10px;font-size:14px}
+  .damasMarcador {left:var(--edge);display:grid;gap:10px;justify-items:center}
+  .damasMarcador strong {grid-row:1;border:none;padding:0}
+  .damasTurno {left:auto;right:var(--edge);gap:10px}
+  .damasTurno small {font-size:12px;line-height:1.55}
+}
+@media (max-width:580px) and (min-aspect-ratio:1/1), (min-aspect-ratio:1/1) and (max-aspect-ratio:162/100) and (max-height:520px) {
+  #damas:not([hidden])~.utilities :is(#audio,#screen),.damasMarcador strong,.damasTools [data-icon="back"] {display:none}
+  .damasMarcador,.damasTurno {padding:5px 9px;font-size:13px}
+  .damasTurno small {font-size:11px}
+}
+@media (max-height:520px) and (max-aspect-ratio:1/1) {
+  #damas:not([hidden])~.utilities :is(#audio,#screen),.damasMarcador strong,.damasTools [data-icon="back"] {display:none}
+  .damasMarcador,.damasTurno {padding:5px 8px}
+  .damasMarcador {top:14px;left:56%}
+  .damasMarcador small {display:none}
+  .damasTurno {bottom:32px;font-size:13px}
+  .damasTurno small {font-size:11px}
+  .damasTools {top:9px;left:8px}
+  .damasTools button {min-width:36px;height:36px;padding:0 6px}
+}
 #balanza {position:absolute;inset:0;--top:calc(var(--edge)*.83);font-size:14px;font-weight:650}
 #balanza .glass {border-radius:14px;background:#0b2124f2;box-shadow:0 6px 21px #0004,inset 0 0 0 1px #fff3}
 #balanza button {touch-action:manipulation}
@@ -2228,6 +2281,7 @@ body:not(.keyNav):not(.padNav) #tutorial button:focus {outline:none}
 </head>
 <body>
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-damas" viewBox="0 0 24 24"><ellipse cx="9" cy="8" rx="6.6" ry="3.3"/><path d="M2.4 8v3.8c0 1.8 3 3.3 6.6 3.3m6.6-7.1v2.3M9 14.5V18c0 4.2 12.6 4.2 12.6 0v-3.5"/><ellipse cx="15.3" cy="14.5" rx="6.3" ry="3.2"/></symbol>
     <symbol id="brand" viewBox="0 0 60 48">
       <path fill="currentColor" d="M7 25a23 23 0 0 1 46 0H35l-5-13-5 13zm-5 3h22l-2 4H0zm34 0h22l-2 4H38zM6 35h14l-2 4H4zm34 0h14l-2 4H42zM9 42h7l-2 4H7zm35 0h7l-2 4h-3z"/>
       <path fill="currentColor" d="M30 22l1 5h-2zm-1 8h2l1 6h-4zm-1.6 9h5.2l1 7h-7.2z"/>
@@ -2377,6 +2431,22 @@ body:not(.keyNav):not(.padNav) #tutorial button:focus {outline:none}
             <button data-action="jump" data-press><span id="hopAction"></span><span class="keyCap">Espacio</span><span class="padCap">B</span></button>
             <button data-action="scooter" data-press>Dos pies<span class="keyCap">G</span><span class="padCap">↑</span></button>
           </div>
+        </div>
+      </div>
+      <div id="damas" role="group" aria-label="Damas en San Luis" hidden>
+        <div class="damasTools">
+          <button data-action="enter" class="glass" aria-label="Volver a la plaza"><span data-icon="back"></span>Volver<span class="keyCap">F</span><span class="padCap">B</span></button>
+          <button data-action="damasOtra" class="glass" aria-label="Nueva partida" title="Nueva partida"><span data-icon="restart"></span><span class="keyCap">R</span><span class="padCap">X</span></button>
+        </div>
+        <div class="damasMarcador glass">
+          <div><i></i><small>Tú</small><b></b></div>
+          <strong><span data-icon="damas"></span>Damas</strong>
+          <div><i></i><small>Rival</small><b></b></div>
+        </div>
+        <button id="casillasDamas" aria-label="Tablero de damas"></button>
+        <div class="damasTurno glass" role="status" aria-atomic="true">
+          <strong></strong><small></small>
+          <button data-action="damasOtra" hidden>Otra partida</button>
         </div>
       </div>
       <div id="balanza" role="group" aria-label="El peso justo · Frutería de El Quemadero" hidden>
@@ -3258,7 +3328,7 @@ For files under tasks/cc/text/language_detector/custom_ops/utils/utf/
       },true)
     </script>
   </main>
-  <script src="recursos/datos-7140dc9f1f8bf0.js"></script>
-<script id="game-code" src="recursos/juego-0678034522bb30.js"></script>
+  <script src="recursos/datos-ace4f0a83977ae.js"></script>
+<script id="game-code" src="recursos/juego-098a1ece5e5f9f.js"></script>
 </body>
 </html>
