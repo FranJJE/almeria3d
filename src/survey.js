@@ -695,6 +695,10 @@ export function surveyRoads(map){
     // Un único carril entre los escaparates y los bolardos de la
     // Diputación. En García Alix la salida es de servicio sobre losas.
     if(road.width===6 && !road.foot){
+      // En Ruiseñor hay poco más de ocho metros entre las casas.
+      // Dejar las dos aceras sin aparcamiento hasta la esquina de Mirlo.
+      if(road.name==='Calle Ruiseñor' && distance(road.points[0],[1335.89,-990.65])<.1)
+        return {...road,width:4.832,kerbs:[-1,-1]}
       // Entre Samfer y San Miguel hay sólo 4,25 m de fachada a
       // fachada. El acceso a los garajes comparte un único carril
       // hasta el fondo de saco anterior al tramo peatonal.

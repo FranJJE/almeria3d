@@ -1,5 +1,11 @@
 # Almería · A tu aire
 
+## Dos plazas y las calles de los pájaros en San Luis · 28 de diciembre de 2026
+
+El [paseo de Mirlo](http://127.0.0.1:4173/?real&offline&plan=PaseoMirlo) sale junto a las [damas](http://127.0.0.1:4173/?real&offline&plan=Damas). En 277 m dobla por las casas de Avión, cruza Jilguero, pasa ante las rejas y las pérgolas de Ruiseñor y busca el toldo de la Bodega Sánchez. Desde Mirlo se llega hasta las capotas y la escalera del templete. Allí se puede [tocar el metalófono](http://127.0.0.1:4173/?real&offline&plan=Metalofono).
+
+El [plano aproximado](http://127.0.0.1:4173/?local&offline&plan=PaseoMirlo) concentra las terrazas y los escaparates en dos hileras y entra por Antonio Cano en 286 m. [Vistas de las casas y los comercios](docs/galeria.html#capital). Falta enlazar el lado de Alondra con San Luis Gonzaga.
+
 ## Del banco de lectura a la fuente de Oliveros · 28 de diciembre de 2026
 
 El [paseo de 247 m](http://127.0.0.1:4173/?real&offline&plan=PaseoOliveros) cruza Hermanos Machado frente a la biblioteca, pasa bajo los ficus de Nuevos Ministerios y baja por Rafael Alberti. Se puede [tomar café en el Lubrín](http://127.0.0.1:4173/?real&offline&plan=CafeLubrin), entrar en la plaza por el lado de Santa Teresa y rodear el surtidor hasta los columpios. [Fotos de las oficinas, el café y el parque](docs/galeria.html#capital).

@@ -120,6 +120,7 @@ export function* addBays(city){
   for(const [x,z] of city.map.stops||[])reserve([x,z],8.3)
   for(const [x,z] of city.map.crossings||[])reserve([x,z],7.322)
   for(const p of city.birdWalk?.crossings||[])reserve(p,7.322)
+  for(const p of city.birdWalk?.accesosMirlo||[])reserve(p,7.322)
   for(const p of city.vega?.crossings||[])reserve(p,7.322)
   for(const p of city.litoral?.crossings||[])reserve(p,7.322)
   for(const p of city.nueva?.crossings||[])reserve(p,7.322)

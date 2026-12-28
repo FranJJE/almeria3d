@@ -37,6 +37,16 @@ function niveles(city,b){
 export function checkEdificiosComerciales(check,city,world,plan){
   const edificios=city.buildings.filter(b=>b.comercio)
   const real=city.survey
+  check(plan+' · Paseo de Mirlo · Las casas y la esquina del despacho se dibujan en ambos niveles',()=>{
+    const casas=city.buildings.filter(b=>b.ruiseñor)
+    assert.equal(casas.length,real?9:5)
+    assert.deepEqual(casas.flatMap(b=>b.ruiseñor.tipos||[]).sort(),real?[10,12,14,16,18,20]:[12,14,16,18])
+    for(const b of casas){
+      const materiales=niveles(city,b)
+      if(b.ruiseñor.calle!=null)assert.ok(materiales.has(M.cloth) && materiales.has(M.grocers))
+    }
+  })
+
   check(plan+' · Los hoteles conservan las entradas, los pasos cubiertos y las fachadas propias',()=>{
     const sol=buscar(city,...(real?[1016.17,-431.31]:[1013.4,-416.03]))
     assert.ok(sol.modelo&&!sol.comercio)

@@ -54,6 +54,12 @@ export function sueloRambla(x,z,margen=0){
 // calzadas son de sentido único y las casas quedan a la derecha de ambas.
 // La acera interior termina antes del carril bici y de los jardines.
 export function aceraCentro(e,real){
+  if(real && e.road.name==='Calle Ruiseñor'){
+    e.pavement=[2.19,1.832]
+    e.terrazo=0xbc795e
+    e.luzEnFachada=true
+    return
+  }
   if(real && e.road.tejar){
     e.pavement=[3.278,3.376]
     e.luzEnFachada=true

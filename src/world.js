@@ -39,6 +39,7 @@ import { parqueViejo } from './parque-viejo.js'
 import { jardinesSanMiguel } from './san-miguel.js'
 import { parqueOliveros } from './oliveros.js'
 import { paseoOliveros } from './paseo-oliveros.js'
+import { paseoMirlo } from './paseo-mirlo.js'
 import { gloriaFuertes } from './gloria-fuertes.js'
 import { jardinesGoleta } from './parque-goleta.js'
 import { callesFeria } from './real-feria.js'
@@ -321,6 +322,8 @@ export class World {
       yield* paseoTagarete(this)
       yield
       yield* paseoOliveros(this)
+      yield
+      yield* paseoMirlo(this)
       yield
     }
     city.fountains=[...(city.plazaEspana?.fountains||[]),...(city.litoral?.fountains||[]),
