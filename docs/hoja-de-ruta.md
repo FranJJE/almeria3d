@@ -133,7 +133,7 @@ La pausa, el reposo del limitador y una foto interrumpen las rachas. Se omiten l
 - [x] Medir por separado la simulación, la animación y el dibujo en un cruce concurrido y en una calle vacía. [Resultados en Manuel Azaña y Montserrat](#manuel-azaña-y-montserrat).
 - [x] Revisar el primer coche aparcado de cada modelo que pasa a detalle cercano. Comparar [la muestra 132 del centro de la L1](#primeros-coches-en-el-centro), junto a X = 509 y Z = 623, en el primer paso y la vuelta con y sin tráfico. Separar matrículas, carrocerías y ruedas.
 - [x] Comprobar si compensa reutilizar poses o actualizar los detalles lejanos con menos frecuencia. En Manuel Azaña animar costó 0,28 ms por fotograma. Se mantiene la frecuencia y se ahorra en [el dibujo de objetos tapados](#objetos-tapados-por-software).
-- [ ] Repetir recorridos en autobús y taxi, con y sin tráfico. Comprobar que los vehículos y peatones que se acercan siguen apareciendo a tiempo.
+- [x] Repetir [recorridos al volante del autobús y del taxi](#autobuses-taxis-y-peatones), con y sin tráfico. Comprobar que los vehículos y peatones que se acercan siguen apareciendo a tiempo.
 
 #### Cómo aislar el coste del tráfico
 
@@ -548,3 +548,37 @@ Se repitió [el trayecto desde la parada 273](#primeros-coches-en-el-centro) por
 | Ambos cambios | 2,2 | 2,1 | 30,14 | 39,8 | 47,2 | 58,3 | 234 | 4 |
 
 El dibujo bajó de 31,37 a 28,50 ms de media. El tiempo adelantado para los coches supuso 0,05 ms por fotograma, ya incluido en la preparación de la ciudad. Aún hay tirones puntuales. La pasada más lenta de las tres finales tuvo un máximo de 89,3 ms, frente a 81,5 en la peor de las referencias. Las 66 parejas de capturas coincidieron byte por byte.
+
+#### Autobuses, taxis y peatones
+
+En `98c7ee6`, con el mirador del CIP ya integrado, se probaron tres salidas al volante, con y sin tráfico, a 15, 30 y 60 pasos por segundo. En cada caso se pasó de la cabina a la vista exterior. Los 18 recorridos terminaron bien.
+
+- **Taxi en la Intermodal.** Salir de la fila, frenar junto al acceso de la estación y dejar que baje el cliente. Según el paso, se recorrieron entre 16,00 y 16,46 m. Con el mismo paso se obtuvo la misma distancia con y sin tráfico.
+- **L3 y L11 desde Parque Carrefour.** Conducir desde la parada 56 hasta la 57, abrir las puertas y atender la parada. En el autobús sencillo y en el articulado se recorrieron 174,69 m en 21,6 s, incluida la parada.
+
+Se revisaron las listas de dibujo de **10.806 fotogramas simulados** en Fluido, la mitad con tráfico. En los 5.403 con tráfico hubo 15.120 apariciones de coches y 11.069 de peatones. En las 885 apariciones a menos de 24 m, los coches llevaban la carrocería detallada y las ruedas. Hubo 33 fotogramas con varios coches cercanos a la vez. Un mismo vehículo puede figurar muchas veces. Se verificó qué recibía el motor de dibujo, sin cronometrar el navegador.
+
+La prueba de `01d00d0` reproduce un cruce simultáneo con `node --test tests/flota.test.mjs`. En un solo paso de 1/30 s, dos coches entran en la distancia de detalle y un peatón cruza el límite de 84 m. Aunque solo se haya adelantado una pieza, las dos carrocerías y las cuatro ruedas de cada coche deben aparecer en ese dibujo junto con el peatón.
+
+Con `npm run conduccion` se comprobó el paso de los autobuses y sus remolques por los 582 tramos del mapa sin otros vehículos en circulación. Se cubrieron 248,50 km sin incidencias.
+
+Con `npm run conduccion -- --trafico` se atendieron **87 paradas** en las siete salidas del mapa. La primera ejecución terminó por una señal externa tras completar las cinco primeras salidas, con 52 paradas atendidas. Las dos restantes se probaron por separado con `--linea 11 --parada 144` y `--linea 19 --parada 482`. Desde Universidad se atendieron 26 paradas de la L11 y desde Universidad Norte otras 9 de la L19.
+
+Como pasajero se completaron **660 de 660 viajes** con `npm run trayectos -- --detalle` en `01d00d0`. Se pidió parada en 582 tramos de autobús y se viajó en taxi desde la Intermodal a los otros 78 destinos. Se verificaron la llegada, la distancia a la acera y la salida sin colisiones. Subir de pasajero requiere tener el tráfico activado. La prueba se ejecutó al 75 % de un núcleo, con un pico de 779 MiB.
+
+#### Partidas sin conexión tras integrar el mirador del CIP
+
+Se abrió la copia de `npm run medir` de `98c7ee6` directamente desde el disco, con la cartografía incluida, Ahorro y tráfico. En cada partida se interrumpió la primera medición con la pausa y se volvió a empezar. Se repitieron los movimientos y cambios de vista durante 30 s. Una pasada por escena.
+
+| Escena | Motor y resolución de dibujo | fps | p95 (ms) | p99 (ms) | Máximo (ms) | Más de 50 ms |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Patinete en el Paseo Marítimo, 17:10 | WebGL 2, Automático en Fluido, 1.357 × 627 | 30,0 | 37,3 | 38,9 | 48,5 | 0 de 900 |
+| Pista del Anexo, 18:30 | Software, Fluido fijo, 477 × 268 | 28,9 | 41,2 | 48,8 | 61,0 | 8 de 867 |
+
+En el Paseo Marítimo se emuló una pantalla táctil de 812 × 375 con densidad 2 y se usó la gráfica Intel del PC. Se probó el botón táctil de cámara. Para repetir los movimientos se usó el teclado en los dos recorridos. En el Anexo se limitó el navegador a un núcleo.
+
+En la copia normal se probaron los prismáticos del mirador a 2×, 4× y 8× con ambos motores. Se abrió la puerta del coche, se pasó a la vista interior del garaje, se cambió de modelo y se encendieron los faros en WebGL. También se abrió el plano aproximado por software. En las cuatro pruebas funcionaron el cambio de vista, la foto, el mapa y la pausa, sin peticiones externas.
+
+En una pasada adicional [de la cabina a la playa por software](#de-la-cabina-a-la-playa-por-software) se comprobó el ajuste automático con los cambios de tráfico. Pasó de Equilibrado a Fluido tras 5,51 s en la cabina y recuperó Equilibrado tras 12,11 s en la playa. En unos 50 s se midieron 28,6 fps, un p95 de 48,5 ms y 64 intervalos de más de 50 ms. El máximo fue de 92,4 ms. La cabina se quedó en 24,6 fps contando el tiempo inicial en Equilibrado.
+
+En `98c7ee6`, `npm test` superó las 1.896 pruebas, sin omisiones. También se verificaron los 84 archivos del manifiesto de `dist/`. El medidor y el desglose de tiempos solo estaban en `Almeria-fluidez.html`.
