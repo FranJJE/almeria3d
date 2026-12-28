@@ -89,6 +89,12 @@ function batchBounds(v,idx,colors) {
 export class SoftwareRenderer {
   constructor(canvas,surfaces,q=1){
     this.ctx=canvas.getContext('2d',{alpha:false})
+    // Marcar como variables desde el primer dibujo las medidas y los
+    // búferes del perfil. Así V8 no tiene que volver a optimizar el dibujo
+    // de triángulos al cambiar de resolución por primera vez.
+    this.profile=null
+    this.inner=this.width=this.height=0
+    this.rgba=this.buf=this.z=this.covered=null
     this.setQuality(q)
     this.sky=surfaces.sky
     const sky=pixels(surfaces.sky)

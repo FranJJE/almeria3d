@@ -128,6 +128,24 @@ test('La proyección por software sigue a cada modelo al cambiar de cámara y re
     assert.equal(r.z[0],0)
   }
 })
+test('Al recuperar Equilibrado vuelven el alcance, la imagen y la profundidad por software',()=>{
+  const r=cpu(),sign=new Mesh(2)
+  sign.quad([-25,-12,-270],[25,-12,-270],[25,12,-270],[-25,12,-270],0xffcc00)
+  const items=[{mesh:r.upload(sign)}]
+  r.render(items,cam,driver,2,14)
+  const image=r.ctx.image.data.slice(),depth=r.z.slice()
+  assert.ok(depth[45*160+80]>0)
+  r.setQuality(0)
+  r.resize(127,71)
+  r.render(items,cam,driver,2,14)
+  assert.equal(r.ctx.image.data.length,127*71*4)
+  assert.equal(r.z[35*127+63],0)
+  r.setQuality(1)
+  r.resize(160,90)
+  r.render(items,cam,driver,2,14)
+  assert.deepEqual(r.ctx.image.data,image)
+  assert.deepEqual(r.z,depth)
+})
 test('El modo por software omite la iluminación de las caras tapadas y conserva las visibles en parte',()=>{
   const r=cpu(),front=quad(r,-2,0xff1212),back=quad(r,-4,0x1515ff)
   let lit=0
