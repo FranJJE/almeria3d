@@ -2234,10 +2234,19 @@ body:not(.keyNav):not(.padNav) #tutorial button:focus {outline:none}
 #todayChip small {color:var(--accent);font-weight:750;font-size:11px;letter-spacing:.045em}
 #todayChip.earned,#todayChip.earned small {color:#81ecc6}
 #hud:has(#todayChip:not([hidden]))>.brand,#hud.placa #todayChip {display:none}
-#todayMedal {background:#0b725e;color:#fff4de;box-shadow:0 0 0 2px #82f4c9}
+/* En los juegos a pantalla completa la invitación comparte sitio con
+   los demás controles, incluso en los 34 px del botón táctil. */
+#todayMedal {background:#0b725e;color:#fff4de;box-shadow:0 0 0 2px #82f4c9;font-weight:700}
 #todayMedal>span:last-child {display:none}
+@media (max-width:899px){
+  #todayMedal {flex-direction:column;gap:1px;font-size:10px;line-height:1.1;letter-spacing:-.025em}
+  #todayMedal svg {width:16px;height:16px}
+}
+@media (min-width:900px){
+  #todayMedal {width:auto;padding:0 11px;font-size:13px;gap:7px}
+}
 @media (min-width:1100px){
-  #todayMedal {width:auto;padding:0 11px;font-size:13px;font-weight:700}
+  #todayShort {display:none}
   #todayMedal>span:last-child {display:inline}
 }
 body:not(.playing,.sailing,.canine,.skating) #todayMedal {display:none}

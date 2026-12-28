@@ -118,6 +118,7 @@ export class Hoy {
     chip.classList.toggle('earned',fin)
     const otra=fin && d.agenda.sugerencias && d.propuesta
     if(fin){
+      el('Short').textContent=otra?'¿Otra?':'Postal'
       medalla.lastElementChild.textContent=otra?'¡Postal! ¿Otra misión?':'Ver postal'
       medalla.title='Misión cumplida · Ver postal'+(otra?' · Siguiente · '+otra.titulo:'')
       medalla.setAttribute('aria-label',medalla.title)
