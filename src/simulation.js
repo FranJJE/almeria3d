@@ -7,6 +7,7 @@ import { girarManivela, vistaChicles } from './chicles.js'
 import { accionarRiego, llaveCercana, vistaRiego } from './riego.js'
 import { empezarDamas, pasoDamas } from './damas.js'
 import { vistaDamas } from './mesa-damas.js'
+import { pasoCometa, soltarCometa, vistaCometa } from './cometa.js'
 import { landBoat, nearbyHarbour, sailLook, sailStep, sailView, setSail, toggleHelm } from './travesia.js'
 import { nuevaLocation } from './nueva-plan.js'
 import { accessWalk, walkFromCar } from './acceso-pie.js'
@@ -238,7 +239,7 @@ export class Simulation {
     this.drive=true
     this.time=0
     this.flights=new Map()
-    this.skate=this.agility=this.weighing=this.damas=this.rayuela=this.penalties=this.voyage=null
+    this.skate=this.agility=this.weighing=this.cometa=this.damas=this.rayuela=this.penalties=this.voyage=null
     this.bests={}
     this.hour=17.16
     this.cycle=false
@@ -272,7 +273,7 @@ export class Simulation {
   get player(){return this.drive?this.car:this.walker}
   get toCar(){return len2(this.car.x-this.walker.x,this.car.z-this.walker.z)}
   get boarding(){
-    if(this.walker.bench || this.skate || this.agility || this.weighing || this.damas || this.rayuela || this.penalties || this.voyage)return null
+    if(this.walker.bench || this.skate || this.agility || this.weighing || this.cometa || this.damas || this.rayuela || this.penalties || this.voyage)return null
     // Two bays share a pavement with a bus stop. Honour the destination
     // selected on the map until the player steps away from that stand.
     if(this.dockTarget!=null && this.nearbyRide?.dock===this.dockTarget)return null
@@ -339,6 +340,12 @@ export class Simulation {
   get nearbyDamas(){
     const mesa=this.city.mesaDamas
     return !!mesa && canApproach(this) && distance(at(this.walker),mesa.access)<1.17
+  }
+  get nearbyKite(){
+    const playa=this.city.cometa
+    if(!playa || !canApproach(this))return false
+    const p=at(this.walker)
+    return distance(p,playa.access)<1.868 || distance(p,playa.sitio)<1.636
   }
   get nearbyEncounter(){
     const lista=this.city.encuentros
@@ -655,7 +662,7 @@ export class Simulation {
     }
     leaveTrack(this)
     this.neighbours.reset()
-    this.skate=this.agility=this.weighing=this.damas=this.rayuela=this.penalties=this.voyage=null
+    this.skate=this.agility=this.weighing=this.cometa=this.damas=this.rayuela=this.penalties=this.voyage=null
     this.walker.bench=null
     this.walker.onDeck=false
     if(this.car.work?.rank)this.car.work.rank.departed=false
@@ -857,7 +864,7 @@ export class Simulation {
     this.impact=0
   }
   returnToCar(){
-    this.skate=this.agility=this.weighing=this.damas=this.rayuela=this.penalties=this.voyage=null
+    this.skate=this.agility=this.weighing=this.cometa=this.damas=this.rayuela=this.penalties=this.voyage=null
     leaveTrack(this)
     this.walker.bench=null
     releaseSeat(this)
@@ -878,7 +885,7 @@ export class Simulation {
     this.reading=null
     if(this.roomState?.practica)return repetir(this)
     leaveSkate(this)
-    this.agility=this.weighing=this.damas=this.rayuela=this.penalties=this.voyage=null
+    this.agility=this.weighing=this.cometa=this.damas=this.rayuela=this.penalties=this.voyage=null
     putAway(this)
     this.walker.bench=null
     leaveTrack(this)
@@ -956,7 +963,7 @@ export class Simulation {
     if(this.bike)return stopBike(this)
     if(this.rayuela)return hop(this,2)
     if(this.skate)return skateJump(this.skate,true)
-    if(this.agility || this.weighing || this.damas || this.penalties || this.voyage)return false
+    if(this.agility || this.weighing || this.cometa || this.damas || this.penalties || this.voyage)return false
     putAway(this)
     leaveTrack(this)
     if(this.passenger)return false
@@ -980,7 +987,7 @@ export class Simulation {
   }
   get onCycleTrack(){return !!this.rider && (!!this.rider.lane || !!trackNear(this))}
   switchAssist(){
-    if(this.weighing || this.damas || this.rayuela || this.penalties)return false
+    if(this.weighing || this.cometa || this.damas || this.rayuela || this.penalties)return false
     if(this.skate)return skateAssist(this.skate)
     if(this.voyage)return toggleHelm(this.voyage)
     if(this.agility)return signalDog(this.agility,'right')
@@ -994,7 +1001,7 @@ export class Simulation {
     return this.rider?cycleAssist(this):busAssist(this)
   }
   serviceAction(){
-    if(this.skate || this.weighing || this.damas || this.rayuela || this.penalties || this.voyage)return
+    if(this.skate || this.weighing || this.cometa || this.damas || this.rayuela || this.penalties || this.voyage)return
     if(this.agility)return signalDog(this.agility,'left')
     if(!this.drive){
       const offer=this.boarding
@@ -1008,6 +1015,11 @@ export class Simulation {
   interact(){
     const plan=this.nearbyPlan
     if(plan)return this.startPlanHere(plan)
+    if(this.cometa){
+      this.cometa=null
+      this.resetCamera()
+      return true
+    }
     if(this.damas){
       this.damas=null
       return true
@@ -1030,6 +1042,7 @@ export class Simulation {
     if(this.nearbySchool)return empezarVuelta(this)
     if(this.nearbyScale)return startWeighing(this)
     if(this.nearbyDamas)return empezarDamas(this)
+    if(this.nearbyKite)return soltarCometa(this)
     if(this.skate)return leaveSkate(this)
     if(this.voyage)return landBoat(this)
     const harbour=this.nearbyHarbour
@@ -1134,7 +1147,7 @@ export class Simulation {
     if(this.skate)return skateJump(this.skate)
     if(this.voyage)return
     if(this.agility)return signalDog(this.agility,'jump')
-    if(this.weighing || this.damas || this.roomState?.playing || this.music)return
+    if(this.weighing || this.cometa || this.damas || this.roomState?.playing || this.music)return
     if(putAway(this))return true
     if(this.walker.bench)return rise(this.walker)
     if(this.ride||this.passenger||this.rider)return
@@ -1145,7 +1158,7 @@ export class Simulation {
     if(this.roomState?.practica)return
     if(this.skate || this.rayuela || this.penalties)return
     if(this.voyage)return sailLook(this.voyage,dx,dy)
-    if(this.weighing || this.damas || this.roomState?.playing || this.music || this.agility)return
+    if(this.weighing || this.cometa || this.damas || this.roomState?.playing || this.music || this.agility)return
     if(this.camera.scope)return aim(this,dx,dy)
     this.camera.chicles=this.camera.riego=false
     if(this.neighbours.contact && (Math.abs(dx)+Math.abs(dy))>.001)this.neighbours.override=true
@@ -1155,6 +1168,10 @@ export class Simulation {
     this.camera.manual=2.3
   }
   changeCamera(){
+    if(this.cometa){
+      this.cometa.camara=(this.cometa.camara+1)%3
+      return
+    }
     if(this.damas)return
     if(this.penalties){
       if(this.penalties.phase!=='finished')this.penalties.close=!this.penalties.close
@@ -1208,7 +1225,7 @@ export class Simulation {
     const tour=tours[id]
     if(!tour || !Number.isInteger(index) || index<0 || index>=tour.ids.length)return false
     leaveSkate(this)
-    this.agility=this.weighing=this.damas=this.rayuela=this.penalties=this.voyage=null
+    this.agility=this.weighing=this.cometa=this.damas=this.rayuela=this.penalties=this.voyage=null
     this.tour={id,index}
     const stops=stopsFor(this.tour,this)
     this.goal=stops[index]
@@ -1234,7 +1251,7 @@ export class Simulation {
     if(place){
       if(this.scooter?.lane?.practica)this.scooter.lane=null
       leaveSkate(this)
-      this.agility=this.weighing=this.damas=this.rayuela=this.penalties=this.voyage=null
+      this.agility=this.weighing=this.cometa=this.damas=this.rayuela=this.penalties=this.voyage=null
     }
     if(this.training && place)leaveTrack(this)
     this.tour=null
@@ -1531,11 +1548,13 @@ export class Simulation {
       return
     }
     const steps=Math.max(1,Math.ceil(dt*120)), tick=dt/steps
-    if(this.skate || this.agility || this.weighing || this.damas || this.rayuela || this.penalties || this.voyage){
+    if(this.skate || this.agility || this.weighing || this.cometa || this.damas || this.rayuela || this.penalties || this.voyage){
       if(this.penalties){
         penaltyStep(this,dt,input)
       }else if(this.rayuela){
         for(let i=0;i<steps;i++)rayuelaStep(this,tick)
+      }else if(this.cometa){
+        for(let i=0;i<steps;i++)pasoCometa(this,tick,input)
       }else if(this.damas)pasoDamas(this,dt,input)
       else if(this.weighing){
         for(let i=0;i<steps;i++)weighStep(this.weighing,tick,this.calm)
@@ -1619,6 +1638,7 @@ export class Simulation {
     view.music=this.musicFrame
     view.chicle=this.chicle
     view.riego=this.riego
+    view.cometa=this.cometa
     view.partidaMesa=this.partidaMesa
     view.agility=this.agility
     view.voyage=this.voyage
@@ -1632,6 +1652,7 @@ export class Simulation {
     if(this.rayuela)return rayuelaView(this,aspect,height)
     if(this.weighing)return scaleView(this.city.quemadero.scale,this.weighing,this.hour,aspect)
     if(this.damas)return vistaDamas(this.city.mesaDamas,this.damas,this.hour,aspect,height)
+    if(this.cometa)return vistaCometa(this,aspect,height)
     if(this.camera.chicles && this.nearbyGumballs)return vistaChicles(this.city.chicles,this.hour,aspect)
     if(this.camera.riego && this.nearbyValve)return vistaRiego(this.riego.toma,this.hour,aspect)
     if(this.agility)return courseView(this,aspect)

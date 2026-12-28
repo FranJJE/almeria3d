@@ -1,10 +1,18 @@
 # Almería · A tu aire
 
+## Costacabana, del jardín de Casa Luxor al mar · 28 de diciembre de 2026
+
+El [paseo de 301 m](http://127.0.0.1:4173/?real&offline&plan=PaseoCostacabana) del mapa incluido enlaza el 92 de Brighton con la arena por Dickens, Luxor, Milton y el paseo de la Marinera. Hay diez direcciones para buscar, seis sillas libres en [El Lagarto](http://127.0.0.1:4173/?real&offline&plan=CafeLagarto) y cuatro pasarelas más en el extremo de levante. La [galería de Costacabana](docs/galeria.html#costacabana) reúne 21 vistas.
+
+En ambos mapas se puede [volar una cometa](http://127.0.0.1:4173/?real&offline&plan=Cometa) con tres cámaras, cinco aros y vuelo libre. El plano aproximado tiene una pasarela propia desde la carretera de la Universidad. Las [pruebas de Costacabana](tests/costacabana.mjs) cubren la llegada en coche, la vuelta a pie, la partida guardada y el movimiento de la cometa a distintas tasas de fotogramas.
+
+La publicación de Araceli dejó `master` en `23f5105` y `web` en `5bf6412`. Pasaron las 1.555 pruebas y coincidían los 83 archivos de la distribución.
+
 ## Tres huertos y la cuesta de Araceli · 28 de diciembre de 2026
 
 El [paseo de Villamaría a Gredos](http://127.0.0.1:4173/?real&offline&plan=PaseoGredos) tiene 78 m en el mapa incluido y 44 m en el aproximado. Se puede [regar el bancal de tomates](http://127.0.0.1:4173/?real&offline&plan=RiegoVillamaria) sin perder el itinerario. Las otras dos llaves están en la [Esmeralda](http://127.0.0.1:4173/?real&offline&plan=RiegoEsmeralda) y en [Antonia Mercé](http://127.0.0.1:4173/?real&offline&plan=RiegoAntoniaMerce). La partida conserva el recorrido. Los aspersores y la humedad son efectos temporales.
 
-La [galería de Araceli y los huertos](docs/galeria.html#gredos) reúne 18 vistas. El mapa incluido suma el canal de Villamaría, el cauce seco con su arboleda y siete portales. La escalinata del 4 y los accesos desde el coche se comprueban en [las pruebas de Gredos](tests/gredos.mjs). El siguiente tramo del [plan de visitas](docs/hitos.md#propuestas-para-continuar) está en Costacabana.
+La [galería de Araceli y los huertos](docs/galeria.html#gredos) reúne 18 vistas. El mapa incluido suma el canal de Villamaría, el cauce seco con su arboleda y siete portales. La escalinata del 4 y los accesos desde el coche se comprueban en [las pruebas de Gredos](tests/gredos.mjs). El [plan de visitas](docs/hitos.md#revisiones-a-pie-después-de-los-50-puntos) recoge también la continuación en Costacabana.
 
 La publicación de San Luis dejó `master` en `22ca9e2` y `web` en `ef1e965`. Pasaron las 1.545 pruebas y coincidían los 83 archivos de la distribución.
 
@@ -61,7 +69,7 @@ Los [créditos y referencias](docs/referencias.md) recogen las decisiones de esc
 
 **Para retomar el trabajo**
 
-Están revisados los **50 lugares** del [plan de la ciudad](docs/hitos.md). La última ronda va desde el Museo de la Guitarra (36) hasta [Diputación, Reyes Católicos y los colegios](#diputación-reyes-católicos-y-los-cuatro-colegios) (49 y 50). Para la próxima sesión queda propuesto el [entorno del Kiosko Matías](docs/hitos.md#propuestas-para-continuar) en las 500 Viviendas, empezando por Darrícal y la farmacia.
+Están revisados los **50 lugares** del [plan de la ciudad](docs/hitos.md). La última ronda va desde el Museo de la Guitarra (36) hasta [Diputación, Reyes Católicos y los colegios](#diputación-reyes-católicos-y-los-cuatro-colegios) (49 y 50). El [entorno del Kiosko Matías](docs/hitos.md#revisiones-a-pie-después-de-los-50-puntos) en las 500 Viviendas se recorre desde Darrícal y la farmacia.
 
 El [plan de 50 puntos](docs/hitos.md) enlaza cada lugar con el juego. La lista se publicó en `c99181a` tras Méndez Núñez y los accesos del ferial. Desde `bb52775` y `cc22b36` funciona en ambos planos el [Paseo de la Fama](http://127.0.0.1:4173/?real&offline&plan=PaseoFama). Para leer una estrella directamente, prueba [Eduardo Fajardo](http://127.0.0.1:4173/?real&offline&buscar=Eduardo+Fajardo) o [Paula Echevarría](http://127.0.0.1:4173/?local&offline&buscar=Paula+Echevarria), pulsa **F** y amplía con **V**. También hay botones táctiles y **A** e **Y** en el mando.
 

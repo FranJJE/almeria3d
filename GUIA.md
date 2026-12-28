@@ -395,6 +395,14 @@ Para ir a la playa, abre [Parque de las Familias → El Palmeral](https://almeri
 
 Empieza [junto al lago](https://almeria3d.es/?real&offline&plan=PaseoAndarax). Sigue la orilla hasta la escalinata y sube a la plataforma del quiosco de música. Hay un [banco a la sombra](https://almeria3d.es/?real&offline&plan=Vega+de+Ac%C3%A1-BancoTemplete). En **M → Lugares → Rincones de barrio → Vega de Acá** encontrarás también el merendero, el jardín de cactus y el paseo bajo las buganvillas.
 
+### De Casa Luxor a la cometa de Costacabana
+
+En el mapa incluido, [sal de la cancela de Casa Luxor](https://almeria3d.es/?real&offline&plan=PaseoCostacabana) y sigue los **301 m** del GPS. Al final de Charles Dickens gira por la avenida de Luxor. Antes de cruzar, asómate al [jardín con la piscina](https://almeria3d.es/?real&offline&barrio=Costacabana&vista=PiscinaLuxor) o [toma un café bajo el toldo de El Lagarto](https://almeria3d.es/?real&offline&plan=CafeLagarto). La piscina es decorativa. Cruza en el paso de peatones y baja por Milton hasta las palmeras del paseo de la Marinera.
+
+Al llegar a la [pasarela de la playa](https://almeria3d.es/?real&offline&barrio=Costacabana&vista=BajadaMilton), pulsa **F**, **A** del mando o el botón de la cometa. También puedes buscar **cometa** en **M → Qué hacer → Mar y playa** en ambos mapas o [empezar a volar](https://almeria3d.es/?real&offline&plan=Cometa).
+
+Lleva el sol del centro de la tela a cada uno de los **cinco aros**. Usa las flechas, WASD, la palanca izquierda, la cruceta o la palanca táctil. **V** en teclado, **Y** en mando o el botón de cámara alternan las vistas desde la pasarela, en primera persona y desde el mar. Después del último aro puedes seguir volando. **R**, **X** o la flecha circular repiten la serie. Para recoger la cometa, pulsa **F**, **A** o **Salir**. La partida guarda la posición en la playa. Cada vuelo empieza con el primer aro.
+
 ### Los huertos y la cuesta de Sierra de Gredos
 
 En **Araceli**, [empieza el paseo en Villamaría](https://almeria3d.es/?real&offline&plan=PaseoGredos). Sigue el pasillo hasta los tomates. Junto al primer bancal hay una llave azul. Pulsa **F**, **A** en el mando o el botón de la válvula para abrirla y vuelve a pulsar para cerrarla. Si te marchas, el agua se corta sola a los diez segundos. Puedes caminar, girar la cámara o pulsar **V** para salir del primer plano.

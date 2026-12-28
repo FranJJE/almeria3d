@@ -7,6 +7,7 @@ import { anfiteatro } from './levante-gradas.js'
 import { laguna } from './levante-laguna.js'
 import { boticario } from './levante-boticario.js'
 import { chales } from './levante-costa.js'
+import { paseoCostacabana } from './paseo-costacabana.js'
 import { jairan } from './levante-jairan.js'
 import { cientifico } from './levante-cite.js'
 import { historiaNatural } from './levante-pabellon.js'
@@ -49,5 +50,6 @@ export function* levante(world){
   yield* jairan(world)
   yield
   yield* matematicas(world)
+  yield* paseoCostacabana(world)
   yield* chales(world)
 }

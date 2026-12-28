@@ -14,6 +14,7 @@ import { restorable, snapshot } from '../src/partida.js'
 import { districtEntry } from '../src/rincones.js'
 import { at, Simulation } from '../src/simulation.js'
 import { advance, follow } from './a-pie.mjs'
+import { checkCostacabana } from './costacabana.mjs'
 
 function comprobarModelo(city,b){
   assert.equal(typeof b?.modelo,'function')
@@ -30,6 +31,7 @@ function comprobarModelo(city,b){
 }
 
 export function checkLevante(check,city,world,plan){
+  checkCostacabana(check,city,world,plan)
   const real=city.survey
   check(plan+' · Levante conserva las vistas, las huellas y el detalle de las fachadas',()=>{
     const vistas=[

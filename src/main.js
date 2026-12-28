@@ -11,6 +11,7 @@ import { conduct } from './batuta.js'
 import { playGuitar } from './cuerdas.js'
 import { weigh } from './balanza.js'
 import { accionDamas } from './damas.js'
+import { soltarCometa } from './cometa.js'
 import { playBars } from './eco.js'
 import { walkAshore } from './paseo-litoral.js'
 import { followPark } from './paseo-vega.js'
@@ -148,7 +149,7 @@ document.addEventListener('keydown',e=>{
 byId('choices').onclick=e=>{if(e.target===e.currentTarget)action('resume')}
 let lastScroll=0
 const input=new Input({act:action,look:(x,y)=>{pace.wake();sim?.look(x,y)},unlock:()=>sound.unlock(),
-  playing:()=>!panel && (sim?.roomState?.practica?sim.room.juego.modo:sim?.penalties?'penaltis':sim?.damas?'damas':sim?.weighing?'balanza':sim?.agility?'agility':sim?.music?'bars':
+  playing:()=>!panel && (sim?.roomState?.practica?sim.room.juego.modo:sim?.penalties?'penaltis':sim?.damas?'damas':sim?.cometa?'cometa':sim?.weighing?'balanza':sim?.agility?'agility':sim?.music?'bars':
     sim?.roomState?.playing && (sim.roomState.conductor?'batuta':sim.roomState.piano?'piano':'guitar')),
   active:()=>!!sim && !busy && !panel,drive:()=>!panel && (sim?.drive||!!sim?.rider),
   menu:()=>!busy && panel && panel!=='air'?byId(panel):null,device:kind=>hud.device(kind),scroll:(x,y,zoom)=>{
@@ -619,6 +620,11 @@ function action(name,direct=false){
     case 'sound':setSound(!sound.enabled);break
     case 'fullscreen':fullscreen();break
     case 'reset':
+      if(!panel && sim.cometa){
+        soltarCometa(sim)
+        hud.update(0,true)
+        break
+      }
       if(!panel && sim.penalties){
         startPenalties(sim)
         hud.update(0,true)
@@ -662,7 +668,7 @@ function action(name,direct=false){
         if(sim.room.juego.elegir?.(sim.roomState.practica,name,sim))return
         if(!['jump','enter','view','time','hud'].includes(name))return
       }
-      if((sim.penalties || sim.damas) && !['enter','view','time','hud'].includes(name))return
+      if((sim.penalties || sim.damas || sim.cometa) && !['enter','view','time','hud'].includes(name))return
       if(name==='enter'){
         if(offerChoices('',direct))break
         if(sim.interact()==='taxi')show('map')

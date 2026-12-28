@@ -657,6 +657,30 @@ const gredos=[
   ['Piedras Redondas','El riego de las calabazas','RiegoAntoniaMerce'],
 ]
 groups.push(['De Villamaría a Sierra de Gredos y el riego de los huertos','Araceli y los huertos',gredos])
+const costacabana=[
+  ['Costacabana','Las dos alas de Casa Luxor y el pabellón del jardín','VistaLuxor','CasaLuxor'],
+  ['Costacabana','La cancela del 92 de Brighton','CasaLuxor'],
+  ['Costacabana','Las terrazas de ladrillo bajo los árboles','GaleriasLuxor'],
+  ['PaseoCostacabana','Desde Dickens a la arena por la avenida de Luxor','PaseoCostacabana'],
+  ['Costacabana','La casa ocre en la esquina de Dickens','LuxorEsquina','EsquinaLuxor'],
+  ['Costacabana','La balaustrada del 81 de Luxor','Luxor81'],
+  ['Costacabana','El porche y el seto del 79','Luxor79'],
+  ['Costacabana','La piscina curva desde la baranda','PiscinaLuxor'],
+  ['Costacabana','El Lagarto, con el toldo verde desplegado','ElLagarto','TerrazaLagarto'],
+  ['CafeLagarto','El café bajo el toldo, en primera persona','CopaLagarto'],
+  ['Costacabana','Las luces de la terraza desde el otro lado de Luxor','NocheLagarto','TerrazaLagarto'],
+  ['Costacabana','Los chalés entre el paseo de la Marinera y Luxor','TejadosMilton','Milton'],
+  ['Costacabana','Los jardines de Milton','Milton'],
+  ['Costacabana','El toldo de rayas del 14','Milton14'],
+  ['Costacabana','La palmera del 7','Milton7'],
+  ['Costacabana','La hilera de palmeras del paseo','MiltonPlaya','BajadaMilton'],
+  ['Costacabana','La bajada de Milton entre la vela y la ducha','PasarelaMilton','BajadaMilton'],
+  ['Costacabana','El carrete al pie de la pasarela','SolMilton','BajadaMilton'],
+  ['Cometa','El primer aro sobre la orilla','Cometa'],
+  ['Cometa','Los lazos y las varillas desde la arena','CometaOjo'],
+  ['Cometa','El barrio visto desde el mar al atardecer','CometaSol'],
+]
+groups.push(['De Casa Luxor a la cometa de la playa de Costacabana','Costacabana',costacabana])
 const luteria=[
   ['Casco histórico','Las bóvedas del claustro','GaleriaCatedral'],
   ['Casco histórico','Al pie de la escalera sur','RondaGuitarra','PuertaGuitarra'],
@@ -933,7 +957,7 @@ groups.push(['Paseos por los barrios','Barrios',walks])
 const el=s=>document.querySelector(s),viewer=el('dialog'),mode=el('#mode'),list=groups.flatMap(g=>g[2])
 const src=id=>'capturas/gal'+id+'.jpg'
 const walking=new Map(walks.map(([id,,name,angle])=>[name,{id,angle}]))
-for(const [id,,name,angle=name] of [...centro,...poniente,...parque,...ferrocarril,...cine,...litoral,...calles,...abastos,...toros,...infantil,...parques,...campus,...hospital,...quinientas,...mendez,...sanluis,...gredos,...luteria,...refugios,...santaisabel,...ciudadjardin,...apolo,...puras,...villaespesa,...gerona,...circular,...belen,...sanjuan,...fischer,...visitas,...comerciales])walking.set(String(name??id),{id,angle,street:true})
+for(const [id,,name,angle=name] of [...centro,...poniente,...parque,...ferrocarril,...cine,...litoral,...calles,...abastos,...toros,...infantil,...parques,...campus,...hospital,...quinientas,...mendez,...sanluis,...gredos,...costacabana,...luteria,...refugios,...santaisabel,...ciudadjardin,...apolo,...puras,...villaespesa,...gerona,...circular,...belen,...sanjuan,...fischer,...visitas,...comerciales])walking.set(String(name??id),{id,angle,street:true})
 // Visitas de barrio que comparten sección con lugares numerados, como
 // las dos casetas de La Goleta. El GPS sigue hasta la mesa al aparcar.
 for(const angle of ['Aulario','Biblioteca'])walking.set(angle,{id:19,angle,street:true})
@@ -1007,6 +1031,10 @@ const shops=new Map([
   ['Alessandro','Gelateria Artesanal Alessandro'],
   ['Cueva1900','La Cueva de 1900'],
   ['JuanjoAzara','Droguería Juanjo'],
+  ['Luxor79','Avenida de Luxor 79'],
+  ['Luxor81','Avenida de Luxor 81'],
+  ['Milton14','Calle Milton 14'],
+  ['Milton7','Calle Milton 7'],
   ['Azara2','Azara 2'],
   ['Azara3','Azara 3'],
   ['Arte21','Arte 21'],
@@ -1023,7 +1051,8 @@ const shops=new Map([
 function href(id,image=id){
   if(garageImages.has(image))return garageImages.get(image)
   const car=mode.checked?'&coche':''
-  if(tren.some(([,,foto])=>foto===image) || id===image && typeof id==='string' && (id.startsWith('Paseo') || id==='Damas'))
+  if(tren.some(([,,foto])=>foto===image) || id==='Cometa' || id==='CafeLagarto' ||
+    id===image && typeof id==='string' && (id.startsWith('Paseo') || id==='Damas'))
     return '../Almeria.html?real&offline&plan='+id+car
   if(shops.has(image))return '../Almeria.html?real&offline&buscar='+encodeURIComponent(shops.get(image))+car
   const stop=walking.get(String(image))
@@ -1039,7 +1068,7 @@ function href(id,image=id){
 let current=0
 groups.forEach(([title,label,items],i)=>{
   const link=document.createElement('a')
-  const anchor=items===walks?'barrios':items===centro?'centro':items===poniente?'poniente':items===parque?'parque':items===ferrocarril?'ferrocarril':items===cine?'cine':items===litoral?'litoral':items===calles?'calles':items===abastos?'abastos':items===toros?'toros':items===infantil?'infantil':items===parques?'parques':items===campus?'campus':items===hospital?'hospital':items===quinientas?'quinientas':items===mendez?'mendez':items===sanluis?'sanluis':items===gredos?'gredos':items===luteria?'luteria':items===refugios?'refugios':items===santaisabel?'santaisabel':items===ciudadjardin?'ciudadjardin':items===apolo?'apolo':items===puras?'puras':items===villaespesa?'villaespesa':items===gerona?'gerona':items===circular?'circular':items===belen?'belen':items===sanjuan?'sanjuan':items===fischer?'fischer':items===visitas?'visitas':items===tren?'tren':items===comerciales?'comerciales':'grupo'+i
+  const anchor=items===walks?'barrios':items===centro?'centro':items===poniente?'poniente':items===parque?'parque':items===ferrocarril?'ferrocarril':items===cine?'cine':items===litoral?'litoral':items===calles?'calles':items===abastos?'abastos':items===toros?'toros':items===infantil?'infantil':items===parques?'parques':items===campus?'campus':items===hospital?'hospital':items===quinientas?'quinientas':items===mendez?'mendez':items===sanluis?'sanluis':items===gredos?'gredos':items===costacabana?'costacabana':items===luteria?'luteria':items===refugios?'refugios':items===santaisabel?'santaisabel':items===ciudadjardin?'ciudadjardin':items===apolo?'apolo':items===puras?'puras':items===villaespesa?'villaespesa':items===gerona?'gerona':items===circular?'circular':items===belen?'belen':items===sanjuan?'sanjuan':items===fischer?'fischer':items===visitas?'visitas':items===tren?'tren':items===comerciales?'comerciales':'grupo'+i
   link.textContent=label;link.href='#'+anchor
   el('nav').insertBefore(link,el('nav label'))
   const section=document.createElement('section')

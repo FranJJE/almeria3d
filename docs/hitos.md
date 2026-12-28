@@ -93,9 +93,7 @@ La [galería de las cuatro visitas](galeria.html#visitas) reúne los accesos a p
 
 5. En [Araceli](galeria.html#gredos), sigue [el paseo de Villamaría al 4 de Sierra de Gredos](http://127.0.0.1:4173/?real&offline&plan=PaseoGredos). Abre la llave de los tomates, sal del huerto hacia el paso de peatones y sube los seis escalones. Mira el canal [desde la baranda](http://127.0.0.1:4173/?real&offline&barrio=Araceli&vista=CauceVillamaria) y prueba el riego en [Los Ángeles](http://127.0.0.1:4173/?real&offline&plan=RiegoEsmeralda) y [Piedras Redondas](http://127.0.0.1:4173/?real&offline&plan=RiegoAntoniaMerce). El GPS se puede recuperar a mitad de camino.
 
-## Propuestas para continuar
-
-1. En [Costacabana](http://127.0.0.1:4173/?real&offline&barrio=Costacabana), revisar la conexión entre el barrio, el paseo de la Marinera y la playa.
+6. En [Costacabana](galeria.html#costacabana), baja [de Casa Luxor a la playa](http://127.0.0.1:4173/?real&offline&plan=PaseoCostacabana). Desde el cruce de la piscina hay un desvío hasta [la terraza de El Lagarto](http://127.0.0.1:4173/?real&offline&plan=CafeLagarto). Sigue por la calle Milton y el paseo de la Marinera hasta la pasarela. Al final, [vuela la cometa](http://127.0.0.1:4173/?real&offline&plan=Cometa) en cualquiera de los dos mapas. Al cambiar de cámara desde el mar, la derecha sigue siendo la de la pantalla.
 
 ## Cómo cerrar cada tramo
 

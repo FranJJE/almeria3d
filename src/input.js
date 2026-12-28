@@ -259,13 +259,13 @@ export class Input {
       y=drive?(pad.buttons[7]?.value||0)-(pad.buttons[6]?.value||0):-dead(pad.axes[1]||0)
       rx=dead(pad.axes[2]||0);ry=dead(pad.axes[3]||0)
       brake=press(1);sprint=press(4);back=press(5)
-      const shooting=this.playing?.()==='penaltis'
-      if(shooting){
+      const modo=this.playing?.(),shooting=modo==='penaltis',cruceta=shooting || modo==='cometa'
+      if(cruceta){
         x+=axis(press(15),press(14))
         y+=axis(press(12),press(13))
       }
       for (const [i,name] of padActions) {
-        if(shooting && i>=12){this.padState[i]=press(i);continue}
+        if(cruceta && i>=12){this.padState[i]=press(i);continue}
         if(shooting && !i && !press(0) && this.padState[0])this.act({penalty:'pad',pressed:false})
         // The left stick is easy to click while steering hard, so its
         // action waits for a deliberate hold.

@@ -10,6 +10,7 @@ import { mul, point, pose, TAU } from './math.js'
 import { placeHips, posture } from './marcha.js'
 import { caidaPose, caidaPostura } from './golpes.js'
 import { hopFrame } from './rayuela.js'
+import { pilotoCometa } from './cometa.js'
 import { shotActor, shotPosture } from './lanzador.js'
 import { drawFootballs } from './futbol.js'
 import { drawHop, hopMeshes, hopPosture } from './saltos.js'
@@ -209,6 +210,7 @@ export class People {
     }
     if(!sim.room && sim.city.penaltySpots)drawFootballs(items,this,sim,camera)
     if(sim.penalties)return this.draw(items,shotActor(sim.penalties),0,sim.time,!!camera.hideActor)
+    if(sim.cometa)return this.draw(items,pilotoCometa(sim.walker,sim.cometa),0,sim.time,!!camera.hideActor,false,ground,!!camera.hideActor)
     if(sim.bike)return this.cycles.draw(items,cyclist(sim.walker,sim.bike),sim.time,camera.inside)
     if(sim.skate)return drawSkater(items,this.rigs[0],this.board??=skateMeshes(this.renderer),this.scooters.helmet,sim)
     if(sim.rayuela){

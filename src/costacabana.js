@@ -11,15 +11,16 @@ import { along, distance, offset, pose, random } from './math.js'
 
 const sand=0xe7d2ab,ivory=0xfffaeb,coral=0xbd6b4b,lagoon=0x21818a,blue=0x18546c
 const wood=0xb08255
+const accesoMilton=28.065
 
 // El paseo cambia de dirección y la anchura de la playa varía mucho.
 // Las tablas bajan hasta la arena húmeda sobre los triángulos del terreno.
-function boardwalk({m,city,land,p,rng,turn,clear},x){
+function boardwalk({m,city,land,p,rng,turn,clear},x,hasta=54.54){
   const level=(u,v)=>land.triangleHeight(...p(u,v))-.044
   const pt=(u,v)=>[u,level(u,v),v]
   const width=2.081,from=5.29
   let z=from
-  for(let i=0;i<228;i++){
+  while(z+.213<=hasta){
     const b=z+.213
     if(!clear(x,b,.94) || level(x,b)<.172 || land.water(...p(x-1,b)) || land.water(...p(x+1,b)))break
     const l=x-width/2,r=x+width/2
@@ -152,13 +153,19 @@ export function* costacabana(world){
   let arrival
   for(let i=1;i<path.points.length;i++){
     const a=path.points[i-1],b=path.points[i],d=distance(a,b)
-    if(a[0]<6755 || b[0]>7352 || d<3)continue
+    if(a[0]<6755 || b[0]>7647 || d<3)continue
     const turn=Math.atan2(b[1]-a[1],b[0]-a[0])
     const main=Math.abs(a[0]-6906.21)<1 && d>120
-    const access=main?[32,78,130]:d>74?Array.from({length:Math.round(d/59)},(_,j)=>27+59*j).filter(x=>x<d-9):[]
+    const levante=a[0]>7349,milton=Math.abs(a[0]-7428.82)<1
+    const access=main?[32,78,130]:levante?(d>60?[milton?accesoMilton:d/2]:[]):
+      d>74?Array.from({length:Math.round(d/59)},(_,j)=>27+59*j).filter(x=>x<d-9):[]
     beachBlock(world,0,d,zone=>{
       promenade(zone,access,main)
       if(main)arrival=[zone.p(78,2.52),zone.p(78,21)]
+      if(milton){
+        const {p}=zone
+        city.bajadaMilton=(u,v)=>p(u+accesoMilton,v)
+      }
     },Math.hypot(d/2,74),524,.143,[...a,turn])
     yield
   }
@@ -177,4 +184,25 @@ export function* costacabana(world){
       {key:'Espigon',description:'Espigón de poniente',access:[6876.43,782.64],face:[6830,775.78],pitch:.032}
     ]
   })
+}
+
+// En el plano local hay más de cien metros entre las casas y el
+// mar. La pasarela sale por un hueco de la Carretera de la Universidad.
+export function* playaCostacabanaLocal(world){
+  const giro=-.1035,cruce=[7111.19,1046.81]
+  const p=(u,v)=>offset(cruce,u,v,giro)
+  beachBlock(world,-1,1,zona=>{
+    boardwalk(zona,0,96.45)
+    for(let i=0;i<6;i++)for(const lado of [-1,1]){
+      const v=34+i*11,x=3.331*lado
+      if(zona.clear(x,v,1.44))zona.tree(x,v,i%3===0?'lamp':'palm',i%3===0?4.619:6.229+i*.473)
+    }
+  },109,454,.17,[...cruce,giro])
+  yield
+  beachBlock(world,0,174,zona=>{
+    promenade(zona,[25,87,144],false)
+    sign(zona,82.165,8.287)
+  },116,519,.163,[...p(-87,95.416),giro])
+  yield
+  return p
 }

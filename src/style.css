@@ -1369,6 +1369,31 @@ body.playing .utilities time,body.playing #available,body.playing #toast {displa
   .barControls>button {font-size:11px;padding:0 4px}
 }
 
+/* Cometa. Deja libre el cielo entre la palanca y el marcador. */
+body.cometa #hud>:not(#cometaPanel,#touch,.utilities,#byline),
+body.cometa .utilities time,body.cometa #available,body.cometa #touch :is(.actions,.pedals,#exerciseHint) {display:none!important}
+#cometaPanel {position:absolute;inset:0;font-size:14px;--mark:#ffd15c}
+#cometaPanel.finished {--mark:#87f1c7}
+#cometaPanel .glass {border-radius:13px;font-weight:650;background:#0b2836e6}
+.cometaTools {position:absolute;top:calc(var(--edge)*.83);left:var(--edge);display:flex;gap:6px}
+.cometaTools button {min-width:42px;height:42px;padding:0 12px;touch-action:manipulation}
+.cometaTools button:is(:hover,:active) {color:var(--mark)}
+.cometaScore {position:absolute;bottom:calc(var(--bottom) + 10px);right:var(--edge);padding:11px 15px;
+  display:grid;gap:8px;justify-items:center;min-width:154px}
+.cometaScore strong,.cometaScore #vueloAros {display:flex;align-items:center;gap:8px;color:var(--mark)}
+.cometaScore small {font-size:12px;font-weight:520}
+#vueloAros i {width:13px;height:13px;border-radius:50%;border:2px solid #fff9}
+#vueloAros i.acierto {background:var(--mark);border-color:var(--mark);box-shadow:inset 0 0 0 2px #102d3a}
+@media(pointer:coarse),(max-width:680px){
+  .cometaTools :is(.keyCap,.padCap) {display:none}
+  .cometaTools button {padding:0 9px}
+}
+@media(max-width:415px),(max-height:430px){
+  .cometaScore {min-width:124px;padding:8px 10px;gap:5px;font-size:13px}
+  .cometaScore small {font-size:11px}
+  body.cometa .utilities :is(#audio,#screen) {display:none}
+}
+
 /* Circuitos caninos. La pista queda despejada entre el marcador y la orden. */
 body.canine #hud>:not(#dogPanel,#touch,.utilities,#byline),
 body.canine .utilities time,body.canine #available,body.canine #touch .actions {display:none!important}

@@ -14,6 +14,7 @@ import { GuitarPanel } from './tocar.js'
 import { PercussionPanel } from './percusion.js'
 import { ScalePanel } from './pedidos.js'
 import { MarcadorDamas } from './marcador-damas.js'
+import { aros } from './cometa.js'
 import { Helm } from './timon.js'
 import { HopPanel } from './marcador-rayuela.js'
 import { PenaltyPanel } from './marcador-penaltis.js'
@@ -28,6 +29,25 @@ export function formatTime(t){
 }
 export function write(el,text){
   if(el.textContent!==String(text)) el.textContent=text
+}
+
+function mostrarCometa(s,pad,touch){
+  const panel=byId('cometaPanel')
+  if(panel.hidden===!!s){
+    panel.hidden=!s
+    document.body.classList.toggle('cometa',!!s)
+  }
+  if(!s)return
+  const fin=s.indice===aros.length
+  const marcas=byId('vueloAros')
+  if(!marcas.childElementCount)for(const _ of aros)marcas.append(document.createElement('i'))
+  if(marcas.dataset.indice!==String(s.indice)){
+    marcas.dataset.indice=s.indice
+    panel.classList.toggle('finished',fin)
+    for(let i=0;i<aros.length;i++)marcas.children[i].classList.toggle('acierto',i<s.indice)
+    write(byId('vueloMeta'),fin?'¡Vuelo libre!':'Aros · '+s.indice+' de '+aros.length)
+  }
+  write(byId('vueloAyuda'),fin?'Serie completa':pad?'Palanca o cruceta':touch?'Mueve la palanca':'Flechas o WASD')
 }
 
 export const dayIcon=hour=>hour>=7 && hour<20?'sun':'moon'
@@ -196,6 +216,11 @@ export class Hud {
         'B lanza, salta con un pie y recoge. ↑ salta con los dos. Y cambia de vista, X repite y A sale.':
         touch?'Pulsa Lanzar al pasar por el centro. Elige Un pie o Dos pies para cada salto. Pulsa Recoger al volver.':
         'Espacio lanza, salta con un pie y recoge. G salta con los dos. V cambia de vista, R repite y F sale.')
+    }else if(this.sim.cometa){
+      text='Lleva el sol de la cometa al centro de cada aro. Al acertar los cinco puedes volar libremente. '+
+        (this.pad?'Usa la palanca izquierda o la cruceta. Y cambia de vista, X reinicia y A sale.':touch?
+          'Dirige la cometa con la palanca. Toca la cámara para mirar desde el mar o desde la arena.':
+          'Usa las flechas o WASD. V cambia de vista, R reinicia y F sale.')
     }else if(this.sim.damas){
       text='Captura tantas piezas como puedas en cada turno. Al llegar al otro extremo consigues una dama. '+
         (this.pad?'Elige con la cruceta y pulsa A. B vuelve a la plaza.':touch?
@@ -299,6 +324,7 @@ export class Hud {
     this.deporte.update(sim.roomState?.practica,this.pad,this.touch?.matches)
     this.scale.update(sim.weighing)
     this.damas.update(sim.damas,this.pad,this.touch?.matches)
+    mostrarCometa(sim.cometa,this.pad,this.touch?.matches)
     this.helm.update(sim.voyage,this.pad,this.touch?.matches)
     document.body.classList.toggle('playing',!!(sim.penalties||sim.rayuela||sim.weighing||sim.damas||sim.music||sim.roomState?.playing||sim.roomState?.practica))
     const passenger=sim.passenger
@@ -326,7 +352,7 @@ export class Hud {
     const speed=Math.abs(sim.player.speed)
     this.elapsed=speed>.185?this.elapsed+dt:0
     this.miniWait-=dt;this.slow-=dt;this.dialWait-=dt
-    if (!sim.skate && !sim.agility && !sim.penalties && (this.miniWait<=0 || force)) {
+    if (!sim.skate && !sim.agility && !sim.cometa && !sim.penalties && (this.miniWait<=0 || force)) {
       // Waiting at the kerb doesn't change the street plan. Check the
       // camera and navigation often so movement is reflected straight away.
       const yaw=sim.voyage?.yaw??sim.camera.yaw
@@ -417,7 +443,7 @@ export class Hud {
       }
       const doorway=sim.doorway,door=byId('doorHint')
       const ride=sim.canRide || !!sim.ride
-      const canUse=walking && !sim.room && !sim.ride && !passenger && !sim.walker.onDeck && !looking && !sim.skate && !sim.agility && !sim.weighing && !sim.rayuela && !sim.penalties && !sim.voyage
+      const canUse=walking && !sim.cometa && !sim.room && !sim.ride && !passenger && !sim.walker.onDeck && !looking && !sim.skate && !sim.agility && !sim.weighing && !sim.rayuela && !sim.penalties && !sim.voyage
       byId('scooterTouch').hidden=!canUse
       const cycle=canUse && !offer && sim.bikePickup
       const pickup=cycle || canUse && !sim.nearCar && !doorway && !offer && !ride && sim.nearbyRide
@@ -435,7 +461,7 @@ export class Hud {
       const lever=chicles?'Girar la manivela':llave?abierta?'Cerrar el riego':'Regar '+llave.cultivo:sim.roomAction
       const rayuela=sim.nearbyRayuela,penalty=sim.nearbyPenalty
       const scale=sim.nearbyScale
-      const damas=sim.nearbyDamas
+      const damas=sim.nearbyDamas,cometa=sim.nearbyKite
       const school=sim.nearbySchool
       const rink=free && sim.nearbyRink
       const course=free && sim.nearbyCourse
@@ -444,7 +470,7 @@ export class Hud {
       const plan=sim.nearbyPlan
       const portrait=plan?.start.person?plan.start:!plan && free && !scope && !bench && !walk && sim.nearbyEncounter
       byId('enterTouch').dataset.action=cycle && !plan?'bike':'enter'
-      const use=portrait?'Ver ficha · '+portrait.name:plan?plan.goal?'Empezar paseo':plan.name:school?'Practicar en patinete':penalty?'Jugar a los penaltis':rayuela?'Jugar a la rayuela':damas?'Jugar a las damas':scale?'Pesar fruta':rink?'Patinar en El Ocho':harbour?'Navegar en la faluca':course?'Jugar con '+course.dog:walk?.label||scope||bench||lever
+      const use=portrait?'Ver ficha · '+portrait.name:plan?plan.goal?'Empezar paseo':plan.name:school?'Practicar en patinete':penalty?'Jugar a los penaltis':rayuela?'Jugar a la rayuela':damas?'Jugar a las damas':cometa?'Volar la cometa':scale?'Pesar fruta':rink?'Patinar en El Ocho':harbour?'Navegar en la faluca':course?'Jugar con '+course.dog:walk?.label||scope||bench||lever
       const light=byId('riderLight')
       const lamp=rider||(sim.drive?car:null)
       light.hidden=!lamp
@@ -490,7 +516,7 @@ export class Hud {
       else if(cycle && sim.nearCar)write(door.lastElementChild,'Subir al vehículo')
       else if(exit)write(door.lastElementChild,exit)
       else if(pickup)write(door.lastElementChild,pickName)
-      if(walking)htmlIcon(byId('enterTouch'),portrait?'album':plan?plan.icon:school?'scooter':penalty?'football':rayuela?'rayuela':damas?'damas':scale?'scale':rink?'skate':harbour?'sail':course?'paw':walk?'nav':star?'star':scope?'scope':bench?seatIcon:lever?sim.room?.actionIcon||'valve':passenger?.train||offer?.train?'train':passenger?.bus||offer?.stop?'bus':cycle?'bike':pickup?'scooter':sim.room||doorway||ride?'door':'car')
+      if(walking)htmlIcon(byId('enterTouch'),portrait?'album':plan?plan.icon:school?'scooter':penalty?'football':rayuela?'rayuela':damas?'damas':cometa?'kite':scale?'scale':rink?'skate':harbour?'sail':course?'paw':walk?'nav':star?'star':scope?'scope':bench?seatIcon:lever?sim.room?.actionIcon||'valve':passenger?.train||offer?.train?'train':passenger?.bus||offer?.stop?'bus':cycle?'bike':pickup?'scooter':sim.room||doorway||ride?'door':'car')
       if(walking)htmlIcon(byId('footStatus').firstElementChild,passenger?passenger.train?'train':passenger.bus?'bus':'car':reading?'star':looking?'scope':activity?seatIcon:'walk')
       byId('enterTouch').setAttribute('aria-label',use||(pickup?pickName:'Subir o bajar'))
       const main=rider?(rider.exit?'Cancelar':'Bajar'):ride?sim.ride?'Bajar':'Subir a la noria':walking?sim.room?'Salir':doorway?'Entrar':sim.canBoard?'Subir al mirador':sim.canLeaveDeck?'Bajar del mirador':pickup?pickName:sim.nearCar?'Subir':'Recuperar coche':sim.exitRequested?'Cancelar':'Bajar'
