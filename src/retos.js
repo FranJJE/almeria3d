@@ -54,8 +54,8 @@ export function reto(s,{tipo,lugar},evento,marca){
     case 'boletin':return !!r?.boletin
     case 'bici':return !!s.bike
     case 'pedalear':return s.distanceCycled-marca.bici>=100
-    case 'piedra':return s.rayuela && (s.rayuela.phase!=='aim' || s.rayuela.round>0)
-    case 'cielo':return s.rayuela && (s.rayuela.returning || s.rayuela.round>0)
+    case 'piedra':return s.rayuela && s.rayuela.board===lugar.start.rayuela && (s.rayuela.phase!=='aim' || s.rayuela.round>0)
+    case 'cielo':return s.rayuela && s.rayuela.board===lugar.start.rayuela && (s.rayuela.returning || s.rayuela.round>0)
     case 'oyente':return r?.playing && r.listening
     case 'camara':return r?.playing && r.listening && r.camera!==0
     case 'lavar':case 'aclarar':{

@@ -556,6 +556,10 @@ export class City {
         }else if(Math.abs(x+79.5489)<.01 && Math.abs(z-23.945)<.01){
           x=-80.43
           z=29.18
+        }else if(Math.abs(x-627.264)<.01 && Math.abs(z-670.039)<.01){
+          // Alinear la copa con los árboles al norte de la cisterna.
+          x=624.171
+          z=664.326
         }
       }
       if(onCrossing(x,z) || this.plazaAjardinada?.(x,z) || gardenPlot(this.vega,x,z) || coastalGardens(this.litoral,x,z) || nuevaGarden(this.nueva,x,z))return

@@ -190,8 +190,7 @@ export function parkingClear(sim,p,bike){
   const shape=twoWheels(p,bike)
   // Al jugar se salta desde la raya hasta el cielo. Reservar la franja
   // solo al aparcar, para que se pueda cruzar a pie o sobre dos ruedas.
-  const board=sim.city.nueva?.rayuela
-  if(board){
+  for(const board of sim.city.rayuelas||[]){
     const {access,face,yaw,scale}=board,[x,z]=access
     const strip=box({x,z,yaw},scale,-distance(access,face)-scale,scale,0)
     if(contact(shape,strip,.036))return false

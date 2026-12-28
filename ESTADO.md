@@ -1,5 +1,11 @@
 # Almería · A tu aire
 
+## Entre el vagón y el Cable Inglés · 28 de diciembre de 2026
+
+El [paseo del parque de la Estación](http://127.0.0.1:4173/?real&offline&plan=PaseoCisterna) parte del antiguo vagón cisterna. Recorre 249 m entre los juegos, la pista amarilla, las palmeras y la puerta del cargadero. Desde el jardín se puede marcar el mirador del Cable como destino, subir a las vías en la cancela y volver al vagón al bajar. En el [plano aproximado](http://127.0.0.1:4173/?local&offline&plan=PaseoCisterna) son 180 m con tres cruces.
+
+Se puede tomar impulso en los dos [columpios](http://127.0.0.1:4173/?real&offline&barrio=Las%20Almadrabillas&vista=ColumpioEstacion) y jugar en la [rayuela amarilla](http://127.0.0.1:4173/?real&offline&plan=RayuelaEstacion), inspirada en las fotos de la apertura del parque. La mejor marca es común con el patio del Padre Méndez. El progreso de su reto sigue ligado al colegio. [Imágenes del paseo](docs/galeria.html#capital).
+
 ## Las 500 Viviendas por dentro · 28 de diciembre de 2026
 
 El [paseo de la plaza de la Infancia](http://127.0.0.1:4173/?real&offline&plan=PaseoInfancia) rodea los bloques de Darrícal, pasa por Mercado frente a las balconadas azules y acaba en un banco de Albox, entre Adra y Cantoria. Se puede llegar a pie desde [la parada de taxis](http://127.0.0.1:4173/?real&offline&plan=PaseoDarrical) por Matías y la farmacia. El nuevo tramo tiene 180 m. Las ocho puertas de la plaza, Adra, Cantoria y Sorbas se pueden buscar por calle y número.

@@ -344,8 +344,10 @@ export class Simulation {
     return spots.find(p=>distance(here,p.access)<1.65)
   }
   get nearbyRayuela(){
-    const board=this.city.nueva?.rayuela
-    if(board && canApproach(this) && distance(at(this.walker),board.access)<1.65)return board
+    const pistas=this.city.rayuelas
+    if(!pistas || !canApproach(this))return
+    const here=at(this.walker)
+    return pistas.find(p=>distance(here,p.access)<1.65)
   }
   get nearbyScale(){
     if(!canApproach(this))return
@@ -397,7 +399,7 @@ export class Simulation {
        action==='tren' && this.boarding?.train ||
        action==='scooter' && this.nearbyRide || action==='scope' && this.nearbyScope ||
        start.variant==='Penaltis' && this.nearbyPenalty ||
-       start.practica && this.nearbySchool || start.rayuela && this.nearbyRayuela ||
+       start.practica && this.nearbySchool || start.rayuela && this.nearbyRayuela===start.rayuela ||
        start.scale && this.nearbyScale || start.skate && this.nearbyRink || start.course && this.nearbyCourse ||
        start.harbour && this.nearbyHarbour || start.variant==='Cabina' && this.canRide)return plan
   }
@@ -1344,7 +1346,7 @@ export class Simulation {
     if(far){
       const rampa=this.city.entrances?.get(1)?.streetWalk
       const approach=deck?null:(!this.rider && (rampa && joinWalk(this.city,start,rampa,false) ||
-        fromFootpaths(this.city,start,gate) ||
+        linkedWalk(this.city,start,gate) || fromFootpaths(this.city,start,gate) ||
         fromVisit(this.city,start,gate))) || this.city.net.route(start,gate,false)
       if(!deck && !approach && distance(start,gate)>50)return null
       if(approach)before=approach.edges

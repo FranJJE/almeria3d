@@ -126,7 +126,7 @@ function neighbourhoods(city,add){
       match?'Acércate a la pista y escucha el saludo de los jugadores.':'Sigue los botes y los lanzamientos desde la banda.',
       start,{aliases:'canasta baloncesto básquet basket'})
   }
-  const paths=new Map(),exercises=new Set()
+  const paths=new Map(),exercises=new Set(),swings=new Set()
   const register=(walk,place)=>{
     if(!walk?.points)return
     if(!paths.has(walk))paths.set(walk,[])
@@ -153,6 +153,7 @@ function neighbourhoods(city,add){
       // se construye. La llegada y la ruta reutilizan su acceso físico.
       if(activityInfo){
         const {id,group,title,venue,icon,hint,aliases}=activityInfo
+        if(seat?.swing)swings.add(seat)
         add(id||k||name,group,title||description,venue||name,icon,hint,place,{aliases})
       }else if(seat?.bars)add(k,'music',description,name,'music',
         'Prueba las láminas o juega al eco de los pájaros repitiendo sus notas.',place,{aliases:'eco mirlo pájaros melodía instrumentos'})
@@ -179,8 +180,11 @@ function neighbourhoods(city,add){
       'Mueve el aparato y cuenta las repeticiones junto a la fuente.',
       {district:true,name:'Ciudad Jardín',seat,access,p:access,face:[seat.x,seat.z]},{aliases:'ejercicio gimnasio'})
   }
-  for(const [name,stop] of city.swingStops||[])add('columpio-'+name,'games','Columpiarse en '+(stop.seat.swingPark||'el parque'),
-    name,'swing','Siéntate y déjate llevar: el columpio se balancea solo.',districtEntry(name,'Columpio'),{aliases:'columpios balanceo parque infantil'})
+  for(const [name,stop] of city.swingStops||[]){
+    if(swings.has(stop.seat))continue
+    add('columpio-'+name,'games','Columpiarse en '+(stop.seat.swingPark||'el parque'),
+      name,'swing','Siéntate y déjate llevar: el columpio se balancea solo.',districtEntry(name,'Columpio'),{aliases:'columpios balanceo parque infantil'})
+  }
   for(const [walk,[a,b]] of paths){
     if(!a || !b)continue
     const length=walk.points.slice(1).reduce((s,q,i)=>s+distance(walk.points[i],q),0)

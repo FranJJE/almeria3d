@@ -319,7 +319,7 @@ async function chooseCity(data) {
     }
   }})
   if(city.nueva?.rink)syncSkate(game)
-  if(city.nueva?.rayuela)syncRayuela(game)
+  if(city.rayuelas?.length)syncRayuela(game)
   if(city.penaltySpots)syncPenalties(game)
   for(const course of city.courses||[])syncBest(game,course)
   game.parkTones=prefs.parkTones

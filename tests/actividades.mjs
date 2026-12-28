@@ -166,7 +166,8 @@ export function checkActivities(check,city,plan){
   })
   check(title+'Llegar en coche deja el GPS hasta la actividad, incluso con el tren en la parada',()=>{
     const keys=['TrenTuristico','TrenRegente','TrenAlcazaba','TrenEstacion','PaseoGaleno',
-      'PaseoMediterraneo','PaseoTorrecardenas','PaseoDarrical','PaseoInfancia','Peonza','PaseoGredos','Damas','Cometa','PaseoDiezmo','Titeres',
+      'PaseoMediterraneo','PaseoTorrecardenas','PaseoDarrical','PaseoInfancia','Peonza',
+      'PaseoCisterna','RayuelaEstacion','ColumpioEstacion','PaseoGredos','Damas','Cometa','PaseoDiezmo','Titeres',
       'PartidoPuche','sala-1012','PortadaVoz','RadioAlmeria','Hipermercado','Frescos','Cajas',
       'RiegoVillamaria','RiegoEsmeralda','RiegoAntoniaMerce']
     if(city.survey)keys.push('PaseoAzara','PaseoMendez','PaseoSanLuis','PaseoCostacabana',

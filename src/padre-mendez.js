@@ -7,7 +7,7 @@ import { letters } from './lettering.js'
 import { masonry } from './architecture.js'
 import { prism } from './facade.js'
 import { flag } from './brisa.js'
-import { rows, spacing } from './rayuela.js'
+import { largoRayuela, pintarRayuela } from './pintar-rayuela.js'
 
 const brick=0xffeed9,limestone=0xe6d6bf,white=0xfff9e9,shadow=0x453e39
 const iron=0x973b33,green=0x007451,glass=0x3e5960,lead=0x646560
@@ -47,6 +47,8 @@ export function padreMendez(world,yard){
     if(city.nueva){
       const board=rayuela(school)
       city.nueva.rayuela=board
+      city.rayuelas??=[]
+      city.rayuelas.push(board)
       city.nueva.school={p,a,axis,west,east,front,back,north,grade,y:site.y}
       city.nueva.angles.push(
         {key:'Colegio',description:'CEPR Padre Méndez',access:p(axis-.36,real?51.57:47.36),face:p(axis,33),pitch:real?-.212:-.274},
@@ -97,24 +99,8 @@ function courtyard({m,west,east,grade,city,point,y,a,axis,corner,north}){
 
 // Juego pintado en la explanada del gimnasio, aparte del paso a las pistas.
 function rayuela({m,point,step,block,a,y,s,city}){
-  const u=-6.93,v=24.98,sky=v-spacing*(rows.length-.5),colors=[0xc75d46,0xd19332,0x29867b,0x416e95]
-  const number=(text,x,z,w,h)=>letters(m,text,[x,.043,z],[1,0],w,h,white,(a,b)=>[x+a,.043,z-b])
-  for(let i=1;i<rows.length;i++){
-    const row=rows[i],z=v-i*spacing
-    for(const [j,n] of row.entries()){
-      const x=u+(j-(row.length-1)/2)*spacing
-      m.floor(x,.029,z,spacing-.012,spacing-.012,white)
-      m.floor(x,.035,z,spacing-.094,spacing-.094,colors[(i-1)%4])
-      number(String(n),x,z,.57,.54)
-    }
-  }
-  m.floor(u,.032,v-spacing/2,1.81,.062,white)
-  number('SALIDA',u,v+.49,1.39,.347)
-  for(const [radius,h,c] of [[.941,.029,white],[.887,.034,0x277d87]]){
-    const q=i=>[u+radius*Math.cos(i*Math.PI/24),h,sky-radius*Math.sin(i*Math.PI/24)]
-    for(let i=0;i<24;i++)m.tri([u,h,sky],q(i),q(i+1),c,M.plain,UP)
-  }
-  number('CIELO',u,sky-.347,1.17,.352)
+  const u=-6.93,v=24.98,sky=v-largoRayuela,colors=[0xc75d46,0xd19332,0x29867b,0x416e95]
+  pintarRayuela(m,u,v,white,colors,0x277d87)
   step(u,(v+sky)/2,1.94,v-sky+2,.036)
   const x=-9.62,z=22.9,angle=-.728
   block(x,z,1.71,.211,1.715,angle)

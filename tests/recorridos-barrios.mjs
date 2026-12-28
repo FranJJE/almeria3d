@@ -27,6 +27,7 @@ import { checkGalerias } from './paseo-galerias.mjs'
 import { checkCubillas } from './paseo-cubillas.mjs'
 import { checkCostaSol } from './paseo-costa-sol.mjs'
 import { checkPreventorio } from './paseo-preventorio.mjs'
+import { checkCisterna } from './paseo-cisterna.mjs'
 import { checkInfancia } from './paseo-infancia.mjs'
 import { checkSocorro } from './paseo-socorro.mjs'
 import { checkAlmanzor } from './paseo-almanzor.mjs'
@@ -111,6 +112,7 @@ export function checkDistricts(check,city,world,plan){
   checkAlmanzor(check,city,plan)
   checkSocorro(check,city,plan)
   checkInfancia(check,city,world,plan)
+  checkCisterna(check,city,plan)
   checkDepositos(check,city,plan)
   checkBiblioteca(check,city,plan)
   checkCarAccess(check,city,plan)
@@ -533,9 +535,9 @@ export function checkDistricts(check,city,world,plan){
   check(plan+' · Cada columpio mantiene las manos en las cadenas, los pies libres y el encuadre estable',()=>{
     const sim=new Simulation(city)
     const seats=city.swings.filter(o=>o.swingHeight)
-    assert.equal(seats.length,city.survey?44:40)
+    assert.equal(seats.length,city.survey?46:42)
     assert.equal(city.swingStops.get('Nueva Andalucía').seat.swingPark,'San Isidro')
-    assert.equal(city.swingStops.size,city.survey?16:14)
+    assert.equal(city.swingStops.size,city.survey?16:15)
     if(city.survey)assert.equal(city.swingStops.get('Altamira').seat.swingPark,'la Plaza de los Niños')
     assert.equal(city.swingStops.get('Torrecárdenas').seat.swingPark,'Bernardino Delgado')
     assert.equal(city.swingStops.get('Nueva Almería').seat.swingPark,'los Jardines de la Enfermería')
