@@ -25,7 +25,8 @@ Las casillas recogen trabajo comprobable. Al cerrar una, anotar en el [registro]
 | [Memoria al volver al mismo sitio](#santa-rita-la-plaza-del-zapillo-y-el-patio-de-altamira) | En WebGL, 40,85 MiB menos de búferes de JavaScript y 8,02 MiB menos de mallas. Ambas cifras se estabilizaron tras dos vueltas. | Contrastar el consumo total en un teléfono físico. |
 | [Entrada en la partida](#primera-imagen-del-html-por-software) | La pausa más larga durante la primera llegada al Anexo por software bajó de 355 a 96 ms. | Reducir la espera total y las pausas de más de 50 ms, también [en la web con caché](#entrada-con-los-cambios-de-texturas-y-modelos). |
 | [Partidas de 30 segundos](#dibujo-por-software-en-la-pista-del-anexo) | En el Anexo por software, la mediana subió de 26,7 a 28,9 fps. En el Paseo Marítimo, WebGL sostuvo 30 fps de media con pantalla táctil emulada. | Probar el mismo recorrido en un móvil físico. |
-| [Calidad automática](#calidad-automática--28-de-diciembre-de-2026) | Por software, de 26,3 a 28,6 fps y de 135 a 64 intervalos de más de 50 ms al pasar de la cabina a la playa. En WebGL con tacto emulado se recuperó la resolución inicial. | Comprobar la temperatura y la autonomía en un móvil de gama media. Medir el coste del tráfico y los primeros coches que se ven de cerca. |
+| [Calidad automática](#calidad-automática--28-de-diciembre-de-2026) | Por software, de 26,3 a 28,6 fps y de 135 a 64 intervalos de más de 50 ms al pasar de la cabina a la playa. En WebGL con tacto emulado se recuperó la resolución inicial. | Comprobar la temperatura y la autonomía en un móvil de gama media. |
+| [Vehículos cercanos](#dos-vueltas-por-el-centro-con-ambos-cambios) | Por software, el trabajo al ver de cerca el primer ejemplar de cada modelo pasó de 5,4 a 2,2 ms de mediana. En dos vueltas por el centro, de 15 a 4 dibujos de más de 50 ms. | En [Manuel Azaña](#objetos-tapados-por-software) se ganaron 4,2 fps con tráfico y todavía se queda en 26,9 fps. |
 
 ### 1.1. Evitar tirones en movimiento
 
@@ -129,10 +130,27 @@ La pausa, el reposo del limitador y una foto interrumpen las rachas. Se omiten l
 
 ### 1.5. Tráfico, peatones y edificios lejanos
 
-- [ ] Medir por separado la simulación, la animación y el dibujo en un cruce concurrido y en una calle vacía.
-- [ ] Revisar el primer coche aparcado de cada modelo que pasa a detalle cercano. En el recorrido del centro de la L1, investigar la muestra 132, junto a X = 509 y Z = 623. Comparar el primer paso y la vuelta con y sin tráfico, incluyendo la preparación de matrículas, carrocerías y ruedas.
-- [ ] Reutilizar poses o reducir la frecuencia de actualización de detalles lejanos solo si se conserva el movimiento cercano, las colisiones, los semáforos y los horarios.
+- [x] Medir por separado la simulación, la animación y el dibujo en un cruce concurrido y en una calle vacía. [Resultados en Manuel Azaña y Montserrat](#manuel-azaña-y-montserrat).
+- [x] Revisar el primer coche aparcado de cada modelo que pasa a detalle cercano. Comparar [la muestra 132 del centro de la L1](#primeros-coches-en-el-centro), junto a X = 509 y Z = 623, en el primer paso y la vuelta con y sin tráfico. Separar matrículas, carrocerías y ruedas.
+- [x] Comprobar si compensa reutilizar poses o actualizar los detalles lejanos con menos frecuencia. En Manuel Azaña animar costó 0,28 ms por fotograma. Se mantiene la frecuencia y se ahorra en [el dibujo de objetos tapados](#objetos-tapados-por-software).
 - [ ] Repetir recorridos en autobús y taxi, con y sin tráfico. Comprobar que los vehículos y peatones que se acercan siguen apareciendo a tiempo.
+
+#### Cómo aislar el coste del tráfico
+
+1. Abrir la copia de `npm run medir` con `?real&offline&lugar=43&vista=Diagonal` para la calle de Manuel Azaña o `?real&offline&lugar=68&vista=Montserrat` para un cruce más tranquilo. En la pausa, elegir **Fluido**, las **17 h** y **Hasta 60 FPS**. Este límite evita que se active el ahorro por reposo con la cámara quieta. Desactivar el ciclo de día y noche.
+2. Dejar **Tráfico y peatones** activado, esperar a que aparezca la calle y medir 30 segundos sin moverse. Apuntar los resultados. Repetir con la casilla desactivada, sin cambiar de sitio ni de cámara. Así se ven los mismos edificios, señales y coches aparcados en las dos pasadas.
+3. Repetir con `&cpu` para el motor por software o con `&webgl` para WebGL 2. Al comparar dos versiones, alternar el orden de las pruebas. Apuntar siempre la resolución de dibujo y el motor que muestra el informe.
+
+El informe da la **media y el p95 en milisegundos por fotograma**. Empieza a contar a partir del segundo dibujo. Al abrir un menú, cambiar de aplicación o completar la prueba, el medidor deja de cronometrar las tareas.
+
+| Medida | Trabajo incluido |
+| --- | --- |
+| Tráfico | Pasos de simulación de los vehículos y peatones. Si hay varios pasos entre dibujos, suma su duración. |
+| Animación | Selección y preparación de las poses y modelos del tráfico, paseantes y vecinos. |
+| Ciudad | Preparación de la vista, incluidos los coches aparcados y el trabajo que se adelanta para el siguiente coche. |
+| Dibujo o envío a WebGL | La escena entera. Por software incluye el dibujo de los píxeles. En WebGL mide el tiempo que tarda el hilo principal en enviar el trabajo a la gráfica. |
+
+El manejo del jugador, la interfaz, el sonido y la espera hasta el siguiente fotograma quedan fuera de estas cuatro medidas. Los percentiles de distintas tareas pueden corresponder a imágenes distintas. Para valorar la fluidez de la partida, consultar también los intervalos completos.
 
 ## 2. Jugabilidad
 
@@ -457,3 +475,76 @@ En el HTML normal se abrió el garaje con WebGL 2 y el plano aproximado por soft
 En una partida aparte se interrumpió y se reinició la medición. Al simular una caída de cadencia de 5,7 s en Manuel Azaña, el informe mostró dos cambios, 1357 × 627 al inicio y al final y un mínimo de 1153 × 533. El medidor se incluye solo en `Almeria-fluidez.html`. Se comprobaron los 84 archivos de la web con las sumas de `dist/SHA256SUMS`.
 
 **Pruebas de `2ea79da`.** Con Node.js 22.23.2, `npm test` superó las 1.880 pruebas sin omisiones, incluidas las que usan el mapa comprimido. Se ejecutó con prioridad baja, un límite del 80 % de un núcleo y sin intercambio.
+
+### Tráfico y coches aparcados · 28 de diciembre de 2026
+
+#### Primeros coches en el centro
+
+La muestra 132 de la L1, junto a X = 508,65 y Z = 623,17, acerca la cámara a un coche rojo del modelo 4, aparcado en X = 498,90 y Z = 625,12. En Fluido, a menos de 15,2 m se sustituye el coche sencillo por el modelo completo. La primera vez se preparaban de golpe los paneles, la cabina, los paragolpes, el conductor, las ruedas y las versiones con y sin luces. El segundo paso ya aprovechaba las mismas mallas.
+
+**Comprobación en Node.** Se tomó el trayecto de `npm run fluidez` desde la Alcazaba y se repitió el tramo del centro sin reiniciar la ciudad. Se cronometró aparte la preparación del coche de la muestra 132, sin dibujar, en una pasada por versión y condición. En la referencia sin tráfico, los paneles costaron 6,89 ms, la cabina 1,27, los paragolpes 1,52, las ruedas 0,64 y la matrícula 0,048. Con tráfico ya se habían construido otros dos modelos y los paneles solo costaron 1,48 ms. La matrícula tardó 0,049 ms.
+
+| Muestra 132 | Primer paso (ms) | Segunda vuelta (ms) | Matrículas distintas al terminar |
+| --- | ---: | ---: | ---: |
+| Sin tráfico | 13,059 → 6,699 | 0,017 → 0,030 | 32 → 32 |
+| Con tráfico | 5,055 → 1,379 | 0,015 → 0,015 | 35 → 35 |
+
+En `9256666` se puede adelantar la carrocería durante los últimos ocho metros antes del cambio de detalle. Se avanza una sola parte por fotograma si queda tiempo al terminar la ciudad. Los coches aparcados y los que circulan comparten un único modelo en preparación. Tienen prioridad los que se acercan más al umbral. No se envían piezas provisionales a la gráfica. Si hace falta el coche antes, se termina en ese mismo dibujo. Se mantienen los umbrales, las matrículas, las luces, los reflejos y las posiciones de las ruedas.
+
+En el primer ensayo por software algunos dibujos superaron 60 ms al coincidir la preparación de la vista con trabajo de optimización de Chromium en el mismo núcleo. Se separó el tramo final del dibujo de la ciudad y se estabilizó la lectura de la pintura, los intermitentes y los semáforos en `63838c7`. Las pruebas de tiempos se repitieron sin la traza del navegador.
+
+**Comparación en Chromium.** Referencia `701d879` y cambios hasta `9256666`, mapa incluido, 17 h, Fluido con tráfico y cámara exterior a cinco metros del coche. Los primeros 260 m desde la parada 273 se recorrieron dos veces, a medio metro por muestra. Se conservaron las mallas entre vueltas y se reinició el tráfico al volver al punto de partida. En total fueron 1.040 dibujos y nueve modelos nuevos, dos en circulación y siete aparcados.
+
+Los tiempos abarcan el paso del tráfico, la preparación de la ciudad, la colocación de personajes y vehículos y la llamada al motor de dibujo. En WebGL la GPU puede seguir trabajando al volver de la llamada. Cada diez dibujos se dejó descansar el equipo, fuera del cronómetro. Son costes de trabajo en ms, no intervalos reales de una partida.
+
+| Motor | Mediana del primer coche de cada modelo | Modelo 4 en la muestra 132 | Media de la escena | p95 | p99 | Máximo | Más de 33,3 ms | Más de 50 ms |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Software, 477 × 268 | 5,4 → 2,9 | 5,3 → 2,5 | 33,05 → 32,79 | 43,6 → 41,8 | 50,6 → 50,0 | 79,2 → 65,1 | 398 → 403 | 15 → 10 |
+| WebGL 2, 960 × 540 | 5,9 → 2,5 | 5,0 → 2,5 | 2,09 → 1,97 | 5,8 → 5,2 | 9,4 → 8,4 | 46,0 → 53,0 | 2 → 1 | 0 → 1 |
+
+Cada cifra es la mediana de tres pasadas por versión, alternando el orden. Se usó un núcleo por software y la gráfica integrada Intel en WebGL. El coste del primer modelo mide el trabajo que falta cuando se ve de cerca. El tiempo adelantado se incluye en la media de la escena. El beneficio se concentra en el primer encuentro. Por software se superaron los 33,3 ms en cinco imágenes más de cada 1.040. En WebGL empeoró la mediana de los máximos. Al sumar las tres pasadas hubo dos dibujos de más de 50 ms en cada versión. En los dos casos de la nueva versión no se estaba adelantando ni estrenando ninguna carrocería.
+
+**Imagen.** Con un presupuesto de 3 ms para la ciudad coincidieron las 66 parejas de capturas por software y 65 de 66 en WebGL. En la imagen 180 de una pasada cambiaron 152 píxeles del fondo con una tarea pendiente. Al dar tiempo a terminar la vista, coincidieron las 11 capturas de la vuelta de control en WebGL y los recuentos de objetos y triángulos en las 520 posiciones.
+
+#### Manuel Azaña y Montserrat
+
+Se usó el HTML de diagnóstico de `bf9e7c3` sin conexión, con el [procedimiento de los dos cruces](#cómo-aislar-el-coste-del-tráfico). Una partida de 30 s por fila. El paso por Montserrat tenía poco tráfico a la vista. En Manuel Azaña se veían más peatones y una fila de coches muy cerca de la cámara. Se repitió cada vista con las calles vacías de tráfico, con los mismos edificios y vehículos aparcados.
+
+| Vista | Tráfico y peatones | fps | p95 del intervalo (ms) | Más de 50 ms | Simulación (ms) | Animación (ms) | Ciudad (ms) | Dibujo o envío (ms) |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Montserrat, software | No | 55,8 | 18,7 | 0 | 0 | 0 | 0,28 | 14,94 |
+| Montserrat, software | Sí | 53,0 | 21,3 | 0 | 0,39 | 0,11 | 0,28 | 15,39 |
+| Manuel Azaña, software | No | 25,5 | 40,9 | 9 | 0 | 0 | 0,29 | 35,91 |
+| Manuel Azaña, software | Sí | 22,7 | 50,6 | 41 | 0,59 | 0,32 | 0,29 | 39,57 |
+| Montserrat, WebGL 2 | No | 60,0 | 18,5 | 0 | 0 | 0 | 0,47 | 0,40 |
+| Montserrat, WebGL 2 | Sí | 59,9 | 19,3 | 0 | 0,67 | 0,17 | 0,48 | 0,46 |
+| Manuel Azaña, WebGL 2 | No | 59,7 | 19,3 | 0 | 0 | 0 | 0,72 | 0,96 |
+| Manuel Azaña, WebGL 2 | Sí | 59,4 | 23,2 | 0 | 1,27 | 0,54 | 0,58 | 0,96 |
+
+Las cuatro últimas columnas son medias por fotograma. Por software se dibujó a 477 × 268 en un núcleo. Con WebGL 2 se usó la gráfica integrada a 960 × 540. En Manuel Azaña, incluso al quitar el tráfico, el dibujo por software superaba por sí solo los 33,3 ms. Antes de reducir la frecuencia de animación se decidió comprobar qué se estaba dibujando detrás de otros objetos.
+
+#### Objetos tapados por software
+
+En `1d7afc1` se aprovecha el búfer de profundidad también para las mallas con una posición y un giro propios. Antes de transformar los vértices de un grupo pequeño se comprueba si otra superficie opaca ya cubre incluso su punto más cercano en todo el rectángulo que podría ocupar. Si asoma un solo píxel, la cámara está demasiado cerca o la transformación amplía la pieza, se conserva el cálculo normal. Cada espejo hace la comprobación desde su punto de vista. La simulación y las poses se actualizan con la misma frecuencia.
+
+**Controles de imagen.** En el recorrido del centro con la vista completa coincidieron las sumas de comprobación del color en las 520 posiciones y las 11 capturas. En cabina se compararon otras 240 vistas a tres horas del día, con faros, intermitentes, frenos, retrovisores y 73 imágenes de la cámara de marcha atrás. Coincidieron el color y la profundidad de la vista principal, los búferes de los espejos y la cámara trasera y las 13 capturas.
+
+**Partidas en la calle de Manuel Azaña.** Se repitieron los 30 s del HTML portátil con los mismos ajustes. La tabla compara `bf9e7c3` y `1d7afc1`. Es una pareja por condición. Las diferencias entre pasadas dependen también del navegador y de la carga del equipo.
+
+| Software, 477 × 268 | fps | Dibujo medio (ms) | p95 del intervalo (ms) | p99 (ms) | Máximo (ms) | Más de 50 ms |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Con tráfico | 22,7 → 26,9 | 39,57 → 33,03 | 50,6 → 44,0 | 62,5 → 54,8 | 88,4 → 70,0 | 41 → 15 |
+| Sin tráfico | 25,5 → 30,0 | 35,91 → 30,12 | 40,9 → 35,4 | 51,7 → 43,0 | 77,5 → 67,6 | 9 → 4 |
+
+Con tráfico, el dibujo todavía consume casi todo el presupuesto de 33,3 ms. El coste medio de simular los vehículos y peatones fue de 0,57 ms y el de preparar las poses fue de 0,28 ms. Se conserva la animación a cada fotograma.
+
+#### Dos vueltas por el centro con ambos cambios
+
+Se repitió [el trayecto desde la parada 273](#primeros-coches-en-el-centro) por software, a 477 × 268 y con tráfico. Esta vez se comparó la misma referencia `701d879` con `1d7afc1`, que suma la preparación por partes y el descarte de piezas ocultas. La tabla da la mediana de tres pasadas de 1.040 dibujos por versión. Las tres pasadas finales se hicieron después de las de referencia. Los tiempos se refieren al trabajo del juego, sin la espera del limitador.
+
+| Versión | Primer uso de cada modelo (ms) | Modelo 4 en la muestra 132 (ms) | Media de la escena (ms) | p95 (ms) | p99 (ms) | Máximo (ms) | Más de 33,3 ms | Más de 50 ms |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Referencia | 5,4 | 5,3 | 33,05 | 43,6 | 50,6 | 79,2 | 398 | 15 |
+| Ambos cambios | 2,2 | 2,1 | 30,14 | 39,8 | 47,2 | 58,3 | 234 | 4 |
+
+El dibujo bajó de 31,37 a 28,50 ms de media. El tiempo adelantado para los coches supuso 0,05 ms por fotograma, ya incluido en la preparación de la ciudad. Aún hay tirones puntuales. La pasada más lenta de las tres finales tuvo un máximo de 89,3 ms, frente a 81,5 en la peor de las referencias. Las 66 parejas de capturas coincidieron byte por byte.
