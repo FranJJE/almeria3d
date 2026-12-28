@@ -2,6 +2,7 @@ import { sanGabriel } from './diezmo-barrio-gabriel.js'
 import { plazaNinos } from './diezmo-barrio-ninos.js'
 import { emparradoDiezmo, indaloDiezmo } from './diezmo-barrio-indalo.js'
 import { sierraValenzuela } from './diezmo-barrio-sierra.js'
+import { patioDiezmo } from './patio-diezmo.js'
 
 export function* diezmoBarrio(world){
   if(!world.city.survey && world.city.map.source!=='local')return
@@ -15,4 +16,5 @@ export function* diezmoBarrio(world){
   yield
   sierraValenzuela(world)
   yield
+  yield* patioDiezmo(world)
 }

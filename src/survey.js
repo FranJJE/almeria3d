@@ -577,6 +577,10 @@ export function surveyRoads(map){
     !r.name && (r.layer===-3 && r.points.some(([x,z])=>len2(x+5,z-346.84)<.1) ||
       r.points.some(([x,z])=>len2(x+7.2,z-332.11)<.1)))
   const roads=map.roads.filter(r=>!refugios(r) && !sobreCable(r)).map(road=>{
+    // Bajo el arco del Diezmo sólo cabe un coche. El ancho genérico de
+    // seis metros mandaba a los vehículos por las dos jambas de piedra.
+    if(road.name==='Calle Padio del Diezmo')return {...road,name:'Patio del Diezmo',width:3.58}
+    if(road.name==='Plaza del Diezmo')return {...road,width:3.971}
     // La pista de servicio de la finca experimental pasa bajo la
     // muralla de Jayrán. Conserva el paso privado, sin aceras ni rayas.
     if(road.private && !road.name && distance(road.points.at(-1),[-466.85,-68.79])<.1 &&

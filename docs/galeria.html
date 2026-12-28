@@ -683,6 +683,25 @@ const costacabana=[
   ['Cometa','El barrio visto desde el mar al atardecer','CometaSol'],
 ]
 groups.push(['De Casa Luxor a la cometa de la playa de Costacabana','Costacabana',costacabana])
+const diezmo=[
+  [59,'Por encima de las garitas del antiguo polvorín','AereaDiezmo',null],
+  [59,'El encuentro de los dos lienzos del muro','GaritaDiezmo',null],
+  ['PaseoDiezmo','Del arco al corralón de los títeres con el GPS','PaseoDiezmo'],
+  ['El Diezmo','La portada de piedra y la placa de la plaza','ArcoDiezmo'],
+  ['El Diezmo','Antes de cruzar, al encenderse el farol','FarolDiezmo'],
+  ['El Diezmo','La casa rosa y las macetas del 20','CasaRosa'],
+  ['El Diezmo','El cortinón a rayas del 1','CocheraDiezmo'],
+  ['El Diezmo','De la entrada a las fachadas del fondo','PatioDiezmo'],
+  ['El Diezmo','Las rejas del 18 y la casa de esquina','RejasDiezmo'],
+  ['El Diezmo','La puerta azul del 13 junto al árbol','FicusDiezmo'],
+  ['El Diezmo','Las azoteas, las palmeras y el 11','CasasDiezmo'],
+  ['El Diezmo','El teatro sobre ruedas frente al 2A','Corralon','Titeres'],
+  ['El Diezmo','Las luces de la función en el patio','CartelTiteres','Titeres'],
+  ['Titeres','La cabra y el sombrero','Titeres'],
+  ['Titeres','Una ráfaga se lleva el sombrero','SombreroDiezmo'],
+  ['Titeres','La segunda campanada','SaltoDiezmo']
+]
+groups.push(['Del arco al corralón de los títeres','El Diezmo',diezmo])
 const luteria=[
   ['Casco histórico','Las bóvedas del claustro','GaleriaCatedral'],
   ['Casco histórico','Al pie de la escalera sur','RondaGuitarra','PuertaGuitarra'],
@@ -959,7 +978,7 @@ groups.push(['Paseos por los barrios','Barrios',walks])
 const el=s=>document.querySelector(s),viewer=el('dialog'),mode=el('#mode'),list=groups.flatMap(g=>g[2])
 const src=id=>'capturas/gal'+id+'.jpg'
 const walking=new Map(walks.map(([id,,name,angle])=>[name,{id,angle}]))
-for(const [id,,name,angle=name] of [...centro,...poniente,...parque,...ferrocarril,...cine,...litoral,...calles,...abastos,...toros,...infantil,...parques,...campus,...hospital,...quinientas,...mendez,...sanluis,...gredos,...costacabana,...luteria,...refugios,...santaisabel,...ciudadjardin,...apolo,...puras,...villaespesa,...gerona,...circular,...belen,...sanjuan,...fischer,...visitas,...comerciales])walking.set(String(name??id),{id,angle,street:true})
+for(const [id,,name,angle=name] of [...centro,...poniente,...parque,...ferrocarril,...cine,...litoral,...calles,...abastos,...toros,...infantil,...parques,...campus,...hospital,...quinientas,...mendez,...sanluis,...gredos,...costacabana,...diezmo,...luteria,...refugios,...santaisabel,...ciudadjardin,...apolo,...puras,...villaespesa,...gerona,...circular,...belen,...sanjuan,...fischer,...visitas,...comerciales])walking.set(String(name??id),{id,angle,street:true})
 // Visitas de barrio que comparten sección con lugares numerados, como
 // las dos casetas de La Goleta. El GPS sigue hasta la mesa al aparcar.
 for(const angle of ['Aulario','Biblioteca'])walking.set(angle,{id:19,angle,street:true})
@@ -967,6 +986,8 @@ for(const [id,,name] of list)if(typeof id==='string' && !walking.has(name))
   walking.set(name,{id,angle:name,street:true})
 const garageImages=new Map(list.filter(v=>Number.isInteger(v[3])).map(([id,,name,c])=>[name,'../Almeria.html?garaje='+id+'&color='+c]))
 const shops=new Map([
+  ['CocheraDiezmo','Patio del Diezmo 1'],['RejasDiezmo','Patio del Diezmo 18'],
+  ['FicusDiezmo','Patio del Diezmo 13'],['CasasDiezmo','Patio del Diezmo 11'],
   ['Rio23','Nuestra Señora del Río 23'],['Pilar24','Virgen del Pilar 24'],
   ['Rocio1','Virgen del Rocío 1'],['Siracusa30','Virgen de Siracusa 30'],
   ['Avion40A','Avión 40A'],['Avion4','Plaza Cuevas de Almanzora 4'],
@@ -1054,7 +1075,7 @@ const shops=new Map([
 // fotos comparten la misma entrada física (Alcampo y la redacción).
 const planes=new Map(tren.map(([key,,foto])=>[foto,key]))
 for(const [id,,foto] of list)if(typeof id==='string' &&
-  (id==='Cometa' || id==='CafeLagarto' || id==='CafeAmigos' || id===foto && (id.startsWith('Paseo') || id==='Damas')))
+  (id==='Cometa' || id==='Titeres' || id==='CafeLagarto' || id==='CafeAmigos' || id===foto && (id.startsWith('Paseo') || id==='Damas')))
   planes.set(foto,id)
 for(const key of ['Hipermercado','Frescos','Cajas','PortadaVoz','RadioAlmeria','Chicles','CafeMendez',
   'RiegoVillamaria','RiegoEsmeralda','RiegoAntoniaMerce'])planes.set(key,key)
@@ -1078,7 +1099,7 @@ function href(id,image=id){
 let current=0
 groups.forEach(([title,label,items],i)=>{
   const link=document.createElement('a')
-  const anchor=items===walks?'barrios':items===centro?'centro':items===poniente?'poniente':items===parque?'parque':items===ferrocarril?'ferrocarril':items===cine?'cine':items===litoral?'litoral':items===calles?'calles':items===abastos?'abastos':items===toros?'toros':items===infantil?'infantil':items===parques?'parques':items===campus?'campus':items===hospital?'hospital':items===quinientas?'quinientas':items===mendez?'mendez':items===sanluis?'sanluis':items===gredos?'gredos':items===costacabana?'costacabana':items===luteria?'luteria':items===refugios?'refugios':items===santaisabel?'santaisabel':items===ciudadjardin?'ciudadjardin':items===apolo?'apolo':items===puras?'puras':items===villaespesa?'villaespesa':items===gerona?'gerona':items===circular?'circular':items===belen?'belen':items===sanjuan?'sanjuan':items===fischer?'fischer':items===visitas?'visitas':items===tren?'tren':items===comerciales?'comerciales':'grupo'+i
+  const anchor=items===walks?'barrios':items===centro?'centro':items===poniente?'poniente':items===parque?'parque':items===ferrocarril?'ferrocarril':items===cine?'cine':items===litoral?'litoral':items===calles?'calles':items===abastos?'abastos':items===toros?'toros':items===infantil?'infantil':items===parques?'parques':items===campus?'campus':items===hospital?'hospital':items===quinientas?'quinientas':items===mendez?'mendez':items===sanluis?'sanluis':items===gredos?'gredos':items===costacabana?'costacabana':items===diezmo?'diezmo':items===luteria?'luteria':items===refugios?'refugios':items===santaisabel?'santaisabel':items===ciudadjardin?'ciudadjardin':items===apolo?'apolo':items===puras?'puras':items===villaespesa?'villaespesa':items===gerona?'gerona':items===circular?'circular':items===belen?'belen':items===sanjuan?'sanjuan':items===fischer?'fischer':items===visitas?'visitas':items===tren?'tren':items===comerciales?'comerciales':'grupo'+i
   link.textContent=label;link.href='#'+anchor
   el('nav').insertBefore(link,el('nav label'))
   const section=document.createElement('section')

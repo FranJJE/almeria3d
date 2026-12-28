@@ -8,8 +8,10 @@ import { districtEntry } from '../src/rincones.js'
 import { availableBench, rise, sitDown } from '../src/sentarse.js'
 import { at, Simulation } from '../src/simulation.js'
 import { advance, follow } from './a-pie.mjs'
+import { checkPatioDiezmo } from './patio-diezmo.mjs'
 
 export function checkDiezmoBarrio(check,city,world,plan){
+  checkPatioDiezmo(check,city,world,plan)
   check(plan+' · Los rincones de El Diezmo conservan el acceso a pie y en coche',()=>{
     const sim=new Simulation(city)
     for(const key of ['SanGabriel','PlazaNinos','IndaloDiezmo','SierraValenzuela']){

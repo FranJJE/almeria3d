@@ -245,18 +245,18 @@ function escuela({m,block,part,free}){
 
 function diezmo({m,tree,block,part}){
   const r=random(86814),c=0xd6b681,d=19.637
-  // Retain the perimeter, the blocked entrance and the surviving garitas.
-  // Uneven wall cap heights reflect the ruin, without filling it with a keep.
+  // Dejamos dos tramos libres para la misma portada que en el plano real.
   for(let i=0;i<4;i++){
     const a=i*Math.PI*.5,u=-d*Math.sin(a),v=d*Math.cos(a)
-    block(u,v,40.094,.982,i?3.56:4.19,a)
+    if(i)block(u,v,40.094,.982,3.56,a)
+    else for(const s of [-1,1])block(s*12.033,v,16.044,.982,4.19)
     m.at(pose(u,0,v,a),()=>{
       for(let j=0;j<10;j++){
         const x=(j-4.5)*4.011
         const height=i===0?4.196-.126*r():3.121+.841*r()
+        if(!i && (j===4 || j===5))continue
         masonry(m,x,-.499,0,4.015,height+.496,.949,0xe9dfbf,M.stone,5.973)
         m.box(x,height,0,4.015,.15,.992,c,M.plaster)
-        if(i===0 && (j===4 || j===5))continue
         for(let l=0;l<3;l++){
           const p=x+(r()-.5)*3.256
           m.box(p,height+.138,0,1.116*r()+.295,r()*.341,.957,r()>.36?cream:0xc9a581,M.plaster)
@@ -264,14 +264,8 @@ function diezmo({m,tree,block,part}){
         m.box(x,height-.643,.492,.102,.434,.062,0x4c3b2e,M.plaster)
       }
       if(i===0){
-        masonry(m,0,-.57,.344,5.824,5.47,1.097,0xe8c999,M.ashlar)
-        m.box(0,4.928,.376,6.108,.211,1.28,c,M.marble)
-        inset(m,0,.076,.914,1.553,2.449,0x4d423a)
-        panelDoor(m,0,1.047,2.908,2.927,0x695646,false)
-        m.box(0,4.231,1.062,1.53,.842,.212,0xcaab79,M.plaster)
-        m.box(0,4.196,1.166,1.224,.603,.121,cream,M.marble)
-        m.box(-4.479,2.438,.464,3.112,.859,.094,0x553b2f,M.metal)
-        letters(m,'CASTILLO DEL DIEZMO',[-4.479,2.457,.522],[1,0],2.804,.3,lime)
+        m.box(-6.07,2.438,.464,3.112,.859,.094,0x553b2f,M.metal)
+        letters(m,'CASTILLO DEL DIEZMO',[-6.07,2.457,.522],[1,0],2.804,.3,lime)
       }
       for(const x of [-12.789,11.31]){
         masonry(m,x,-.471,.327,.614,4.157,.573,c,M.ashlar)
@@ -291,9 +285,9 @@ function diezmo({m,tree,block,part}){
     m.post(x,5.255,z,.186,1.482,c,M.plaster,8)
     m.post(x,5.426,z,.468,1.423,0xb9986c,M.plaster,8,.691)
   }
-  for(let i=0;i<66;i++){
+  for(let i=0;i<41;i++){
     const x=(r()-.5)*36.38,z=(r()-.5)*36.56
-    m.ellipsoid(x,.083,z,1.5*r(),1.77*r(),1.25*r(),i%2?0x67693c:0x9e8d4a,M.grass,5,3)
+    if(Math.abs(x)>14 || z< -14)m.ellipsoid(x,.083,z,1.5*r(),1.77*r(),1.25*r(),i%2?0x67693c:0x9e8d4a,M.grass,5,3)
   }
   for(const u of [-12.672,-7.183,9.461,13.245]){
     tree(u,26.716,'tree',6.842)

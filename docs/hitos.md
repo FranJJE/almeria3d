@@ -95,6 +95,8 @@ La [galería de las cuatro visitas](galeria.html#visitas) reúne los accesos a p
 
 6. En [Costacabana](galeria.html#costacabana), baja [de Casa Luxor a la playa](http://127.0.0.1:4173/?real&offline&plan=PaseoCostacabana). Desde el cruce de la piscina hay un desvío hasta [la terraza de El Lagarto](http://127.0.0.1:4173/?real&offline&plan=CafeLagarto). Sigue por la calle Milton y el paseo de la Marinera hasta la pasarela. Al final, [vuela la cometa](http://127.0.0.1:4173/?real&offline&plan=Cometa) en cualquiera de los dos mapas. Al cambiar de cámara desde el mar, la derecha sigue siendo la de la pantalla.
 
+7. En [El Diezmo](galeria.html#diezmo), pasa [bajo el farol de la portada](http://127.0.0.1:4173/?real&offline&plan=PaseoDiezmo) y recorre el patio hasta [el teatro de títeres](http://127.0.0.1:4173/?real&offline&plan=Titeres). Da tres toques de campanilla y vuelve al arco. Prueba también el [último tramo a pie hasta el 2A](http://127.0.0.1:4173/?real&offline&buscar=Patio%20del%20Diezmo%202A&coche).
+
 ## Cómo cerrar cada tramo
 
 1. Abrir la visita antes de editar. Anotar lo que ya está construido y contrastar las diferencias con fotos fechadas, fuentes municipales y la planta incluida. Mantener las fotos de trabajo fuera de Git.

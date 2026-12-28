@@ -89,6 +89,7 @@ import { vegaGardens } from './jardines-vega.js'
 import { drawDogs } from './perro.js'
 import { dibujarDamas } from './mesa-damas.js'
 import { dibujarRiego } from './riego.js'
+import { dibujarTiteres } from './titeres-modelo.js'
 import { pintarCometa } from './cometa-modelo.js'
 import { araceli } from './araceli.js'
 import { prepareBikeVisits } from './bicicleta.js'
@@ -505,6 +506,7 @@ export class World {
     if(this.scaleMeshes)for(const mesh of this.scaleMeshes)this.renderer.free(mesh)
     if(this.damasMeshes)for(const mesh of this.damasMeshes)this.renderer.free(mesh)
     if(this.mallasRiego)for(const mesh of this.mallasRiego)this.renderer.free(mesh)
+    if(this.mallasTiteres)for(const mesh of Object.values(this.mallasTiteres))this.renderer.free(mesh)
     if(this.mallasCometa)for(const mesh of this.mallasCometa)this.renderer.free(mesh)
     if(this.boom)this.renderer.free(this.boom)
     if(this.ducks)for(const model of this.ducks.models)this.renderer.free(model)
@@ -705,6 +707,7 @@ export class World {
     if(this.city.courses)drawDogs(this,list,camera)
     if(this.damasMeshes)dibujarDamas(this,list,camera)
     if(this.mallasRiego)dibujarRiego(this,list,camera)
+    if(this.mallasTiteres)dibujarTiteres(this,list,camera)
     if(this.mallasCometa)pintarCometa(this,list,camera)
     if(this.wheel)drawWheel(this.wheel,list,camera)
     for(const h of this.hands)if(len2(h.x-eye[0],h.z-eye[2])<228){

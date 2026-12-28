@@ -353,7 +353,7 @@ export function beginActivity(sim,item,drive=false){
     sim.target(item)
     return true
   }
-  if(item.action==='tren' || item.activity==='Damas' || item.activity==='Cometa')return sim.interact()
+  if(item.action==='tren' || item.activity==='Damas' || item.activity==='Cometa' || item.activity==='Titeres')return sim.interact()
   if(item.action==='bike')return takeBike(sim)
   if(item.action==='scooter')return sim.toggleScooter()
   else if(item.action==='scope')observe(sim,sim.nearbyScope)

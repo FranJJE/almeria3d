@@ -9,7 +9,8 @@ import { plant } from './landscape.js'
 import { agave } from './nature.js'
 
 const brick=0xc59374,orange=0xe6b68d,stone=0xc39875,dark=0x5a4136,ochre=0xb77951
-const a=-.75164,x=1649.715,z=-528.365
+export const polvorin=[1649.715,-528.365,-.75164]
+const [x,z,a]=polvorin
 const point=(u,v)=>offset([x,z],u,v,a)
 
 function garita(m,r){
@@ -66,8 +67,8 @@ export function powderMagazine(world){
       m.at(pose(x,city.land.base(x,z),z,a+angle),()=>fragment(m,r,w/n+.021,sockets))
     }
   }
-  // Two breaks on the south-east side lead into the occupied courtyard.
-  // Leave the entire public right of way clear through Plaza del Diezmo.
+  // La brecha occidental mira a Hortensia. La oriental recibe la portada
+  // de piedra una vez ajustada la pendiente de la calle del patio.
   const west=-30.193,east=30.443,north=-24.34,south=24.541
   wall(.207,north,60.737,Math.PI,true)
   wall(east,.07,49.025,-Math.PI/2,true)
@@ -101,6 +102,6 @@ export function powderMagazine(world){
   })
   for(const [u,v] of [[2.771,-7.2],[11.223,-9.821],[-2.045,10.448]])plant(city,...point(u,v),'palm',11.922+r()*4.076)
   city.entrances.set(59,{...places[59],p:point(30,-23),access:point(47.517,-37.663),face:point(22.903,-21.95),
-    pitch:-.096,carAccess:point(21.026,32.507),roadside:[...point(28.91,23.4),-.14]})
+    pitch:-.096,carAccess:point(21.026,32.507),roadside:[...point(20.952,24.541),-.158]})
   world.attachLandmark(x,z,m,63,685,.321)
 }

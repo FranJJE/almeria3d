@@ -397,6 +397,14 @@ Para ir a la playa, abre [Parque de las Familias → El Palmeral](https://almeri
 
 Empieza [junto al lago](https://almeria3d.es/?real&offline&plan=PaseoAndarax). Sigue la orilla hasta la escalinata y sube a la plataforma del quiosco de música. Hay un [banco a la sombra](https://almeria3d.es/?real&offline&plan=Vega+de+Ac%C3%A1-BancoTemplete). En **M → Lugares → Rincones de barrio → Vega de Acá** encontrarás también el merendero, el jardín de cactus y el paseo bajo las buganvillas.
 
+### Del arco del Diezmo al corralón de los títeres
+
+En **M → Qué hacer** busca «títeres». Puedes [empezar fuera del castillo](https://almeria3d.es/?real&offline&plan=PaseoDiezmo) o [ir a la función](https://almeria3d.es/?real&offline&plan=Titeres). Si empiezas fuera, cruza el arco por debajo del farol. Pasarás entre el cortinón a rayas del 1 y las rejas blancas de la casa rosa. Sigue el GPS hasta el teatro sobre ruedas. Son **54 m** en el mapa incluido y **34 m** en el [plano aproximado](https://almeria3d.es/?local&offline&plan=PaseoDiezmo).
+
+Frente al teatro, pulsa **F**, **A** en el mando o el botón de la campanilla. El viento se lleva el sombrero del titiritero. Da **tres toques** para que la cabra lo ayude a recuperarlo. Cada toque la hace subir un peldaño. Puedes dar los tres seguidos o esperar a que apoye las patas. Al terminar el saludo, vuelves al patio. Para salir antes, camina, gira la cámara o cambia de vista.
+
+En **Rincones de barrio → El Diezmo** puedes [ver el farol al anochecer](https://almeria3d.es/?real&offline&barrio=El%20Diezmo&vista=FarolDiezmo). Para volver a una fachada busca «Patio del Diezmo» y el número. En el mapa incluido están el 1, el 2A y del 9 al 21. En el aproximado están el 1, el 2A y el 20. Si [llegas en coche](https://almeria3d.es/?real&offline&buscar=Patio%20del%20Diezmo%2020&coche), aparcas fuera del arco. Al bajar, el GPS sigue hasta el portal.
+
 ### De Casa Luxor a la cometa de Costacabana
 
 En el mapa incluido, [sal de la cancela de Casa Luxor](https://almeria3d.es/?real&offline&plan=PaseoCostacabana) y sigue los **301 m** del GPS. Al final de Charles Dickens gira por la avenida de Luxor. Tras el muro rojo del 79 tienes [el patio de Los Amigos](https://almeria3d.es/?real&offline&plan=CafeAmigos). Antes de cruzar, asómate al [jardín con la piscina](https://almeria3d.es/?real&offline&barrio=Costacabana&vista=PiscinaLuxor) o [toma un café bajo el toldo de El Lagarto](https://almeria3d.es/?real&offline&plan=CafeLagarto). La piscina es decorativa. Cruza en el paso de peatones y baja por Milton hasta las palmeras del paseo de la Marinera.

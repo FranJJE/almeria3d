@@ -35,6 +35,7 @@ function active(sim,item){
   if(p.trainStop)return action==='tren'?sim.passenger?.train:sim.boarding?.train
   if(key==='Damas')return sim.damas
   if(key==='Cometa')return sim.cometa
+  if(key==='Titeres')return sim.camera.titeres
   if(action==='bike')return sim.bike
   if(key==='noria')return sim.ride
   if(item.category==='ride')return sim.scooter
@@ -165,7 +166,7 @@ export function checkActivities(check,city,plan){
   })
   check(title+'Llegar en coche deja el GPS hasta la actividad, incluso con el tren en la parada',()=>{
     const keys=['TrenTuristico','TrenRegente','TrenAlcazaba','TrenEstacion','PaseoGaleno',
-      'PaseoMediterraneo','PaseoTorrecardenas','PaseoDarrical','PaseoGredos','Damas','Cometa',
+      'PaseoMediterraneo','PaseoTorrecardenas','PaseoDarrical','PaseoGredos','Damas','Cometa','PaseoDiezmo','Titeres',
       'PartidoPuche','sala-1012','PortadaVoz','RadioAlmeria','Hipermercado','Frescos','Cajas',
       'RiegoVillamaria','RiegoEsmeralda','RiegoAntoniaMerce']
     if(city.survey)keys.push('PaseoAzara','PaseoMendez','PaseoSanLuis','PaseoCostacabana',

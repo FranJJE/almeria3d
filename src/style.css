@@ -1369,6 +1369,22 @@ body.playing .utilities time,body.playing #available,body.playing #toast {displa
   .barControls>button {font-size:11px;padding:0 4px}
 }
 
+/* Reservar el centro de la pantalla para la función, incluso cuando la
+   pantalla apaisada es más baja que el ancho del teatrillo. */
+#hud.teatro :is(#locality,#tips,#radar,#footStatus,#navigation,.brand,.utilities time,#scooterTouch,#brakeTouch),
+#hud.teatro~#available {display:none}
+#hud.teatro #doorHint {bottom:max(24px,5vh);max-width:62vw;background:#101b28ed}
+#hud.teatro~#toast {top:max(10px,env(safe-area-inset-top));padding:9px 16px}
+@media (max-width:720px) {
+  #hud.teatro .utilities>:not(#pauseBtn) {display:none}
+  #hud.teatro #doorHint {bottom:37px;padding:8px 11px;max-width:46vw}
+  #hud.teatro~#toast {font-size:13px;max-width:64vw}
+}
+@media (orientation:portrait) and (pointer:coarse),(orientation:portrait) and (max-width:750px) {
+  #hud.teatro #doorHint {bottom:calc(var(--bottom) + 91px);max-width:86vw}
+  #hud.teatro #joystick {width:86px;height:86px}
+}
+
 /* Cometa. Deja libre el cielo entre la palanca y el marcador. */
 body.cometa #hud>:not(#cometaPanel,#touch,.utilities,#byline),
 body.cometa .utilities time,body.cometa #available,body.cometa #touch :is(.actions,.pedals,#exerciseHint) {display:none!important}
