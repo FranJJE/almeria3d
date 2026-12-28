@@ -440,3 +440,20 @@ Medianas de las tres partidas por versión. En estos dos tramos ya se habían re
 **Respuesta de la palanca.** Al reunir los toques de los dos tramos de las seis partidas se obtuvieron 430 muestras antes y 425 después. La mediana subió de 23,2 a 25,5 ms, el p95 se mantuvo en 35,0 ms y el p99 bajó de 37,7 a 37,0 ms. Ninguna muestra superó los 50 ms. En los dibujos que usaron el toque, la mediana del tiempo que ocuparon la simulación y el envío del dibujo fue de 4,1 ms en ambas versiones. El momento del toque dentro del intervalo entre imágenes influye en la espera. Falta contrastar la respuesta en una pantalla física.
 
 **Pausa en torno a los dos minutos.** En la primera pareja, el intervalo máximo de esos 68 s pasó de 78 a 116,2 ms. En la segunda se activó el registro de memoria de V8. Se observaron máximos de 130,5 y 132,0 ms y una compactación de memoria de 116,1 y 114,7 ms, respectivamente, alrededor del mismo instante. Las llamadas al juego llegaron con 117,1 y 104,0 ms de retraso respecto al reloj de la pantalla. La simulación y el envío del dibujo ocuparon 3,6 y 8,2 ms. Llevaba más de 40 s sin cambiar la resolución. Queda por investigar cómo reducir estas pausas en partidas largas.
+
+#### Comprobación con los recorridos hasta el Preventorio
+
+En `2ea79da` se incorporaron los nueve cambios de la ciudad publicados entre `a4b25de` y `67a462f`. Se repitieron las dos partidas de 30 s del [Paseo Marítimo](#santa-rita-la-plaza-del-zapillo-y-el-patio-de-altamira) y del [Anexo](#dibujo-por-software-en-la-pista-del-anexo) en la copia de diagnóstico sin conexión. Una pasada por escena, sin retrasos añadidos.
+
+| Escena | Perfil y resolución | fps | p95 (ms) | p99 (ms) | Máximo (ms) | Intervalos de más de 50 ms |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Paseo Marítimo, WebGL 2 y tacto emulado | Automático, Fluido a 1357 × 627 | 30,0 | 37,4 | 39,3 | 48,1 | 0 de 900 |
+| Anexo, software y un solo núcleo | Fluido fijo a 477 × 268 | 28,8 | 41,3 | 54,5 | 72,5 | 12 de 863 |
+
+**Cabina, Anexo y playa con la ciudad actualizada.** En otra pareja se dejaron los nueve cambios de la ciudad en las dos versiones. Para la referencia se usaron `main.js`, `ritmo.js` y `software.js` de `c9c9f99`. Se repitió [el trayecto completo](#de-la-cabina-a-la-playa-por-software) con Automático y Ahorro en un solo núcleo. El promedio pasó de 26,4 a 28,6 fps, el p95 de 53,9 a 49,6 ms y el p99 de 71,6 a 62,8 ms. Los intervalos de más de 50 ms bajaron de 140 a 63. En la cabina pasó a Fluido a los 5,4 s y al llegar a la playa recuperó Equilibrado en 14,0 s. La respuesta a las teclas pasó de 34,5 a 30,9 ms de mediana y de 62,0 a 49,6 ms en el p95. Es una comprobación adicional de una pasada por versión, separada de las tres parejas anteriores.
+
+En el HTML normal se abrió el garaje con WebGL 2 y el plano aproximado por software. Se comprobó la puerta del coche, la vista interior, la selección de otro modelo y los faros en el garaje. En ambos motores funcionaron el cambio de cámara, la foto, el mapa y la pausa, sin peticiones externas ni errores de la página.
+
+En una partida aparte se interrumpió y se reinició la medición. Al simular una caída de cadencia de 5,7 s en Manuel Azaña, el informe mostró dos cambios, 1357 × 627 al inicio y al final y un mínimo de 1153 × 533. El medidor se incluye solo en `Almeria-fluidez.html`. Se comprobaron los 84 archivos de la web con las sumas de `dist/SHA256SUMS`.
+
+**Pruebas de `2ea79da`.** Con Node.js 22.23.2, `npm test` superó las 1.880 pruebas sin omisiones, incluidas las que usan el mapa comprimido. Se ejecutó con prioridad baja, un límite del 80 % de un núcleo y sin intercambio.
