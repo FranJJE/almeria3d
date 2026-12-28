@@ -107,6 +107,8 @@ Para encontrar [Neuroeducamos](https://almeria3d.es/?real&offline&buscar=Neuroed
 
 Para seguir las flechas, abre **M → Qué hacer → Paseos con GPS** y elige [Puerta de Purchena → Plaza Circular](https://almeria3d.es/?real&offline&plan=PaseoAlmeria) o [Diputación → San Nicolás](https://almeria3d.es/?real&offline&plan=PaseoReyes). **Empezar** te coloca al principio de la ruta. Si prefieres ir por tu cuenta hasta la salida, marca **Ruta GPS** y pulsa **F** al llegar. En el plano aproximado el segundo paseo termina en la vista de Reyes Católicos.
 
+En **M → Lugares → Cultura y patrimonio** elige la [Compañía de María](https://almeria3d.es/?real&offline&lugar=79). También puedes buscar **compania maria** u **Orberá 35**. Desde la ficha verás la fachada completa o podrás acercarte al [portón](https://almeria3d.es/?real&offline&lugar=79&vista=PuertaCompania). Las dos vistas cuentan como un solo descubrimiento.
+
 Para ver los colegios con el GPS, elige [Obispo Orberá → Jesuitinas](https://almeria3d.es/?real&offline&plan=PaseoColegios). En el mapa incluido son 1.066 m. Al pasar el Apolo, gira por San Leonardo y sigue los arcos de la Compañía de María hasta Terriza. Rodea la fuente de La Salle y baja por la Rambla junto al Celia Viñas hasta el Stella Maris. En el plano aproximado se llega a la Rambla por Orberá.
 
 Para ver las puertas de cerca, abre el mapa y busca los **Rincones de barrio**. Prueba el [portón de la Compañía de María](https://almeria3d.es/?real&offline&barrio=Centro&vista=PuertaCompania), el [balcón calado de La Salle](https://almeria3d.es/?real&offline&barrio=Altamira&vista=BalconSalle), las [columnas del Celia Viñas](https://almeria3d.es/?real&offline&barrio=Oliveros&vista=PuertaCelia) y la [reja del Stella Maris](https://almeria3d.es/?real&offline&barrio=Oliveros&vista=PuertaStella). Si llegas en coche, baja con **F** o **A** y sigue las flechas a pie.
@@ -488,7 +490,7 @@ Prueba primero **Do, Mi, Sol** en el metalófono con **1, 3, 5**. Pulsa **R** pa
 
 En **M → Lugares → Barrios** también puedes elegir las llegadas a la [Bola Azul](https://almeria3d.es/?real&offline&barrio=San%20Luis&vista=Calle) y al [Centro Comercial Torrecárdenas](https://almeria3d.es/?real&offline&barrio=La%20Loma&vista=Calle).
 
-Los enlaces de esta sección y de la galería dejan a salvo tu posición guardada. El [plano aproximado](https://almeria3d.es/?local&offline) también ofrece una llegada y un banco por barrio. Las ubicaciones se adaptan al trazado disponible. La lista de descubrimientos sigue teniendo 79 lugares.
+Los enlaces de esta sección y de la galería dejan a salvo tu posición guardada. El [plano aproximado](https://almeria3d.es/?local&offline) también ofrece una llegada y un banco por barrio. Las ubicaciones se adaptan al trazado disponible. Puedes descubrir 80 lugares en cada plano.
 
 ## Primer paseo
 

@@ -1,3 +1,6 @@
+import { places } from './almeria.js'
+import { orbera } from './ejes-centro.js'
+import { paseoBarrio } from './paseo-barrio.js'
 import { distance, heading, offset, pose } from './math.js'
 import { M } from './mesh.js'
 import { contorno, frente, paño, volumen } from './levante-arquitectura.js'
@@ -60,7 +63,7 @@ function sede(city,x,z,indices,alto,color,portada,lateral=colegioLateral){
 // Un quiosco o una parada pueden llevar también el nombre del centro.
 // Reservar las búsquedas exactas para el acceso principal.
 const nombres={
-  CompaniaMaria:['Compañía de María','Colegio de la Compañía de María'],
+  CompaniaMaria:['Compañía de María','Colegio de la Compañía de María','Edificio de la Compañía de María'],
   LaSalle:['La Salle','Colegio La Salle','La Salle Virgen del Mar'],
   CeliaVinas:['Celia Viñas','IES Celia Viñas','Instituto Celia Viñas'],
   Jesuitinas:['Jesuitinas','Jesuitina','Jesutina','Stella Maris','Colegio Stella Maris']
@@ -94,6 +97,35 @@ function visita(city,sede,barrio,key,description,aliases,toma,hour,vuelo){
   // a rodear la manzana. Entrar desde la Rambla entre los dos árboles.
   connectStreet(city,puerta,city.survey && key==='Jesuitinas'?[260.93,348.59]:puerta.access)
   vistaBarrio(city,barrio,puerta)
+  return {vista,puerta}
+}
+
+// El icono va sobre la iglesia. Las dos llegadas conservan el encuadre
+// de las vistas de Centro y el vuelo sobre los patios. Solo la ficha
+// numerada cuenta como lugar a efectos de la lista y del GPS guardado.
+function* lugarCompania(city,sede,{vista,puerta}){
+  const lugar=places[79],real=city.survey
+  const zona=paseoBarrio(city,'Centro',vista.hour)
+  const fachada=city.vistasBarrio.get('Centro').get(vista.key)
+  if(!fachada || !city.vistasBarrio.get('Centro').has(puerta.key))return
+  fachada.lugarId=lugar.id
+  // Cruzar entre el final de la marquesina y la jardinera. En el
+  // plano aproximado hay una hilera de bolardos a cada lado.
+  const paso=real?[orbera(294.323,5.252),orbera(294.323,-.148),orbera(294.323,-7.821)]:
+    [puerta.access,[270.717,-105.018],[270.329,-98.985]]
+  if(real){
+    const desde=[lugar.carAccess,orbera(284.5,7.823),orbera(289.336,7.918)]
+    zona.llegar(vista,desde)
+    zona.llegar(puerta,[...desde,...paso,orbera(301.848,-7.821)])
+  }else{
+    // En el plano de doble sentido se baja junto al colegio.
+    const desde=[[263.573,-105.472],[264.073,-113.347],[269.117,-113.026]]
+    zona.llegar(puerta,desde)
+    zona.llegar(vista,[...desde,...paso])
+  }
+  const p=[sede.b.cx,sede.b.cz]
+  city.entrances.set(lugar.id,{...lugar,...vista,p,views:{[puerta.key]:puerta}})
+  yield* zona.enlazar(null,[paso])
 }
 
 // En la acera de levante los árboles forman una sola hilera a seis
@@ -161,9 +193,10 @@ export function* colegiosCentro(world){
   const {city}=world,real=city.survey
   const convento=real?[295.35,-9.72,[3]]:[272.15,-123.04,[3]]
   const maria=sede(city,...convento,16.23,0xaf907c,compania,lateralCompania)
-  visita(city,maria,'Centro','CompaniaMaria','Compañía de María · Rambla Obispo Orberá',
+  const visitas=visita(city,maria,'Centro','CompaniaMaria','Compañía de María · Rambla Obispo Orberá',
     ['Iglesia conventual','Orberá 35'],real?[-11.241,19.37,-.294,0,[251.93,-3.02]]:[1,17,-.364],
     12.875,[2,-30,-32,37,64])
+  if(visitas)yield* lugarCompania(city,maria,visitas)
   if(maria && real){
     patiosCompania(maria)
     tapiaCompania(world,maria)

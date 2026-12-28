@@ -359,7 +359,7 @@ export class Atlas {
       }
     } else {
       for (const p of places) {
-        const [u,v]=xy(p.p)
+        const [u,v]=xy(sim.resolve(p).p)
         if (len2(u-w*.5,v-h*.5)>w*.45)continue
         circle(g,u,v,4,'#19252e')
         circle(g,u,v,2.7,sim.found.has(p.id)?'#67e1be':accent)
@@ -819,7 +819,10 @@ export class BigMap {
           const title=terms(item.name).join(' ')
           return term.every(t=>title.includes(t))
         })
-        if(named.length<=6)candidates.unshift(...named)
+        // Al escribir el nombre completo del edificio, Intro debe
+        // abrir su ficha antes que un paseo que pasa por su puerta.
+        const exact=candidates[0]?.id!=null && terms(candidates[0].name).join(' ')===term.join(' ')
+        if(named.length<=6)candidates.splice(exact?1:0,0,...named)
         if(!named.length && plans.length<=6)candidates.push(...plans)
       }
       if(!roads && term.some(t=>/^l\d+$|^(bus|surbus|parada)$/.test(t)))candidates.push(...lineMatches(this.sim.city,term,here))

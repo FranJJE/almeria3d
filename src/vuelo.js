@@ -175,6 +175,7 @@ export class AirPanel{
     else for(const item of places)if(place?.id==null || item.id!==place.id)this.spots.push({name:item.name,item})
     if(sim.city.survey)for(const item of districtCorners(sim.city)){
       if(!item.panorama || item.name===place?.name && item.corner===place.corner)continue
+      if(item.lugarId!=null && item.lugarId===place?.id)continue
       this.spots.push({name:item.description,item})
     }
     if(place?.id===undefined && !place?.name)place=null

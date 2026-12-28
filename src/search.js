@@ -3,6 +3,7 @@ import { districtCorners, districtEntry } from './rincones.js'
 import { streetKey } from './geo.js'
 
 const alternative = {
+  'Compañía de María':'edificio colegio iglesia conventual rambla obispo orberá 35 centro',
   'Llama y planta al viento':'goleta rotonda avenida la goleta antorcha juegos mediterraneos vega aca',
   'Gasolinera Carrefour':'túnel de lavado surtidores estación de servicio autolavado imo',
   'Patinete · Avenida del Mediterráneo':'electrico patinetes scooter vmp parque carrefour carril bici',
@@ -135,7 +136,15 @@ export function landmarksFor(words,city=null) {
     const rank=base===q?0:base.startsWith(q)?1:base.includes(q)||aliases.startsWith(q)?2:words.every(w=>base.includes(w))?3:4
     results.push({item,rank})
   }
-  return results.concat(cornerMatches(words,city)).sort((a,b)=>a.rank-b.rank).map(r=>r.item)
+  // Un lugar numerado y su vista de barrio pueden compartir la misma
+  // llegada. Conservar también los nombres por los que se conoce la vista.
+  for(const match of cornerMatches(words,city)){
+    const id=match.item.lugarId
+    const principal=id!=null && results.find(r=>r.item.id===id)
+    if(principal)principal.rank=Math.min(principal.rank,match.rank)
+    else results.push(match)
+  }
+  return results.sort((a,b)=>a.rank-b.rank).map(r=>r.item)
 }
 
 export function tip(item,player=null){
@@ -143,6 +152,7 @@ export function tip(item,player=null){
   if(item.district && item.roomId && !item.angles)return item.description+' · Acércate a la puerta para entrar'
   if(item.district && item.description)return item.name+' · '+item.description
   if(item.dock!=null)return 'F para coger el patinete junto al soporte'
+  if(item.id===79)return 'Rambla Obispo Orberá, 35 · Elige el portón para ver la fachada de cerca'
   if(item.id===70)return 'Cruza el pórtico para llegar a la pista azul'
   if(item.id===73)return 'F para subir · L3 a Torrecárdenas y L11 a la Rambla'
   if(item.id===74)return 'F para subir · L19 a la UAL y L30 hacia el centro'

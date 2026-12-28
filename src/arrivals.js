@@ -114,6 +114,7 @@ export function galleryEntry(options){
   const name=options.get('vista')
   if(!p)return null
   // Estas fotos tienen tramo a pie propio desde la parada del coche.
+  if(p.id===79 && name==='PuertaCompania')return {...p,variant:name}
   if(p.id===8 && (name==='Reloj' || name==='Anden'))return {...p,variant:name}
   if(p.id===23 && (name==='PalmerasSur' || name==='Cristaleras') ||
     p.id===25 && (name==='MarquesinaSur' || name==='MarquesinaPlaza'))return {...p,variant:name}
@@ -339,7 +340,7 @@ export function otherViews(item,city,traffic){
   }
   if(id===17)for(const view of city.districtViews?.get('Barranco Caballar')?.angles||[])
     choices.push({name:view.description,place:pick(view.key)})
-  if(id===8 || id===23 || id===25)for(const [key,view] of Object.entries(city.entrances?.get(id)?.views||{}))
+  if(id===8 || id===23 || id===25 || id===79)for(const [key,view] of Object.entries(city.entrances?.get(id)?.views||{}))
     choices.push({name:view.description,place:pick(key)})
   if(id===8 && city.rooms?.has(8))choices.push({name:'Tren en miniatura',place:pick('Maqueta')})
   if(id===15 && city.rooms?.get(15)?.arrivals?.Piano)choices.push({name:'Tocar el piano de cola',place:pick('Piano')})

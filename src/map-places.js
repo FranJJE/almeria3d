@@ -4,7 +4,7 @@ import { distance } from './math.js'
 
 // The east side and the most recognisable sights come first. IDs are stable
 // in save games and URLs, so the display order is independent of the array.
-const first=[30,9,36,37,40,41,42,43,46,47,51,52,53,50,48,44,59,3,7,15,0,1,14,2,63,64,65,66]
+const first=[30,9,36,37,40,41,42,43,46,47,51,52,53,50,48,44,59,3,7,15,0,1,14,79,2,63,64,65,66]
 const order=[...first,...places.map(p=>p.id).filter(id=>!first.includes(id))]
 const filters={
   transport:[73,74,75,76,8,30,9,19,77],
@@ -12,7 +12,7 @@ const filters={
   east:[30,9,36,37,38,39,40,41,42,43,44,45,57,58,63,64,65,66,67,68,69,70,71,72,73,74,76,77,78],
   nueva:[46,47,48,49,50,51,52,55,56,44,57,67,68],
   molinos:[53,54,59,60,61,62,18,45],
-  heritage:[0,31,10,3,7,6,2,14,11,8,27,18,15,1,33,34,32,28,20,35,53,54,59,60],
+  heritage:[0,31,10,3,7,6,2,14,79,11,8,27,18,15,1,33,34,32,28,20,35,53,54,59,60],
   parks:places.filter(p=>['palm','beach','pier'].includes(p.icon)).map(p=>p.id)
 }
 export function orderedPlaces(category,sim){
@@ -62,7 +62,7 @@ const short={
   61:'Constantino Cortés',62:'Tenis',63:'Portada',64:'Noria',65:'Club Natación',66:'McDonald’s',67:'Fuente',68:'Sierra Alhamilla',69:'Lentisco',
   70:'Emilio Campra',71:'Antonio Rivera',72:'IES M. Padilla',73:'Parque Carrefour',74:'Surbus Estadio',75:'Taxis',76:'Patinetes'
 }
-const major=[30,9,0,3,15,7,1,4,19,24,17,21,53,51,36,18,20,22,25,11,27,12,8]
+const major=[30,9,0,3,15,7,1,4,19,24,17,21,53,51,36,18,20,22,25,11,79,27,12,8]
 const priorities=major.concat(order.filter(id=>!major.includes(id)))
 export function visiblePlaces(sim,xy,w,h,scale,selected){
   const points=[],priority=selected?.id

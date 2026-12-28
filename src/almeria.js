@@ -70,7 +70,8 @@ export const places = [
   ['Parada de taxis · La Intermodal',715,577,'car',[714.968,569.783],[712.82,579.624],-.108,[680,586]],
   ['Patinete · Avenida del Mediterráneo',1500,-168,'scooter',[1500.486,-162.34],[1502.25,-215.1],.112,[1495,-196]],
   ['Gasolinera Carrefour',1882,-229,'car',[1899,-252],[1887,-234],-.057,[1872,-264]],
-  ['Llama y planta al viento',2204,273,'pin',[2204.7,285.671],[2204,273],-.202,[2222.4,283.31]]
+  ['Llama y planta al viento',2204,273,'pin',[2204.7,285.671],[2204,273],-.202,[2222.4,283.31]],
+  ['Compañía de María',295.35,-9.72,'church',[261.619,15.979],[282.125,6.975],-.294,[261.818,4.107]]
 ].map(([name,x,z,icon,access,face,pitch,carAccess],id)=>({name,p:[x,z],icon,id,access,face,pitch,carAccess}))
 
 // A public entrance on the road and a point of interest inside a park may

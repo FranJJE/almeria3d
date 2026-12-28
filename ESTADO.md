@@ -1,5 +1,11 @@
 # Almería · A tu aire
 
+## Compañía de María en Lugares de interés · 28 de diciembre de 2026
+
+La [Compañía de María](http://127.0.0.1:4173/?real&offline&lugar=79) se puede marcar desde el mapa, el buscador y **Cultura y patrimonio**. Es el lugar 80 de la lista. Su identificador es el 79 porque la numeración empieza en cero. Se conservan los anteriores, los enlaces de Centro y el [paseo hasta el Celia Viñas](http://127.0.0.1:4173/?real&offline&plan=PaseoJavierSanz).
+
+El [icono de la Compañía de María](docs/capturas/mapaCompania.jpg) se sitúa sobre el edificio en ambos planos. La vista general mira desde la acera de enfrente. El [acceso al portón desde el coche](http://127.0.0.1:4173/?real&offline&lugar=79&vista=PuertaCompania&coche) conserva el tramo a pie al guardar y volver. El paso de peatones de la visita se ha colocado para el juego.
+
 ## Entre el vagón y el Cable Inglés · 28 de diciembre de 2026
 
 El [paseo del parque de la Estación](http://127.0.0.1:4173/?real&offline&plan=PaseoCisterna) parte del antiguo vagón cisterna. Recorre 249 m entre los juegos, la pista amarilla, las palmeras y la puerta del cargadero. Desde el jardín se puede marcar el mirador del Cable como destino, subir a las vías en la cancela y volver al vagón al bajar. En el [plano aproximado](http://127.0.0.1:4173/?local&offline&plan=PaseoCisterna) son 180 m con tres cruces.
@@ -630,7 +636,7 @@ Después de cada commit en `master`, publica las dos ramas juntas con `npm run p
 ## Qué ha quedado integrado
 
 - **M → Lugares → Rincones de barrio** ofrece 487 vistas en la cartografía incluida y 315 en el plano aproximado. Se ordenan desde la posición del jugador. La [guía de paseos](GUIA.md#paseos-por-los-34-barrios) incluye accesos directos a los Refugios, la Escuela de Arte, la ballena de La Goleta, Nube y el circuito de educación vial.
-- Los 34 barrios tienen llegada a pie o en coche y un banco disponible en ambos planos. Se mantienen los 79 lugares del recorrido, el guardado y los controles de teclado, mando y pantalla táctil.
+- Los 34 barrios tienen llegada a pie o en coche y un banco disponible en ambos planos. Ahora hay 80 lugares en el recorrido. Se mantienen el guardado y los controles de teclado, mando y pantalla táctil.
 - Hay animaciones de descanso, lectura, conversación, café, pedaleo, columpios, bandadas, ropa al viento y navegación. Se revisaron las fachadas, las farolas, los bancos, los cruces con ciclistas y el menú en pantallas bajas.
 - Ambos planos incluyen el Teatro Cervantes. El mapa incluido incorpora además los museos de Almería y de la Guitarra, los depósitos de Santa Isabel y el Molino de la Torre. Se puede tocar la guitarra, manejar la compuerta del molino y ver la función desde el palco.
 - Se ampliaron el claustro, La Hoya, el Mesón Gitano, San Telmo, el puerto y su actividad de carga, la lonja, el mercado, La Cañada, San Miguel, Costacabana y los parques de Araceli y Piedras Redondas.
