@@ -6,13 +6,16 @@ import { pose } from './math.js'
 // números 1 y 5. El seto va detrás del banco, lejos de la salida de los taxis.
 export function jardinDarrical(world){
   const real=!!world.city.survey
-  const origen=real?[1391.78,725.31,-.071]:[1298.22,760.56,.021]
-  const ancho=real?20.75:11.32,fondo=real?3.544:2.315
+  // En el plano aproximado hay una calle oblicua por la parte de atrás.
+  // El extremo oeste de la jardinera sigue ese bordillo.
+  const origen=real?[1391.78,725.31,-.071]:[1299.7,762.22,-.103]
+  const ancho=real?20.75:9.76,fondo=real?3.544:1.88
   const borde=fondo/2,v=borde+.66,u=real?-3.091:-2.474
   const g=forecourt(world,origen,site=>{
     const {m,a,city,tree,p,h,rect,rng}=site
-    site.patch(0,borde+1.231,ancho+1.483,2.699,0xdec9ae,M.paving,.029)
-    city.addStep(...p(0,borde+1.231),ancho+1.483,2.699,a,site.y+.032)
+    const paseo=real?2.699:2.372,centro=borde+paseo/2-.1185
+    site.patch(0,centro,ancho+1.483,paseo,0xdec9ae,M.paving,.029)
+    city.addStep(...p(0,centro),ancho+1.483,paseo,a,site.y+.032)
     m.box(0,.026,0,ancho,.653,fondo,0xd4ad79,M.plaster)
     m.box(0,.37,0,ancho+.064,.115,fondo+.061,0xffe6c1,M.marble)
     m.box(0,.428,0,ancho-.312,.057,fondo-.318,0x7d5236,M.dirt)
