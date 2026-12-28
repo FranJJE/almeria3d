@@ -5,18 +5,34 @@ import { TAU } from './math.js'
 // que toca los labios, tanto en primera persona como desde la plaza.
 export const vaso={alto:.146,radio:.043,agarre:[.064,.079,.062]}
 
-export function americano(renderer){
+function cristal(color,espuma,superficie){
   const m=new Mesh(960)
   const {alto,radio}=vaso,n=20
   m.post(0,0,0,.012,.03,0xb7bfbb,M.chrome,n,.032)
-  m.post(0,.01,0,alto-.02,.032,0xffacb2,M.plain,n,radio-.0007)
-  m.post(0,alto-.01,0,.007,radio-.0007,0xffd5cb,M.plain,n,radio)
+  m.post(0,.01,0,alto-.02,.032,color,M.plain,n,radio-.0007)
+  m.post(0,alto-.01,0,.007,radio-.0007,espuma,M.plain,n,radio)
   m.post(0,alto-.003,0,.003,radio,0xd7e6ea,M.chrome,n)
-  m.post(0,alto,0,.0007,radio-.002,0xffe6d9,M.plain,n)
+  m.post(0,alto,0,.0007,radio-.002,superficie,M.plain,n)
   for(const a of [.89,1.017,2.38,4.157,5.94]){
     const p=(r,y)=>[Math.cos(a)*r,y,Math.sin(a)*r]
     m.tube(p(.0328,.017),p(.0429,alto-.012),.00062,.0011,0xffebeb,M.plain,4,false)
   }
+  return m
+}
+
+export function zumoNaranja(renderer){
+  const m=cristal(0xff921b,0xffcb43,0xffb21e)
+  // Burbujas de pulpa en la superficie. El borde queda libre para beber.
+  for(let i=0;i<35;i++){
+    const a=2.4*i,r=.006*Math.sqrt(i)
+    m.post(r*Math.cos(a),vaso.alto+.0007,r*Math.sin(a),.001,.001+i%4*.00046,
+      i%3?0xffdc6b:0xfe9619,M.plain,6)
+  }
+  return renderer.upload(m)
+}
+
+export function americano(renderer){
+  const m=cristal(0xffacb2,0xffd5cb,0xffe6d9),{alto}=vaso
   // Espuma, canela espolvoreada y una tira retorcida de piel de limón.
   for(let i=0;i<104;i++){
     const a=2.4*i,r=.0031*Math.sqrt(i),b=.001+(i%6)*.00047

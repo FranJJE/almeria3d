@@ -4,7 +4,7 @@
 
 ## Por dónde continuar
 
-Las ocho zonas de mayor densidad señaladas abajo ya tienen un primer tramo revisado. Sigue por el **frente marítimo del Zapillo (S01)** y los **accesos a las estaciones (C09)**. Después revisa la continuidad de las calles del casco histórico. Quedan frentes y conexiones por terminar en los barrios ya visitados.
+Las ocho zonas de mayor densidad señaladas abajo ya tienen un primer tramo revisado. Sigue por los **accesos a las estaciones (C09)** y las calles del casco histórico entre **Plaza Vieja (H01)** y la **Alcazaba (H02)**. Quedan frentes y conexiones por terminar en los barrios ya visitados.
 
 El objetivo es poder reconocer la capital también entre destinos. El punto de partida del inventario es la versión `62bdc2f`, con 34 entradas de barrio, 487 rincones en el mapa incluido y 315 en el aproximado. Hay muchos otros edificios, interiores y puntos del menú Lugares. Los barrios del menú agrupan varios barrios históricos. Por ejemplo, el Tagarete y las 500 Viviendas se encuentran en Ciudad Jardín. El inventario los separa sin cambiar las claves de la partida.
 
@@ -53,7 +53,7 @@ Arranca `npm start` y abre el mapa de trabajo o los enlaces de las tablas. Para 
 
 | ID | P | Zona | ✓ Visitable | □ Siguiente tramo | Comprobación | X, Z |
 | --- | --- | --- | --- | --- | --- | --- |
-| S01 | 1 | El Zapillo y Carmen de Burgos | [Playmar, Tres Torres y terrazas](http://127.0.0.1:4173/?real&offline&barrio=El%20Zapillo&vista=Playmar) | Completar el frente de Costa del Sol hacia los accesos de la arena, con separación entre terrazas y carril bici | Recorrer la primera línea al atardecer y entrar desde una perpendicular | 1282, 1579 |
+| S01 | 2 | El Zapillo y Carmen de Burgos | [Del Tahití a Playmar y las Tres Torres por las terrazas y pasarelas de Carmen de Burgos](http://127.0.0.1:4173/?real&offline&barrio=El%20Zapillo&vista=PatioNaveros) | Seguir desde Antonio Atienza hasta Sorrento y las entradas de la playa de San Miguel | Probar los pasos entre las mesas, la fila de palmeras y el carril bici con la luz de la tarde | 1230, 1486 |
 | S02 | 2 | El Zapillo interior | [Atrio de San Pío X, calle Tejar, puestos, juegos y terraza de la plaza](http://127.0.0.1:4173/?real&offline&barrio=El%20Zapillo&vista=PlazaZapillo) | Llevar el recorrido desde la parada del Zapillo hasta Isla Cristina, con acceso a la playa | Enlazar el buzón y la pasarela por los pasos de la avenida y regresar por Costa del Sol | 1366, 1520 |
 | S03 | 2 | El Zapillo y El Palmeral | [Mercadillo, pasarela de baño y paseo](http://127.0.0.1:4173/?real&offline&barrio=El%20Zapillo&vista=Mercadillo) | Continuar los corredores del mercadillo al Palmeral por la sombra | Ir desde la última fila de puestos hasta la pasarela con la playa a la vista | 1691, 1458 |
 | S04 | 2 | Ciudad Jardín y plaza de España | [Casas bajas, San Antonio y tres fuentes](http://127.0.0.1:4173/?real&offline&barrio=Ciudad%20Jard%C3%ADn&vista=CasasJardin) | Extender los jardines domésticos y tapias al camino del centro de salud | Salir desde la pérgola y volver entre las casas por una calle lateral | 895, 899 |

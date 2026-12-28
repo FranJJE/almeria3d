@@ -1,6 +1,6 @@
 import { alongBeach, promenadeOrigin } from './carmen-plan.js'
 import { banoPalmeral } from './salvamento.js'
-import { palmeral, palmeralRamp } from './paseo-mar.js'
+import { palmeral, pasarelasPlaya, puntoBano } from './paseo-mar.js'
 import { explanadaPadilla, jardinFaluca } from './plaza-alfredo-kraus.js'
 import { flag } from './brisa.js'
 import { forecourt } from './forecourt.js'
@@ -172,7 +172,7 @@ export function linkHarbours(world){
   const ship=east?.angles.find(v=>v.key==='Faluca')
   if(!west || !ship)return
   if(!city.survey){
-    palmeralRamp(world)
+    pasarelasPlaya(world,[palmeral,puntoBano])
     banoPalmeral(world)
   }
   const {p,sign,counter}=forecourt(world,[...alongBeach(palmeral,16.627),promenadeOrigin[2]],beachHut,12,227)

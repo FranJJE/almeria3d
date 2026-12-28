@@ -207,10 +207,10 @@ function boardwalk(zone,x){
   }
 }
 
-// Esta entrada también existe en el plano aproximado, donde el
-// resto del paseo lo forma la vía peatonal del propio plano.
-export function palmeralRamp(world){
-  for(const u of [palmeral,puntoBano])beachBlock(world,u,u,zone=>boardwalk(zone,u),36,258)
+// En el plano aproximado el resto del paseo lo forma la vía peatonal
+// del propio plano. Añadir sólo las pasarelas de los tramos visitables.
+export function pasarelasPlaya(world,accesos){
+  for(const u of accesos)beachBlock(world,u,u,zone=>boardwalk(zone,u),36,258)
 }
 
 function sections(site){

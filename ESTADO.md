@@ -1,5 +1,11 @@
 # Almería · A tu aire
 
+## El Zapillo entre Costa del Sol y la arena · 28 de diciembre de 2026
+
+El [paseo de Costa del Sol](http://127.0.0.1:4173/?real&offline&plan=PaseoCostaSol) sale del patio Miguel Naveros, pasa por Plaza Market y el toldo de Martínez y vuelve desde el Tahití hasta la pasarela de Coto de Doñana. Son 210 m entre los edificios y la arena. También se puede llegar por Antonio Atienza y seguir por el lado del mar hacia Playmar.
+
+Las mesas quedan detrás de las palmeras. En la del centro, bajo el toldo amarillo, se puede [tomar un zumo de naranja](http://127.0.0.1:4173/?real&offline&plan=ZumoMartinez). El [plano aproximado](http://127.0.0.1:4173/?local&offline&plan=PaseoCostaSol) conserva sus calles y tiene un recorrido de 205 m con rebajes donde empieza la arena. [Ver las imágenes](docs/galeria.html#capital).
+
 ## Desde Puerta de Purchena hasta el Bonillo · 28 de diciembre de 2026
 
 El [paseo de Granada](http://127.0.0.1:4173/?real&offline&plan=PaseoGranada) sube 170 m desde la esquina de Orberá por la acera de los impares, con un ramal a la terraza de Barea. Frente al Hotel Sevilla se cruza hacia la farmacia y el Bonillo. Se han rehecho las balconadas de las casas bajas, los miradores, la esquina del Triunfo y los escaparates a ambos lados de la calle. El [plano aproximado](http://127.0.0.1:4173/?local&offline&plan=PaseoGranada) sigue su propio trazado en 162 m.
