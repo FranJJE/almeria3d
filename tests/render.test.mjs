@@ -70,6 +70,49 @@ test('El destello del faro por software sigue al reloj desde el primer fotograma
   assert.equal(luz(2.1),encendido)
   assert.equal(luz(0),encendido)
 })
+test('El horizonte por software lee el lienzo de la ortofoto sin hacer otra copia',()=>{
+  const r=cpu(),size=2048
+  const data=new Uint8ClampedArray(size*size*4)
+  data.set([10,20,30,255])
+  const ctx={getImageData(x,y,w,h){
+    assert.deepEqual([x,y,w,h],[0,0,size,size])
+    return {data}
+  }}
+  r.setOrtho({width:size,height:size,getContext:kind=>kind==='2d'?ctx:null})
+  const maps=r.maps[M.ortho]
+  assert.equal(maps[0].buffer,data.buffer)
+  assert.equal(maps[1].length,size*size/4)
+  r.setOrtho(null)
+  assert.equal(r.maps[M.ortho],null)
+})
+test('La primera imagen por software se presenta completa con sus transparencias y retrovisores',()=>{
+  const r=cpu(),glass=new Mesh()
+  glass.quad([-.5,-.5,-1.5],[.5,-.5,-1.5],[.5,.5,-1.5],[-.5,.5,-1.5],0x2466cc,M.autoGlass)
+  const items=[{mesh:r.upload(glass),blend:true},{...quad(r,-2,0xff1212),ownCar:true},
+    {...quad(r,-1,0x33cc33),hidden:true},quad(r,-5,0xfcbb22)]
+  const camera={...cam,inside:true},car={...driver,reverse:.4}
+  let pauses=0
+  for(const _ of r.firstFrame(items,camera,car,0,16)){
+    assert.equal(r.ctx.image,undefined)
+    pauses++
+  }
+  assert.ok(pauses>=3 && r.mirror?.reverse && r.backupView)
+  const image=r.ctx.image.data.slice(),depth=r.z.slice()
+  r.render(items,camera,car,0,16)
+  assert.deepEqual(r.ctx.image.data,image)
+  assert.deepEqual(r.z,depth)
+})
+test('Al girar la pantalla se descarta la imagen parcial del tamaño anterior',()=>{
+  const r=cpu(),items=[quad(r,-3,0xfe3030),quad(r,-2,0x3e4eb0)]
+  const first=r.firstFrame(items,cam,driver,0,15)
+  while(!r.triangles)assert.ok(!first.next().done)
+  r.resize(90,160)
+  assert.ok(first.next().done)
+  assert.equal(r.ctx.image,undefined)
+  for(const _ of r.firstFrame(items,cam,driver,0,15)){}
+  assert.equal(r.ctx.image,r.rgba)
+  assert.equal(r.z[80*90+45],.5)
+})
 test('La proyección por software sigue a cada modelo al cambiar de cámara y resolución',()=>{
   const r=cpu(),face=quad(r,0,0xff1212)
   for(const [model,distance,w,h] of [

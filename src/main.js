@@ -265,8 +265,7 @@ function adaptive(dt) {
 // Share the deterministic construction sequence with the CLI and tests.
 // Yield at natural boundaries so painting and input can run during load.
 const pause=()=>globalThis.scheduler?.yield?globalThis.scheduler.yield():new Promise(resolve=>setTimeout(resolve,0))
-async function prepare(stages){
-  let start=performance.now()
+async function prepare(stages,start=performance.now()){
   for(const progress of stages){
     if(progress)loading(...progress)
     if(performance.now()-start<14)continue
@@ -1168,7 +1167,7 @@ function savePenaltyPhoto(){
   }
 }
 
-function draw(dt,budget,preview=null) {
+function draw(dt,budget,preview=null,loadingSince=null) {
   const camera=preview||sim.viewpoint(dt,renderer.width/renderer.height,innerHeight)
   // Al guardar con K, terminar las fachadas igual que en una foto aérea.
   if(takingPhoto)budget=Infinity
@@ -1188,6 +1187,10 @@ function draw(dt,budget,preview=null) {
   if(preview && !context.near)people.drawSports(items,context.sports,camera,sim.time)
   trafficView.draw(items,context?.traffic??sim.traffic,context?.player??sim.player,sim.time,camera)
   if(!preview)hud.encounter()
+  if(loadingSince!==null && software){
+    dirty=false
+    return prepare(renderer.firstFrame(items,camera,sim.car,sim.time,sim.hour,cabin),loadingSince)
+  }
   renderer.render(items,camera,sim.car,sim.time,preview?camera.hour:sim.hour,cabin)
   dirty=false
   if(takingPhoto){
@@ -1429,7 +1432,10 @@ async function start(){
     if(!world.pending)break
     await pause()
   }
-  draw(.1,28)
+  // Incluir también el tiempo de preparar los objetos de la primera imagen.
+  await draw(.1,28,null,performance.now())
+  // Si cambió el tamaño durante la primera imagen, completar el nuevo encuadre.
+  if(dirty)draw(.1,28)
   loading(100,'Almería')
   await step()
   // La tarjeta gráfica se puede perder mientras se construye la ciudad.

@@ -10,6 +10,8 @@ import { breeze } from './brisa.js'
 import { elevationFloors, elevationModules } from './balcones.js'
 
 const near=.115, levels=7, groupSize=64*3
+const opaque=(obj,mirror)=>!obj.blend && (!obj.hidden || mirror) && obj.mesh?.count
+const transparent=obj=>obj.blend && !obj.hidden && obj.mesh?.count
 const profiles=[
   {pixels:128000,near:70,far:186},
   {pixels:236000,near:90,far:249},
@@ -20,6 +22,8 @@ const white=[1,1,1,0],id=identity()
 const packed=(r,g,b)=>0xff000000|(Math.min(255,b)<<16)|(Math.min(255,g)<<8)|Math.min(255,r)
 function pixels(img) {
   if(img.bytes)return img.bytes
+  // La ortofoto ya está en un lienzo del tamaño que vamos a leer.
+  if(img.getContext)return img.getContext('2d').getImageData(0,0,img.width,img.height).data
   const c=document.createElement('canvas')
   c.width=img.width;c.height=img.height
   const ctx=c.getContext('2d',{willReadFrequently:true})
@@ -239,6 +243,33 @@ export class SoftwareRenderer {
     gpu.bounds=batchBounds(gpu.v,gpu.idx,gpu.c)
   }
   render(items,camera,car,time,hour,cabin=camera.inside){
+    this.prepareMirrors(items,camera,car,time,hour,cabin)
+    this.drawFrame(items,camera,car,time,hour)
+    this.ctx.putImageData(this.rgba,0,0)
+  }
+  // El navegador aún está optimizando el dibujo de la primera imagen.
+  // Ceder entre objetos y mostrarla de una vez, con las transparencias al final.
+  *firstFrame(items,camera,car,time,hour,cabin=camera.inside){
+    const image=this.rgba
+    if(cabin){
+      yield
+      if(image!==this.rgba)return
+    }
+    this.prepareMirrors(items,camera,car,time,hour,cabin)
+    yield
+    if(image!==this.rgba)return
+    this.beginFrame(camera,car,time,hour)
+    for(const visible of [opaque,transparent])for(const obj of items){
+      if(!visible(obj))continue
+      this.draw(obj)
+      yield
+      // Al girar el móvil se necesita el encuadre de la nueva pantalla.
+      if(image!==this.rgba)return
+    }
+    this.drawSky()
+    this.ctx.putImageData(image,0,0)
+  }
+  prepareMirrors(items,camera,car,time,hour,cabin){
     const mirrors=cabin && !camera.passenger && items.some(item=>item.ownCar && !item.hidden && !item.blend)
     const reverse=mirrors && backing(car)
     if(mirrors &&
@@ -247,8 +278,6 @@ export class SoftwareRenderer {
       this.renderMirror(items,car,time,hour,camera)
     }
     this.maps[M.dashboard]=reverse && this.backupMap?this.backupMap:this.navMap
-    this.drawFrame(items,camera,car,time,hour)
-    this.ctx.putImageData(this.rgba,0,0)
   }
   renderMirror(items,car,time,hour,camera){
     const side=128,h=32
@@ -286,6 +315,12 @@ export class SoftwareRenderer {
     this.maps[M.mirror]=mips(view.sample,side)
   }
   drawFrame(items,camera,car,time,hour,mirror=false){
+    this.beginFrame(camera,car,time,hour)
+    for(const obj of items)if(opaque(obj,mirror))this.draw(obj)
+    for(const obj of items)if(transparent(obj))this.draw(obj)
+    this.drawSky()
+  }
+  beginFrame(camera,car,time,hour){
     const {eye,target,fov}=camera,w=this.width,h=this.height
     this.eye=eye
     this.cam=unit(diff(target,eye))
@@ -309,9 +344,6 @@ export class SoftwareRenderer {
     this.triangles=0
     this.z.fill(0)
     this.covered.fill(0)
-    for(const obj of items)if(!obj.blend && (!obj.hidden || mirror) && obj.mesh?.count)this.draw(obj)
-    for(const obj of items)if(obj.blend && !obj.hidden && obj.mesh?.count)this.draw(obj)
-    this.drawSky()
   }
   drawSky(){
     const {buf,z,cam,up,right,focal,hx,hy,width:w,height:h,clouds,covered}=this
