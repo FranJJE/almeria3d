@@ -41,11 +41,18 @@ export const len2 = (x, z) => Math.sqrt(x * x + z * z)
 export const distance = (a, b) => len2(a[0] - b[0], a[1] - b[1])
 export const along = (a, b, t) => [mix(a[0], b[0], t), mix(a[1], b[1], t)]
 export const unit = a => {
+  // En las normales de las mallas hay millones de vectores de tres
+  // componentes. Evitar el callback por punto sin cambiar la precisión.
+  if(a.length===3 && Array.isArray(a)){
+    const d=Math.hypot(a[0],a[1],a[2])||1
+    return [a[0]/d,a[1]/d,a[2]/d]
+  }
   const d = Math.hypot(...a) || 1
   return a.map(x => x / d)
 }
 export const cross = (a, b) => [a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0]]
-export const diff = (a, b) => a.map((v, i) => v - b[i])
+export const diff = (a, b) => a.length===3 && Array.isArray(a)?
+  [a[0]-b[0],a[1]-b[1],a[2]-b[2]]:a.map((v,i)=>v-b[i])
 export const dot = (a, b) => a[0]*b[0] + a[1]*b[1] + a[2]*b[2]
 export const normal = (a, b, c) => unit(cross(diff(b, a), diff(c, a)))
 export const offset = (a, x, z, yaw) => [a[0] + x * Math.cos(yaw) - z * Math.sin(yaw), a[1] + x * Math.sin(yaw) + z * Math.cos(yaw)]

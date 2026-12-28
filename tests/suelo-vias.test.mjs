@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { Grid,bounds } from '../src/math.js'
 import { M,Mesh,UP } from '../src/mesh.js'
 import { clipKerbs } from '../src/kerb.js'
-import { roadMesh,terrainMesh } from '../src/ground.js'
+import { roadMesh,roadSections,terrainMesh } from '../src/ground.js'
 import { SURFACE } from '../src/terrain.js'
 import { asfaltada,isletas } from '../src/isletas.js'
 import { pathLevel } from '../src/cycleways.js'
@@ -69,6 +69,19 @@ test('La acera de una vía se corta en la calzada de un puente a la misma cota',
   const vado=via(2,[0,0],[0,-20],{width:4})
   vado.vado=true
   assert.equal(clipKerbs(new Mesh(),ciudad([puente,vado],()=>0).net,puente,0,30,8),null)
+})
+
+test('Una avenida larga da tiempo a dibujar entre tramos sin cambiar las marcas del suelo',()=>{
+  const e=via(0,[0,0],[0,-96],{width:12,major:true,lanes:4})
+  const city=ciudad([e],(x,z)=>.01*x-.03*z)
+  const parts=[{e,start:0,end:e.len}],whole=new Mesh(),partial=new Mesh()
+  e.crossings=[42]
+  roadMesh(city,parts,true,whole)
+  const work=roadSections(city,parts,true,partial)
+  assert.equal(work.next().done,false)
+  assert.ok(partial.n>0 && partial.n<whole.n)
+  for(const _ of work){}
+  assert.deepEqual(partial.data(),whole.data())
 })
 
 test('Las líneas de carril se interrumpen en los pasos de peatones y en la calzada que cruza',()=>{
@@ -165,6 +178,16 @@ test('El pavimento de un recinto espera a la cota definitiva de la calle',()=>{
   sube=.2
   for(const dibuja of pendientes)dibuja()
   assert.equal(mallas.length,2)
+  for(const {raw} of mallas){
+    // 5 × 5 baldosas. Cada esquina común ocupa un solo vértice.
+    assert.equal(raw.n,36)
+    assert.equal(raw.count,150)
+    assert.deepEqual([...raw.indices.subarray(0,6)],[1,7,6,1,6,0])
+    for(let i=0;i<raw.n;i++){
+      assert.equal(raw.floats[i*7+5],Math.floor(i/6)*.5)
+      assert.equal(raw.floats[i*7+6],(i%6)*.5)
+    }
+  }
   const [antes,despues]=mallas.map(m=>[...triangulos(m.raw)])
   assert.equal(cota(antes,8,1),-Infinity)
   for(const x of [3.4,4.5,8,12.6]){

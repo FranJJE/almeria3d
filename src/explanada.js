@@ -274,11 +274,12 @@ export function* sportingPlaza(world){
   if(!world.city.survey)fountain(world)
   if(world.city.survey){
     teamShop(world)
-    entryPlaza(world)
     yield
-    sportsGardens(world)
+    yield* entryPlaza(world)
     yield
-    parkingEstadio(world)
+    yield* sportsGardens(world)
+    yield
+    yield* parkingEstadio(world)
   }else if(world.city.map.source==='local'){
     booths(world)
     approach(world)

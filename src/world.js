@@ -125,7 +125,7 @@ import { along, clamp, len2, offset, outOfView, pose } from './math.js'
 import { extents, Occlusion } from './occlusion.js'
 import { Mesh } from './mesh.js'
 import { LandmarkMesh } from './landmark-mesh.js'
-import { landscape, roadMesh, terrainMesh } from './ground.js'
+import { landscape, roadSections, terrainRows } from './ground.js'
 import { linkPortals } from './portales.js'
 import { calleFerrocarril } from './ferrocarril.js'
 import { paseo27 } from './neuroeducamos.js'
@@ -145,6 +145,14 @@ import { clockHand, handAngle } from './relojes.js'
 const SIZE=96
 const key=(x,z)=>x+z*65536
 
+// Siempre avanzar una pieza, incluso si ya se agotó el tiempo del
+// fotograma. Sin límite (foto o suelo urgente), acabar en esta llamada.
+function buildUntil(work,late){
+  let step=work.next()
+  while(!step.done && !late?.())step=work.next()
+  return step.done?step.value:null
+}
+
 export class World {
   constructor(city,renderer) {
     if(city)for(const _ of this.prepare(city,renderer)){}
@@ -157,6 +165,7 @@ export class World {
     this.cache=new Map()
     this.reflectionTiles=new Map()
     this.frame=0
+    this.pending=0
     this.bytes=0
     const background=yield* landscape(city.land,!!renderer.gl)
     this.background=background.map(m=>({mesh:renderer.upload(m)}))
@@ -180,7 +189,7 @@ export class World {
     }
     yield
     renderer.beacons=city.beacons
-    city.restoreBuildings()
+    yield* city.restoreBuildings()
     yield [70,'Situando los portales y los comercios…']
     yield* linkPortals(city)
     yield* lookout(this)
@@ -410,7 +419,8 @@ export class World {
     const {renderer}=this
     renderer.beacons=this.city.beacons
     if(renderer.supportProbe){
-      renderer.neighborhood=(x,z)=>this.reflected(x,z)
+      renderer.neighborhood=this.neighborhood=(x,z)=>this.reflected(x,z)
+      renderer.neighborhoodPending=!!this.local?.pending
       renderer.lightSources=(x,z)=>this.lamps(x,z)
       renderer.lastProbe=null
     }
@@ -464,13 +474,21 @@ export class World {
     this.landmarks.push(entry)
     return entry
   }
-  loadLandmark(obj){
+  loadLandmark(obj,late){
     obj.last=this.frame
-    if(obj.mesh || !obj.plan)return
-    const model=obj.plan.build()
+    if(obj.mesh || !obj.plan)return true
+    const active=this.landmarkJob?.obj===obj
+    const work=active?this.landmarkJob.work:obj.plan.parts()
+    const model=buildUntil(work,late)
+    if(!model){
+      if(!active)this.landmarkJob={obj,work}
+      return false
+    }
+    if(active)this.landmarkJob=null
     obj.box??=extents(model)
     obj.mesh=this.renderer.upload(model)
     this.resident+=obj.mesh?.bytes||0
+    return true
   }
   trimLandmarks(eye){
     const limit=(this.renderer.ctx || this.renderer.quality===0?36:78)*1048576
@@ -482,14 +500,14 @@ export class World {
       this.resident-=obj.mesh.bytes||0
       this.renderer.free(obj.mesh)
       obj.mesh=null
+      if(obj.reflect && this.local?.objects.includes(obj))this.local=null
     }
   }
   build(tx,tz,lod) {
-    const work=this.construct(tx,tz,lod,this.solid,this.shade)
-    for(;;){
-      const {done,value}=work.next()
-      if(done)return value
-    }
+    // El suelo urgente tiene prioridad sobre el reflejo. Ambos usan los
+    // mismos búferes para no reservar una tercera pareja de mallas.
+    this.reflecting=null
+    return buildUntil(this.construct(tx,tz,lod,this.solid,this.shade))
   }
   // Una tesela detallada puede ocupar varios fotogramas. Cede el turno entre
   // piezas y no sustituye a la anterior hasta estar completa.
@@ -498,7 +516,7 @@ export class World {
     const tile=this.tiles.get(k), detail=lod===2
     const parked=[]
     m.clear(); shadow.clear()
-    terrainMesh(this.city,tx*SIZE,tz*SIZE,SIZE,detail,m)
+    yield* terrainRows(this.city,tx*SIZE,tz*SIZE,SIZE,detail,m)
     yield
     if(detail)arriates(this.city,m,shadow,tx*SIZE,tz*SIZE,SIZE)
     scrub(this.city,tx*SIZE,tz*SIZE,SIZE,lod,m)
@@ -509,14 +527,7 @@ export class World {
       if(tile.coast.length)coastalMesh(this.city,tile.coast,lod,m)
       if(tile.rail.length)railMesh(this.city,tile.rail,lod,m)
       yield
-      for(const part of tile.parts){
-        roadMesh(this.city,[part],detail,m)
-        yield
-      }
-      for(const b of tile.blocks){
-        drawBuilding(m,b,this.city,detail)
-        yield
-      }
+      yield* this.streets(tile,detail,m)
       if (lod) for(const p of tile.props){
         if(p.type==='parked')parked.push(this.cars.instance(p,shadow,detail))
         else drawProp(m,shadow,this.city,p,detail)
@@ -532,17 +543,25 @@ export class World {
     this.cache.set(k,block)
     return block
   }
+  *streets(tile,detail,m){
+    if(tile.parts.length){
+      yield* roadSections(this.city,tile.parts,detail,m)
+      yield
+    }
+    for(const b of tile.blocks){
+      drawBuilding(m,b,this.city,detail)
+      yield
+    }
+  }
   // Seguir con la tesela empezada. Avanza al menos una pieza por fotograma.
   advance(x,z,lod,late){
     if(!this.job){
       this.drafts??=[new Mesh(8192),new Mesh(256)]
       this.job={k:key(x,z),lod,work:this.construct(x,z,lod,...this.drafts)}
     }
-    do{
-      const {done,value}=this.job.work.next()
-      if(done){this.job=null;return value}
-    }while(!late())
-    return null
+    const block=buildUntil(this.job.work,late)
+    if(block)this.job=null
+    return block
   }
   evict(k) {
     const block=this.cache.get(k)
@@ -552,8 +571,29 @@ export class World {
     this.bytes-=block.bytes
     this.cache.delete(k)
   }
-  dispose() {
+  // Mientras se abre otro plano podemos soltar lo que la cámara vuelve
+  // a construir. Conservar la ciudad y los interiores por si falla la carga.
+  clearViews(){
     for (const k of this.cache.keys()) this.evict(k)
+    for(const obj of this.reflectionTiles.values())this.renderer.free(obj.mesh)
+    this.reflectionTiles.clear()
+    this.horizon?.clear()
+    for(const obj of this.landmarks||[])if(obj.plan && obj.mesh){
+      this.renderer.free(obj.mesh)
+      obj.mesh=null
+    }
+    this.resident=this.pending=0
+    this.last=this.local=null
+    this.cars?.fleet.discard()
+    this.reflecting=this.landmarkJob=this.job=null
+    this.drafts=null
+    if(this.neighborhood && this.renderer.neighborhood===this.neighborhood){
+      this.renderer.neighborhoodPending=false
+      this.renderer.lastProbe=null
+    }
+  }
+  dispose() {
+    this.clearViews()
     // También sirve para un mundo que no se ha terminado de construir.
     for (const list of [this.background,this.landmarks,this.hands,this.movingParts])for(const obj of list||[])if(obj.mesh)this.renderer.free(obj.mesh)
     this.fair?.dispose()
@@ -573,39 +613,68 @@ export class World {
     disposeBirds(this)
     if(this.dogs)for(const model of this.dogs.values())for(const part of Object.values(model))this.renderer.free(part)
     if(this.wheel)for(const obj of [this.wheel.rim,...this.wheel.cars])this.renderer.free(obj.mesh)
-    for(const obj of this.reflectionTiles.values())this.renderer.free(obj.mesh)
-    this.reflectionTiles.clear()
-    this.local=null
-    if(this.city.rooms)for(const room of this.city.rooms.values())if(room.handle)
-      for(const obj of room.handle)this.renderer.free(obj.mesh)
-    this.horizon?.clear()
+    if(this.city.rooms)for(const room of this.city.rooms.values())room.release(this.renderer)
+    // Al cambiar de mapa el siguiente mundo puede haber conectado ya
+    // sus luces y sus reflejos al mismo motor de dibujo.
+    const r=this.renderer
+    if(this.neighborhood && r.neighborhood===this.neighborhood)r.neighborhood=r.lightSources=null
+    if(r.hall && (this.city.rooms?.get(r.hall.id)===r.hall || this.city.halls?.includes(r.hall)))r.hall=null
+    if(r.beacons===this.city.beacons)r.beacons=null
   }
-  // A separate low-detail neighbourhood also covers what is behind the car.
-  // Retain overlapping sectors for the paint reflections and rear-view mirror.
-  reflected(x,z){
-    if(this.local && len2(x-this.local.x,z-this.local.z)<12)return this.local.objects
-    const city=this.city,mesh=this.solid,shadow=this.shade
-    const cx=Math.floor(x/SIZE),cz=Math.floor(z/SIZE)
-    const objects=[]
-    for(let i=cx-1;i<=cx+1;i++)for(let j=cz-1;j<=cz+1;j++){
-      if(len2((i+.5)*SIZE-x,(j+.5)*SIZE-z)>164)continue
-      const k=key(i,j),saved=this.reflectionTiles.get(k)
-      if(saved){objects.push(saved);continue}
-      mesh.clear();shadow.clear()
-      terrainMesh(city,i*SIZE,j*SIZE,SIZE,false,mesh)
-      const tile=this.tiles.get(k)
-      if(tile){
-        if(tile.huertas)dibujarHuertas(city,tile.huertas,1,mesh)
-        roadMesh(city,tile.parts,false,mesh)
-        for(const b of tile.blocks)drawBuilding(mesh,b,city,false)
-        for(const p of tile.props)drawProp(mesh,shadow,city,p,false)
-      }
-      if(mesh.count) {
-        const obj={i,j,box:extents(mesh),mesh:this.renderer.upload(mesh)}
-        this.reflectionTiles.set(k,obj)
-        objects.push(obj)
+  *reflectionTile(i,j){
+    const {city,solid:mesh,shade:shadow}=this
+    mesh.clear();shadow.clear()
+    yield* terrainRows(city,i*SIZE,j*SIZE,SIZE,false,mesh)
+    const tile=this.tiles.get(key(i,j))
+    if(tile){
+      if(tile.huertas)dibujarHuertas(city,tile.huertas,1,mesh)
+      yield* this.streets(tile,false,mesh)
+      for(const p of tile.props){
+        drawProp(mesh,shadow,city,p,false)
+        yield
       }
     }
+    if(!mesh.count)return {i,j,mesh:null}
+    return {i,j,box:extents(mesh),mesh:this.renderer.upload(mesh)}
+  }
+  // El retrovisor y la pintura comparten el barrio que rodea al coche.
+  // Conservar lo que ya está listo y preparar primero la calle más próxima.
+  reflected(x,z,ms=this.reflectionBudget??Infinity){
+    if(this.local && len2(x-this.local.x,z-this.local.z)<12){
+      if(!this.local.pending)return this.local.objects
+      x=this.local.x;z=this.local.z
+    }
+    const start=performance.now(),late=()=>performance.now()-start>=ms
+    const cx=Math.floor(x/SIZE),cz=Math.floor(z/SIZE)
+    const cells=[],queue=[]
+    for(let i=cx-1;i<=cx+1;i++)for(let j=cz-1;j<=cz+1;j++){
+      const d=len2((i+.5)*SIZE-x,(j+.5)*SIZE-z)
+      if(d>164)continue
+      const k=key(i,j)
+      cells.push(k)
+      if(!this.reflectionTiles.has(k))queue.push({i,j,k,d,priority:this.reflecting?.k===k?Math.min(d,72):d})
+    }
+    queue.sort((a,b)=>a.priority-b.priority)
+    if(this.reflecting?.k!==queue[0]?.k)this.reflecting=null
+    let pending=queue.length
+    for(const {i,j,k,d} of queue){
+      if(d>=72 && pending<queue.length && late())break
+      this.reflecting??={k,work:this.reflectionTile(i,j)}
+      const tile=buildUntil(this.reflecting.work,d<72?null:late)
+      if(!tile)break
+      this.reflectionTiles.set(k,tile)
+      this.reflecting=null
+      pending--
+    }
+    // No cambiar el orden de dibujo según el tiempo que haya tardado cada calle.
+    const objects=[]
+    for(const k of cells){
+      const obj=this.reflectionTiles.get(k)
+      if(obj?.mesh)objects.push(obj)
+    }
+    // Varias cámaras pueden consultar el mismo barrio en un fotograma.
+    this.pending+=pending-(this.local && this.local.frame===this.frame?this.local.pending:0)
+    this.renderer.neighborhoodPending=pending>0
     for(const [k,obj] of this.reflectionTiles) {
       if(Math.abs(obj.i-cx)>2 || Math.abs(obj.j-cz)>2){
         this.renderer.free(obj.mesh)
@@ -615,10 +684,10 @@ export class World {
     for (const o of this.landmarks){
       if(o.reflect && len2(o.x-x,o.z-z)<o.radius+55){this.loadLandmark(o);objects.push(o)}
     }
-    this.local={x,z,objects}
+    this.local={x,z,objects,pending,frame:this.frame}
     return objects
   }
-  visible(camera,ms=6) {
+  visible(camera,ms=6,preload=false) {
     if(camera.room){
       this.pending=0
       this.renderer.hall=camera.room
@@ -651,15 +720,24 @@ export class World {
       }
     }
     const start=performance.now(),photo=ms===Infinity
+    const moved=this.last?len2(eye[0]-this.last[0],eye[2]-this.last[2]):Infinity
+    const from=!photo && !camera.aerial && moved>.01 && moved<5?this.last:null
+    this.reflectionBudget=Math.max(1,ms*.4)
     // Al viajar falta todo el barrio. Gastar algo más en los primeros
     // fotogramas para que aparezca pronto, sin construirlo de una vez.
-    if(!this.last || len2(eye[0]-this.last[0],eye[2]-this.last[2])>90)this.arrival=14
+    if(moved>90)this.arrival=14
     else if(this.arrival)this.arrival--
     this.last=[eye[0],0,eye[2]]
-    if(this.arrival)ms=Math.max(ms,this.arrival===14?46:13)
-    const late=()=>performance.now()-start>=ms
+    if(this.arrival && !preload)ms=Math.max(ms,this.arrival===14?46:13)
+    // Tras un viaje, si la cámara sigue quieta y el barrio del retrovisor
+    // ya está listo, emplear su turno en acabar las calles del encuadre.
+    // Al mover el coche o cambiar de vista se recupera el reparto habitual.
+    const spare=this.pending && moved<.001 && !camera.aerial && ms>0 && ms<=7 &&
+      this.renderer.supportProbe && this.local && !this.local.pending?this.reflectionBudget:0
+    this.reflectionBudget-=spare
+    const late=()=>performance.now()-start>=ms+spare
     const column=Math.floor(eye[0]/SIZE),row=Math.floor(eye[2]/SIZE)
-    this.occlusion.start(eye)
+    if(!preload)this.occlusion.start(eye)
     this.frame++
     const count=Math.ceil(range/SIZE)+1
     const requests=[]
@@ -683,29 +761,35 @@ export class World {
       // antes de detallar las aceras que ya se ven bajo la cámara.
       const close=!old && !photo && (dist<72 || !camera.aerial && fwd>0 &&
         len2(Math.max(0,Math.abs(u)-SIZE/2),Math.max(0,Math.abs(v)-SIZE/2))<40)
-      requests.push({x,z,dist,lod:close?Math.min(lod,1):lod,goal:lod,old,behind,close,priority:middle})
+      // Bajo la pantalla de carga no se llega a ver la versión provisional.
+      // Preparar el detalle definitivo por partes, empezando por el suelo.
+      requests.push({x,z,dist,lod:close && !preload?Math.min(lod,1):lod,goal:lod,old,behind,close,priority:middle})
     }
     requests.sort((a,b)=>b.close-a.close || a.priority-b.priority)
-    let steps=0
+    let steps=0,closePending=false
     this.pending=0
     const {job}=this
     // Una captura pide todo el detalle en una sola pasada. La tesela
     // empezada no debe bloquear a las que ahora se necesitan antes.
     if(job && (photo || !requests.some(r=>key(r.x,r.z)===job.k && r.lod===job.lod && r.old?.lod!==job.lod)))this.job=null
-    for (const {x,z,dist,lod,goal,old,behind} of requests) {
+    for (const {x,z,dist,lod,goal,old,behind,close} of requests) {
       let block=old
       if (!old || old.lod!==lod) {
         const k=key(x,z)
         // Bajo la cámara no puede faltar el suelo. Las demás esperan turno
         // y conservan mientras tanto el detalle que tenían.
-        if(!old && dist<72){
+        if(!preload && !photo && !old && dist<72){
           if(this.job?.k===k)this.job=null
           block=this.build(x,z,lod)
         }else if((!this.job || this.job.k===k) && (!steps++ || !late()))block=this.advance(x,z,lod,late)||old
-        if(block?.lod!==goal)this.pending++
+        if(block?.lod!==goal){
+          this.pending++
+          if(close)closePending=true
+        }
       }
       if (!block) continue
       block.used=this.frame
+      if(preload)continue
       if (block.mesh) {
         list.push({mesh:block.mesh,box:block.box,far:camera.aerial?Math.max(far,camera.radius+365):undefined,cast:camera.aerial?len2(target[0]-(x+.5)*SIZE,target[2]-(z+.5)*SIZE)<233:dist<166,hidden:behind})
         if(!behind && dist<160) {
@@ -713,50 +797,73 @@ export class World {
           if(tile)this.occlusion.blockers(tile.blocks)
         }
       }
-      if (block.parked.length)this.cars.draw(list,block.parked,eye,dx/d,dz/d,cutoff,camera.aerial?target:null)
+      if (block.parked.length)this.cars.draw(list,block.parked,eye,dx/d,dz/d,cutoff,camera.aerial?target:null,from)
       if (block.shade && !behind) list.push({mesh:block.shade,blend:true})
     }
+    // Durante la carga la cámara está quieta. Cubrir primero el suelo
+    // cercano. Después, alternar las demás calles con los edificios.
+    if(preload && closePending)return
     // «Fluido» draws singular buildings from a shorter distance. They are
     // most of the triangles once the ordinary blocks have been reduced.
     const close=!camera.aerial && this.renderer.quality===0?.62:1
     const singular=[],queue=[]
     for(const obj of this.landmarks) {
-      const dist=len2(obj.x-eye[0],obj.z-eye[2])
-      const behind=outOfView(((obj.x-eye[0])*dx+(obj.z-eye[2])*dz)/d,dist,cutoff,obj.radius*1.1)
-      const cast=camera.aerial?len2(obj.x-target[0],obj.z-target[2])<obj.radius+162:dist<obj.radius+100
+      const u=obj.x-eye[0],v=obj.z-eye[2],dist=len2(u,v)
       // The bowl of an open stadium remains visible through the roof
       // when looking down from a hill, the Ferris wheel or a camera.
       const distance=close<1?Math.min(obj.distance,Math.max(obj.radius+far*.5,obj.distance*close)):obj.distance
-      if(!cast && behind || dist>=Math.max(distance,obj.overhead||0))continue
+      if(dist>=Math.max(distance,obj.overhead||0))continue
       // Sin medidas todavía no se sabe si asoma por encima de su cubierta.
       const reach=obj.overhead && (!obj.box || eye[1]>obj.box[1]+obj.box[4]+2)?obj.overhead:distance
       if(dist>=reach)continue
+      const behind=outOfView((u*dx+v*dz)/d,dist,cutoff,obj.radius*1.1)
+      const cast=camera.aerial?len2(obj.x-target[0],obj.z-target[2])<obj.radius+162:dist<obj.radius+100
+      if(!cast && behind)continue
       const entry={obj,dist,reach,cast,behind}
       singular.push(entry)
       if(obj.plan && !obj.mesh)queue.push(entry)
     }
-    queue.sort((a,b)=>a.dist-a.obj.radius-b.dist+b.obj.radius)
-    // Los que rodean al jugador, al momento; los demás, según el tiempo.
+    // Conservar un solo edificio a medio hacer y solo mientras se vea.
+    const active=this.landmarkJob?.obj
+    queue.sort((a,b)=>a.obj===active?-1:b.obj===active?1:a.dist-a.obj.radius-b.dist+b.obj.radius)
+    if(active && queue[0]?.obj!==active)this.landmarkJob=null
     for(const [i,{obj,dist}] of queue.entries()){
-      if(i && dist>obj.radius+24 && late())this.pending++
-      else this.loadLandmark(obj)
+      if(photo || !preload && dist<=obj.radius+24)this.loadLandmark(obj)
+      else if((i && late()) || !this.loadLandmark(obj,late))this.pending++
     }
     for(const {obj,reach,cast,behind} of singular){
       if(obj.plan && !obj.mesh)continue
       obj.last=this.frame
+      if(preload)continue
       list.push({mesh:obj.mesh,box:obj.box,far:reach,inMirror:obj.inMirror,cast:cast && !obj.blend,blend:obj.blend,hidden:behind})
     }
     this.trimLandmarks(eye)
-    if(!camera.aerial || range>=far*.78)this.pending+=this.horizon.append(list,eye,dx/d,dz/d,cutoff,far,ms===Infinity?Infinity:Math.max(.67,ms*.15))
+    if(!camera.aerial || range>=far*.78){
+      // Si la ortofoto aún se está abriendo, evitar rehacer el fondo.
+      // Nunca esperar por ella cuando ya está listo el barrio.
+      if(preload && this.pending && this.city.map.aerial && !this.horizon.images)return
+      const budget=preload && !this.pending?ms-(performance.now()-start):ms*.15
+      this.pending+=this.horizon.append(list,eye,dx/d,dz/d,cutoff,far,Math.max(.67,budget))
+    }
+    if(preload)return
+    this.finishView(list,camera,dx/d,dz/d,cutoff)
+    // Aprovechar solo el tiempo que sobre tras preparar la ciudad. El
+    // tráfico se dibuja después y aporta candidatos para el próximo paso.
+    const fleet=this.cars.fleet
+    if(fleet.next>=0)fleet.prime(!photo && !camera.aerial && moved<5 && !late())
+    return list
+  }
+  finishView(list,camera,dx,dz,cutoff){
+    const {eye}=camera
     this.occlusion.filter(list)
-    this.fair.draw(list,camera,dx/d,dz/d,cutoff)
+    this.fair.draw(list,camera,dx,dz,cutoff)
     parkedRides(this,list,camera)
     if(this.washer)drawWasher(this,list,camera)
     if(this.city.quemadero?.scale)drawScale(this,list,camera)
     if(this.city.abastosAngeles?.scale)drawScale(this,list,camera,this.city.abastosAngeles.scale)
     if(this.boom)drawGates(this,list,camera)
     if(this.ducks)drawDucks(this.ducks,list,camera)
-    if(this.bay)drawBay(this,list,camera,dx/d,dz/d,cutoff)
+    if(this.bay)drawBay(this,list,camera,dx,dz,cutoff)
     for(const p of this.proyecciones)if(len2(p.x-eye[0],p.z-eye[2])<84)list.push(fotoActual(p,camera.time))
     for(const part of this.movingParts)if(len2(part.x-eye[0],part.z-eye[2])<part.range){
       const active=camera.swing??camera.exercise??camera.music
@@ -777,6 +884,5 @@ export class World {
     for(const item of this.background)list.push(item)
     const limit=this.renderer.quality===0?62:154
     for (const [k,v] of this.cache) if (this.frame-v.used>240 || (this.bytes>limit*1048576 && v.used!==this.frame)) this.evict(k)
-    return list
   }
 }

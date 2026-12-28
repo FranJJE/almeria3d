@@ -1,6 +1,6 @@
 import { M, UP } from './mesh.js'
 import { letters } from './lettering.js'
-import { forecourt } from './forecourt.js'
+import { forecourtSteps } from './forecourt.js'
 import { paving,ribbon } from './suelo.js'
 import { reservasFeria } from './aparcamiento-feria.js'
 
@@ -66,15 +66,19 @@ function paintArrow(site,x,z,angle){
     m.tri([-.556,.039,-.691],[.556,.039,-.691],[0,.039,-1.873],white,M.stripe,UP)
   })
 }
-function lot(site){
+function* lot(site){
   paving(site,roadEdge,asphalt,M.road,-.076,8.5,[],3.62)
   ribbon(site,roadEdge,.185,0xe3dac4,M.plaster,-.075,true,.127)
   for(const [i,[a,b,v]] of north.entries()){
+    yield
     for(const [low,high] of [[v,-90.46],[-85.95,-45.51],[-38.86,3.54],[7.34,51.25]]){
       lane(site,a,b,low,high,i,i===north.length-1 && low>0?1:0)
     }
   }
-  for(const [i,[a,b,v,end]] of south.entries())lane(site,a,b,v+2.35,end-1.144,i,i===south.length-1?-1:0)
+  for(const [i,[a,b,v,end]] of south.entries()){
+    if(i%4===0)yield
+    lane(site,a,b,v+2.35,end-1.144,i,i===south.length-1?-1:0)
+  }
   for(const z of [-88.28,5.29]){
     ribbon(site,[[-1.88,z],[102.22,z]],2.244,0xdedacc,M.tile,.014)
     for(const x of [.21,16.18,32.355,52.14,70.18,86.1,102.21]){
@@ -92,6 +96,6 @@ function lot(site){
     }
   }
 }
-export function parkingEstadio(world){
-  forecourt(world,eastParking,lot,211,846)
+export function* parkingEstadio(world){
+  yield* forecourtSteps(world,eastParking,lot,211,846)
 }

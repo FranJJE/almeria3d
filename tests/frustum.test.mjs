@@ -3,13 +3,31 @@ import assert from 'node:assert/strict'
 import { Mesh, M } from '../src/mesh.js'
 import { frustum, drawRanges, groupBounds, groupSize } from '../src/frustum.js'
 import { look, mul, ortho, perspective, pose } from '../src/math.js'
-import { lighting, presets, shadowProjection } from '../src/render.js'
+import { lighting, presets, Renderer, shadowProjection } from '../src/render.js'
 
 const ranges=(matrix,eye,mesh,model=null)=>{
   const out=[]
   drawRanges(frustum(matrix,eye),{count:mesh.count,groups:groupBounds(mesh)},model,out)
   return out
 }
+
+test('Fluido distribuye la carga entre dos fotogramas sin quitar tiempo a las fotos ni a los giros',()=>{
+  const renderer=Object.assign(Object.create(Renderer.prototype),{quality:0})
+  const view={eye:[0,1,0],target:[0,1,-1]}
+  for(const ms of [3,5]){
+    renderer.keptShadow={center:[0,1,-22.5],radius:50,reused:true}
+    const heavy=renderer.cityBudget(view,ms)
+    renderer.keptShadow.reused=false
+    const light=renderer.cityBudget(view,ms)
+    assert.ok(heavy<ms && light>ms && Math.abs(heavy+light-2*ms)<1e-8)
+    assert.equal(renderer.cityBudget({...view,target:[0,1,1]},ms),ms)
+    assert.equal(renderer.cityBudget({...view,aerial:true},ms),ms)
+  }
+  assert.equal(renderer.cityBudget(view,Infinity),Infinity)
+  assert.equal(renderer.cityBudget(view,28),28)
+  renderer.quality=1
+  assert.equal(renderer.cityBudget(view,3),3)
+})
 
 test('La sombra de un punto fijo solo se desplaza en texeles enteros al caminar',()=>{
   const point=[5139.27,8.48,1294.74]

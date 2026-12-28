@@ -532,8 +532,6 @@ function calzadaReal(roads){
     {...r,...calzada,width:3.397,points:p.slice(35)})
 }
 
-// Preserve the original point IDs at both ends of each section. The two
-// cycle tracks turn around the Trivium plinths, clear of the façades.
 // En Tejar, el eje del extracto deja apenas 1,6 m hasta los pares y
 // casi 8 m al otro lado. Desplazar cada cruce en las dos vías que lo
 // comparten. Los tres tramos son de un carril y conservan sus sentidos.
@@ -557,7 +555,9 @@ function acerasTejar(roads){
   roads.splice(roads.indexOf(t),1,paso(t,[a,b,t.points[2]],3.322),{...t,points:t.points.slice(2)})
 }
 
-export function surveyRoads(map){
+// Preserve the original point IDs at both ends of each section. The two
+// cycle tracks turn around the Trivium plinths, clear of the façades.
+export function* surveyRoads(map){
   const align=(p)=>{
     const [x,z]=p
     // The path leaving the student centre skirts the west corner of
@@ -599,7 +599,7 @@ export function surveyRoads(map){
   const refugios=r=>r.foot && r.layer<0 && (r.name==='Galería principal' || r.name==='Salida del refugio' ||
     !r.name && (r.layer===-3 && r.points.some(([x,z])=>len2(x+5,z-346.84)<.1) ||
       r.points.some(([x,z])=>len2(x+7.2,z-332.11)<.1)))
-  const roads=map.roads.filter(r=>!refugios(r) && !sobreCable(r)).map(road=>{
+  const adjust=road=>{
     // De Jaén a Amanecer, Ferrocarril se estrecha a un solo carril.
     // Con el ancho residencial genérico se perdían las dos aceras.
     if(road.name==='Calle Ferrocarril' && road.oneway && road.lanes===1 &&
@@ -755,25 +755,22 @@ export function surveyRoads(map){
       if(p!==road.points[i] || bend)trackControls.add(p)
     })
     return points.some((p,i)=>p!==road.points[i])?{...road,points}:road
-  })
-  bocacallesPaseo(roads)
-  acerasLachambre(roads)
-  acerasTejar(roads)
-  salidaPorLachambre(roads)
-  salidaDiputacion(roads)
-  salidaRueda(roads)
-  pasoPavia(roads)
-  callesChanca(roads)
-  callesJardin(roads)
-  plataformaLeonardo(roads)
-  salidasPurchena(roads)
-  acerasSantiago(roads)
-  juntoAlConvento(roads)
-  calleValente(roads)
-  calzadaReal(roads)
-  callesSebastian(roads)
-  calleManuelLuque(roads)
-  callesAlmanzor(roads)
+  }
+  const roads=[]
+  for(let i=0;i<map.roads.length;i++){
+    const r=map.roads[i]
+    if(!refugios(r) && !sobreCable(r))roads.push(adjust(r))
+    if(i%512===511)yield
+  }
+  // Algunos ajustes dividen una vía en varias. El siguiente necesita
+  // ver el resultado del anterior, también al reanudar la carga.
+  for(const apply of [bocacallesPaseo,acerasLachambre,acerasTejar,salidaPorLachambre,salidaDiputacion,
+    salidaRueda,pasoPavia,callesChanca,callesJardin,plataformaLeonardo,salidasPurchena,
+    acerasSantiago,juntoAlConvento,calleValente,calzadaReal,callesSebastian,calleManuelLuque,callesAlmanzor]){
+    yield
+    apply(roads)
+  }
+  yield
   // Los seis metros genéricos de Hospital llegan a cubrir el zócalo
   // del museo. Respetar su único carril y el paso por la acera de enfrente.
   for(const [i,t] of roads.entries()){

@@ -3,6 +3,8 @@ import assert from 'node:assert/strict'
 import { Writable } from 'node:stream'
 import { finished } from 'node:stream/promises'
 import { Mesh, M, STRIDE } from '../src/mesh.js'
+import { point, pose } from '../src/math.js'
+import { Renderer } from '../src/render.js'
 import { SoftwareRenderer } from '../src/software.js'
 import { PlayerCar } from '../src/car.js'
 import { People, playerAppearance } from '../src/people.js'
@@ -53,6 +55,136 @@ test('Software path shades and depth-tests overlapping surfaces in either submis
   assert.equal(r.z[center],.25)
   assert.notEqual(r.buf[0],day)
   assert.ok(r.buf.every(c=>c>>>24===255))
+})
+test('El destello del faro por software sigue al reloj desde el primer fotograma',()=>{
+  const r=cpu(),m=new Mesh()
+  m.quad([-1,-1,-2],[1,-1,-2],[1,1,-2],[-1,1,-2],0x995522,M.beacon)
+  const items=[{mesh:r.upload(m)}]
+  const luz=t=>{
+    r.render(items,cam,driver,t,23)
+    return r.buf[45*160+80]&255
+  }
+  const encendido=luz(0)
+  assert.equal(luz(1/60),encendido)
+  assert.ok(luz(.5)<encendido)
+  assert.equal(luz(2.1),encendido)
+  assert.equal(luz(0),encendido)
+})
+test('El dibujo por software conserva la fase del semáforo y separa el color de las luces de cada vehículo',()=>{
+  const r=cpu(),center=45*160+80
+  const sample=(mat,time,tint)=>{
+    const m=new Mesh()
+    m.quad([-1,-1,-2],[1,-1,-2],[1,1,-2],[-1,1,-2],0x777777,mat,[2,0,2,1])
+    r.render([{mesh:r.upload(m),tint}],cam,driver,time,23)
+    return r.buf[center]&255
+  }
+  for(const [mat,on,off] of [[M.red,14,7],[M.green,7,13],[M.amber,13,14]]){
+    assert.ok(sample(mat,on)>sample(mat,off))
+  }
+  const left=[2,1,1,0]
+  assert.ok(sample(M.blinkerL,0,left)>sample(M.blinkerR,0,left))
+  assert.equal(sample(M.blinkerL,.5,left),sample(M.blinkerL,0))
+  assert.ok(sample(M.brake,0,[1,1,1,1])>sample(M.brake,0))
+  assert.ok(sample(M.paint,0,[.125,.3,.7,0])<sample(M.paint,0))
+})
+test('El horizonte por software lee el lienzo de la ortofoto sin hacer otra copia',()=>{
+  const r=cpu(),size=2048
+  const data=new Uint8ClampedArray(size*size*4)
+  data.set([10,20,30,255])
+  const ctx={getImageData(x,y,w,h){
+    assert.deepEqual([x,y,w,h],[0,0,size,size])
+    return {data}
+  }}
+  r.setOrtho({width:size,height:size,getContext:kind=>kind==='2d'?ctx:null})
+  const maps=r.maps[M.ortho]
+  assert.equal(maps[0].buffer,data.buffer)
+  assert.equal(maps[1].length,size*size/4)
+  r.setOrtho(null)
+  assert.equal(r.maps[M.ortho],null)
+})
+test('La primera imagen por software se presenta completa con sus transparencias y retrovisores',()=>{
+  const r=cpu(),glass=new Mesh()
+  glass.quad([-.5,-.5,-1.5],[.5,-.5,-1.5],[.5,.5,-1.5],[-.5,.5,-1.5],0x2466cc,M.autoGlass)
+  const items=[{mesh:r.upload(glass),blend:true},{...quad(r,-2,0xff1212),ownCar:true},
+    {...quad(r,-1,0x33cc33),hidden:true},quad(r,-5,0xfcbb22)]
+  const camera={...cam,inside:true},car={...driver,reverse:.4}
+  let pauses=0
+  for(const _ of r.firstFrame(items,camera,car,0,16)){
+    assert.equal(r.ctx.image,undefined)
+    pauses++
+  }
+  assert.ok(pauses>=3 && r.mirror?.reverse && r.backupView)
+  const image=r.ctx.image.data.slice(),depth=r.z.slice()
+  r.render(items,camera,car,0,16)
+  assert.deepEqual(r.ctx.image.data,image)
+  assert.deepEqual(r.z,depth)
+})
+test('Al girar la pantalla se descarta la imagen parcial del tamaño anterior',()=>{
+  const r=cpu(),items=[quad(r,-3,0xfe3030),quad(r,-2,0x3e4eb0)]
+  const first=r.firstFrame(items,cam,driver,0,15)
+  while(!r.triangles)assert.ok(!first.next().done)
+  r.resize(90,160)
+  assert.ok(first.next().done)
+  assert.equal(r.ctx.image,undefined)
+  for(const _ of r.firstFrame(items,cam,driver,0,15)){}
+  assert.equal(r.ctx.image,r.rgba)
+  assert.equal(r.z[80*90+45],.5)
+})
+test('La proyección por software sigue a cada modelo al cambiar de cámara y resolución',()=>{
+  const r=cpu(),face=quad(r,0,0xff1212)
+  for(const [model,distance,w,h] of [
+    [pose(13,1,-9,.82,.16,.4),3,161,91],
+    [pose(-5,3,7,-1.62,-.28),6,129,33],
+    [pose(0,0,-2),2,161,91]
+  ]){
+    r.resize(w,h)
+    const eye=point(model,[0,0,distance]),target=point(model,[0,0,0])
+    r.render([{...face,model}],{eye,target,fov:1},driver,1,14)
+    // Con dimensiones impares, el rayo central pasa por el centro de la cara.
+    assert.ok(Math.abs(r.z[(w*h-1)/2]-1/distance)<1e-6)
+    assert.equal(r.z[0],0)
+  }
+})
+test('Una pared tapa el modelo completo solo desde el lado cubierto y sin perder piezas ampliadas',()=>{
+  const r=cpu(),wall=quad(r,-4,0xff1212)
+  const part={...quad(r,0,0x1515ff),model:pose(0,0,-10,.2),parked:true}
+  r.render([wall],cam,driver,2,13)
+  const pixels=r.buf.slice(),depth=r.z.slice()
+  r.render([wall,part],cam,driver,2,13)
+  // El grupo oculto se descarta antes de transformar su primer vértice.
+  assert.notEqual(r.used[0],r.serial)
+  assert.deepEqual(r.buf,pixels)
+  assert.deepEqual(r.z,depth)
+  const side={...cam,eye:[3,0,0],target:[3,0,-1]}
+  r.render([wall,part],side,driver,2,13)
+  assert.equal(r.used[0],r.serial)
+  assert.ok(r.z.some(z=>z>.09 && z<.11))
+  // El centro queda detrás de la pared, pero sobresale un extremo.
+  part.model=pose(2.2,0,-10)
+  r.render([wall,part],cam,driver,2,13)
+  assert.ok(r.z.some(z=>Math.abs(z-.1)<1e-6))
+  part.model=pose(0,0,-10)
+  part.model[5]=3
+  r.render([wall,part],cam,driver,2,13)
+  assert.ok(r.z.some(z=>Math.abs(z-.1)<1e-6))
+})
+test('Al recuperar Equilibrado vuelven el alcance, la imagen y la profundidad por software',()=>{
+  const r=cpu(),sign=new Mesh(2)
+  sign.quad([-25,-12,-270],[25,-12,-270],[25,12,-270],[-25,12,-270],0xffcc00)
+  const items=[{mesh:r.upload(sign)}]
+  r.render(items,cam,driver,2,14)
+  const image=r.ctx.image.data.slice(),depth=r.z.slice()
+  assert.ok(depth[45*160+80]>0)
+  r.setQuality(0)
+  r.resize(127,71)
+  r.render(items,cam,driver,2,14)
+  assert.equal(r.ctx.image.data.length,127*71*4)
+  assert.equal(r.z[35*127+63],0)
+  r.setQuality(1)
+  r.resize(160,90)
+  r.render(items,cam,driver,2,14)
+  assert.deepEqual(r.ctx.image.data,image)
+  assert.deepEqual(r.z,depth)
 })
 test('El modo por software omite la iluminación de las caras tapadas y conserva las visibles en parte',()=>{
   const r=cpu(),front=quad(r,-2,0xff1212),back=quad(r,-4,0x1515ff)
@@ -134,6 +266,43 @@ test('El cielo por software cruza la costura del panorama sin mostrar el lado op
     assert.ok((color&255)>((color>>8)&255))
   }
 })
+test('A pie en primera persona el coche aparcado no activa los retrovisores por software',()=>{
+  const r=cpu(),car={...driver,reverse:.4},camera={...cam,inside:true}
+  const items=[{...quad(r,-2,0xaa2200),ownCar:true}]
+  r.render(items,camera,car,1,16,false)
+  assert.ok(!r.mirror && !r.backupView)
+  r.render(items,camera,car,2,16,true)
+  assert.equal(r.mirror.time,2)
+  assert.equal(r.mirror.reverse,true)
+  assert.ok(r.backupView && r.maps[M.dashboard]===r.backupMap)
+  r.render(items,camera,car,3,16,false)
+  assert.equal(r.mirror.time,2)
+  assert.notEqual(r.maps[M.dashboard],r.backupMap)
+  r.render(items,{...camera,passenger:true},car,4,16,true)
+  assert.equal(r.mirror.time,2)
+})
+
+test('WebGL conserva el reflejo de la pintura y reserva los espejos para la cabina',()=>{
+  const targets=[],shader={use(){},int(){},vec3(){},mat(){}}
+  const r={quality:1,width:160,height:90,faceSize:64,mirrorWidth:128,mirrorHeight:32,
+    gl:{enable(){},depthFunc(){},bindFramebuffer(_,id){targets.push(id)},clear(){},viewport(){},bindVertexArray(){},drawArrays(){}},
+    probeTarget:'pintura',mirrorTarget:'espejos',backupTarget:'trasera',
+    capture:shader,sky:shader,environment(){},draw(){},neighborhood(){return []}}
+  const car={...driver,reverse:.4},camera={...cam,inside:true}
+  const capture=cabin=>Renderer.prototype.captureSurroundings.call(r,[{ownCar:true}],camera,car,1,16,{},cabin)
+  capture(false)
+  assert.deepEqual(targets,[])
+  assert.equal(r.backup,null)
+  r.quality=2
+  capture(false)
+  assert.deepEqual(targets,['pintura'])
+  capture(true)
+  assert.deepEqual(targets,['pintura','espejos','trasera'])
+  capture(false)
+  assert.equal(r.backup,null)
+  assert.equal(targets.length,3)
+})
+
 test('Software path clips a triangle at the camera and can update the rear view independently',()=>{
   const r=cpu()
   const m=new Mesh()
@@ -264,6 +433,10 @@ test('The local server delivers the game, CSS, modules and textures, and limits 
   assert.equal(deportes.code,200)
   assert.match(deportes.body,/Climbbox/)
   assert.match(deportes.body,/CrossFit O3/)
+  const roadmap=await request('/docs/hoja-de-ruta.md')
+  assert.equal(roadmap.code,200)
+  assert.match(roadmap.body,/npm run fluidez/)
+  assert.equal((await request('/docs/privado.md')).code,404)
   assert.ok(page.body.includes('src/main.js'))
   assert.ok(page.body.includes('Copyright 2026 manusoler'))
   assert.equal((await request('/index.html','HEAD')).headers['Content-Length'],Buffer.byteLength(page.body))

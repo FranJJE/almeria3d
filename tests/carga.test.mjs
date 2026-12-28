@@ -1,0 +1,121 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { coastZ, shore } from '../src/almeria.js'
+import { mix } from '../src/math.js'
+import { Terrain } from '../src/terrain.js'
+import { Network } from '../src/network.js'
+import { base64Bytes, bytesFromBase64 } from '../src/pack.js'
+import { layerWriter, opaqueWebP } from '../src/render.js'
+
+test('La copia portátil recupera cada byte, también al cruzar el límite de un bloque',()=>{
+  const data=Uint8Array.from({length:49153},(_,i)=>i&255)
+  for(const size of [0,1,2,3,24575,24576,24577,data.length]){
+    const bytes=data.subarray(0,size)
+    assert.deepEqual(bytesFromBase64(base64Bytes(bytes)),bytes)
+  }
+  assert.throws(()=>bytesFromBase64('a%'))
+})
+
+test('Solo el contenedor WebP simple garantiza que la imagen no tiene transparencias',()=>{
+  const header=s=>new TextEncoder().encode(s)
+  assert.ok(opaqueWebP(header('RIFF1234WEBPVP8 ')))
+  for(const s of ['RIFF1234WEBPVP8X','RIFF1234WEBPVP8L','RIFF','abcd1234WEBPVP8 ']){
+    assert.ok(!opaqueWebP(header(s)))
+  }
+})
+
+function atlas(){
+  const uploads=[],draws=[],data=new Uint8ClampedArray(16)
+  const g={canvas:{},clearRect(){},drawImage(img){draws.push(img)},getImageData(){return {data}}}
+  const gl={NO_ERROR:0,INVALID_OPERATION:1,OUT_OF_MEMORY:2,checks:0,
+    texSubImage3D(...args){uploads.push([args[4],args.at(-1)])},
+    getError(){this.checks++;return this.NO_ERROR}}
+  return {gl,g,uploads,draws,data}
+}
+
+test('WebGL recibe las imágenes opacas directamente y usa el lienzo al reducir o filtrar hojas',()=>{
+  const {gl,g,uploads,draws}=atlas(),write=layerWriter(gl,g,2)
+  const image={width:2,height:2},large={width:4,height:4}
+  write(0,image,true)
+  write(1,large,true)
+  write(2,image,false)
+  write(3,image,true)
+  assert.deepEqual(draws,[large,image])
+  assert.deepEqual(uploads,[[0,image],[1,g.canvas],[2,g.canvas],[3,image]])
+  assert.equal(gl.checks,2)
+})
+
+test('Si la gráfica rechaza una fuente se reintenta esa capa y se recuerda la limitación',()=>{
+  const {gl,g,uploads,data}=atlas(),write=layerWriter(gl,g,2)
+  const original=gl.texSubImage3D,image={width:2,height:2}
+  let attempts=0
+  gl.texSubImage3D=(...args)=>{
+    if(args.at(-1)===image){attempts++;throw new TypeError()}
+    original(...args)
+  }
+  gl.getError=()=>gl.INVALID_OPERATION
+  write(2,image,true)
+  write(0,image,true)
+  assert.equal(attempts,1)
+  assert.deepEqual(uploads,[[2,g.canvas],[2,data],[0,data]])
+  assert.equal(layerWriter(null,g,2)(1,image,true),data)
+  gl.getError=()=>gl.OUT_OF_MEMORY
+  assert.throws(()=>layerWriter(gl,g,2)(1,image,false),/memoria gráfica/)
+})
+
+test('El perfil de costa interpola entre vértices y prolonga los tramos de los extremos',()=>{
+  for(let i=1;i<shore.length;i++){
+    const [x,z]=shore[i-1],[u,v]=shore[i]
+    assert.ok(x<u)
+    for(const t of [0,.25,.5,.75,1]){
+      assert.equal(coastZ(mix(x,u,t)),mix(z,v,t))
+    }
+  }
+  for(const i of [1,shore.length-1]){
+    const [x,z]=shore[i-1],[u,v]=shore[i],t=i===1?-1:2
+    assert.equal(coastZ(mix(x,u,t)),mix(z,v,t))
+  }
+})
+
+test('Al norte de z=550 la altura aproximada siempre supera el recorte del modelo de terreno',()=>{
+  const land=new Terrain()
+  for(const z of [-6400,-3100,-930,-88,0,390,500,550]){
+    for(let x=-5400;x<9500;x+=23)assert.ok(land.approximate(x,z)>=1.53)
+  }
+  assert.ok(land.approximate(0,600)<1.53)
+})
+
+const road=(name,points,attrs={})=>({name,points,hw:'residential',lanes:2,width:6,...attrs})
+
+test('La última calle puede cortar la primera tras ceder el hilo al calcular los cruces',()=>{
+  const roads=[road('Primera',[[-20,0],[20,0]],{major:true})]
+  for(let i=1;i<400;i++)roads.push(road('',[[80,i*5],[90,i*5]]))
+  roads.push(road('Última',[[0,-20],[0,20]]))
+  const net=new Network(),steps=net.prepare({source:'local',roads})
+  assert.ok(!steps.next().done)
+  assert.equal(net.edges.length,0)
+  for(const _ of steps){}
+  const middle=net.nodes.find(n=>n.p[0]===0 && n.p[1]===0)
+  assert.equal(middle.edges.length,4)
+  assert.equal(middle.axis,net.edges[0])
+  assert.ok(middle.junction && middle.signal)
+})
+
+test('Las vías peatonales no gobiernan el cruce y una rotonda impide el semáforo automático',()=>{
+  const p=[0,0]
+  const roads=[
+    road('Andén',[p,[20,0]],{foot:true,width:12,major:true}),
+    road('Calle',[p,[0,-20]],{width:7}),
+    road('Avenida',[p,[-20,0]],{major:true,width:9})
+  ]
+  const first=()=>new Network({source:'osm',roads}).nodes[0]
+  const n=first()
+  assert.equal(n.axis.road,roads[2])
+  assert.ok(n.junction && n.signal)
+  roads[2].roundabout=true
+  assert.ok(!first().signal)
+  roads.pop()
+  const end=first()
+  assert.equal(end.axis.road,roads[1])
+  assert.ok(!end.junction && !end.roundabout && !end.signal)
+})

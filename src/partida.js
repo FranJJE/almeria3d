@@ -70,6 +70,29 @@ export function syncBest(game,course,env=globalThis){
 // Each cartography keeps its own game, so a visit to the approximate plan
 // leaves the one on the real map alone.
 export const gameKeyFor=map=>gameKey+'.'+String(map.source||'mapa').replace(/[^a-z0-9_-]/gi,'')
+// Al reabrir el HTML en la misma pestaña, algunos navegadores pueden
+// devolver vacío el almacén local. La partida persistente tiene prioridad
+// porque puede haberse actualizado desde otra pestaña.
+export function readGame(key,env=globalThis){
+  try{
+    const text=env.localStorage.getItem(key)
+    if(text!=null)return JSON.parse(text)
+  }catch{}
+  if(env.location?.protocol==='file:')try{
+    return JSON.parse(env.sessionStorage.getItem(key))
+  }catch{}
+  return null
+}
+
+// Recibimos la misma cadena que se compara con el último guardado. La
+// copia de la pestaña se pierde al cerrarla y no debe silenciar el aviso.
+export function writeGame(key,text,env=globalThis){
+  let stored=false
+  try{env.localStorage.setItem(key,text);stored=true}catch{}
+  if(env.location?.protocol==='file:')try{env.sessionStorage.setItem(key,text)}catch{}
+  return stored
+}
+
 const mapId=map=>[map.source,map.date||'',map.roads?.length||0].join('|')
 const spot=({x,z,yaw})=>({x:Math.round(x*100)/100,z:Math.round(z*100)/100,yaw:Math.round(yaw*1000)/1000})
 

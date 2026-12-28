@@ -169,8 +169,9 @@ function perimeter(site){
     site.tree(u,v,'tree',5.436+site.rng()*1.937)
   }
 }
-export function sportsGardens(world){
+export function* sportsGardens(world){
   const {x,z,yaw}=world.city.land.annex
   forecourt(world,[x,z,yaw],perimeter,153,866)
+  yield
   forecourt(world,[2272.14,168.69,-.3683],palaceWalk,152,894)
 }

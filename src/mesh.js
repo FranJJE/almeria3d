@@ -80,8 +80,15 @@ export class Mesh {
       a[k]=x; a[k+1]=y; a[k+2]=z
     }
     b[j+12]=Math.round(nx*127); b[j+13]=Math.round(ny*127); b[j+14]=Math.round(nz*127); b[j+15]=mat
-    const color=rgb(c)
-    b[j+16]=Math.min(255,color[0]*ao); b[j+17]=Math.min(255,color[1]*ao); b[j+18]=Math.min(255,color[2]*ao); b[j+19]=255
+    // Los colores enteros sin sombra de contacto ya tienen los tres
+    // canales listos. Evitar consultar la paleta por cada vértice.
+    if(typeof c==='number' && ao===1){
+      b[j+16]=(c>>>16)&255; b[j+17]=(c>>>8)&255; b[j+18]=c&255
+    }else{
+      const color=rgb(c)
+      b[j+16]=Math.min(255,color[0]*ao); b[j+17]=Math.min(255,color[1]*ao); b[j+18]=Math.min(255,color[2]*ao)
+    }
+    b[j+19]=255
     a[k+5]=u; a[k+6]=v
     return i
   }
@@ -159,12 +166,15 @@ export class Mesh {
   }
   box(x,y,z,w,h,d,c,mat=0,bottom=true) {
     const l=x-w*.5,r=x+w*.5,b=y-h*.5,t=y+h*.5,f=z+d*.5,k=z-d*.5
-    this.quad([l,b,f],[r,b,f],[r,t,f],[l,t,f],c,mat,FULL,[0,0,1])
-    this.quad([r,b,k],[l,b,k],[l,t,k],[r,t,k],c,mat,FULL,[0,0,-1])
-    this.quad([r,b,f],[r,b,k],[r,t,k],[r,t,f],c,mat,FULL,[1,0,0])
-    this.quad([l,b,k],[l,b,f],[l,t,f],[l,t,k],c,mat,FULL,[-1,0,0])
-    this.floor(x,t,z,w,d,c,mat)
-    if (bottom) this.quad([l,b,k],[r,b,k],[r,b,f],[l,b,f],c,mat,FULL,[0,-1,0])
+    // Reutilizar las ocho posiciones. Cada cara conserva su normal y sus UV.
+    const frontL=[l,b,f],frontR=[r,b,f],backL=[l,b,k],backR=[r,b,k]
+    const topFL=[l,t,f],topFR=[r,t,f],topBL=[l,t,k],topBR=[r,t,k]
+    this.quad(frontL,frontR,topFR,topFL,c,mat,FULL,[0,0,1])
+    this.quad(backR,backL,topBL,topBR,c,mat,FULL,[0,0,-1])
+    this.quad(frontR,backR,topBR,topFR,c,mat,FULL,[1,0,0])
+    this.quad(backL,frontL,topFL,topBL,c,mat,FULL,[-1,0,0])
+    this.quad(topFL,topFR,topBR,topBL,c,mat,FULL,UP)
+    if(bottom)this.quad(backL,backR,frontR,frontL,c,mat,FULL,[0,-1,0])
   }
   tube(a,b,r0,r1,col,mat=0,sides=8,caps=true,repeat=1) {
     const dir=unit(diff(b,a)), u=unit(cross(dir,Math.abs(dir[1])<.9?UP:[1,0,0])), v=cross(dir,u)

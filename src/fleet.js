@@ -1,5 +1,5 @@
 import { wingMirror } from './mirrors.js'
-import { M, Mesh } from './mesh.js'
+import { M, Mesh, STRIDE } from './mesh.js'
 import { handle,lineDoor } from './doors.js'
 import { clamp, mix, pose, TAU, mul, seedAt } from './math.js'
 import { curvedLine, interp, patch, rounded, sample } from './surface.js'
@@ -24,7 +24,7 @@ function wheelCut(z,b){
 
 // A ring of sections carries the bonnet, wheel arch cuts, shoulder line
 // and sculpted lower doors. Split it at each arch to avoid tall needles.
-function panels(m,b,color){
+function* buildBody(m,glass,b,color,style){
   const {w,n,r,front,rear,a,b:end,belt,tall,type,axles,hinge,split,jamb}=b
   const glassZ=Math.max(a,-1.18)
   const leading=b.van?.859:tall?.81:type===2?.693:.71,back=belt+(tall?.04:.066)
@@ -55,6 +55,7 @@ function panels(m,b,color){
       const z=mix(lo,hi,u)
       return [s*width(z)*(.862+.138*Math.sin(v*Math.PI*.5)),height(z)-.056*(1-Math.cos(v*Math.PI*.5)),z]
     },doors?17:58,4,color,M.body,s<0)
+    yield
     const cuts=[-n,front-gap,hinge,jamb,rear+gap,n]
     const outside=(z,t)=>skin(z,t,s)
     const opening=z=>[s*w*.87,belt-.009+.06*(z-a)/(end-a),z]
@@ -106,6 +107,7 @@ function panels(m,b,color){
       }
       taxiDoor(doors?.front||m,s,surface,u+.001,.137,belt-.079,.243,true,b.licence)
     }
+    yield
   }
   m.box(0,.202,0,w*1.474,.167,n*1.916,dark,M.rubber)
   for(const s of [-1,1]){
@@ -128,6 +130,10 @@ function panels(m,b,color){
       for(let j=0;j<4;j++)m.tri(arc(j/4),arc((j+1)/4),[dir*width(z)*.862,height(z)-.056,z],color,M.body,[0,0,s])
     }
   }
+  yield
+  cabin(m,glass,b,color,style)
+  yield
+  bumpers(m,b,style,color)
 }
 
 
@@ -259,9 +265,7 @@ export function roadParts(style,occupied,color=ivory,lift=0){
   b.lift=lift
   b.privateCar=!b.taxi
   b.openings={[-1]:door(),1:door()}
-  panels(body,b,color)
-  cabin(body,glass,b,color,style)
-  bumpers(body,b,style,color)
+  for(const _ of buildBody(body,glass,b,color,style)){}
   return {body,glass,openings:b.openings}
 }
 
@@ -365,10 +369,19 @@ export function registration(v,parked=false){
   return str+' '+suffix
 }
 const perRenderer=new WeakMap()
+// Ocho metros de margen son unos 16 dibujos a 54 km/h y 30 fps.
+const advance=8
 export function fleet(renderer) {
   let bank=perRenderer.get(renderer)
   if(!bank){bank=new Fleet(renderer);perRenderer.set(renderer,bank)}
   return bank
+}
+
+function draft(style,color,occupied,previous=null){
+  const b=bodySpec(style),m=previous?.m??new Mesh(6800),glass=previous?.glass??new Mesh(512)
+  if(previous){m.clear();glass.clear()}
+  b.occupied=occupied
+  return {style,color,b,m,glass,work:buildBody(m,glass,b,b.taxi?ivory:color,style)}
 }
 
 class Fleet {
@@ -378,23 +391,53 @@ class Fleet {
     this.tyres=new Map()
     this.trip={}
     this.numbers=new Map()
+    this.discard()
+  }
+  discard(){
+    this.draft=null
+    this.next=-1
+    this.paint=0
+    this.gap=advance
+  }
+  // El tráfico y los aparcamientos comparten el mismo turno. Solo guardar
+  // el modelo y la pintura, sin retener vehículos ni calles del mapa.
+  approach(style,color,gap){
+    if(gap>=this.gap || this.models[style])return
+    this.gap=gap
+    this.next=style
+    this.paint=color
+  }
+  // Una sola carrocería en preparación. Hasta que se vea de cerca no
+  // subir nada al motor ni preparar ruedas, matrícula o conductor.
+  prime(spare){
+    const style=this.next,color=this.paint
+    this.next=-1
+    this.gap=advance
+    if(!spare || style<0 || this.models[style])return
+    if(this.draft?.style!==style || this.draft.color!==color)this.draft=draft(style,color,false,this.draft)
+    const plan=this.draft
+    if(plan.work?.next().done)plan.work=null
   }
   load(style,color,occupied=false){
     const index=style+(occupied?16:0)
     if(this.models[index])return this.models[index]
-    const b=bodySpec(style),m=new Mesh(6800),glass=new Mesh(512),driver=new Mesh()
-    b.occupied=occupied
-    if(b.taxi)color=ivory
-    panels(m,b,color)
-    cabin(m,glass,b,color,style)
-    bumpers(m,b,style,color)
+    // Un giro de cámara, una foto o el tráfico pueden necesitar el mismo
+    // modelo antes de que terminemos. Completarlo en ese mismo dibujo.
+    const ready=!occupied && this.draft?.style===style && this.draft.color===color
+    const {b,m,glass,work}=ready?this.draft:draft(style,color,occupied)
+    if(ready)this.draft=null
+    if(work)for(const _ of work){}
+    const driver=new Mesh()
     driverBust(driver,-.378,b.belt+.269,-.037,style)
     const design=wheelDesign(style)
     const key=b.r+'-'+design
     if(!this.tyres.has(key))this.tyres.set(key,this.r.upload(roadWheel(b.r,b.tyreWidth,design)))
     const model={body:this.r.upload(m),spec:b,pane:this.r.upload(glass),driver:this.r.upload(driver),wheels:this.tyres.get(key)}
     // A parked car has no running lights, including after sunset.
-    for(let i=15;i<m.n*28;i+=28)if([M.head,M.brake,M.reverse,M.blinkerL,M.blinkerR].includes(m.bytes[i]))m.bytes[i]=M.metal
+    for(let i=15;i<m.n*STRIDE;i+=STRIDE){
+      const lamp=m.bytes[i]
+      if(lamp===M.head || lamp===M.brake || lamp===M.reverse || lamp===M.blinkerL || lamp===M.blinkerR)m.bytes[i]=M.metal
+    }
     model.parked=this.r.upload(m)
     this.models[index]=model
     return model

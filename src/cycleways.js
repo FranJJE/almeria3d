@@ -49,13 +49,19 @@ function mitre(n){
 // shared junction or modify the source data kept for export.
 export function* separateTracks(net,controls,cornerClearance){
   const pinned=n=>controls?.has?.(n.p) || n.edges.some(e=>!e.road.foot || e.road.name)
-  const updates=new Map()
+  const updates=new Map(),tracks=[],bends=[]
   for(const node of net.nodes){
     if(node.id%2048===2047)yield
-    const cycle=node.edges.filter(e=>e.road.hw==='cycleway')
-    if(!cycle.length)continue
+    if(!node.edges.some(e=>e.road.hw==='cycleway'))continue
+    tracks.push(node)
     node.bikeY=.012
     if(pinned(node))continue
+    const cycle=node.edges.filter(e=>e.road.hw==='cycleway')
+    if(cycle.length===2){
+      const [l,h]=cycle
+      if(Math.min(l.len,h.len)<=6.4)bends.push({n:node,a:l.from===node?l.to:l.from,
+        b:h.from===node?h.to:h.from,factor:l.len/(l.len+h.len)})
+    }
     const [x,z]=node.p
     let best=.001,shift=null
     const direction=trackDirection(node,cycle)
@@ -82,15 +88,11 @@ export function* separateTracks(net,controls,cornerClearance){
   for(let pass=0;pass<6;pass++){
     yield
     const next=new Map()
-    for(const n of net.nodes){
-      if(n.bikeY==null || pinned(n))continue
-      const edges=n.edges.filter(e=>e.road.hw==='cycleway')
-      if(edges.length!==2)continue
-      const [a,b]=edges.map(e=>e.from===n?e.to:e.from)
-      const [l,h]=edges.map(e=>e.len)
-      if(Math.min(l,h)>6.4 || !(updates.has(n)||updates.has(a)||updates.has(b)))continue
+    // Las posiciones cambian entre pasadas, pero no los tramos ni la
+    // proporción de las longitudes a ambos lados de la curva.
+    for(const {n,a,b,factor} of bends){
+      if(!(updates.has(n)||updates.has(a)||updates.has(b)))continue
       const p=updates.get(a)||a.p,q=updates.get(b)||b.p
-      const factor=l/(l+h)
       const at=updates.get(n)||n.p
       const t=updates.has(n)?.578:.47
       const smoothing=[mix(at[0],mix(p[0],q[0],factor),t),mix(at[1],mix(p[1],q[1],factor),t)]
@@ -98,8 +100,10 @@ export function* separateTracks(net,controls,cornerClearance){
     }
     for(const [n,p] of next)updates.set(n,p)
   }
-  if(cornerClearance)for(const n of net.nodes){
-    if(n.bikeY==null || n.edges.some(e=>!e.road.foot))continue
+  let count=0
+  if(cornerClearance)for(const n of tracks){
+    if(++count%256===0)yield
+    if(n.edges.some(e=>!e.road.foot))continue
     const p=updates.get(n)||n.p,q=cornerClearance(p)
     if(p!==q)updates.set(n,q)
   }
@@ -121,7 +125,8 @@ export function* separateTracks(net,controls,cornerClearance){
   }
   // Raise kerbside tracks above sidewalk paving. Blend down to the
   // crossing at each junction, sharing heights between adjoining edges.
-  for(const n of net.nodes)if(n.bikeY!=null){
+  for(const n of tracks){
+    if(++count%256===0)yield
     mitre(n)
     const roadway=net.surface(...n.p,4.62,true)
     if(roadway && roadway.delta>-.38)n.bikeY=.129

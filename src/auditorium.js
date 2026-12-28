@@ -44,9 +44,9 @@ function facade(m,access) {
   block(m,0,14.55,-33.43,20.71,1,.97)
   for(let i=-5;i<=5;i++)m.box(i*2.39,21.23,-33.44,.37,4.6,.31,0x684d40,M.plaster)
 }
-function fountains(world){
+function* fountains(world){
   const city=world.city,x=1699,z=1853
-  if(city.survey)return southernFountains(world)
+  if(city.survey)return yield* southernFountains(world)
   const site=city.site(x,z,24,24,0,3)
   if(!site)return
   const [a,b]=site
@@ -66,10 +66,11 @@ function fountains(world){
   }
   world.attachLandmark(a,b,m,18,520,.31)
 }
-export function auditorium(world){
+export function* auditorium(world){
   const city=world.city
   const site=fitPlot(city,1769,1778,48,68,.204,/padilla|auditorio/i)
-  fountains(world)
+  yield* fountains(world)
+  yield
   if(!site)return
   const [x,z,scale,yaw]=site,y=city.land.base(x,z),m=new LandmarkMesh()
   registerRoom(city,15,site,y,padillaHall)

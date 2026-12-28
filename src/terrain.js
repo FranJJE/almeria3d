@@ -75,7 +75,7 @@ export class Terrain {
         points.length===22 && distance(points[0],[847.44,-1423.01])<.1)
       if(rambla)this.ramblasGredos.push(a)
       this.paint(points,rambla?SURFACE.river:SURFACE[kind] || 0)
-      if(++painted%512===0)yield
+      if(++painted%256===0)yield
     }
     for(const p of this.channel.outlines)this.paint(p,SURFACE.river)
     // Los modelos pueden añadir zonas pavimentadas después de leer el plano.
@@ -86,7 +86,7 @@ export class Terrain {
     if (map.source!=='local') {
       let count=0
       for (const r of map.roads) {
-        if(++count%1024===0)yield
+        if(++count%512===0)yield
         if(survey && sobreCable(r))continue
         for (let i=1;i<r.points.length;i++) {
           const a=r.points[i-1], b=r.points[i]
@@ -184,9 +184,8 @@ export class Terrain {
     const s=this.type(x,z)
     return s===SURFACE.sea || s===SURFACE.water
   }
-  // An analytic approximation of the Andarax plain and the foothills of La Chanca.
-  // Gameplay, lane vertices, collision and the chase camera all sample the same profile.
-  base(x,z) {
+  // Aproximación de la vega del Andarax y las lomas de La Chanca.
+  approximate(x,z) {
     const inland=Math.max(0,593-z)
     let h=1.42+inland*(.015+.009*smooth(1800,3900,inland))*(1-.79*smooth(350,3650,x))
     h+=Math.max(0,1610-z)*.002*smooth(390,1610,x)
@@ -199,6 +198,14 @@ export class Terrain {
     }
     if (x<-1850) h+=smooth(-1810,-2830,x)*(1-smooth(500,1290,z))*(58+18*Math.sin(x*.015+z*.003))
     if (x<-2350 && z>870) h+=25*(1-smooth(41,168,len2(x+2515,z-1282)))
+    return h
+  }
+  // Gameplay, lane vertices, collision and the chase camera all sample the same profile.
+  base(x,z) {
+    // Con el modelo de terreno solo interesa la parte de la aproximación
+    // que queda por debajo de 1,53 m. Al norte de z=550 hasta su mínimo
+    // (1,42 + 43 × 0,015 × 0,21) supera ya ese límite.
+    let h=this.heights?.mdt && z<=550?1.53:this.approximate(x,z)
     if(this.heights?.mdt){
       // Use bare ground directly in town. Ease the last few metres onto
       // the beach to avoid a cliff at the edge of a sampled coastal cell.

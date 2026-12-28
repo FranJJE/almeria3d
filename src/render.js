@@ -1,4 +1,5 @@
 import { DownloadError, download } from './red.js'
+import { bytesFromBase64 } from './pack.js'
 import { clamp, cross, diff, dot, identity, look, mix, mul, ortho, perspective, smooth, unit } from './math.js'
 import { frustum, groupBounds, drawRanges } from './frustum.js'
 import { STRIDE, textures } from './mesh.js'
@@ -37,6 +38,10 @@ export const presets=[
   {name:'Alto',far:720,near:194,shadow:2048,pixels:3000000},
   {name:'Ultra',far:940,near:238,shadow:3072,pixels:5300000}
 ]
+
+const shadowFocus=(camera,forward,radius)=>camera.target.map((v,i)=>v+forward[i]*(camera.aerial || i===1?0:radius*.43))
+const sameArea=(kept,center,radius)=>kept.radius===radius &&
+  Math.hypot(center[0]-kept.center[0],center[1]-kept.center[1],center[2]-kept.center[2])<2
 
 // Al caminar, un punto fijo debe caer en la misma fracción de texel de la
 // sombra. Ajustar los dos ejes de la luz, independientemente del rumbo del sol.
@@ -191,11 +196,49 @@ function allocateAtlas(gl,size,count){
 function putLayer(gl,i,size,data){
   gl.texSubImage3D(gl.TEXTURE_2D_ARRAY,0,0,0,i,size,size,1,gl.RGBA,gl.UNSIGNED_BYTE,data)
 }
-// Decoding from the file's bytes runs off the main thread. The picture is
-// still copied through the canvas below, which clears the colour of fully
-// transparent pixels. Leaf edges depend on that when they are filtered.
+// WebP simple contiene una imagen VP8 sin canal alfa. Los contenedores
+// extendidos y sin pérdida pueden llevar transparencias.
+export function opaqueWebP(bytes){
+  return String.fromCharCode(...bytes.subarray(0,4))==='RIFF' &&
+    String.fromCharCode(...bytes.subarray(8,16))==='WEBPVP8 '
+}
+const embeddedImage='data:image/webp;base64,'
 async function decoded(url,retrying){
-  return createImageBitmap(new Blob([await download(url,{retrying})]))
+  const bytes=typeof url==='string' && url.startsWith(embeddedImage)?
+    bytesFromBase64(url.slice(embeddedImage.length)):new Uint8Array(await download(url,{retrying}))
+  return {image:await createImageBitmap(new Blob([bytes])),opaque:opaqueWebP(bytes)}
+}
+
+// Probar una sola vez cada tipo de fuente. Algunos controladores aceptan
+// los bytes de una capa, pero rechazan el lienzo o el ImageBitmap.
+export function layerWriter(gl,g,size){
+  const supports={}
+  const direct=(i,source,kind)=>{
+    if(!gl || supports[kind]===false)return false
+    try{putLayer(gl,i,size,source)}
+    catch(error){
+      if(!(error instanceof TypeError))throw error
+      supports[kind]=false
+      return false
+    }
+    if(supports[kind]===undefined){
+      const error=gl.getError()
+      if(error===gl.OUT_OF_MEMORY || error===gl.CONTEXT_LOST_WEBGL)throw new Error('No hay memoria gráfica para las texturas.')
+      supports[kind]=error===gl.NO_ERROR
+    }
+    return supports[kind]
+  }
+  return (i,img,opaque)=>{
+    if(opaque && img.width===size && img.height===size && direct(i,img,'bitmap'))return
+    // El lienzo ajusta el tamaño y elimina el color de los píxeles
+    // transparentes. El filtrado de los bordes de las hojas lo necesita.
+    g.clearRect(0,0,size,size)
+    g.drawImage(img,0,0,size,size)
+    if(direct(i,g.canvas,'canvas'))return
+    const data=g.getImageData(0,0,size,size).data
+    if(gl)putLayer(gl,i,size,data)
+    else return data
+  }
 }
 export async function loadSurfaces(asset,size=1024,progress=()=>{},gl=null,retrying) {
   async function load(name,reload=false) {
@@ -224,6 +267,7 @@ export async function loadSurfaces(asset,size=1024,progress=()=>{},gl=null,retry
   // complete RGBA atlas never needs to live in JavaScript memory.
   const atlas=gl?allocateAtlas(gl,size,textures.length):null
   const layers=gl?null:new Array(textures.length)
+  const write=layerWriter(gl,g,size)
   let next=0,done=0,failed=false
   async function fill(){
     while(!failed && next<textures.length){
@@ -232,14 +276,12 @@ export async function loadSurfaces(asset,size=1024,progress=()=>{},gl=null,retry
         if(err instanceof DownloadError && globalThis.ALMERIA_MAP_URL)throw err
         return null
       }):null
-      const img=picture||await load(textures[i])
-      if(failed){picture?.close();return}
-      g.clearRect(0,0,size,size)
-      g.drawImage(img,0,0,size,size)
-      picture?.close()
-      const data=g.getImageData(0,0,size,size).data
-      if(gl)putLayer(gl,i,size,data)
-      else layers[i]=data
+      const img=picture?.image||await load(textures[i])
+      try{
+        if(failed)return
+        const data=write(i,img,picture?.opaque)
+        if(layers)layers[i]=data
+      }finally{picture?.image.close()}
       progress(++done,textures.length)
     }
   }
@@ -450,19 +492,27 @@ export class Renderer {
     }
     if (transparent) {g.disable(g.BLEND);g.depthMask(true)}
   }
-  captureSurroundings(items,camera,car,time,hour,light) {
+  captureSurroundings(items,camera,car,time,hour,light,cabin=camera.inside) {
     const g=this.gl
     const inside=camera.inside && !camera.passenger && items.some(o=>o.ownCar && !o.hidden && !o.blend)
-    this.backup=inside && backing(car)?backupView(car):null
+    // Mantener el mismo detalle de la pintura en primera persona aunque
+    // el jugador esté fuera del coche y no necesite sus retrovisores.
+    const mirrors=inside && cabin
+    this.backup=mirrors && backing(car)?backupView(car):null
     const near=Math.hypot(car.x-camera.eye[0],car.z-camera.eye[2])<36
     const probe=near && this.neighborhood && this.quality>0 && (!inside || this.quality>=2)
     this.probeSize=probe?this.faceSize:0
-    if(!inside && !probe)return
+    if(!mirrors && !probe)return
     const old=this.lastProbe
     const refresh=probe && (!old || Math.abs(old.hour-hour)>.075 || time<old.time ||
       Math.hypot(old.x-car.x,old.z-car.z)>(this.quality===1?1.09:.38) || time-old.time>.35)
-    if(!refresh&&!inside)return
+    // Se puede avanzar una calle sin volver a dibujar las seis caras del
+    // reflejo. Actualizar también al terminar, incluso con el coche parado.
+    const pending=probe && this.neighborhoodPending && !camera.studio
+    if(!refresh && !mirrors && !pending)return
     const nearby=camera.studio||this.neighborhood?.(car.x,car.z)||[]
+    const capture=refresh || pending && !this.neighborhoodPending
+    if(!capture && !mirrors)return
     const objects=nearby.concat(items.filter(o=>{
       if (!o.model || o.blend || o.hidden || o.ownCar || o.parked)return false
       const dx=o.model[12]-car.x,dz=o.model[14]-car.z
@@ -475,7 +525,7 @@ export class Renderer {
     this.environment(shader,time,light)
     shader.int('uTexture',0)
     shader.int('uDecal',2)
-    if(refresh){
+    if(capture){
       this.lastProbe={x:car.x,z:car.z,hour,time}
       const size=this.faceSize
       g.bindFramebuffer(g.FRAMEBUFFER,this.probeTarget)
@@ -491,7 +541,7 @@ export class Renderer {
         this.draw(objects.filter(o=>inReflection(o.box,eye,dir)),shader,frustum(matrix,eye))
       }
     }
-    if(inside){
+    if(mirrors){
       g.bindFramebuffer(g.FRAMEBUFFER,this.mirrorTarget)
       g.clear(g.COLOR_BUFFER_BIT|g.DEPTH_BUFFER_BIT)
       const views=mirrorViews(car,camera,this.width/this.height)
@@ -522,7 +572,17 @@ export class Renderer {
       }
     }
   }
-  render(items,camera,car,time,hour) {
+  // En Fluido, reservar parte del tiempo de construcción para el fotograma
+  // que puede reutilizar las sombras. Un giro rápido conserva el presupuesto
+  // habitual. El dibujo sigue decidiendo si hay que actualizar la luz.
+  cityBudget(camera,ms){
+    if(this.quality!==0 || ms>5 || camera.aerial || camera.room || camera.studio)return ms
+    const kept=this.keptShadow
+    if(!kept || kept.reused)return ms*.6
+    const center=shadowFocus(camera,unit(diff(camera.target,camera.eye)),50)
+    return sameArea(kept,center,50)?ms*1.4:ms
+  }
+  render(items,camera,car,time,hour,cabin) {
     const g=this.gl, w=this.width,h=this.height, light=lighting(hour,camera.room)
     this.drawCalls=this.triangles=0
     const {eye,target,fov}=camera
@@ -536,12 +596,12 @@ export class Renderer {
     const tan=Math.tan(fov*.5)
     const dir=light.sun, size=this.profile.shadow
     const radius=camera.aerial?Math.min(149,Math.max(46,camera.radius*.61)):camera.studio?10:camera.room?Math.min(42,camera.room.d*1.1):this.quality>1?68:50
-    const center=target.map((v,i)=>v+forward[i]*(camera.aerial || i===1?0:radius*.43))
+    const center=shadowFocus(camera,forward,radius)
     // «Fluido» renders the shadow map on alternate frames. The previous
     // map and its matrix stay valid while the view has barely moved.
     const kept=this.keptShadow
     const reuse=this.quality===0 && !camera.aerial && !camera.studio && !camera.room && kept && !kept.reused &&
-      kept.radius===radius && Math.hypot(center[0]-kept.center[0],center[1]-kept.center[1],center[2]-kept.center[2])<2 &&
+      sameArea(kept,center,radius) &&
       dir[0]*kept.dir[0]+dir[1]*kept.dir[1]+dir[2]*kept.dir[2]>.999999
     const shadowMatrix=reuse?kept.matrix:shadowProjection(center,dir,radius,size)
     if(reuse)kept.reused=true
@@ -552,7 +612,7 @@ export class Renderer {
     this.bindTexture(3,null)
     this.bindTexture(4,null)
     this.bindTexture(5,null)
-    if(!camera.room)this.captureSurroundings(items,camera,car,time,hour,light)
+    if(!camera.room)this.captureSurroundings(items,camera,car,time,hour,light,cabin)
     g.enable(g.DEPTH_TEST)
     g.depthFunc(g.LEQUAL)
     if(!reuse){

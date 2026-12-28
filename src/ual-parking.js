@@ -38,9 +38,10 @@ function bays(world,x,z,turn,n,solar=false){
   },n*1.3+6,287)
 }
 
-export function campusParking(world){
+export function* campusParking(world){
   for(const [x,z,n] of [[-77.156,147.226,32],[-82.81,166.773,28],[-85.35,186.036,26],[-91.767,204.592,21]])bays(world,x,z,.0123,n)
   for(const x of [254.748,322.16])for(let i=0;i<5;i++){
+    yield
     bays(world,x,-214.096+15.19*i-(x-221)*.0061,-.0056,23,true)
   }
   for(const v of [-214.141,-199.156])bays(world,171.79,v,.0067,14,true)

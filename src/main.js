@@ -35,11 +35,12 @@ import { SoftwareRenderer } from './software.js'
 import { Atlas, BigMap } from './map.js'
 import { Hud, byId, formatTime, write } from './hud.js'
 import { stopChoices, choiceTitle } from './choices.js'
-import { cleanRoute, courseKey, gameKey, gameKeyFor, penaltyKey, rayuelaKey, skateKey, snapshot, restorable, syncBest, syncPenalties, syncRayuela, syncSkate } from './partida.js'
+import { cleanRoute, courseKey, gameKey, gameKeyFor, penaltyKey, rayuelaKey, readGame, skateKey, snapshot, restorable, syncBest, syncPenalties, syncRayuela, syncSkate, writeGame } from './partida.js'
 import { startRayuela } from './rayuela.js'
 import { cancelPenalty, penaltyPress, startPenalties } from './penaltis.js'
 import { tours } from './tours.js'
 import { FramePacer, inMotion } from './ritmo.js'
+import { AdaptiveQuality } from './calidad.js'
 import { startSkate } from './monopatin.js'
 import { startCourse } from './circuito-canino.js'
 import { Input } from './input.js'
@@ -78,7 +79,7 @@ function keepGame(){
   const state=snapshot(sim)
   const text=state && JSON.stringify(state)
   if(text && text!==savedGame){
-    if(saveSetting(gameKeyFor(sim.city.map),state))savedGame=text
+    if(writeGame(gameKeyFor(sim.city.map),text))savedGame=text
     else if(!unsaved){
       unsaved=true
       hud.note('Este navegador no permite guardar la partida. Al cerrar se perderán la posición y los ajustes.',7000)
@@ -197,7 +198,7 @@ function showHour(){
 const step=()=>new Promise(resolve=>requestAnimationFrame(resolve))
 let opener=null
 let panel='',previousPanel='',busy=true,dirty=true,takingPhoto=false,software=false
-let lastTime=0,autoQ=autoLevel(),slow=0,frames=0,elapsed=0,scale=1
+let lastTime=0,frameWork=0,autoQuality=new AdaptiveQuality(autoLevel())
 let pending=null,controller=null,mapNotice='',changed=false,resetAsked=0
 let originalMap=null,activeKey=prefKey
 function rememberMap(map){
@@ -227,8 +228,11 @@ function loading(percent,message){
   write(byId('loadingNote'),message)
 }
 
+function selectedQuality(){
+  return prefs.quality==='auto'?autoQuality.level:Number(prefs.quality)
+}
 function applyQuality(){
-  const q=prefs.quality==='auto'?autoQ:Number(prefs.quality)
+  const q=selectedQuality()
   if(renderer.quality!==q)renderer.setQuality(q)
   if(sim)sim.traffic.quality=software?0:q
   resize()
@@ -236,7 +240,7 @@ function applyQuality(){
 function resize(){
   if(!renderer)return
   const w=Math.max(2,canvas.clientWidth),h=Math.max(2,canvas.clientHeight)
-  const dpr=Math.min(devicePixelRatio || 1,Math.sqrt(renderer.profile.pixels/(w*h)))*scale
+  const dpr=Math.min(devicePixelRatio || 1,Math.sqrt(renderer.profile.pixels/(w*h)))*autoQuality.scale
   const width=Math.max(2,Math.round(w*dpr)), height=Math.max(2,Math.round(h*dpr))
   if(canvas.width!==width || canvas.height!==height) {
     canvas.width=width;canvas.height=height
@@ -246,27 +250,20 @@ function resize(){
   hud.nextMini=0
   if (panel==='map')big.redraw()
 }
-function adaptive(dt) {
-  if (prefs.quality!=='auto' || dt<=0 || pace.idle || world.pending>0) return
-  elapsed+=dt;frames++
-  if (elapsed<2) return
-  const fps=frames/elapsed
-  frames=elapsed=0
-  if (fps<Math.min(software?15:28,pace.limit*.8)) slow++
-  else slow=0
-  if (slow<2) return
-  slow=0
-  if (autoQ>0) autoQ--
-  else if(scale>.69) scale*=.85
-  else return
-  applyQuality()
+function adaptive(dt){
+  if(prefs.quality!=='auto')return false
+  if(!lastTime || pace.idle || takingPhoto){
+    autoQuality.reset()
+    return false
+  }
+  if(autoQuality.sample(dt,frameWork,pace.limit,world.pending))applyQuality()
+  return autoQuality.reduced
 }
 
 // Share the deterministic construction sequence with the CLI and tests.
 // Yield at natural boundaries so painting and input can run during load.
 const pause=()=>globalThis.scheduler?.yield?globalThis.scheduler.yield():new Promise(resolve=>setTimeout(resolve,0))
-async function prepare(stages){
-  let start=performance.now()
+async function prepare(stages,start=performance.now()){
   for(const progress of stages){
     if(progress)loading(...progress)
     if(performance.now()-start<14)continue
@@ -274,8 +271,10 @@ async function prepare(stages){
     start=performance.now()
   }
 }
-// Fuera de chooseCity, para que el mapa no retenga la ciudad con la que se creó.
+// El mapa sobrevive a los cambios de ciudad. Sus acciones se crean aquí
+// para no conservar el ámbito de la primera llamada a chooseCity.
 const closeMap=()=>{changed=true;show('')}
+const openAlbum=()=>show('album')
 async function chooseCity(data) {
   if(data.heights)heights=data.heights
   if(heights && !data.heights)data={...data,heights}
@@ -283,6 +282,7 @@ async function chooseCity(data) {
   // El entoldado temporal del centro se retira al terminar el verano.
   const mes=new Date().getMonth()
   next.entoldado=options.has('toldos')?options.get('toldos')!=='0':mes>=5 && mes<=8
+  world?.clearViews()
   await prepare(city.prepare(data))
   try{await prepare(next.prepare(city,renderer))}
   catch(err){
@@ -335,9 +335,9 @@ async function chooseCity(data) {
   game.car.garage=prefs.garage
   game.fitCar()
   const savedGames=[gameKeyFor(data),gameKey].map(key=>{
-    const previous=readSetting(key,null)
+    const previous=readGame(key)
     const current=cleanRoute(previous,game)
-    if(current!==previous)saveSetting(key,current)
+    if(current!==previous)writeGame(key,JSON.stringify(current))
     return current
   })
   if(sim && (changed || sim.goal || sim.distanceWalked || sim.distanceDriven || sim.distanceScooted || sim.distanceCycled))game.resumeFrom(sim)
@@ -391,7 +391,7 @@ async function chooseCity(data) {
   }
   world?.dispose()
   sim=game;world=next;atlas=plan
-  if(!big)big=new BigMap(byId('atlas'),atlas,sim,{close:closeMap,hoy,album,openAlbum:()=>show('album')})
+  if(!big)big=new BigMap(byId('atlas'),atlas,sim,{close:closeMap,hoy,album,openAlbum})
   else big.update(atlas,sim)
   hud.bind(sim,atlas)
   await pause()
@@ -807,15 +807,14 @@ function settings(){
   byId('quality').value=prefs.quality
   byId('quality').onchange=e=>{
     prefs.quality=e.target.value
-    autoQ=software?1:autoLevel()
-    scale=1;frames=slow=elapsed=0
+    autoQuality=new AdaptiveQuality(software?1:autoLevel(),software)
     applyQuality();save()
   }
   byId('pacing').value=prefs.pacing
   byId('pacing').onchange=e=>{
     prefs.pacing=e.target.value
     pace.reset()
-    frames=slow=elapsed=0
+    autoQuality.reset()
     save()
   }
   const swatches=byId('finishes')
@@ -1165,22 +1164,31 @@ function savePenaltyPhoto(){
   }
 }
 
-function draw(dt,budget,preview=null) {
+function draw(dt,budget,preview=null,loadingSince=null) {
   const camera=preview||sim.viewpoint(dt,renderer.width/renderer.height,innerHeight)
   // Al guardar con K, terminar las fachadas igual que en una foto aérea.
-  const items=world.visible(camera,takingPhoto?Infinity:budget)
-  if(sim.drive && camera.inside && (dirty || Math.abs(dashboardTime-sim.time)>(Math.abs(sim.car.speed)>.05?.084:.5))){
+  if(takingPhoto)budget=Infinity
+  else if(renderer.cityBudget)budget=renderer.cityBudget(camera,budget)
+  const items=world.visible(camera,budget)
+  // Hay cámara en primera persona también a pie, en bici y en patinete.
+  // Solo la cabina del vehículo utiliza las imágenes de sus retrovisores.
+  const cabin=!!(sim.drive && camera.inside)
+  if(cabin && (dirty || Math.abs(dashboardTime-sim.time)>(Math.abs(sim.car.speed)>.05?.084:.5))){
     renderer.setNavigation(atlas.dashboard(sim,software))
     dashboardTime=sim.time
   }
   if(sim.exterior && !preview)huellas.draw(items,sim.huellas)
-  if(sim.exterior || preview)car.draw(items,sim.car,sim.drive&&camera.inside,sim.drive&&camera.hideActor,sim.transfer)
+  if(sim.exterior || preview)car.draw(items,sim.car,cabin,sim.drive&&camera.hideActor,sim.transfer)
   const context=preview?air.context():null
   if(!preview || context.near || camera.voyage)people.drawPlayer(items,sim,camera)
   if(preview && !context.near)people.drawSports(items,context.sports,camera,sim.time)
   trafficView.draw(items,context?.traffic??sim.traffic,context?.player??sim.player,sim.time,camera)
   if(!preview)hud.encounter()
-  renderer.render(items,camera,sim.car,sim.time,preview?camera.hour:sim.hour)
+  if(loadingSince!==null && software){
+    dirty=false
+    return prepare(renderer.firstFrame(items,camera,sim.car,sim.time,sim.hour,cabin),loadingSince)
+  }
+  renderer.render(items,camera,sim.car,sim.time,preview?camera.hour:sim.hour,cabin)
   dirty=false
   if(takingPhoto){
     takingPhoto=false
@@ -1242,16 +1250,20 @@ function frame(now) {
       // Use all elapsed time since the last simulation step, including
       // display refreshes skipped by the limiter.
       const dt=lastTime?Math.max(.001,(now-lastTime)/1000):1/60
+      // Solo cronometrar el trabajo mientras quede detalle por recuperar.
+      // Redimensionar antes de dibujar evita presentar un lienzo vacío.
+      const measure=!panel && adaptive(dt)
       lastTime=now
       if(!panel) {
+        const start=measure?performance.now():0
         if(keys.forward || keys.right || keys.turn)changed=true
         const elapsed=Math.min(dt,.1)
         sim.update(elapsed,keys)
         diaria.actualizar()
         sound.update(sim,keys)
         hud.update(elapsed)
-        adaptive(dt)
         draw(elapsed,dt<.023?5:3)
+        frameWork=measure?(performance.now()-start)/1000:0
       } else if(panel==='air'){
         drawAir(Math.min(dt,.1),keys)
       } else if(panel==='garage'){
@@ -1310,7 +1322,7 @@ async function start(){
   const bundled=embedded(retrying).catch(err=>{console.warn(err);return {loadError:err}})
   const resources=async gl=>{
     const light=options.has('ligero') || !options.has('hd') && (prefs.quality==='0' ||
-      prefs.quality==='auto' && (!gl || autoQ===0 || navigator.deviceMemory<=4))
+      prefs.quality==='auto' && (!gl || autoQuality.level===0 || navigator.deviceMemory<=4))
     const path=name=>(light && globalThis.ALMERIA_LIGHT?.[name])||globalThis.ALMERIA_FILES?.[name]||'assets/'+name+'.webp'
     byId('album').style.setProperty('--album-image','url("'+new URL(path('gente'),document.baseURI).href+'")')
     for(const nombre of laminas)byId('today').style.setProperty('--'+nombre,'url("'+new URL(path(nombre),document.baseURI).href+'")')
@@ -1331,7 +1343,7 @@ async function start(){
       if(gl && (!slowGPU || options.has('webgl'))) {
         const shaders=startShaders(gl)
         const surfaces=await resources(gl)
-        renderer=new Renderer(gl,surfaces,prefs.quality==='auto'?autoQ:Number(prefs.quality),shaders)
+        renderer=new Renderer(gl,surfaces,selectedQuality(),shaders)
         resize()
         canvas.addEventListener('webglcontextlost',e=>{
           e.preventDefault()
@@ -1348,9 +1360,9 @@ async function start(){
     if(gl && !renderer)gl.getExtension('WEBGL_lose_context')?.loseContext()
   }
   if(!renderer) {
-    software=true;autoQ=1
+    software=true;autoQuality=new AdaptiveQuality(1,true)
     canvas.hidden=true;canvas=byId('planB');canvas.hidden=false
-    renderer=new SoftwareRenderer(canvas,await resources(null),prefs.quality==='auto'?autoQ:Number(prefs.quality))
+    renderer=new SoftwareRenderer(canvas,await resources(null),selectedQuality())
     resize()
   }
   await pause()
@@ -1417,11 +1429,14 @@ async function start(){
   const first=sim.viewpoint(.1,renderer.width/renderer.height,innerHeight)
   // Terminar aquí el barrio de llegada, para que no se complete a la vista.
   for(const begin=performance.now();performance.now()-begin<1600;){
-    world.visible(first,28)
+    world.visible(first,16,true)
     if(!world.pending)break
     await pause()
   }
-  draw(.1,28)
+  // Incluir también el tiempo de preparar los objetos de la primera imagen.
+  await draw(.1,28,null,performance.now())
+  // Si cambió el tamaño durante la primera imagen, completar el nuevo encuadre.
+  if(dirty)draw(.1,28)
   loading(100,'Almería')
   await step()
   // La tarjeta gráfica se puede perder mientras se construye la ciudad.

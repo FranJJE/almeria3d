@@ -111,7 +111,9 @@ function health(site){
 }
 
 const basaltColor=0x514b44
-export function departments(world){
+export function* departments(world){
   forecourt(world,campusFrame(80,-60),lettersBlock,87,564)
+  yield
   forecourt(world,campusFrame(311.132,-53.138),health,75,511)
+  yield
 }

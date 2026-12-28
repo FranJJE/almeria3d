@@ -1,4 +1,5 @@
 import { EXTENT, unproject } from './geo.js'
+import { bytesFromBase64 } from './pack.js'
 
 // One fixed 2 x 2 mosaic, requested only on demand. No player coordinates
 // are included in network requests, even when panning or zooming the atlas.
@@ -40,7 +41,7 @@ export function validAerial(tiles) {
   try {
     return Array.isArray(tiles) && tiles.length===4 && tiles.every(t=>{
       if(typeof t!=='string' || t.length>6990508 || !t.startsWith('/9j/') || !/^[A-Za-z0-9+/=]+$/.test(t))return false
-      return checkJpeg(Uint8Array.from(atob(t.slice(0,87380)),c=>c.charCodeAt(0)))
+      return checkJpeg(bytesFromBase64(t.slice(0,87380)))
     })
   }catch{return false}
 }

@@ -103,9 +103,17 @@ class Interior {
   upload(renderer,time=0,state,hour){
     this.ensure()
     if(!this.handle) {
-      this.handle=[{mesh:renderer.upload(this.mesh),cast:true}]
+      // Algunas funciones de animación se crean en el mismo ámbito que
+      // las mallas. Al terminar la copia, soltar sus búferes de trabajo
+      // aunque una función conserve el objeto que se usó al construirlas.
+      const upload=m=>{
+        const mesh=renderer.upload(m)
+        if(mesh!==m)m.bytes=m.floats=m.indices=null
+        return mesh
+      }
+      this.handle=[{mesh:upload(this.mesh),cast:true}]
       if(this.roof.count){
-        const roof={mesh:renderer.upload(this.roof),cast:false}
+        const roof={mesh:upload(this.roof),cast:false}
         this.handle.push(roof)
         // El segundo vaso de Santa Isabel refleja las bóvedas en el agua.
         // Los dos motores comparten la misma malla y la liberan una sola vez.
@@ -117,9 +125,9 @@ class Interior {
         }
       }
       if(this.mobiles)for(const {mesh,motion,copies} of this.mobiles)
-        this.handle.push({mesh:renderer.upload(mesh),cast:true,motion,copies})
-      if(this.tiles?.count)this.handle.push({mesh:renderer.upload(this.tiles),blend:!!renderer.gl,floor:true})
-      if(this.glazing?.count)this.handle.push({mesh:renderer.upload(this.glazing),blend:true})
+        this.handle.push({mesh:upload(mesh),cast:true,motion,copies})
+      if(this.tiles?.count)this.handle.push({mesh:upload(this.tiles),blend:!!renderer.gl,floor:true})
+      if(this.glazing?.count)this.handle.push({mesh:upload(this.glazing),blend:true})
       this.mesh=this.roof=this.tiles=this.glazing=null
       this.mobiles=null
     }
@@ -135,6 +143,15 @@ class Interior {
     }
     if(this.reflection)items.push(this.reflection)
     return items
+  }
+  release(renderer){
+    if(!this.handle)return
+    // El reflejo de la piscina comparte la malla del techo.
+    for(const obj of this.handle)renderer.free(obj.mesh)
+    this.handle=this.reflection=null
+    this.obstacles.length=this.guests.length=0
+    this.storey=undefined
+    this.ready=false
   }
   drawMap(g,size,sim){
     const [u,v]=this.local(sim.player.x,sim.player.z)

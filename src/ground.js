@@ -101,13 +101,28 @@ function celdaFina(suelo,mesh,x,z,step,[a,b,c,d],[norte,sur,oeste,este],pinta){
     return suelo(x+i*paso,z+j*paso)
   }
   const punto=(i,j)=>[x+i*paso,cota(i,j),z+j*paso]
-  for(let j=0;j<n;j++)for(let i=0;i<n;i++){
-    const cell=[punto(i,j+1),punto(i+1,j+1),punto(i+1,j),punto(i,j)],[p,q,r,s]=cell
-    pinta(cell,unit([s[1]-r[1]+p[1]-q[1],2*paso,s[1]-p[1]+r[1]-q[1]]))
+  // Compartir los vértices interiores. Cada uno necesitaba cuatro consultas
+  // idénticas a la rasante en las pendientes junto a las vías.
+  const fila=j=>Array.from({length:n+1},(_,i)=>punto(i,j))
+  let arriba=fila(0)
+  for(let j=0;j<n;j++){
+    const abajo=fila(j+1)
+    for(let i=0;i<n;i++){
+      const cell=[abajo[i],abajo[i+1],arriba[i+1],arriba[i]],[p,q,r,s]=cell
+      pinta(cell,unit([s[1]-r[1]+p[1]-q[1],2*paso,s[1]-p[1]+r[1]-q[1]]))
+    }
+    arriba=abajo
   }
 }
 
 export function terrainMesh(city,x0,z0,size,near,mesh) {
+  for(const _ of terrainRows(city,x0,z0,size,near,mesh)){}
+}
+
+// Alrededor de la subida a la Alcazaba hay 96×96 celdas en una sola
+// tesela. Dar turno al resto del juego también al calcular las cotas y
+// los perfiles, antes de que haya un solo triángulo que dibujar.
+export function* terrainRows(city,x0,z0,size,near,mesh) {
   const land=city.land
   if(altaMar(land,x0,z0,size))return
   // A coarse cell spanning a sunken court would leave a visible gap at
@@ -129,7 +144,9 @@ export function terrainMesh(city,x0,z0,size,near,mesh) {
   const playaCable=land.front && x0<cala.box.x1 && x0+size>cala.box.x0 && z0<cala.box.z1 && z0+size>cala.box.z0
   const areas=playaCable?[cala,...(parques||[])]:parques
   const edges=contornos(areas,x0,z0,n,step)
+  const rows=Math.max(1,Math.floor(96/n))
   for (let j=0;j<=n;j++) for (let i=0;i<=n;i++) {
+    if(!i && j && j%rows===0)yield
     const x=x0+i*step,z=z0+j*step
     // La pendiente que decide el acabado es la del terreno sin hundir.
     const h=natural[j*(n+1)+i]=land.height(x,z,true)
@@ -138,11 +155,13 @@ export function terrainMesh(city,x0,z0,size,near,mesh) {
   const fino=near && !steps && city.net
   const filas=[],columnas=[]
   if(fino)for(let j=0;j<=n;j++)for(let i=0;i<=n;i++){
+    if(!i && j%rows===0)yield
     const x=x0+i*step,z=z0+j*step,k=j*(n+1)+i,h=heights[k]
     if(i<n)filas[k]=perfil(city,cota,x,z,step,0,h,heights[k+1])
     if(j<n)columnas[k]=perfil(city,cota,x,z,0,step,h,heights[k+n+1])
   }
   for (let j=0;j<n;j++) for (let i=0;i<n;i++) {
+    if(!i && j%rows===0)yield
     const x=x0+i*step,z=z0+j*step, k=j*(n+1)+i
     const a=heights[k], b=heights[k+1], c=heights[k+n+2],d=heights[k+n+1]
     if (Math.max(a,b,c,d)<-.8) continue
@@ -280,9 +299,18 @@ function sinMarcas(net,e){
 }
 
 export function roadMesh(city,parts,detail,mesh) {
+  for(const _ of roadSections(city,parts,detail,mesh)){}
+}
+
+// Las avenidas pueden cruzar la tesela de lado a lado. Repartir una misma
+// vía sin cortar sus marcas ni perder las cotas compartidas por las losas.
+export function* roadSections(city,parts,detail,mesh) {
   const {land}=city
   const white=0xe7e6d9
+  let first=true
   for (const {e,start,end} of parts) {
+    if(!first)yield
+    first=false
     const {road,len,from,to}=e, w=road.width*.5
     if(city.survey && road.hw==='pedestrian' && road.name==='Paseo Marítimo Carmen de Burgos' && e.a[0]<2348)continue
     const bays=city.parking.get(e.id)
@@ -387,6 +415,7 @@ export function roadMesh(city,parts,detail,mesh) {
       continue
     }
     for (let i=0;i<n;i++) {
+      if(i && i%3===0)yield
       const d0=mix(start,end,i/n), d1=mix(start,end,(i+1)/n)
       if (!foot && !road.parking) {
         for (let s of [-1,1]) {
@@ -493,6 +522,7 @@ export function roadMesh(city,parts,detail,mesh) {
     // Rounded caps fill the exterior wedges at bends, T-junctions and roundabouts.
     for (const [node,d] of [[from,0],[to,len]]) {
       if (d<start || d>end)continue
+      if(detail && !foot)yield
       const links=node.edges.filter(q=>!!(q.road.foot||q.vado)===foot)
       if(!foot && links.length===2 && !node.junction){
         const q=links[0]===e?links[1]:links[0]
@@ -513,8 +543,9 @@ export function roadMesh(city,parts,detail,mesh) {
         // Anillos concéntricos de loseta y, por fuera, el bisel.
         const n=16,rings=adapt?Math.max(1,Math.ceil(width/1.61)):1
         const escala=base[1]===M.paving?3.2:3.8,tono=loseta?base[0]:0xf6ece2
+        const centro=land.base(...node.p)
         const anillo=(r,y,bajo)=>Array.from({length:n+1},(_,i)=>{
-          const a=TAU*i/n,x=node.p[0]+Math.cos(a)*r,z=node.p[1]+Math.sin(a)*r,h=land.base(x,z)+y
+          const a=TAU*i/n,x=node.p[0]+Math.cos(a)*r,z=node.p[1]+Math.sin(a)*r,h=(r?land.base(x,z):centro)+y
           return bajo?[x,h,z,i*r/n,r/2]:[x,h,z,x/escala,z/escala]
         })
         const aros=Array.from({length:rings+1},(_,l)=>anillo(width*l/rings,pie))
@@ -626,6 +657,7 @@ export function roadMesh(city,parts,detail,mesh) {
       high-=4.5
     }
     if (major) {
+      if(detail)yield
       for (let i=1;i<lanes;i++) {
         const c=-w+road.width*i/lanes
         if (!road.oneway && lanes>=3 && i===lanes*.5) {

@@ -10,6 +10,8 @@ import { breeze } from './brisa.js'
 import { elevationFloors, elevationModules } from './balcones.js'
 
 const near=.115, levels=7, groupSize=64*3
+const opaque=(obj,mirror)=>!obj.blend && (!obj.hidden || mirror) && obj.mesh?.count
+const transparent=obj=>obj.blend && !obj.hidden && obj.mesh?.count
 const profiles=[
   {pixels:128000,near:70,far:186},
   {pixels:236000,near:90,far:249},
@@ -20,6 +22,8 @@ const white=[1,1,1,0],id=identity()
 const packed=(r,g,b)=>0xff000000|(Math.min(255,b)<<16)|(Math.min(255,g)<<8)|Math.min(255,r)
 function pixels(img) {
   if(img.bytes)return img.bytes
+  // La ortofoto ya está en un lienzo del tamaño que vamos a leer.
+  if(img.getContext)return img.getContext('2d').getImageData(0,0,img.width,img.height).data
   const c=document.createElement('canvas')
   c.width=img.width;c.height=img.height
   const ctx=c.getContext('2d',{willReadFrequently:true})
@@ -85,6 +89,12 @@ function batchBounds(v,idx,colors) {
 export class SoftwareRenderer {
   constructor(canvas,surfaces,q=1){
     this.ctx=canvas.getContext('2d',{alpha:false})
+    // Marcar como variables desde el primer dibujo las medidas y los
+    // búferes del perfil. Así V8 no tiene que volver a optimizar el dibujo
+    // de triángulos al cambiar de resolución por primera vez.
+    this.profile=null
+    this.inner=this.width=this.height=0
+    this.rgba=this.buf=this.z=this.covered=null
     this.setQuality(q)
     this.sky=surfaces.sky
     const sky=pixels(surfaces.sky)
@@ -183,11 +193,18 @@ export class SoftwareRenderer {
     this.maps[M.signLED]=this.maps[M.backlit]=this.maps[M.decal]
     this.vertex=new Float64Array(0)
     this.serial=0
+    // drawFrame asigna el tiempo antes de dibujar. Reservar desde aquí un
+    // número de coma flotante evita que V8 recompile el dibujo al pasar
+    // del instante inicial (0) a la primera fracción de segundo.
+    this.time=NaN
     this.poly=new Int32Array(4)
     this.color=new Float32Array(6)
+    this.tint=new Float64Array(4)
     this.mat=new Float64Array(12)
     this.flags=new Uint8Array(0)
     this.used=new Int32Array(0)
+    // Las imágenes se crean al entrar en la cabina o dar marcha atrás.
+    this.mirror=this.backupView=this.backupMap=this.navMap=null
   }
   setOrtho(image){
     this.maps[M.ortho]=image?mips(pixels(image),2048):null
@@ -232,16 +249,42 @@ export class SoftwareRenderer {
     gpu.c.set(mesh.data().vertices)
     gpu.bounds=batchBounds(gpu.v,gpu.idx,gpu.c)
   }
-  render(items,camera,car,time,hour){
-    const reverse=camera.inside && !camera.passenger && backing(car)
-    if(camera.inside && !camera.passenger && items.some(item=>item.ownCar && !item.hidden && !item.blend) &&
+  render(items,camera,car,time,hour,cabin=camera.inside){
+    this.prepareMirrors(items,camera,car,time,hour,cabin)
+    this.drawFrame(items,camera,car,time,hour)
+    this.ctx.putImageData(this.rgba,0,0)
+  }
+  // El navegador aún está optimizando el dibujo de la primera imagen.
+  // Ceder entre objetos y mostrarla de una vez, con las transparencias al final.
+  *firstFrame(items,camera,car,time,hour,cabin=camera.inside){
+    const image=this.rgba
+    if(cabin){
+      yield
+      if(image!==this.rgba)return
+    }
+    this.prepareMirrors(items,camera,car,time,hour,cabin)
+    yield
+    if(image!==this.rgba)return
+    this.beginFrame(camera,car,time,hour)
+    for(const visible of [opaque,transparent])for(const obj of items){
+      if(!visible(obj))continue
+      this.draw(obj)
+      yield
+      // Al girar el móvil se necesita el encuadre de la nueva pantalla.
+      if(image!==this.rgba)return
+    }
+    this.drawSky()
+    this.ctx.putImageData(image,0,0)
+  }
+  prepareMirrors(items,camera,car,time,hour,cabin){
+    const mirrors=cabin && !camera.passenger && items.some(item=>item.ownCar && !item.hidden && !item.blend)
+    const reverse=mirrors && backing(car)
+    if(mirrors &&
       (!this.mirror || reverse!==this.mirror.reverse || Math.abs(this.mirror.time-time)>(reverse?.074:.115) || Math.abs(this.mirror.hour-hour)>.1 ||
         Math.abs(car.x-this.mirror.x)+Math.abs(car.z-this.mirror.z)>5)){
       this.renderMirror(items,car,time,hour,camera)
     }
     this.maps[M.dashboard]=reverse && this.backupMap?this.backupMap:this.navMap
-    this.drawFrame(items,camera,car,time,hour)
-    this.ctx.putImageData(this.rgba,0,0)
   }
   renderMirror(items,car,time,hour,camera){
     const side=128,h=32
@@ -279,6 +322,12 @@ export class SoftwareRenderer {
     this.maps[M.mirror]=mips(view.sample,side)
   }
   drawFrame(items,camera,car,time,hour,mirror=false){
+    this.beginFrame(camera,car,time,hour)
+    for(const obj of items)if(opaque(obj,mirror))this.draw(obj)
+    for(const obj of items)if(transparent(obj))this.draw(obj)
+    this.drawSky()
+  }
+  beginFrame(camera,car,time,hour){
     const {eye,target,fov}=camera,w=this.width,h=this.height
     this.eye=eye
     this.cam=unit(diff(target,eye))
@@ -302,9 +351,6 @@ export class SoftwareRenderer {
     this.triangles=0
     this.z.fill(0)
     this.covered.fill(0)
-    for(const obj of items)if(!obj.blend && (!obj.hidden || mirror) && obj.mesh?.count)this.draw(obj)
-    for(const obj of items)if(obj.blend && !obj.hidden && obj.mesh?.count)this.draw(obj)
-    this.drawSky()
   }
   drawSky(){
     const {buf,z,cam,up,right,focal,hx,hy,width:w,height:h,clouds,covered}=this
@@ -436,9 +482,13 @@ export class SoftwareRenderer {
     }
   }
   draw(obj){
-    const {mesh}=obj,{v,idx,bounds}=mesh
+    const {mesh}=obj,{v,idx,bounds,c:colors,s:normals}=mesh
     const m=obj.model||id, {eye,cam,up,right,used,flags,mat:t,vertex:p}=this
-    this.tint=obj.tint||white;this.mesh=mesh;this.ownCar=obj.ownCar
+    // La pintura trae decimales y las luces suelen traer enteros. Un
+    // único formato para los dos evita reoptimizar shade en cada cambio.
+    const tint=obj.tint||white
+    this.tint[0]=tint[0];this.tint[1]=tint[1];this.tint[2]=tint[2];this.tint[3]=tint[3]
+    this.mesh=mesh;this.ownCar=obj.ownCar
     this.far=this.aerial?Math.max(obj.far||this.profile.far,this.aerial+155):obj.far||this.profile.far
     this.distant=obj.horizon
     this.model=m
@@ -451,34 +501,44 @@ export class SoftwareRenderer {
       t[j+4]=up[0]*x+up[1]*y+up[2]*z
       t[j+8]=cam[0]*x+cam[1]*y+cam[2]*z
     }
-    const serial=++this.serial
+    // Los vértices del objeto comparten la misma transformación. Leer las
+    // tres filas una vez por dibujo, también en las cámaras de los espejos.
+    const xx=t[0],xy=t[1],xz=t[2],xw=t[3]
+    const yx=t[4],yy=t[5],yz=t[6],yw=t[7]
+    const zx=t[8],zy=t[9],zz=t[10],zw=t[11]
+    const {sx,sy,fx,fy,hx,hy,focal,width,height,z:depthBuffer}=this
+    const maxDepth=this.far*1.3,serial=++this.serial
+    // Las poses de vehículos y peatones también pueden quedar detrás
+    // de una pared. El radio local sirve si la transformación no amplía
+    // el grupo en ninguno de los tres ejes de la cámara. Dar margen al
+    // redondeo de las matrices de precisión simple.
+    const testDepth=m===id || xx*xx+xy*xy+xz*xz<=1.00001 && yx*yx+yy*yy+yz*yz<=1.00001 &&
+      zx*zx+zy*zy+zz*zz<=1.00001
     for(let ix=0,bin=0;ix<idx.length;ix+=groupSize,bin+=4){
       const bx=bounds[bin],by=bounds[bin+1],bz=bounds[bin+2],rad=bounds[bin+3]
-      const depth=bx*t[8]+by*t[9]+bz*t[10]+t[11]
-      if(depth+rad<near || (m===id && depth-rad>this.far*1.3 && depth+rad<2000) ||
-        Math.abs(bx*t[0]+by*t[1]+bz*t[2]+t[3])>depth*this.sx+rad*this.fx ||
-        Math.abs(bx*t[4]+by*t[5]+bz*t[6]+t[7])>depth*this.sy+rad*this.fy)continue
-      // Static batches already hidden by a closer wall do not need any
-      // vertex transforms. Bound the perspective projection by a box around
-      // the sphere, rounded outwards. Include glass in the test only as an
-      // object being tested. It never writes opaque depth.
-      if(m===id && depth>rad+near && rad*this.focal<27*(depth-rad)){
-        const x=bx*t[0]+by*t[1]+bz*t[2]+t[3]
-        const y=-(bx*t[4]+by*t[5]+bz*t[6]+t[7])
-        const closest=this.focal/(depth-rad),farthest=this.focal/(depth+rad)
-        const left=Math.max(0,Math.ceil(this.hx+(x-rad)*(x<rad?closest:farthest)-.501))
-        const right=Math.min(this.width,Math.ceil(this.hx+(x+rad)*(x< -rad?farthest:closest)-.499))
+      const depth=bx*zx+by*zy+bz*zz+zw
+      if(depth+rad<near || (m===id && depth-rad>maxDepth && depth+rad<2000) ||
+        Math.abs(bx*xx+by*xy+bz*xz+xw)>depth*sx+rad*fx ||
+        Math.abs(bx*yx+by*yy+bz*yz+yw)>depth*sy+rad*fy)continue
+      // Comprobar el rectángulo completo antes de transformar los vértices.
+      // El cristal se puede descartar, pero nunca escribe profundidad opaca.
+      if(testDepth && depth>rad+near && rad*focal<27*(depth-rad)){
+        const x=bx*xx+by*xy+bz*xz+xw
+        const y=-(bx*yx+by*yy+bz*yz+yw)
+        const closest=focal/(depth-rad),farthest=focal/(depth+rad)
+        const left=Math.max(0,Math.ceil(hx+(x-rad)*(x<rad?closest:farthest)-.501))
+        const right=Math.min(width,Math.ceil(hx+(x+rad)*(x< -rad?farthest:closest)-.499))
         if(left>=right)continue
-        const top=Math.max(0,Math.ceil(this.hy+(y-rad)*(y<rad?closest:farthest)-.501))
-        const bottom=Math.min(this.height,Math.ceil(this.hy+(y+rad)*(y< -rad?farthest:closest)-.499))
+        const top=Math.max(0,Math.ceil(hy+(y-rad)*(y<rad?closest:farthest)-.501))
+        const bottom=Math.min(height,Math.ceil(hy+(y+rad)*(y< -rad?farthest:closest)-.499))
         if(top>=bottom)continue
         const iz=1.00001/(depth-rad)
         // Si el centro está a la vista no merece la pena recorrer el rectángulo.
-        if(this.z[((top+bottom)>>1)*this.width+((left+right)>>1)]>iz){
+        if(depthBuffer[((top+bottom)>>1)*width+((left+right)>>1)]>iz){
           let covered=true
           scan:for(let row=top;row<bottom;row++){
-            const end=row*this.width+right
-            for(let index=row*this.width+left;index<end;index++)if(this.z[index]<=iz){
+            const end=row*width+right
+            for(let index=row*width+left;index<end;index++)if(depthBuffer[index]<=iz){
               covered=false;break scan
             }
           }
@@ -492,27 +552,27 @@ export class SoftwareRenderer {
           const index=idx[l]
           if(used[index]===serial)continue
           used[index]=serial
-          const k=index*7,i=index*8,mat=mesh.c[index*28+15]
+          const k=index*7,i=index*8,mat=colors[index*28+15]
           let x=v[k],y=v[k+1],z=v[k+2]
           if(mat===M.fountain){
             const wave=.5+.5*Math.sin(this.time*2.08-v[k+5]*.46)
             y-=v[k+6]*.81*(1-wave*wave)
           }else if(mat===M.pennant || mat===M.linen){
-            const j=index*28,nx=mesh.s[j+12],ny=mesh.s[j+13],nz=mesh.s[j+14]
+            const j=index*28,nx=normals[j+12],ny=normals[j+13],nz=normals[j+14]
             const worldX=x*m[0]+y*m[4]+z*m[8]+m[12],worldY=x*m[1]+y*m[5]+z*m[9]+m[13]
             const worldZ=x*m[2]+y*m[6]+z*m[10]+m[14]
             const wave=breeze(worldX,worldY,worldZ,this.time,v[k+(mat===M.pennant?5:6)])
             const d=wave/Math.hypot(nx,ny,nz)
             x+=nx*d;y+=ny*d+.157*wave;z+=nz*d
           }
-          const d=x*t[8]+y*t[9]+z*t[10]+t[11]
-          const u=x*t[0]+y*t[1]+z*t[2]+t[3], r=x*t[4]+y*t[5]+z*t[6]+t[7]
+          const d=x*zx+y*zy+z*zz+zw
+          const u=x*xx+y*xy+z*xz+xw, r=x*yx+y*yy+z*yz+yw
           p[i]=u;p[i+1]=r;p[i+2]=d
-          const oc=(u<-this.sx*d?1:0)|(u>this.sx*d?2:0)|(r<-this.sy*d?4:0)|(r>this.sy*d?8:0)|(d<near?16:0)
+          const oc=(u<-sx*d?1:0)|(u>sx*d?2:0)|(r<-sy*d?4:0)|(r>sy*d?8:0)|(d<near?16:0)
           flags[index]=oc
           if(d>=near){
             const iz=1/d
-            p[i+3]=this.hx+u*this.focal*iz;p[i+4]=this.hy-r*this.focal*iz
+            p[i+3]=hx+u*focal*iz;p[i+4]=hy-r*focal*iz
             p[i+5]=iz;p[i+6]=v[k+5]*iz;p[i+7]=v[k+6]*iz
           }
         }
@@ -628,7 +688,8 @@ export class SoftwareRenderer {
       else power=.3+night*1.35
     }
     if(mat===M.green || mat===M.red || mat===M.amber){
-      const on=M[signalColor(this.time,v[a*7+5])]===mat
+      const color=mat===M.red?'red':mat===M.green?'green':'amber'
+      const on=signalColor(this.time,v[a*7+5])===color
       if(on)power=1.57
       else {r*=.23;g*=.23;bl*=.23}
     }

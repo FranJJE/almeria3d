@@ -174,11 +174,13 @@ function carPark(city,m){
       letters(m,'P  ·  ENTRADA',[0,10.38,.331],[1,0],8.41,1.09)
     })
 }
-export function supermarket(world){
+export function* supermarket(world){
   const city=world.city,x=1808,z=-150
   if(city.survey){
     mediterraneoStore(world,storeSign,trolleys)
+    yield
     parkingStands(world,trolleys)
+    yield
     parkingGates(world)
     petrol(world,storeSign)
     return
@@ -202,7 +204,9 @@ export function supermarket(world){
     }
   }
   if(city.map.source==='local'){
+    yield
     carPark(city,m)
+    yield
     fillingStation(city,m)
   }
   if(m.n)world.attachLandmark(x,z,m,242,1100,.34)

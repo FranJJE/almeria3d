@@ -214,9 +214,10 @@ export class ParkedCars {
     if(detail&&!p.rank)shadow.at(p.model,()=>shadow.floor(0,.039,0,3.519,6.73,0x151619,M.shade))
     return p
   }
-  draw(items,parked,eye,dx,dz,cutoff,target=null){
+  draw(items,parked,eye,dx,dz,cutoff,target=null,from=null){
     const low=this.renderer.quality===0
     const threshold=low?39:73
+    const detail=15.2+this.renderer.quality*4.3
     for(const o of parked){
       if(o.departed)continue
       const x=o.x-eye[0],z=o.z-eye[2]
@@ -226,10 +227,12 @@ export class ParkedCars {
       const hidden=outOfView(x*dx+z*dz,d,cutoff,4.728),cast=view<(target?153:94)
       if(hidden && !cast)continue
       const depth=target?Math.hypot(d,eye[1]-o.box[1]):d
-      if(!hidden && depth<15.2+this.renderer.quality*4.3){
+      if(!hidden && depth<detail){
         this.fleet.draw(items,o,o.model,vehiclePaints[o.variant],true)
         continue
       }
+      if(from && !hidden && depth<detail+this.fleet.gap && d<len2(o.x-from[0],o.z-from[2]))
+        this.fleet.approach(o.modelId??o.variant,vehiclePaints[o.variant],depth-detail)
       const mesh=(!hidden && depth<threshold?this.close:this.far)[o.variant]
       items.push({mesh,model:o.model,box:o.box,cast,hidden,parked:true})
     }

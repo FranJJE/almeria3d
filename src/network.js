@@ -57,6 +57,9 @@ function* splitWays(roads, split) {
       }
       grid.insert(seg,box)
       list.push(seg)
+      // Antes de emitir el primer tramo hay que conocer sus cruces
+      // también con las últimas calles del plano aproximado.
+      if(list.length%384===0)yield
     }
   }
   yield* list
@@ -109,7 +112,9 @@ export class Network {
     const split=map.source!=='osm'
     const entire=[0,1]
     let progress=0
-    for (const {a,b,ts=entire,road} of splitWays(map.roads,split)) {
+    for (const segment of splitWays(map.roads,split)) {
+      if(!segment){yield;continue}
+      const {a,b,ts=entire,road}=segment
       if(++progress%768===0)yield
       if(ts.length>2)ts.sort((x,y)=>x-y)
       let from=nodeFor(a)
@@ -152,6 +157,7 @@ export class Network {
     yield* separateTracks(this,map.trackControls,map.cornerClearance)
     yield
     for (const item of this.names.values()) {
+      if(++progress%256===0)yield
       // A street can be split into many unrelated ways. Choose a real segment close to its centre.
       let x=0,z=0
       for (const e of item.edges) {
@@ -167,13 +173,25 @@ export class Network {
     }
     this.streets=[...this.names.values()].sort((a,b)=>b.len-a.len)
     yield
+    const automatic=!this.imported || !map.crossings?.length
     for (const n of this.nodes) {
-      const ways=n.edges.filter(e=>!e.road.foot)
-      n.junction=ways.length>2 || (ways.length===2 && ways[0].road.name!==ways[1].road.name &&
-        Math.abs(ways[0].dx*ways[1].dx+ways[0].dz*ways[1].dz)<.8)
-      n.axis=ways.sort((a,b)=>b.road.width-a.road.width)[0]
-      n.roundabout=ways.some(e=>e.road.roundabout)
-      n.signal=n.junction && !n.roundabout && (!this.imported || !map.crossings?.length) && ways.some(e=>e.road.major)
+      if(n.id%2048===0)yield
+      // Un único recorrido por cruce. A igualdad de ancho manda la
+      // primera calzada, como en la ordenación estable de las vías.
+      let first,axis,count=0,junction=false,roundabout=false,major=false
+      for(const e of n.edges){
+        if(e.road.foot)continue
+        if(!count)first=e
+        else if(count>=2 || first.road.name!==e.road.name && Math.abs(first.dx*e.dx+first.dz*e.dz)<.8)junction=true
+        if(!axis || e.road.width>axis.road.width)axis=e
+        if(e.road.roundabout)roundabout=true
+        if(e.road.major)major=true
+        count++
+      }
+      n.junction=junction
+      n.axis=axis
+      n.roundabout=roundabout
+      n.signal=junction && !roundabout && automatic && major
     }
     yield
     const crossings=map.crossings||[]
@@ -184,6 +202,7 @@ export class Network {
     // A divided avenue can have two nodes at a single signalised junction.
     // Use one signal cycle across the central reservation.
     for(const e of this.edges){
+      if(e.id%4096===0)yield
       const a=e.from
       let b=e.to,span=e.len,link=e
       if(span>27 || !a.signal || e.road.foot || !e.road.name)continue
