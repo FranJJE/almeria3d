@@ -24,7 +24,8 @@ Las casillas recogen trabajo comprobable. Al cerrar una, anotar en el [registro]
 | --- | --- | --- |
 | [Memoria al volver al mismo sitio](#santa-rita-la-plaza-del-zapillo-y-el-patio-de-altamira) | En WebGL, 40,85 MiB menos de búferes de JavaScript y 8,02 MiB menos de mallas. Ambas cifras se estabilizaron tras dos vueltas. | Contrastar el consumo total en un teléfono físico. |
 | [Entrada en la partida](#primera-imagen-del-html-por-software) | La pausa más larga durante la primera llegada al Anexo por software bajó de 355 a 96 ms. | Reducir la espera total y las pausas de más de 50 ms, también [en la web con caché](#entrada-con-los-cambios-de-texturas-y-modelos). |
-| [Partidas de 30 segundos](#dibujo-por-software-en-la-pista-del-anexo) | En el Anexo por software, la mediana subió de 26,7 a 28,9 fps. En el Paseo Marítimo, WebGL sostuvo 30 fps de media con pantalla táctil emulada. | Probar el mismo recorrido en el móvil y revisar [la calidad automática](#14-ajustar-la-calidad-automática) en escenas exigentes. |
+| [Partidas de 30 segundos](#dibujo-por-software-en-la-pista-del-anexo) | En el Anexo por software, la mediana subió de 26,7 a 28,9 fps. En el Paseo Marítimo, WebGL sostuvo 30 fps de media con pantalla táctil emulada. | Probar el mismo recorrido en un móvil físico. |
+| [Calidad automática](#calidad-automática--28-de-diciembre-de-2026) | Por software, de 26,3 a 28,6 fps y de 135 a 64 intervalos de más de 50 ms al pasar de la cabina a la playa. En WebGL con tacto emulado se recuperó la resolución inicial. | Comprobar la temperatura y la autonomía en un móvil de gama media. Medir el coste del tráfico y los primeros coches que se ven de cerca. |
 
 ### 1.1. Evitar tirones en movimiento
 
@@ -61,7 +62,7 @@ Los tiempos están en milisegundos. `p50`, `p95` y `p99` describen el tiempo tot
 
 1. Ejecutar `npm run medir` y abrir **Almeria-fluidez.html** en el navegador del dispositivo. La copia contiene el mapa, las texturas y el juego. El medidor queda fuera del HTML normal y de la web. Usar el mismo dispositivo, recorrido, hora, calidad y límite de fotogramas en ambas versiones.
 2. Elegir destino y ajustar los gráficos antes de empezar. En la pausa, pulsar **Medir 30 s de juego**. La partida se reanuda. Conducir desde la calle de la Reina hacia la Alcazaba, girar, mirar atrás y cambiar de cámara. Mantener el tráfico y los faros encendidos en una segunda pasada nocturna.
-3. Esperar al aviso y volver a la pausa. Apuntar los fps, la mediana, los percentiles, el máximo y los intervalos de más de 50 ms. El perfil y la resolución corresponden al final de la prueba. En modo Automático pueden cambiar durante la partida. Los datos se muestran en el dispositivo y se pierden al cerrar la página.
+3. Esperar al aviso y volver a la pausa. Apuntar los fps, la mediana, los percentiles, el máximo y los intervalos de más de 50 ms. El informe indica el perfil y la resolución al terminar. Si cambiaron, muestra además cómo empezó la prueba, cuántos cambios hubo y el mínimo si fue inferior a ambos extremos. Evitar girar la pantalla durante la medición, porque eso también puede cambiar la resolución. Los datos se muestran en el dispositivo y se pierden al cerrar la página.
 4. Repetir tras un viaje rápido al Zapillo. Una prueba interrumpida por un menú o un cambio de aplicación se cancela. Para probar una foto mientras carga el barrio, hacer una pasada aparte.
 
 El medidor registra el intervalo entre dos llamadas completadas al motor de dibujo. Incluye la simulación, la espera del limitador y los retrasos del navegador. La GPU puede seguir trabajando al volver de la llamada, así que no mide el instante exacto en que la pantalla presenta la imagen.
@@ -114,9 +115,17 @@ La tabla de preparación de `npm run memoria` permite localizar el coste de cada
 
 ### 1.4. Ajustar la calidad automática
 
-- [ ] Medir cómo responde Automático al entrar en una escena costosa y al salir. Separar una carga puntual de una bajada sostenida de rendimiento.
-- [ ] Ensayar una recuperación gradual del detalle cuando sobre tiempo de forma sostenida. Evitar cambios repetidos entre dos niveles. Respetar los perfiles manuales y el ahorro al quedarse quieto.
-- [ ] Comparar la legibilidad de señales y caras y el tiempo de respuesta de los controles durante una sesión larga.
+- [x] Medir cómo responde Automático al entrar en una escena costosa y al salir. Separar una carga puntual de una bajada sostenida de rendimiento.
+- [x] Ensayar una recuperación gradual del detalle cuando sobre tiempo de forma sostenida. Evitar cambios repetidos entre dos niveles. Respetar los perfiles manuales y el ahorro al quedarse quieto.
+- [x] Comparar la legibilidad de señales y caras y el tiempo de respuesta de los controles durante una sesión larga.
+
+**Cómo se decide.** Automático parte de Fluido si el navegador identifica el tacto como control principal, de Equilibrado en un PC con menos de seis procesadores lógicos disponibles o de Alto en el resto. Si se usa el dibujo por software, empieza en Equilibrado. Ese perfil es el máximo de la partida. Los perfiles elegidos a mano mantienen su resolución y su distancia de dibujo al mismo tamaño de ventana.
+
+- **Bajar.** Se necesitan dos tramos lentos de dos segundos. Se descarta el peor intervalo de cada tramo. Si los últimos 750 ms ya van bien, se espera un tramo más. En WebGL el umbral es de 28 fps, o 24 con Ahorro. Por software se baja de Equilibrado a Fluido por debajo de 24 fps y se reduce la resolución por debajo de 15. Cada reducción de resolución conserva el 85 % de cada lado, con un máximo de tres reducciones.
+- **Recuperar.** Se necesitan seis tramos seguidos con margen. Con Ahorro se exigen al menos 28,5 fps y con los demás límites, 48. Cuentan todos los intervalos y ninguno puede alcanzar 100 ms. La simulación y el envío del dibujo deben ocupar de media menos del 60 % del tiempo disponible para subir la resolución, o del 45 % para subir de perfil. Se toma como referencia un máximo de 60 fps. El dibujo de WebGL puede terminar más tarde.
+- **Comprobar la subida.** Durante los tres tramos siguientes se comprueba la cadencia. Si baja de 27,6 fps con Ahorro o de 40 con los demás límites, se vuelve al escalón anterior. Para reintentar ese paso se espera un minuto de juego, dos tras el segundo fallo y cuatro a partir del tercero. Se puede recuperar antes un paso inferior.
+
+La pausa, el reposo del limitador y una foto interrumpen las rachas. Se omiten los intervalos con trabajo pendiente de la ciudad y se corta la racha de lentitud si la carga continúa más de medio segundo. La adaptación no se guarda en la partida. Para probar las decisiones con un reloj simulado, ejecutar `node --test tests/calidad.test.mjs tests/ritmo.test.mjs`.
 
 ### 1.5. Tráfico, peatones y edificios lejanos
 
@@ -357,7 +366,7 @@ Medianas de tres partidas por versión en el mismo núcleo. Se alternaron las do
 | `8ff87cf` | 28,8 | 41,0 | 55,9 | 75,2 | 10 |
 | `0296c77` | 28,9 | 40,9 | 53,9 | 74,5 | 12 |
 
-El cambio de matrices mejoró los fps y el p95, pero empeoró el p99. Al evitar dibujar los retrovisores a pie se redujeron las pausas largas. La mediana de intervalos de más de 50 ms pasó de 15 a 10 y terminó en 12. Las tres partidas de `0296c77` dieron 28,9, 29,0 y 28,9 fps. El medidor se activa desde la pausa una vez iniciada la partida y no recoge el primer paso de simulación. Por software aún no se alcanzan los 30 fps en esta escena. Al revisar [la calidad automática](#14-ajustar-la-calidad-automática), comprobar también el ritmo de presentación de las imágenes cuando el dibujo tarda cerca de 33 ms.
+El cambio de matrices mejoró los fps y el p95, pero empeoró el p99. Al evitar dibujar los retrovisores a pie se redujeron las pausas largas. La mediana de intervalos de más de 50 ms pasó de 15 a 10 y terminó en 12. Las tres partidas de `0296c77` dieron 28,9, 29,0 y 28,9 fps. El medidor se activa desde la pausa una vez iniciada la partida y no recoge el primer paso de simulación. Por software aún no se alcanzan los 30 fps en esta escena. La siguiente prueba incluye [el ritmo de la pantalla](#ritmo-de-la-pantalla) cuando el dibujo tarda cerca de 33 ms.
 
 #### Primera imagen del HTML por software
 
@@ -374,3 +383,60 @@ En `0296c77` el motor cede el hilo entre objetos antes de mostrar la primera ima
 **Ortofoto del horizonte.** El motor por software lee el lienzo del mosaico directamente. Así evita un segundo lienzo de 2048 × 2048, equivalente a 16 MiB de píxeles RGBA. Los 4.194.304 píxeles coincidieron en tres comparaciones. Se descartó mantener los cuatro JPEG como `ImageBitmap` porque en las pruebas la composición del fondo llegó a retrasarse hasta después de empezar a jugar. La lectura del lienzo todavía puede superar 50 ms.
 
 **Comprobación de `0296c77`.** Se generaron la web, el HTML portátil y la copia con medidor. Con Node.js 22.23.2, `npm test` superó las 1.787 pruebas sin omisiones, incluidas las que necesitan la cartografía comprimida.
+
+### Calidad automática · 28 de diciembre de 2026
+
+Se compararon `c9c9f99` y `cc63f41` en Chromium sin descargas, con el mapa incluido, texturas ligeras, tráfico y cámara estable a las 18:30. Salvo donde se indica, se eligieron gráficos en Automático y fotogramas en Ahorro. En el Intel Core 7 240H se usó un perfil temporal por partida, con prioridad baja, un límite de 1700 MiB para la prueba y sin intercambio. Se ejecutó una sola partida cada vez. Se cronometra hasta el final de la llamada de dibujo, con el navegador en primer plano. La respuesta a una tecla o a la palanca va desde que la página recibe la entrada hasta que termina el primer dibujo que la usa. Falta el tiempo de presentación en la pantalla.
+
+#### Ritmo de la pantalla
+
+Al redondear las marcas de tiempo a décimas de milisegundo, un refresco llegaba unas veces 0,63 ms antes del plazo y otras 0,67 ms. El limitador saltaba un refresco y lo compensaba en el siguiente. Con el cambio de `5290f46`, después de llegar tarde se reduce la tolerancia al adelanto. Al reproducir **las mismas marcas** de un tramo de 22 segundos de playa, los intervalos de 50 ms bajaron de 13 a 2 y los de 16,7 ms de 11 a 1. Los tres intervalos de 67 ms se mantuvieron. Esta comparación mide la decisión de dibujar, antes de contar el trabajo del motor.
+
+Con un reloj simulado de 90 Hz, un refresco cada 11,111 ms redondeado a décimas durante tres minutos, el límite de Ahorro dio 30 fps en ambas versiones. El número de intervalos que se desviaron más de 1 ms respecto a los 33,3 ms previstos bajó de 133 a 1. Las pruebas automáticas de `b307cdc` cubren el redondeo en pantallas de 60, 90 y 120 Hz, una pausa aislada de 320 ms y varios intentos de recuperar un perfil.
+
+#### De la cabina a la playa por software
+
+Tres partidas por versión, en un solo núcleo y en una ventana de 640 × 360. Se abrió `?real&offline&cpu&ligero&lugar=36&vista=Cien`. A los tres segundos se usó la visita del juego para situarse en Carrefour, en la vista Conductor del lugar 30. Se alternaron las flechas de dirección con el coche parado. Tras 13 s se volvió a la pista del Anexo durante 13 s y después a la pasarela del Zapillo (`lugar=4&vista=Arena`) durante 24 s. A pie se alternaron **A** y **D**, unos 244 ms cada 840 ms. Se mantuvo la primera persona al salir del coche. Los desplazamientos y los instantes de pulsación varían algo entre partidas. En este recorrido no se añadieron esperas artificiales.
+
+Cada celda recoge la mediana de tres partidas. Los fps salen de los intervalos entre dibujos terminados. El recorrido completo incluye los dos cambios de lugar. Los percentiles y el máximo se expresan en milisegundos.
+
+| Tramo | fps | p95 | p99 | Máximo | Intervalos de más de 50 ms |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Cabina, 13 s | 19,6 → 24,9 | 71,5 → 57,5 | 91,8 → 79,0 | 114,6 → 101,6 | 111 → 54 |
+| Últimos 6,5 s de cabina | 19,9 → 29,0 | 58,2 → 42,0 | 97,9 → 52,6 | 114,6 → 81,5 | 50 → 2 |
+| Pista del Anexo, 13 s | 26,8 → 29,8 | 40,5 → 37,2 | 58,2 → 49,5 | 100,9 → 78,3 | 6 → 3 |
+| Pasarela del Zapillo, 24 s | 29,8 → 29,9 | 43,4 → 38,9 | 57,7 → 49,3 | 74,6 → 66,8 | 17 → 6 |
+| Recorrido completo, unos 50 s | 26,3 → 28,6 | 54,0 → 48,7 | 73,2 → 62,6 | 123,4 → 101,6 | 135 → 64 |
+
+En `c9c9f99` se mantuvo Equilibrado a 640 × 360 incluso en la cabina. En `cc63f41` la escena pasó a Fluido a 477 × 268 entre 5,3 y 5,5 s después de entrar en la cabina. Siguió así en el Anexo y recuperó Equilibrado entre 13,8 y 14,0 s después de llegar a la playa. La mediana de tiempo desde la pulsación hasta el final del primer dibujo que usó esa entrada bajó de 34,2 a 30,6 ms en el recorrido completo. En la playa, el p95 de esa respuesta subió de 34,8 a 39,9 ms. La muestra por partida es pequeña, unas 30 pulsaciones en la playa. Quedan pausas largas y la cabina todavía no alcanza los 30 fps.
+
+**Coste del cambio.** Con `d07168f` ya se recuperaba la calidad, pero el primer cambio a Fluido provocaba una pausa. En una pasada con el registro de V8, cambiar los búferes llevó 0,9 ms y el dibujo siguiente 99,3 ms. El navegador volvía a optimizar el dibujo de triángulos. En `cc63f41` se inicializan las dimensiones y los búferes antes de la primera imagen para que puedan cambiar sin esa pausa. El intervalo de la bajada a Fluido pasó de 102,6 a 37,8 ms de mediana. En sentido contrario, la vuelta a Equilibrado tardó 37,1, 50,0 y 58,6 ms. La prueba de renderizado alterna dos perfiles y comprueba que vuelven el objeto lejano, los píxeles y la profundidad originales.
+
+**Límite predeterminado.** En otra pasada se dejó Fotogramas en Automático. En la playa, el perfil Fluido alcanzó 59,3 fps y el trabajo de simulación y dibujo ocupó 10,3 ms de media. Al apuntar a 60 fps se reservan más de 9 ms de los 16,7 ms disponibles para volver a Equilibrado, así que mantuvo Fluido. Al repetir el recorrido con Equilibrado fijo, el mismo tramo dio 58,7 fps y 12,8 ms de trabajo. Se conserva el margen por prudencia. Con Ahorro hay 33,3 ms por imagen y en esa playa sí recuperó Equilibrado en las tres pasadas.
+
+**Control con Fluido fijo.** Al repetir los [900 pasos del Anexo](#dibujo-por-software-en-la-pista-del-anexo) coincidieron las 900 posiciones, las cámaras y las seis capturas de `0296c77`. Solo en los pasos 106 y 129 varió el número de triángulos mientras se preparaba la ciudad. La cola de trabajo se vació. En esta pasada se tardó una media de 31,20 ms por paso frente a 31,76 ms antes. El máximo subió de 66,7 a 68,4 ms. Este recorrido usa pasos fijos de 1/30 s y deja fuera el limitador y los cambios de calidad.
+
+#### Recuperación con WebGL
+
+Se usó la gráfica Intel integrada. Para medir las decisiones de Automático sin sobrecargar el equipo, una copia de prueba retrasó la solicitud del siguiente fotograma. Primero se añadió una espera aislada de 910 ms y luego varias de 83 ms, que dieron unos 11 fps. Las esperas se retiraron durante la recuperación. Estas pruebas permiten observar cómo reacciona el juego a una caída de cadencia. La carga térmica de un teléfono real sigue pendiente.
+
+- **Paseo Marítimo** (`lugar=4&vista=Carril`). Con pantalla táctil emulada, el parón aislado dejó la imagen a 1357 × 627. En una pasada con el límite predeterminado de hasta 60 fps, el tramo lento hizo que bajara a 1153 × 533 y recuperó 1357 × 627 a los 13,6 s de retirar la espera. En los 22 s de recuperación hubo 59,4 fps de media y ningún intervalo de más de 50 ms.
+- **Ajustes manuales y reposo.** Tras la bajada a 1153 × 533, el juego mantuvo ese tamaño durante 16 s sin tocar los controles. Ahorro pasó de 30 a 15 fps a los seis segundos. Al seleccionar a mano Fluido y Equilibrado se mantuvieron respectivamente 1357 × 627 y 1624 × 750 incluso durante las esperas añadidas. Al volver a Automático se recuperó la resolución de partida.
+- **Perfiles de PC.** En una ventana de 960 × 540 se indicaron ocho procesadores lógicos al navegador para partir de Alto sin levantar los límites de recursos. En una pasada que alcanzó Fluido se recuperó primero Equilibrado y luego Alto. En otra, con el barrio ya construido y siete segundos de caída simulada, bajó a Equilibrado a los 4,1 s. Evitó una segunda bajada cuando la escena ya iba bien y volvió a Alto en 13,3 s.
+
+#### Rótulos, caras y palanca táctil en Manuel Azaña
+
+Se abrió `?real&offline&webgl&ligero&lugar=43&vista=Escaparates` con pantalla táctil emulada de 812 × 375, densidad doble y Ahorro. Tres partidas de unos 163 s por versión, invirtiendo el orden en la segunda pareja. Tras el parón aislado se mantuvieron las esperas añadidas durante 14,2 s y se dejaron 50 s para recuperar detalle. Se alternaron toques emulados a ambos lados de la palanca. Se repitió la visita con el personaje de cara a la cámara para comparar el mismo encuadre. Después de 14 s sin tocar la pantalla se volvió a mover la palanca durante 68 s.
+
+En las dos versiones se llegó a 833 × 385. En `c9c9f99` se mantuvo ese tamaño hasta el final. En `cc63f41` se recuperaron sucesivamente 980 × 453, 1153 × 533 y 1357 × 627. En las tres partidas se recuperó la resolución de partida entre los 37,7 y los 37,9 s del tramo de 50 s, sin volver a reducirla. Se distinguen mejor el contorno de las letras de **Cafetería Hazaña** y los ojos del personaje. La postura varía ligeramente entre fotos. Para el rótulo fijo se midió la diferencia absoluta media por canal de color respecto a la primera imagen de cada partida. En el rectángulo de 205 × 98 píxeles desde (692, 245) de la captura de 1624 × 750, la mediana de esa diferencia fue de 8,49 sobre 255 con la versión anterior y de 0,08 con la nueva.
+
+Medianas de las tres partidas por versión. En estos dos tramos ya se habían retirado las esperas artificiales. En los 68 s finales no hubo cambios de resolución.
+
+| Tramo | fps | p95 (ms) | p99 (ms) | Máximo (ms) | Intervalos de más de 50 ms | p95 del toque (ms) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Recuperación, 50 s | 29,99 → 29,99 | 38,1 → 37,3 | 48,6 → 38,7 | 56,2 → 50,4 | 14 → 1 | 35,4 → 34,3 |
+| Tras el reposo, 68 s | 29,96 → 29,95 | 36,7 → 37,6 | 49,9 → 39,3 | 130,5 → 116,6 | 18 → 4 | 33,1 → 35,0 |
+
+**Respuesta de la palanca.** Al reunir los toques de los dos tramos de las seis partidas se obtuvieron 430 muestras antes y 425 después. La mediana subió de 23,2 a 25,5 ms, el p95 se mantuvo en 35,0 ms y el p99 bajó de 37,7 a 37,0 ms. Ninguna muestra superó los 50 ms. En los dibujos que usaron el toque, la mediana del tiempo que ocuparon la simulación y el envío del dibujo fue de 4,1 ms en ambas versiones. El momento del toque dentro del intervalo entre imágenes influye en la espera. Falta contrastar la respuesta en una pantalla física.
+
+**Pausa en torno a los dos minutos.** En la primera pareja, el intervalo máximo de esos 68 s pasó de 78 a 116,2 ms. En la segunda se activó el registro de memoria de V8. Se observaron máximos de 130,5 y 132,0 ms y una compactación de memoria de 116,1 y 114,7 ms, respectivamente, alrededor del mismo instante. Las llamadas al juego llegaron con 117,1 y 104,0 ms de retraso respecto al reloj de la pantalla. La simulación y el envío del dibujo ocuparon 3,6 y 8,2 ms. Llevaba más de 40 s sin cambiar la resolución. Queda por investigar cómo reducir estas pausas en partidas largas.
