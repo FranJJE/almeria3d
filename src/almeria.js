@@ -119,8 +119,14 @@ export const shore = [
   [5220,1440],[6200,1290],[7060,1200],[7850,1120],[9700,1051]
 ]
 export function coastZ(x) {
-  let i=1
-  while (i<shore.length-1 && shore[i][0]<x) i++
+  // La costa está ordenada de oeste a este. Cada punto de relieve
+  // busca su tramo, incluidos los que quedan fuera de los extremos.
+  let i=1,last=shore.length-1
+  while(i<last){
+    const mid=(i+last)>>1
+    if(shore[mid][0]<x)i=mid+1
+    else last=mid
+  }
   const a=shore[i-1], b=shore[i]
   return mix(a[1],b[1],(x-a[0])/(b[0]-a[0]))
 }

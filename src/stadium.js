@@ -223,28 +223,37 @@ export function* stadium(world){
   const gate=i=>i%24===0 || i%24===23 || gaps.has((i+N)%N)
   registerGate(city,9,[x,z,0],[x,z,s,angle])
   const rise=(city.land.concourse||0)/s
-  ring.at(pose(x,y+rise,z,angle),()=>{
-    for(let i=0;i<N;i++){
-      const open=gate(i)
-      stadiumSkin(ring,i,open,rise)
-      roof(ring,i)
-      if(!open)city.solidShape(shape(i,s,angle),20*s)
-      if(i%24===12)lightTower(ring,i)
-      if(i%24===0)stadiumAccess(ring,i)
-    }
-  })
-  yield
-  inside.at(pose(x,y,z,angle),()=>{
+  const facade=pose(x,y+rise,z,angle),field=pose(x,y,z,angle)
+  for(let start=0;start<N;start+=12){
+    ring.at(facade,()=>{
+      for(let i=start;i<Math.min(start+12,N);i++){
+        const open=gate(i)
+        stadiumSkin(ring,i,open,rise)
+        roof(ring,i)
+        if(!open)city.solidShape(shape(i,s,angle),20*s)
+        if(i%24===12)lightTower(ring,i)
+        if(i%24===0)stadiumAccess(ring,i)
+      }
+    })
+    yield
+  }
+  inside.at(field,()=>{
     pitch(inside,city,s,!!world.renderer.gl)
     if(city.survey && s===1)gameField(inside,city,world,x,y,z,angle)
-    for(let i=0;i<N;i++){
-      tier(inside,i,gate(i),rise)
-      if(gate(i)!==gate(i-1))tunnel(inside,i,gate(i)?1:-1,rise)
-    }
   })
   yield
+  for(let start=0;start<N;start+=12){
+    inside.at(field,()=>{
+      for(let i=start;i<Math.min(start+12,N);i++){
+        tier(inside,i,gate(i),rise)
+        if(gate(i)!==gate(i-1))tunnel(inside,i,gate(i)?1:-1,rise)
+      }
+    })
+    yield
+  }
   fitMesh(ring,x,y,z,s)
   fitMesh(inside,x,y,z,s)
   world.attachLandmark(x,z,ring,139,1450,.73)
+  yield
   world.attachLandmark(x,z,inside,123,238,.67).overhead=1296
 }

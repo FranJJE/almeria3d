@@ -88,9 +88,10 @@ export class Horizon {
       if(count++%24===0)yield
       const p=b.points,base=b.datum?land.base(...b.datum):land.base(b.cx,b.cz),top=base+b.height-.3
       const tintIndex=Math.abs(b.seed)%walls.length,c=walls[tintIndex]
+      const roof=b.roofPaint??tint(c,.93)
       const a=area(p)>0?1:-1
       const inset=v=>[b.cx+(v[0]-b.cx)*.976,b.cz+(v[1]-b.cz)*.976]
-      let prev=inset(p.at(-1))
+      let prev=inset(p.at(-1)),center
       for(const v of p){
         const next=inset(v)
         const dx=next[0]-prev[0],dz=next[1]-prev[1],width=len2(dx,dz)
@@ -98,7 +99,12 @@ export class Horizon {
         if(width>.26){
           m.quad([from[0],base-3,from[2]],[to[0],base-3,to[2]],to,from,c,M.farWall,[0,0,width/14,b.height/13],
             [dz/width*a,0,-dx/width*a],[.7,.7,.98,.98])
-          m.tri([b.cx,top,b.cz],from,to,b.roofPaint??tint(c,.93),M.farLand,UP)
+          // Cada triángulo de la azotea tiene el mismo vértice central.
+          // Los extremos mantienen sus UV y el orden de dibujo original.
+          center??=m.vertex([b.cx,top,b.cz],UP,roof,M.farLand,0,1)
+          const edge=m.vertex(from,UP,roof,M.farLand,1,1)
+          m.vertex(to,UP,roof,M.farLand,.5,0)
+          m.index(center,edge,edge+1)
         }
         prev=next
       }

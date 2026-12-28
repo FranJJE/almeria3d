@@ -32,6 +32,7 @@ export function* volumeSteps(buildings){
     const box=bounds(b.points),parent={b,box,size:footprint(b)}
     outlines.push(parent)
     if(box.x1-box.x0<481 && box.z1-box.z0<481)grid.insert(parent,box,.5)
+    if(outlines.length%2048===0)yield
   }
   yield
   let count=0
@@ -51,6 +52,7 @@ export function* volumeSteps(buildings){
       type:part.type==='yes'?match.b.type:part.type,height:part.height||match.b.height})
   }
   for(const {b,size,parts} of outlines){
+    if(++count%2048===0)yield
     if(!parts){result.push(b);continue}
     const ground=parts.filter(p=>!p.minHeight)
     const covered=ground.reduce((sum,p)=>sum+footprint(p),0)

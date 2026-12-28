@@ -163,7 +163,8 @@ export class City {
     // Small custom imports still use the general-purpose landmark fitter.
     this.survey=inAlmeria(map)
     this.net=new Network()
-    yield* this.net.prepare(this.survey?surveyRoads(map):map,this.survey)
+    const streets=this.survey?yield* surveyRoads(map):map
+    yield* this.net.prepare(streets,this.survey)
     yield [54,'Preparando el relieve…']
     const land=new Terrain()
     yield* land.build(map,this.survey)
@@ -359,8 +360,10 @@ export class City {
   // The bounding boxes reserved for landmarks include neighbouring buildings
   // in the old city. Restore those footprints, and the original building if a
   // custom design could not be placed without obstructing a mapped street.
-  restoreBuildings() {
+  *restoreBuildings() {
+    let count=0
     for (const {b,box} of this.reserved) {
+      if(++count%128===0)yield
       const {x0,x1,z0,z1,cx:x,cz:z}=box
       if ((this.survey && x>-887 && x< -465 && z>-201 && z< -12) || (x>-861 && x<-516 && z>-202 && z<2) ||
         (x-2545)**2/55**2+(z+4)**2/80**2<1 || len2(x-this.land.arena.x,z-this.land.arena.z)<24)continue
@@ -376,14 +379,17 @@ export class City {
       if(!occupied)this.addBuilding(b,box)
     }
     this.reserved.length=0
-    this.bajarCasetas()
-    finishBlocks(this)
-    this.despejarEdificios()
+    yield
+    yield* this.bajarCasetas()
+    yield* finishBlocks(this)
+    yield* this.despejarEdificios()
   }
   // Una huella mínima y suelta, sin altura en el mapa, es una caseta. Las
   // piezas adosadas a un bloque conservan la suya.
-  bajarCasetas(){
+  *bajarCasetas(){
+    let count=0
     for(const b of this.buildings){
+      if(++count%1024===0)yield
       if(!b.guessed || b.height<7.5 || Math.abs(area(b.points))>=60)continue
       // Tampoco sobresale más de una planta de lo que tiene al lado.
       let next=0
@@ -392,18 +398,25 @@ export class City {
     }
   }
   // Los edificios recuperados pueden caer sobre objetos ya colocados.
-  despejarEdificios(){
-    this.streetProps=this.streetProps.filter(o=>{
+  *despejarEdificios(){
+    const keep=o=>{
       if(o.y!=null || !/^(tree|palm|lamp|sign|bench)$/.test(o.type))return true
       // Los árboles del mapa tampoco crecen dentro de un recinto cubierto.
       const roofed=/^(tree|palm)$/.test(o.type) && this.hallAt(o.x,o.z)
-      const b=this.buildingAt(o.x,o.z)
+      const b=!roofed && this.buildingAt(o.x,o.z)
       if(!roofed && (!b || b.monument))return true
       const box={x0:o.x,z0:o.z,x1:o.x,z1:o.z}
       this.features.remove(o,box)
       if(o.radius)this.obstacles.remove(o,box,o.radius+4)
       return false
-    })
+    }
+    let end=0
+    const list=this.streetProps
+    for(let i=0;i<list.length;i++){
+      if(keep(list[i]))list[end++]=list[i]
+      if(i%1024===1023)yield
+    }
+    list.length=end
   }
   available(p,box,e) {
     if (p.some(pt=>this.land.water(...pt))) return false
@@ -577,7 +590,9 @@ export class City {
       const obj=this.prop(palm?'palm':'tree',x,z,0,.24,h)
       trees.insert(obj,{x0:x,x1:x,z0:z,z1:z},4.4)
     }
+    let stops=0
     for(const [x,z,name,ref,course,estimated] of cityPlatforms(this)){
+      if(++stops%128===0)yield
       // A stop on the far edge of a wide avenue may be closer to a
       // side street geometrically. Compare the platform to the kerb.
       const avenue=ref && this.net.nearest(x,z,{drive:true,radius:13,filter:e=>e.road.major &&
@@ -623,7 +638,7 @@ export class City {
       plant(x,z,z>480?r()<.78:r()<.25,6+r()*5)
     }
     for (const e of this.net.edges) {
-      if(e.id%768===0)yield
+      if(e.id%256===0)yield
       if (e.len<8 || e.road.hw==='motorway' || e.road.hw==='track' || e.road.parking) continue
       const rng=random(seedAt(...e.a)+Math.imul(seedAt(...e.b),23))
       const {road}=e

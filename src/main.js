@@ -244,8 +244,10 @@ async function prepare(stages){
     start=performance.now()
   }
 }
-// Fuera de chooseCity, para que el mapa no retenga la ciudad con la que se creó.
+// El mapa sobrevive a los cambios de ciudad. Sus acciones se crean aquí
+// para no conservar el ámbito de la primera llamada a chooseCity.
 const closeMap=()=>{changed=true;show('')}
+const openAlbum=()=>show('album')
 async function chooseCity(data) {
   if(data.heights)heights=data.heights
   if(heights && !data.heights)data={...data,heights}
@@ -253,6 +255,7 @@ async function chooseCity(data) {
   // El entoldado temporal del centro se retira al terminar el verano.
   const mes=new Date().getMonth()
   next.entoldado=options.has('toldos')?options.get('toldos')!=='0':mes>=5 && mes<=8
+  world?.clearViews()
   await prepare(city.prepare(data))
   try{await prepare(next.prepare(city,renderer))}
   catch(err){
@@ -359,7 +362,7 @@ async function chooseCity(data) {
   }
   world?.dispose()
   sim=game;world=next;atlas=plan
-  if(!big)big=new BigMap(byId('atlas'),atlas,sim,{close:closeMap,album,openAlbum:()=>show('album')})
+  if(!big)big=new BigMap(byId('atlas'),atlas,sim,{close:closeMap,album,openAlbum})
   else big.update(atlas,sim)
   hud.bind(sim,atlas)
   if(!plan.aerial && !data.aerial && prefs.aerial && webView(plan))openWebView(plan,false)
@@ -1350,7 +1353,7 @@ async function start(){
   const first=sim.viewpoint(.1,renderer.width/renderer.height,innerHeight)
   // Terminar aquí el barrio de llegada, para que no se complete a la vista.
   for(const begin=performance.now();performance.now()-begin<1600;){
-    world.visible(first,28)
+    world.visible(first,16,true)
     if(!world.pending)break
     await pause()
   }

@@ -5,6 +5,7 @@ import { fetchProvince, readPBF } from './pbf.js'
 import { validHeights, useWebGrid } from './elevation.js'
 import { validAerial } from './aerial.js'
 import { DownloadError, download } from './red.js'
+import { bytesFromBase64 } from './pack.js'
 
 export const settingsKey='almeria.ajustes.v2'
 export const prefKey='almeria.plano.v2'
@@ -240,10 +241,7 @@ export async function embedded(retrying){
     const response=await fetch('assets/almeria.json.gz')
     return response.ok?readData(await response.arrayBuffer()):null
   }
-  const raw=atob(globalThis.ALMERIA_MAP)
-  const buf=new Uint8Array(raw.length)
-  for(let i=0;i<raw.length;i++)buf[i]=raw.charCodeAt(i)
-  return readData(buf.buffer)
+  return readData(bytesFromBase64(globalThis.ALMERIA_MAP))
 }
 export function saveDownload(blob,filename) {
   const a=document.createElement('a')

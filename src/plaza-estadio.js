@@ -1,7 +1,7 @@
 import { M } from './mesh.js'
 import { pose } from './math.js'
 import { letters } from './lettering.js'
-import { forecourt } from './forecourt.js'
+import { forecourtSteps } from './forecourt.js'
 import { paving, ribbon, surface } from './suelo.js'
 import { ellipse } from './estadio-piel.js'
 import { venueGate } from './parking-gates.js'
@@ -127,10 +127,12 @@ function guard(site){
     m.box(0,3.978,-1,1.613,.726,1.315,0xd1d3d4,M.metal)
   })
 }
-export function entryPlaza(world){
-  forecourt(world,stadiumSite,site=>{
+export function* entryPlaza(world){
+  yield* forecourtSteps(world,stadiumSite,function*(site){
     slabs(site)
+    yield
     parking(site)
+    yield
     guard(site)
   },218,978)
   venueGate(world,2389.72,-23.76,1.787295)

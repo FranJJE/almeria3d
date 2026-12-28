@@ -6,8 +6,7 @@ import { parseArgs } from 'node:util'
 import { readData } from '../src/data.js'
 import { City } from '../src/city.js'
 import { World } from '../src/world.js'
-import { presets } from '../src/render.js'
-import { groupBounds } from '../src/frustum.js'
+import { medirMallas } from './medir-mallas.mjs'
 import { busPath,nextDeparture } from '../src/bus-trip.js'
 import { percentile,times } from './tiempos.js'
 
@@ -33,20 +32,8 @@ const map=await readData(await readFile(new URL('../assets/almeria.json.gz',impo
 const city=new City(),world=new World()
 await prepare(city.prepare(map))
 const lines=city.transit.flatMap(s=>s.departures||[])
-let meshBytes=0
-await prepare(world.prepare(city,{
-  gl:true,supportProbe:true,quality,profile:presets[quality],width:1357,height:627,
-  // Mismo empaquetado y descarte por grupos que en WebGL, sin enviar
-  // datos a la gráfica ni retener los vértices en JavaScript.
-  upload(m,dynamic=false){
-    const {vertices,indices}=m.data()
-    const packed=!dynamic && m.n<=65535?new Uint16Array(indices):indices
-    const bytes=vertices.byteLength+packed.byteLength
-    meshBytes+=bytes
-    return {count:m.count,bytes,groups:dynamic?null:groupBounds(m)}
-  },
-  free(mesh){meshBytes-=mesh?.bytes||0}
-}))
+const renderer=medirMallas(quality)
+await prepare(world.prepare(city,renderer))
 
 function route(line,ref){
   let dep=lines.find(d=>d.line===line && d.start.ref===ref)
@@ -83,7 +70,7 @@ async function run(points){
     const end=performance.now()
     const {user,system}=process.threadCpuUsage(cpu)
     rows.push({total:end-start,city:split-start,mirror:end-split,cpu:(user+system)/1000,
-      pending:world.pending,meshBytes})
+      pending:world.pending,meshBytes:renderer.bytes})
     // Descansar entre tandas, fuera del cronómetro.
     if(end-last>50){await pause(20);last=performance.now()}
   }
@@ -116,7 +103,7 @@ for(let lap=1;lap<=laps;lap++){
   }
 }
 table.push(summary('Total',all))
-const profile=presets[quality].name
+const profile=renderer.profile.name
 if(values.json)console.log(JSON.stringify({profile,mirrors,table}))
 else{
   console.log(profile,mirrors?'con reflejos':'sin reflejos','· Preparación en ms, sin dibujo')

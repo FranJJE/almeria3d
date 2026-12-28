@@ -118,9 +118,11 @@ export function* abastos(world){
     m.at(pose(x,y,z,yaw),()=>fn(m))
     yield
     fitMesh(m,x,y,z,s)
+    const data=m.floats
     for(let i=0;i<m.n;i++){
+      if(i%8192===0)yield
       const k=i*7
-      m.floats[k+1]+=city.land.base(m.floats[k],m.floats[k+2])-y
+      data[k+1]+=city.land.base(data[k],data[k+2])-y
     }
     world.attachLandmark(x,z,m,37,r,.68,m===outer)
     yield

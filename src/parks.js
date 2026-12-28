@@ -101,6 +101,6 @@ function lake(world) {
 export function* parks(world){
   if(!world.city.survey && world.city.map.source!=='local')return
   yield* playPark(world,slide)
-  if(world.city.survey)andarax(world,waterBird)
+  if(world.city.survey)yield* andarax(world,waterBird)
   else lake(world)
 }

@@ -55,6 +55,26 @@ test('El horizonte comparte alturas, descarta sectores al girar y termina el enc
   }
 })
 
+test('Cada azotea lejana comparte solo su propio centro y mantiene las coordenadas de cada triángulo',()=>{
+  const land={height:()=>-2,base:()=>3}
+  const horizon=new Horizon({land,buildings:[]},{upload:m=>m.data()})
+  const buildings=[10,20].map(x=>({cx:x+2,cz:2,seed:x,height:8,roofPaint:0xffeedd,
+    points:[[x,0],[x,4],[x+4,4],[x+4,0]]}))
+  const sector={x:0,z:0,buildings}
+  for(const _ of horizon.build(sector)){}
+  const {vertices,indices}=sector.mesh
+  const floats=new Float32Array(vertices.buffer,vertices.byteOffset,vertices.length/4)
+  assert.equal(vertices.length/28,2*(4*6+1))
+  assert.equal(indices.length,2*4*9)
+  for(let i=0;i<8;i++){
+    const [center,a,b]=indices.subarray(i*9+6,i*9+9)
+    assert.equal(center,indices[i<4?6:42])
+    assert.equal(floats[center*7],i<4?12:22)
+    assert.deepEqual([center,a,b].map(k=>[floats[k*7+5],floats[k*7+6]]),[[0,1],[1,1],[.5,0]])
+    assert.deepEqual([...vertices.subarray(center*28+16,center*28+19)],[255,238,221])
+  }
+})
+
 test('El retrovisor conserva la calle, comparte los búferes de urgencia y termina sin mover el coche',()=>{
   const scene=()=>Object.assign(new World(),{city,renderer:{...renderer},tiles:world.tiles,
     landmarks:[],cache:new Map(),reflectionTiles:new Map(),pending:0,bytes:0,frame:1,
@@ -66,7 +86,7 @@ test('El retrovisor conserva la calle, comparte los búferes de urgencia y termi
   assert.ok(b.local.pending && b.renderer.neighborhoodPending)
   b.reflected(48,48,0)
   assert.ok(b.reflecting)
-  b.build(2,2,0)
+  const street=b.build(2,2,0).mesh
   assert.equal(b.reflecting,null)
   let turns=0
   while(b.local.pending && ++turns<10000)b.reflected(48,48,0)
@@ -80,6 +100,17 @@ test('El retrovisor conserva la calle, comparte los búferes de urgencia y termi
   assert.ok(b.reflecting)
   assert.deepEqual(b.reflected(-430,48,Infinity),a.reflected(-430,48,Infinity))
   assert.equal(b.reflecting,null)
+  // Si el nuevo plano no se abre, el antiguo sigue sirviendo la calle
+  // y los mismos reflejos, incluso si había otra tesela a medio construir.
+  b.advance(3,3,2,()=>true)
+  assert.ok(b.job)
+  b.clearViews()
+  assert.ok(!b.job && !b.drafts && !b.local)
+  assert.equal(b.bytes,0)
+  assert.equal(b.reflectionTiles.size,0)
+  assert.ok(!live.has(street))
+  assert.deepEqual(b.build(2,2,0).mesh,street)
+  assert.deepEqual(b.reflected(-430,48,Infinity),a.reflected(-430,48,Infinity))
   a.dispose();b.dispose()
   assert.equal(live.size,before)
 })
@@ -136,6 +167,32 @@ test('Una tesela construida por piezas es idéntica a la de una vez',()=>{
   assert.equal(block.mesh.n,before.n)
   assert.deepEqual(block.mesh.data,before.data)
 })
+test('Durante la carga se prepara una sola versión de cada tesela y se puede empezar a jugar a medio trabajo',()=>{
+  const here=camera(48,48)
+  const scene=()=>Object.assign(new World(),world,{last:null,job:null,drafts:null,cache:new Map(),bytes:0,
+    landmarks:[],horizon:{append:()=>0},renderer:{...renderer,profile:{near:130,far:145}}})
+  const first=scene(),calls=[]
+  first.construct=function(x,z,lod,...args){
+    calls.push([x,z,lod])
+    return world.construct.call(this,x,z,lod,...args)
+  }
+  first.visible(here,0,true)
+  assert.ok(first.job && first.cache.size===0 && first.pending)
+  assert.deepEqual(calls,[[0,0,2]])
+  for(let i=0;first.pending && i<1000;i++)first.visible(here,2,true)
+  assert.equal(first.pending,0)
+  assert.equal(first.cache.size,calls.length)
+  assert.equal(first.cache.get(0).lod,2)
+  first.visible(here,0)
+  assert.equal(first.pending,0)
+  assert.equal(first.cache.size,calls.length)
+  const slow=scene()
+  slow.visible(here,0,true)
+  slow.visible(here,0)
+  assert.ok(slow.cache.get(0).mesh)
+  for(const w of [first,slow])for(const key of w.cache.keys())w.evict(key)
+})
+
 test('Sin tiempo por fotograma la ciudad termina de construirse y no recarga los singulares',()=>{
   const here=camera(0,0)
   world.visible(here,0)

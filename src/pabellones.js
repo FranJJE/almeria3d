@@ -289,12 +289,15 @@ function gardens(world,m){
   }
 }
 
-export function rafael(world){
+export function* rafael(world){
   sportsHall(world,florido,44)
+  yield
   const {city}=world
   if(city.survey){
     floridoCourts(world)
+    yield
     frontonShell(world,fronton)
+    yield
     gardensOfDiezmo(world)
   }
   if(city.map.source!=='local')return

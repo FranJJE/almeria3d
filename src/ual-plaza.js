@@ -112,7 +112,7 @@ function crossing(site){
   }
 }
 
-function walkways(world){
+function* walkways(world){
   const paths=[
     [4.1,65.665,17,115.5,Math.PI/2-.048],[.786,-114.724,22,224.795,Math.PI/2+.011],
     [115.372,3.221,502.789,12.498,-.001],[-91.41,-128.91,298,8.106,0],
@@ -121,6 +121,7 @@ function walkways(world){
     [74.665,-62.33,199.874,9.743,-.783],[215.227,-76.722,15.557,312.447,Math.PI/2],
   ]
   for(const [u,v,w,d,a] of paths){
+    yield
     const vertical=a>1,length=vertical?d:w,width=vertical?w:d
     forecourt(world,campusFrame(u,v,a),({patch,tree,city,p,x,z,a:yaw})=>{
       patch(0,0,length,width,0xead8b9,M.tile,-.012,4.91)
@@ -151,9 +152,9 @@ function walkways(world){
     },.52*length+10,311)
   }
 }
-export function universityPlaza(world){
+export function* universityPlaza(world){
   forecourt(world,campusFrame(-16.43,189.03,.389),south,15,392)
   paradaUniversidad(world)
   forecourt(world,campusFrame(1.34,3.43),crossing,24,290)
-  walkways(world)
+  yield* walkways(world)
 }

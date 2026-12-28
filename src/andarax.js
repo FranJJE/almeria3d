@@ -189,7 +189,7 @@ export function drawDucks({models,y},items,{eye,time=0}){
     }
   }
 }
-export function andarax(world,waterBird){
+export function* andarax(world,waterBird){
   const {city}=world,{level:y}=city.land.lagoon,m=new Mesh(8192),water=y-1.071
   m.polygon(shore,water,0x5d9395,M.lake,11)
   m.at(pose(3010.76,y,1548.23,.1314),()=>{
@@ -216,8 +216,11 @@ export function andarax(world,waterBird){
   apron(city,m,y,island,false)
   city.addStep(3022,1479,18,24,0,y,(u,v)=>inside(u+3022,v+1479,island)?.092:null)
   footbridge(city,m,y)
+  yield
   fountain(m,3005.75,water,1454.93,1)
+  yield
   fountain(m,3019.38,water,1522.14,2)
+  yield
   shelter(m,3038.38,water,1472.296,-.135,waterBird)
   shelter(m,3009.93,water,1520.653,-.416,waterBird)
   ducks(world,water,waterBird)

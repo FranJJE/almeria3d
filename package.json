@@ -18,6 +18,7 @@
     "trayectos": "node tools/trayectos.mjs",
     "conduccion": "node tools/conduccion.mjs",
     "fluidez": "node --v8-pool-size=1 tools/fluidez.mjs",
+    "memoria": "node --v8-pool-size=1 --expose-gc tools/memoria.mjs",
     "medir": "node tools/build.mjs --medir",
     "test": "node --test --experimental-test-isolation=none tests/*.test.mjs"
   },

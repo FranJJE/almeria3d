@@ -5,7 +5,7 @@ import { coveredWalk, shoppingBay } from './torre-paseo.js'
 import { M, tint } from './mesh.js'
 import { letters } from './lettering.js'
 import { offset, pose, TAU, random } from './math.js'
-import { forecourt } from './forecourt.js'
+import { forecourtSteps } from './forecourt.js'
 import { frontage } from './facade.js'
 import { nozzle } from './familias.js'
 import { promenade } from './paseantes.js'
@@ -247,16 +247,18 @@ function exterior(site){
   coveredWalk(site)
 }
 
-export function torreCardenas(world){
+export function* torreCardenas(world){
   const [x,z,a]=torreOrigin,{city}=world
   const p=(u,v)=>offset(torreOrigin,u,v,a)
   const y=city.land.base(x,z)
   city.land.platform(...p(65,-9),82.775,56.941,a,14.072,y)
   city.land.platform(...p(-2.486,-78.827),31.526,22.528,a,10.692,y)
-  forecourt(world,torreOrigin,site=>{
+  yield* forecourtSteps(world,torreOrigin,function*(site){
     exterior(site)
+    yield
     plaza(site)
     plazaStair(site)
+    yield
     shoppingDistrict(site)
     const [px,pz]=p(1.72,-67.433)
     promenade(city,px,y-.062,pz,a+.415,30.166,1.012,[

@@ -6,7 +6,14 @@ import { prism } from './facade.js'
 
 // Large sites have a constant local frame but the pavement can change
 // height by several metres from one entrance to the next.
-export function forecourt(world,origin,draw,radius,range=846){
+export function forecourt(...args){
+  const steps=forecourtSteps(...args)
+  let step=steps.next()
+  while(!step.done)step=steps.next()
+  return step.value
+}
+
+export function* forecourtSteps(world,origin,draw,radius,range=846){
   const {city}=world,[x,z,a]=origin,m=new LandmarkMesh(),rng=random(seedAt(x,z))
   const y=city.land.base(x,z),p=(u,v)=>offset(origin,u,v,a)
   const h=(u,v)=>city.land.base(...p(u,v))-y
@@ -43,9 +50,19 @@ export function forecourt(world,origin,draw,radius,range=846){
       }
     }
     const pt=(i,j)=>on(...offset([u,v],(i/nx-.5)*w,(j/nz-.5)*d,turn),t)
-    for(let i=0;i<nx;i++)for(let j=0;j<nz;j++){
-      solo.quad(pt(i,j+1),pt(i+1,j+1),pt(i+1,j),pt(i,j),paint,mat,
-        [i*w/nx/scale,j*d/nz/scale,(i+1)*w/nx/scale,(j+1)*d/nz/scale],UP)
+    // Cada cruce de la cuadrícula consulta el relieve solo una vez.
+    // Basta una columna y dos esquinas para mantener el orden y las UV.
+    const column=[]
+    for(let j=0;j<=nz;j++)column.push(pt(0,j))
+    for(let i=0;i<nx;i++){
+      let left=column[0],right=column[0]=pt(i+1,0)
+      for(let j=0;j<nz;j++){
+        const nextLeft=column[j+1],nextRight=pt(i+1,j+1)
+        solo.quad(nextLeft,nextRight,right,left,paint,mat,
+          [i*w/nx/scale,j*d/nz/scale,(i+1)*w/nx/scale,(j+1)*d/nz/scale],UP)
+        column[j+1]=nextRight
+        left=nextLeft;right=nextRight
+      }
     }
   }
   // One row of bays facing a marked aisle. Do not cover mapped traffic
@@ -73,7 +90,12 @@ export function forecourt(world,origin,draw,radius,range=846){
     }
   }
   const site={city,world,m,x,y,z,a,p,h,on,at,tree,rect,prop,soffit,volume,patch,bays,rng}
-  m.at(pose(x,y,z,a),()=>draw(site))
+  // El recinto conserva el mismo origen, generador aleatorio y malla
+  // al ceder el hilo entre dos zonas de una explanada grande.
+  m.transform=pose(x,y,z,a)
+  const parts=draw(site)
+  if(typeof parts?.next==='function')yield* parts
+  m.transform=null
   world.attachLandmark(x,z,m,radius,range,.43)
   if(tarde.length)world.aplazados.push(()=>{
     const suelo=new LandmarkMesh()

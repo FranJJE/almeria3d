@@ -57,7 +57,7 @@ export class StreetGrades {
     // discontinuities at nodes. Do not change the natural slope of streets
     // that are already within the limits.
     for(let i=0;i<38;i++){
-      if(i%8===7)yield
+      if(i%3===2)yield
       for(const {profile,limit,n} of lines){
         for(let j=0;j<n;j++){
           const k=i%2?n-1-j:j,a=profile[k],b=profile[k+1]
@@ -78,7 +78,9 @@ export class StreetGrades {
   *finishing(land){
     if(this.ready || !land.heights?.mdt)return
     const affected=new Set()
+    let count=0
     for(const {e,profile,step} of this.lines){
+      if(++count%2048===0)yield
       for(let i=0;i<profile.length;i++){
         const point=profile[i]
         if(affected.has(point))continue
@@ -131,7 +133,7 @@ export class StreetGrades {
     // short edges of tight curves. Each pass conserves the local mean height.
     yield
     for(let i=0;i<55;i++){
-      if(i%8===7)yield
+      if(i%3===2)yield
       for(const {a,b,limit} of constraints){
         const d=b.h-a.h
         if(Math.abs(d)<limit)continue

@@ -143,8 +143,8 @@ function ring(m){
     letters(m,'PALACIO DE LOS JUEGOS MEDITERRÁNEOS',[0,9.472,s*(d-1.171)-s*.244],[-s,0],55,2.25)
   }
 }
-export function palace(world) {
-  if(world.city.survey)return palaceSite(world)
+export function* palace(world) {
+  if(world.city.survey)return yield* palaceSite(world)
   const {city}=world,site=fitPlot(city,arena[0],arena[1],w*2,d*2,arena[2],/palacio|pabell.n|juegos mediterr/i)
   if(!site)return
   entrance(city,37,arena,site)
@@ -158,6 +158,7 @@ export function palace(world) {
   }
   const body=pose(x,y,z,a)
   outer.at(body,()=>cover(outer))
+  yield
   inside.at(body,()=>{
     roofStructure(inside,w,d,eave,rise)
     ring(inside)
@@ -179,7 +180,7 @@ export function palace(world) {
 // The entrance faces the south-east forecourt. The measured long axis
 // runs through its centre towards the AL-12. The internal playing surface
 // keeps its regulation size and rotates with the grandstands.
-function palaceSite(world){
+function* palaceSite(world){
   const city=world.city,x=2272.14,z=168.69,a=-.3683
   const w=37.95,d=58.6
   const y=city.land.platform(x,z,w+.45,d+2.01,a,11.1)
@@ -192,9 +193,12 @@ function palaceSite(world){
   city.courts.push({id:37,kind:'volley',x,z,yaw:a+Math.PI*.5,s:1,w:25.5,d:17})
   city.halls.push({name:entry.name,x,z,y,w,d,skylight:true,h:rise+eave,cos:Math.cos(a),sin:Math.sin(a),floor:.014,arena:true})
   const shell=new LandmarkMesh(),stands=new LandmarkMesh()
-  shell.at(pose(x,y,z,a),()=>cover(shell,w,d))
-  stands.at(pose(x,y,z,a),()=>{
-    spaceFrame(stands)
+  const body=pose(x,y,z,a)
+  shell.at(body,()=>cover(shell,w,d))
+  yield
+  stands.at(body,()=>spaceFrame(stands))
+  yield
+  stands.at(body,()=>{
     palaceCourt({m:stands,city,p,y,a,wall})
     for(const s of [-1,1]){
       wall(s*(w-.315),0,1.08,d*2,16.9)

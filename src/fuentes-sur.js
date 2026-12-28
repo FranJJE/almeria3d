@@ -160,8 +160,10 @@ function sirenPool(site){
   }
 }
 
-export function southernFountains(world){
+export function* southernFountains(world){
   forecourt(world,[1584.7,917.1,-.245],site=>median(site,false),31,492)
+  yield
   forecourt(world,[1651.8,1434.7,-.126],site=>median(site,true),31,495)
+  yield
   forecourt(world,[1699.55,1850.47,.687],sirenPool,36,684)
 }

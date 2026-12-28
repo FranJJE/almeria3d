@@ -173,7 +173,7 @@ export class World {
     }
     yield
     renderer.beacons=city.beacons
-    city.restoreBuildings()
+    yield* city.restoreBuildings()
     yield [70,'Situando los portales y los comercios…']
     yield* linkPortals(city)
     yield* lookout(this)
@@ -371,7 +371,7 @@ export class World {
     const {renderer}=this
     renderer.beacons=this.city.beacons
     if(renderer.supportProbe){
-      renderer.neighborhood=(x,z)=>this.reflected(x,z)
+      renderer.neighborhood=this.neighborhood=(x,z)=>this.reflected(x,z)
       renderer.neighborhoodPending=!!this.local?.pending
       renderer.lightSources=(x,z)=>this.lamps(x,z)
       renderer.lastProbe=null
@@ -523,8 +523,28 @@ export class World {
     this.bytes-=block.bytes
     this.cache.delete(k)
   }
-  dispose() {
+  // Mientras se abre otro plano podemos soltar lo que la cámara vuelve
+  // a construir. Conservar la ciudad y los interiores por si falla la carga.
+  clearViews(){
     for (const k of this.cache.keys()) this.evict(k)
+    for(const obj of this.reflectionTiles.values())this.renderer.free(obj.mesh)
+    this.reflectionTiles.clear()
+    this.horizon?.clear()
+    for(const obj of this.landmarks||[])if(obj.plan && obj.mesh){
+      this.renderer.free(obj.mesh)
+      obj.mesh=null
+    }
+    this.resident=this.pending=0
+    this.last=this.local=null
+    this.reflecting=this.landmarkJob=this.job=null
+    this.drafts=null
+    if(this.neighborhood && this.renderer.neighborhood===this.neighborhood){
+      this.renderer.neighborhoodPending=false
+      this.renderer.lastProbe=null
+    }
+  }
+  dispose() {
+    this.clearViews()
     // También sirve para un mundo que no se ha terminado de construir.
     for (const list of [this.background,this.landmarks,this.hands,this.movingParts])for(const obj of list||[])if(obj.mesh)this.renderer.free(obj.mesh)
     this.fair?.dispose()
@@ -544,15 +564,13 @@ export class World {
     disposeBirds(this)
     if(this.dogs)for(const model of this.dogs.values())for(const part of Object.values(model))this.renderer.free(part)
     if(this.wheel)for(const obj of [this.wheel.rim,...this.wheel.cars])this.renderer.free(obj.mesh)
-    for(const obj of this.reflectionTiles.values())this.renderer.free(obj.mesh)
-    this.reflectionTiles.clear()
-    this.local=null
-    this.reflecting=null
-    this.landmarkJob=null
-    this.job=null
-    if(this.city.rooms)for(const room of this.city.rooms.values())if(room.handle)
-      for(const obj of room.handle)this.renderer.free(obj.mesh)
-    this.horizon?.clear()
+    if(this.city.rooms)for(const room of this.city.rooms.values())room.release(this.renderer)
+    // Al cambiar de mapa el siguiente mundo puede haber conectado ya
+    // sus luces y sus reflejos al mismo motor de dibujo.
+    const r=this.renderer
+    if(this.neighborhood && r.neighborhood===this.neighborhood)r.neighborhood=r.lightSources=null
+    if(r.hall && (this.city.rooms?.get(r.hall.id)===r.hall || this.city.halls?.includes(r.hall)))r.hall=null
+    if(r.beacons===this.city.beacons)r.beacons=null
   }
   *reflectionTile(i,j){
     const {city,solid:mesh,shade:shadow}=this
@@ -620,7 +638,7 @@ export class World {
     this.local={x,z,objects,pending,frame:this.frame}
     return objects
   }
-  visible(camera,ms=6) {
+  visible(camera,ms=6,preload=false) {
     if(camera.room){
       this.pending=0
       this.renderer.hall=camera.room
@@ -660,7 +678,7 @@ export class World {
     if(moved>90)this.arrival=14
     else if(this.arrival)this.arrival--
     this.last=[eye[0],0,eye[2]]
-    if(this.arrival)ms=Math.max(ms,this.arrival===14?46:13)
+    if(this.arrival && !preload)ms=Math.max(ms,this.arrival===14?46:13)
     // Tras un viaje, si la cámara sigue quieta y el barrio del retrovisor
     // ya está listo, emplear su turno en acabar las calles del encuadre.
     // Al mover el coche o cambiar de vista se recupera el reparto habitual.
@@ -693,7 +711,9 @@ export class World {
       // antes de detallar las aceras que ya se ven bajo la cámara.
       const close=!old && !photo && (dist<72 || !camera.aerial && fwd>0 &&
         len2(Math.max(0,Math.abs(u)-SIZE/2),Math.max(0,Math.abs(v)-SIZE/2))<40)
-      requests.push({x,z,dist,lod:close?Math.min(lod,1):lod,goal:lod,old,behind,close,priority:middle})
+      // Bajo la pantalla de carga no se llega a ver la versión provisional.
+      // Preparar el detalle definitivo por partes, empezando por el suelo.
+      requests.push({x,z,dist,lod:close && !preload?Math.min(lod,1):lod,goal:lod,old,behind,close,priority:middle})
     }
     requests.sort((a,b)=>b.close-a.close || a.priority-b.priority)
     let steps=0
@@ -708,7 +728,7 @@ export class World {
         const k=key(x,z)
         // Bajo la cámara no puede faltar el suelo. Las demás esperan turno
         // y conservan mientras tanto el detalle que tenían.
-        if(!old && dist<72){
+        if(!preload && !photo && !old && dist<72){
           if(this.job?.k===k)this.job=null
           block=this.build(x,z,lod)
         }else if((!this.job || this.job.k===k) && (!steps++ || !late()))block=this.advance(x,z,lod,late)||old
@@ -716,6 +736,7 @@ export class World {
       }
       if (!block) continue
       block.used=this.frame
+      if(preload)continue
       if (block.mesh) {
         list.push({mesh:block.mesh,box:block.box,far:camera.aerial?Math.max(far,camera.radius+365):undefined,cast:camera.aerial?len2(target[0]-(x+.5)*SIZE,target[2]-(z+.5)*SIZE)<233:dist<166,hidden:behind})
         if(!behind && dist<160) {
@@ -751,7 +772,7 @@ export class World {
     queue.sort((a,b)=>a.obj===active?-1:b.obj===active?1:a.dist-a.obj.radius-b.dist+b.obj.radius)
     if(active && queue[0]?.obj!==active)this.landmarkJob=null
     for(const [i,{obj,dist}] of queue.entries()){
-      if(photo || dist<=obj.radius+24)this.loadLandmark(obj)
+      if(photo || !preload && dist<=obj.radius+24)this.loadLandmark(obj)
       else if((i && late()) || !this.loadLandmark(obj,late))this.pending++
     }
     for(const {obj,reach,cast,behind} of singular){
@@ -761,6 +782,7 @@ export class World {
     }
     this.trimLandmarks(eye)
     if(!camera.aerial || range>=far*.78)this.pending+=this.horizon.append(list,eye,dx/d,dz/d,cutoff,far,ms===Infinity?Infinity:Math.max(.67,ms*.15))
+    if(preload)return
     this.occlusion.filter(list)
     this.fair.draw(list,camera,dx/d,dz/d,cutoff)
     parkedRides(this,list,camera)

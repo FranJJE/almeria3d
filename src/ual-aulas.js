@@ -105,13 +105,17 @@ function pavilion(site,w,d,levels,style,name,color,turn){
 
 // Individual entrances, footprints, heights and exterior finishes. The
 // dimensions are metres in the axes of the two main campus walks.
-export function classrooms(world){
+export function* classrooms(world){
   aularioIII(world,campusFrame(-53.592,-26.595,.005),50.613,32.194)
+  yield
   for(const [id,u,v,w,d,orientation,a=0] of [
     [1,-59.71,102.287,69.31,29.883,Math.PI,.0078],
     [2,-67.591,40.186,73.004,29.17,Math.PI,.006],
     [4,-204.526,-65.518,73.323,37.109,0,-.0317]
-  ])forecourt(world,campusFrame(u,v,a),site=>lectureHall(site,id,w,d,orientation),w*.61+8,476)
+  ]){
+    forecourt(world,campusFrame(u,v,a),site=>lectureHall(site,id,w,d,orientation),w*.61+8,476)
+    yield
+  }
   forecourt(world,campusFrame(-36.814,66.014,-.448),auditorium,21,393)
   forecourt(world,campusFrame(-217.71,79.171,-.0056),sports,51,463)
   for(const [u,v,w,d,a,n,style,label,color,door] of [
@@ -130,5 +134,8 @@ export function classrooms(world){
     [187.139,-62.488,23.631,99.805,-.007,3,3,'UNIVERSIDAD DE ALMERÍA',0xe1dbcc,1],
     [177.815,-148.114,25.15,25.049,.003,1,1,'UAL',0xf3ebdb,0],
     [272.769,-99.574,82.165,30.954,.004,3,3,'CIENCIAS DE LA SALUD',0xc3bdb3,2]
-  ])forecourt(world,campusFrame(u,v,a),site=>pavilion(site,w,d,n,style,label,color,door),Math.hypot(w,d)*.516+5,455)
+  ]){
+    forecourt(world,campusFrame(u,v,a),site=>pavilion(site,w,d,n,style,label,color,door),Math.hypot(w,d)*.516+5,455)
+    yield
+  }
 }

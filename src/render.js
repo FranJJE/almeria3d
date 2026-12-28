@@ -1,4 +1,5 @@
 import { DownloadError, download } from './red.js'
+import { bytesFromBase64 } from './pack.js'
 import { clamp, cross, diff, dot, identity, look, mix, mul, ortho, perspective, smooth, unit } from './math.js'
 import { frustum, groupBounds, drawRanges } from './frustum.js'
 import { STRIDE, textures } from './mesh.js'
@@ -198,8 +199,11 @@ function putLayer(gl,i,size,data){
 // Decoding from the file's bytes runs off the main thread. The picture is
 // still copied through the canvas below, which clears the colour of fully
 // transparent pixels. Leaf edges depend on that when they are filtered.
+const embeddedImage='data:image/webp;base64,'
 async function decoded(url,retrying){
-  return createImageBitmap(new Blob([await download(url,{retrying})]))
+  const bytes=typeof url==='string' && url.startsWith(embeddedImage)?
+    bytesFromBase64(url.slice(embeddedImage.length)):await download(url,{retrying})
+  return createImageBitmap(new Blob([bytes]))
 }
 export async function loadSurfaces(asset,size=1024,progress=()=>{},gl=null,retrying) {
   async function load(name,reload=false) {

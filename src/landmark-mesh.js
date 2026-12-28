@@ -1,11 +1,19 @@
-import { Mesh, rgb, STRIDE } from './mesh.js'
+import { Mesh, STRIDE } from './mesh.js'
 
 // Most landmarks consist of many repeated architectural shapes. Keep
 // their dimensions, transforms and colours until the camera can see
 // them. The placement code (collisions, entrances, steps, lighting) still
 // runs immediately for the entire map, independent of the renderer.
-const BOX=1,TUBE=2,ELLIPSOID=3
+const MATRIX=-1,COPY=0,BOX=1,TUBE=2,ELLIPSOID=3
 const direct=Mesh.prototype
+
+// Estas tres figuras no aplican oclusión por vértice. Guardar los mismos
+// bytes que escribiría Mesh.vertex, incluso si vienen de un tinte decimal.
+const byte=v=>Math.min(255,v)&255
+function paint(c,mat){
+  if(typeof c==='number')return (mat<<24)|(c&0xffffff)
+  return (mat<<24)|(byte(c[0])<<16)|(byte(c[1])<<8)|byte(c[2])
+}
 
 export class LandmarkMesh {
   constructor(){
@@ -13,7 +21,8 @@ export class LandmarkMesh {
     this.ops=[]
     this.matrices=[]
     this.edits=[]
-    this.transform=null
+    this.transform=this.last=null
+    this.copied=this.indexed=0
     this.n=this.count=0
   }
   at(m,fn){return direct.at.call(this,m,fn)}
@@ -36,12 +45,19 @@ export class LandmarkMesh {
     this.count+=3
   }
   record(kind,mat,c){
+    // La mayoría de las piezas consecutivas comparten origen y no
+    // intercalan caras libres. Solo anotar los cambios de esos datos.
+    if(this.raw.n!==this.copied || this.raw.count!==this.indexed){
+      this.copied=this.raw.n
+      this.indexed=this.raw.count
+      this.ops.push(COPY,this.copied,this.indexed)
+    }
     if(this.transform!==this.last){
+      this.ops.push(MATRIX)
       this.matrices.push(this.transform)
       this.last=this.transform
     }
-    const color=rgb(c)
-    this.ops.push(kind,this.raw.n,this.raw.count,this.matrices.length-1,mat,color[0],color[1],color[2])
+    this.ops.push(kind,paint(c,mat))
   }
   box(x,y,z,w,h,d,c,mat=0,bottom=true){
     this.record(BOX,mat,c)
@@ -71,14 +87,15 @@ export class LandmarkMesh {
     if(this.ops.length){
       this.raw=this.build()
       this.ops.length=this.matrices.length=this.edits.length=0
-      this.last=undefined
+      this.last=null
+      this.copied=this.indexed=0
     }
     return this.raw.floats
   }
   finish(light){
     const {vertices,indices}=this.raw.data()
-    this.ops=Float64Array.from(this.ops)
-    const small=this.n<=65536?Uint16Array.from(indices):indices.slice()
+    this.ops=new Float64Array(this.ops)
+    const small=this.n<=65536?new Uint16Array(indices):indices.slice()
     this.raw={bytes:vertices.slice(),indices:small,n:this.raw.n,count:this.raw.count}
     this.light=light
     this.bytes=this.ops.byteLength+vertices.byteLength+small.byteLength+this.matrices.length*64
@@ -97,7 +114,7 @@ export class LandmarkMesh {
     const out=new Mesh(Math.max(this.n,1))
     if(this.count>out.indices.length)out.indices=new Uint32Array(this.count)
     const {raw,ops:q,matrices}=this
-    let i=0,first=0,index=0
+    let i=0,first=0,index=0,matrix=0
     const copy=(v,t)=>{
       if(v>first){
         out.bytes.set(raw.bytes.subarray(first*STRIDE,v*STRIDE),out.n*STRIDE)
@@ -118,10 +135,10 @@ export class LandmarkMesh {
         yield
       }
       const shape=q[i++]
-      copy(q[i++],q[i++])
-      out.transform=matrices[q[i++]]
-      const mat=q[i++]
-      color[0]=q[i++];color[1]=q[i++];color[2]=q[i++]
+      if(shape===COPY){copy(q[i++],q[i++]);continue}
+      if(shape===MATRIX){out.transform=matrices[matrix++];continue}
+      const style=q[i++],mat=style>>>24
+      color[0]=(style>>>16)&255;color[1]=(style>>>8)&255;color[2]=style&255
       if(shape===BOX){
         out.box(q[i++],q[i++],q[i++],q[i++],q[i++],q[i++],color,mat,q[i++])
       }else if(shape===TUBE){

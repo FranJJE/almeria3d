@@ -145,7 +145,7 @@ function yellowBox(city,m){
   }
 }
 
-export function urbanAvenue(world){
+export function* urbanAvenue(world){
   const {city}=world
   const real=city.survey
   if(!real && city.map.source!=='local')return
@@ -160,6 +160,7 @@ export function urbanAvenue(world){
   directionSign(city,m,1490.4,-12,.013,[['NUEVA ANDALUCÍA',-1],['LOS MOLINOS',0],['CARREFOUR',1]])
   directionSign(city,m,1460,-11,pi,[['ESTADIO',-1],['PLAYAS',0,true],['PADRE MÉNDEZ',1]])
   world.attachLandmark(1476,46,m,72,540,.381)
+  yield
   m=new LandmarkMesh()
   const mid=island(city,m,...(real?[1482.16,348.44,31.22,6.68]:[1494,324,25.491,9.102]),[-1.956,-.73,.42,1.212,2.589,pi+.162])
   rosettes(m,mid,real?21.453:16.217,real?95:71,1.37,427)
@@ -176,6 +177,7 @@ export function urbanAvenue(world){
   directionSign(city,m,1444,362,.989,[['HOSPITAL',-1,true],['AEROPUERTO',0,true],['EL ZAPILLO',1]])
   yellowBox(city,m)
   world.attachLandmark(1492,285,m,101,575,.361)
+  yield
   m=new LandmarkMesh()
   const south=island(city,m,...(real?[1522.75,561.53,11.646,6.68]:[1523,561,11.50,9]),[-1.9,-.15,1.128,pi+.091],true)
   rosettes(m,south,3.456,26,.917,93)

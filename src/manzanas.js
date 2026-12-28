@@ -57,9 +57,11 @@ export function* fillBlocks(city,special){
   }
 }
 
-export function finishBlocks(city){
+export function* finishBlocks(city){
   if(!city.infill)return
+  let count=0
   for(const {box,b} of city.infill){
+    if(++count%128===0)yield
     const {x0,x1,z0,z1}=box
     if(!city.available(b.points,box,true))continue
     let occupied=false

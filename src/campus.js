@@ -101,10 +101,16 @@ function building(m,w,d,levels,name,variant,rng){
 export function* campus(world){
   const {city}=world
   if(city.survey){
-    for(const build of [mainCollege,library,students,government,departments,classrooms,universityPlaza,campusParking]){
+    for(const build of [mainCollege,library,students,government]){
       build(world)
       yield
     }
+    yield* departments(world)
+    yield* classrooms(world)
+    yield* universityPlaza(world)
+    yield
+    yield* campusParking(world)
+    yield
     yield* paseosCampus(city)
     return
   }

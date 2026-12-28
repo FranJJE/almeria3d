@@ -16,6 +16,15 @@ export function base64Bytes(buf){
   for(let i=0;i<buf.length;i+=24576)base64+=btoa(String.fromCharCode(...buf.subarray(i,i+24576)))
   return base64
 }
+// En la copia portátil ya tenemos los datos en memoria. Si el navegador
+// puede decodificarlos directamente, evitamos otra cadena del mismo tamaño.
+export function bytesFromBase64(text){
+  if(Uint8Array.fromBase64)return Uint8Array.fromBase64(text)
+  const raw=atob(text)
+  const bytes=new Uint8Array(raw.length)
+  for(let i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i)
+  return bytes
+}
 
 async function webGame(b64){
   const files={}
