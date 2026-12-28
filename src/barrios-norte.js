@@ -29,7 +29,10 @@ export function* barriosNorte(world){
   if(world.city.survey){
     villaCecilia(world)
     yield
-    mercadoAngeles(world)
+  }
+  yield* mercadoAngeles(world)
+  yield
+  if(world.city.survey){
     sanJoseBarrioAlto(world)
     yield
     sanAgustin(world)

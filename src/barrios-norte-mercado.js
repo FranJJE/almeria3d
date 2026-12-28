@@ -3,50 +3,66 @@ import { forecourt } from './forecourt.js'
 import { panel } from './viviendas.js'
 import { letters } from './lettering.js'
 import { settleGarden } from './suelo.js'
-import { frente, parcela, volumen, libre } from './levante-arquitectura.js'
+import { contorno, frente, parcela, volumen, libre } from './levante-arquitectura.js'
+import { offset } from './math.js'
+import { salaAngeles } from './sala-angeles.js'
 import { vistaBarrio } from './vistas-barrio.js'
 
 const blanco=0xf5f2e8,basalto=0x343938,metal=0xa9b8bf,acero=0x384f59
 const cota=.728
 
+function portada(m,w,abastos,base,low,wall,detail){
+  const {real,puertas}=abastos,ancho=1.242,alto=base+2.613
+  // Las dos hojas se recogen por detrás de los fijos. El vano libre
+  // tiene exactamente la anchura del pasaje de la física.
+  let l=-w/2
+  for(const x of puertas){
+    wall(l,x-ancho)
+    panel(m,(x-ancho+l)/2,low,.021,x-ancho-l,base+.761-low,basalto,M.marble)
+    l=x+ancho
+    wall(x-ancho,l,alto)
+    for(const s of [-1,1]){
+      const u=x+s*1.771
+      m.box(u,base+1.316,.061,1.052,2.658,.274,basalto,M.metal)
+      m.box(u,base+1.314,.071,.951,2.433,.317,0x354352,M.window)
+      m.box(x+s*ancho,base+1.318,.036,.079,2.641,.531,metal,M.metal)
+      m.box(u,base+.073,.26,1.027,.149,.154,0x738896,M.metal)
+      if(!detail)continue
+      for(let j=-2;j<=2;j++)panel(m,u,base+.851+j*.032,.239,.968,.016,blanco,M.metal)
+      m.box(x+s*1.368,base+1.051,.275,.044,.572,.087,metal,M.metal)
+    }
+    m.box(x,alto+.264,.052,4.633,.551,.361,acero,M.metal)
+    m.box(x,alto-.007,.079,4.658,.098,.373,metal,M.metal)
+    letters(m,'ENTRADA',[x,alto+.263,.248],[1,0],2.038,.255,blanco,null,M.backlit)
+  }
+  wall(l,w/2)
+  panel(m,(w/2+l)/2,low,.021,w/2-l,base+.761-low,basalto,M.marble)
+  const h=base+(real?2.3:3.942)
+  m.box(0,h,.109,6.21,1.324,.168,0x172125,M.metal)
+  letters(m,'MERCADO',[0,h+.202,.203],[1,0],5.408,.868)
+  panel(m,0,h-.175,.208,5.839,.031,0xeeeeeb)
+  letters(m,'LOS ÁNGELES',[1.652,h-.397,.207],[1,0],2.421,.362)
+  letters(m,'ALMERÍA',[-2.114,h-.397,.207],[1,0],1.412,.275)
+  if(!real)return
+  for(const u of [-13.527,13.527]){
+    panel(m,u,1.187,.061,4.565,1.85,0xadb3b2,M.shutter,[0,0,4.565,1.85])
+    m.box(u,1.114,.105,4.768,.155,.295,basalto,M.plaster)
+    for(let j=-2;j<=2;j++)panel(m,u+j*.91,3.51,.03,.717,.646,0x404c51,M.window)
+  }
+  if(detail)for(let k=-13;k<=13;k++)
+    panel(m,k*.209,1.684,.069,.087,.326,k%3?0x8e9b56:0xbe764a)
+}
+
 function abastos(m,b,city,detail){
-  return volumen(m,b,city,blanco,({i,w,wall,low,base})=>{
-    wall()
-    const alto=i===0?cota+.761:base+.713
-    panel(m,0,low,.021,w,alto-low,basalto,M.marble,[0,0,w/3,(alto-low)/3])
+  const sala=city.abastosAngeles
+  // El salón no es un patio abierto. En la cubierta solo se recortan
+  // los siete lucernarios (dos en la nave del plano aproximado).
+  return volumen(m,{...b,holes:null},city,blanco,({i,w,wall,low,base})=>{
     m.box(0,5.668,.079,w+.106,.342,.316,0xcacbc6,M.metal)
     m.box(0,5.949,.118,w+.121,.214,.382,blanco,M.plaster)
-    if(i===0){
-      for(const s of [-1,1]){
-        const x=5.869*s
-        m.box(x,2.407,.087,4.633,3.487,.228,basalto,M.metal)
-        panel(m,x,cota,.209,4.444,3.241,0x354352,M.window)
-        for(let j=-2;j<=2;j++){
-          m.box(x+j*1.081,2.307,.223,.071,3.192,.134,metal,M.metal)
-          if(!detail)continue
-          panel(m,x,1.593+j*.026,.266,4.39,.014,0xdbe3e4,M.metal)
-        }
-        m.box(x,3.203,.258,4.438,.104,.216,acero,M.metal)
-        m.box(x,cota+.073,.26,4.477,.166,.154,0x738896,M.metal)
-        if(detail){
-          for(const k of [-1,1])m.box(x+k*.162,1.692,.319,.044,.572,.083,metal,M.metal)
-          letters(m,'ENTRADA',[x,3.535,.266],[1,0],2.038,.255)
-        }
-        const u=s*13.527
-        panel(m,u,1.187,.061,4.565,1.85,0xadb3b2,M.shutter,[0,0,4.565,1.85])
-        m.box(u,1.114,.105,4.768,.155,.295,basalto,M.plaster)
-        for(let j=-2;j<=2;j++)panel(m,u+j*.91,3.51,.03,.717,.646,0x404c51,M.window)
-      }
-      m.box(0,3.051,.109,6.21,1.324,.168,0x172125,M.metal)
-      letters(m,'MERCADO',[0,3.253,.203],[1,0],5.408,.868)
-      panel(m,0,2.876,.208,5.839,.031,0xeeeeeb)
-      letters(m,'LOS ÁNGELES',[1.652,2.654,.207],[1,0],2.421,.362)
-      letters(m,'ALMERÍA',[-2.114,2.654,.207],[1,0],1.412,.275)
-      if(detail)for(let k=-13;k<=13;k++){
-        panel(m,k*.209,1.684,.069,.087,.326,k%3?0x8e9b56:0xbe764a)
-      }
-      return
-    }
+    if(i===0)return portada(m,w,sala,sala.y-city.land.base(b.cx,b.cz),low,wall,detail)
+    wall()
+    panel(m,0,low,.021,w,base+.713-low,basalto,M.marble,[0,0,w/3,(base+.713-low)/3])
     const n=Math.floor(w/4.14)
     for(let j=0;j<n;j++){
       const x=w*((j+.5)/n-.5)
@@ -58,7 +74,7 @@ function abastos(m,b,city,detail){
       }
       m.box(x+w/(2*n)-.265,2.597,.036,.284,5.828,.214,0xe3e1d7,M.plaster)
     }
-  },5.982,0xb7b6ac)
+  },5.982,0xb7b6ac,sala.huecos)
 }
 
 function marquesina({m,rect,soffit}){
@@ -79,6 +95,27 @@ function marquesina({m,rect,soffit}){
       m.box(x+u*1.53,4.514,2.28+u*1.433,1.487,.068,.128,0xf6f7ed,M.lamp)
     }
     rect(x,2.28,.4,.297,4.667)
+  }
+}
+
+function alumbrado({city,m,p,y},x,v,h){
+  m.box(x,h,v,1.839,.085,.261,acero,M.metal)
+  m.box(x,h-.063,v,1.722,.052,.203,0xffedc4,M.lamp)
+  city.fixture(p(x,v),y+h-.14,.557)
+}
+
+function aleroLocal(site){
+  const {m,soffit}=site
+  m.box(0,5.117,1.447,10.718,.237,2.964,metal,M.metal)
+  m.box(0,5.177,2.901,10.812,.388,.166,0xb7c5c6,M.metal)
+  soffit(0,1.447,10.718,2.964,4.995)
+  for(const s of [-1,1]){
+    const u=s*3.921
+    m.box(u,2.278,.068,.207,4.583,.236,metal,M.metal)
+    m.tube([u,3.349,.058],[u,5.046,2.817],.087,.083,metal,M.metal,6)
+    panel(m,u,1.083,.219,2.145,1.448,0x354352,M.window)
+    for(let i=0;i<6;i++)m.box(u,1.111+i*.267,.264,2.237,.074,.112,metal,M.metal)
+    alumbrado(site,s*1.976,1.491,4.953)
   }
 }
 
@@ -143,15 +180,32 @@ function fruteria({m,city,p,a,at,rect},u,v){
   for(const s of [-1,1])rect(u+s*1.667,v-.813,.082,.082,2.45)
 }
 
-export function mercadoAngeles(world){
-  const {city}=world,b=parcela(city,386.46,-906.17,'Plaza de Abastos de Los Ángeles')
-  if(!b || b.points.length!==7)return
+export function* mercadoAngeles(world){
+  const {city}=world,real=city.survey
+  const b=real?parcela(city,386.46,-906.17,'Plaza de Abastos de Los Ángeles'):
+    parcela(city,356.881,-894.407,'')
+  if(!b || b.points.length!==(real?7:4))return
   b.height=6.056
   b.modelo=abastos
-  const {x,z,yaw}=frente(b.points,0),first=city.streetProps.length
-  const {p}=forecourt(world,[x,z,yaw],site=>{
+  const {x,z,yaw}=frente(contorno(b),0),first=city.streetProps.length
+  const p=(u,v)=>offset([x,z],u,v,yaw)
+  const y=city.land.base(x,z)+(real?cota:.017)
+  const sala=city.abastosAngeles={x,z,a:yaw,y,p,real,puertas:real?[-5.869,5.869]:[0]}
+  if(real){
+    explanada(world,[x,z,yaw])
+    settleGarden(city,first)
+  }else forecourt(world,[x,z,yaw],aleroLocal,11,205)
+  vistaBarrio(city,'Los Ángeles',{key:'MercadoAngeles',description:'Mercado de Los Ángeles · Llano Amarillo',
+    access:real?p(-4.614,12.437):p(-.52,10.431),face:p(-.51,.3),pitch:real?-.067:-.176,hour:16.55})
+  yield
+  yield* salaAngeles(world,b,sala)
+}
+
+function explanada(world,origen){
+  forecourt(world,origen,site=>{
     graderio(site)
     marquesina(site)
+    for(const x of [-5.869,0,5.869])alumbrado(site,x,2.707,4.495)
     fruteria(site,-14.636,4.447)
     for(const [u,v] of [[-17.41,7.823],[-11.871,7.167],[10.49,6.694],[13.233,2.863]]){
       const o=site.tree(u,v,'tree',7.295)
@@ -159,7 +213,4 @@ export function mercadoAngeles(world){
     }
     site.tree(11.614,4.849,'bench',.872,-1.16)
   },26,266)
-  settleGarden(city,first)
-  vistaBarrio(city,'Los Ángeles',{key:'MercadoAngeles',description:'Mercado de Los Ángeles · Llano Amarillo',
-    access:p(-4.614,12.437),face:p(-.51,.3),pitch:-.067,hour:16.55})
 }

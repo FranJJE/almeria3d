@@ -51,10 +51,10 @@ function slates(m){
 
 // El mostrador queda nivelado con el lado de la plaza, aunque la calle
 // esté en pendiente. La balanza y la cámara comparten el origen del mármol.
-export function fruitStall({m,city,level,point,yaw,base},u){
+export function fruitStall({m,city,level,point,yaw,base},u,mercado=city.quemadero){
   const y=level(u,1.58)+.858
   const [x,z]=point(u,.728)
-  city.quemadero.scale={x,y:base+y,z,yaw,access:point(u,2.38),face:[x,z]}
+  mercado.scale={x,y:base+y,z,yaw,access:point(u,2.38),face:[x,z]}
   city.solid(...point(u,.656),4.208,1.222,yaw,1.1)
   m.at(pose(u,y,0),()=>{
     m.box(0,-.719,.63,4.14,1.32,1.15,pine,M.plaster)
@@ -147,8 +147,8 @@ function models(renderer){
   })
 }
 
-export function drawScale(world,list,camera){
-  const {x,y,z,yaw}=world.city.quemadero.scale
+export function drawScale(world,list,camera,scale=world.city.quemadero.scale){
+  const {x,y,z,yaw}=scale
   if(Math.hypot(x-camera.eye[0],z-camera.eye[2])>54)return
   const parts=world.scaleMeshes??=models(world.renderer)
   const root=pose(x,y,z,yaw),s=camera.weighing,a=s?.beam.value||0

@@ -19,6 +19,7 @@ import { checkNorte } from './barrios-norte.mjs'
 import { checkSantaRita } from './santa-rita.mjs'
 import { checkPlazaZapillo } from './plaza-zapillo.mjs'
 import { checkPatioAltamira } from './patio-altamira.mjs'
+import { checkLlano } from './llano-amarillo.mjs'
 import { checkInteriorNorte } from './interior-norte.mjs'
 import { checkAlcampo } from './alcampo.mjs'
 import { checkMolinosBarrio } from './molinos-barrio.mjs'
@@ -85,6 +86,7 @@ export function checkDistricts(check,city,world,plan){
   checkSantaRita(check,city,plan)
   checkPlazaZapillo(check,city,plan)
   checkPatioAltamira(check,city,plan)
+  checkLlano(check,city,plan)
   checkDepositos(check,city,plan)
   checkBiblioteca(check,city,plan)
   checkCarAccess(check,city,plan)

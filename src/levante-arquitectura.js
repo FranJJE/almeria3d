@@ -20,7 +20,7 @@ export function frente(p,i){
 
 // +Z da a la calle, X recorre el paño en el sentido del contorno exterior.
 // Se apoyan los dos extremos en el terreno incluso con la cubierta a nivel.
-export function volumen(m,b,city,color,draw,top=b.height,roof=0xcfb198){
+export function volumen(m,b,city,color,draw,top=b.height,roof=0xcfb198,huecos=b.holes){
   const p=contorno(b),y=b.datum?city.land.base(...b.datum):city.land.base(b.cx,b.cz)
   if(b.minHeight)m.polygon(p,y+b.minHeight,0x93928d,M.plaster,5,b.holes)
   for(let i=0;i<p.length;i++){
@@ -48,7 +48,7 @@ export function volumen(m,b,city,color,draw,top=b.height,roof=0xcfb198){
         [(z-v)/w,0,(u-x)/w],[.57,.57,.938,.938])
     }
   }
-  m.polygon(p,y+top,roof,M.plaster,5,b.holes)
+  m.polygon(p,y+top,roof,M.plaster,5,huecos)
   return true
 }
 

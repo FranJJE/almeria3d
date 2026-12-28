@@ -50,6 +50,7 @@ import { encuentros } from './encuentros.js'
 import { plazaTagarete } from './plaza-tagarete.js'
 import { santaRita } from './santa-rita.js'
 import { patioAltamira } from './patio-altamira.js'
+import { llanoAmarillo } from './llano-amarillo.js'
 import { plazaZapillo } from './plaza-zapillo.js'
 import { plazaCajal } from './ramon-cajal.js'
 import { parqueVallejo } from './vallejo.js'
@@ -312,6 +313,8 @@ export class World {
       yield* plazaZapillo(this)
       yield
       yield* patioAltamira(this)
+      yield
+      yield* llanoAmarillo(this)
       yield
     }
     city.fountains=[...(city.plazaEspana?.fountains||[]),...(city.litoral?.fountains||[]),
@@ -714,6 +717,7 @@ export class World {
     parkedRides(this,list,camera)
     if(this.washer)drawWasher(this,list,camera)
     if(this.city.quemadero?.scale)drawScale(this,list,camera)
+    if(this.city.abastosAngeles?.scale)drawScale(this,list,camera,this.city.abastosAngeles.scale)
     if(this.boom)drawGates(this,list,camera)
     if(this.ducks)drawDucks(this.ducks,list,camera)
     if(this.bay)drawBay(this,list,camera,dx/d,dz/d,cutoff)

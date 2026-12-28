@@ -1,5 +1,11 @@
 # Almería · A tu aire
 
+## En autobús al mercado de Los Ángeles · 28 de diciembre de 2026
+
+El [paseo de 221 m](http://127.0.0.1:4173/?real&offline&plan=PaseoAngeles) empieza en la parada 281 de la línea 18, Rambla · Humilladero. La senda bajo los árboles cruza Fernández Caballero, Lopán y Llano Amarillo. Desde la plaza se puede entrar por las dos puertas, recorrer los pasillos bajo los siete lucernarios y [pesar fruta en la balanza](http://127.0.0.1:4173/?real&offline&plan=BalanzaAngeles). Al completar los tres pedidos puedes volver a la parada con el GPS. [Fotos de la parada, la cubierta y el interior](docs/galeria.html#capital).
+
+El [plano aproximado](http://127.0.0.1:4173/?local&offline&plan=PaseoAngeles) concentra los puestos en una nave de una entrada a 26 m de la balanza. En El Quemadero se conservan la misión de los 210 gramos y la vuelta al ruedo. Falta continuar los bajos de Campogris y llegar hasta la calle Granada.
+
 ## Del Museo a la galería de Altamira · 28 de diciembre de 2026
 
 El [paseo de Altamira](http://127.0.0.1:4173/?real&offline&plan=PaseoAltamira) recorre 231 m desde la plaza del Museo hasta la calle Doctor Gregorio Marañón. Baja los peldaños, sigue Azorín y cruza frente a [Los Pacos](http://127.0.0.1:4173/?real&offline&plan=CafePacos). Después de la terraza, el ábaco de colores anuncia la llegada al centro comercial. El acceso desde Ronda lleva al [patio de las palmeras](http://127.0.0.1:4173/?real&offline&barrio=Altamira&vista=PatioAltamira). Hay un banco bajo el voladizo y carteles que identifican las dos salidas.
