@@ -4,7 +4,7 @@
 
 ## Por dónde continuar
 
-Las ocho zonas de mayor densidad señaladas abajo ya tienen un primer tramo revisado. Sigue por **Puerta de Purchena (C03)** y el **frente marítimo del Zapillo (S01)**. Después revisa los accesos a las estaciones y la continuidad de las calles del casco histórico. Quedan frentes y conexiones por terminar en los barrios ya visitados.
+Las ocho zonas de mayor densidad señaladas abajo ya tienen un primer tramo revisado. Sigue por el **frente marítimo del Zapillo (S01)** y los **accesos a las estaciones (C09)**. Después revisa la continuidad de las calles del casco histórico. Quedan frentes y conexiones por terminar en los barrios ya visitados.
 
 El objetivo es poder reconocer la capital también entre destinos. El punto de partida del inventario es la versión `62bdc2f`, con 34 entradas de barrio, 487 rincones en el mapa incluido y 315 en el aproximado. Hay muchos otros edificios, interiores y puntos del menú Lugares. Los barrios del menú agrupan varios barrios históricos. Por ejemplo, el Tagarete y las 500 Viviendas se encuentran en Ciudad Jardín. El inventario los separa sin cambiar las claves de la partida.
 
@@ -22,7 +22,7 @@ Arranca `npm start` y abre el mapa de trabajo o los enlaces de las tablas. Para 
 | --- | --- | --- | --- | --- | --- | --- |
 | C01 | 2 | Santa Rita y Alcalde Muñoz | [San Sebastián, plaza de Santa Rita, quiosco, confitería y terraza](http://127.0.0.1:4173/?real&offline&barrio=Centro&vista=SantaRita) | Completar los portales intermedios de Alcalde Muñoz y la salida hacia la Rambla | Desde San Sebastián llegar a la confitería y continuar hasta el obelisco | 331, -258 |
 | C02 | 2 | Santa Rita y Carreros | [Biblioteca José María Artero](http://127.0.0.1:4173/?real&offline&barrio=Altamira&vista=Artero) | Dar continuidad a las placetas de Amistad y Carreros y a las bocacalles | Volver a la biblioteca desde Carreros sin cruzar un portal | 433, -180 |
-| C03 | 1 | Centro Paseo y Purchena | [Puerta de Purchena, Paseo y Refugios](http://127.0.0.1:4173/?real&offline&barrio=Centro&vista=FuentePurchena) | Revisar el encuentro de las calles Murcia y Granada con la plaza, tiendas y sombra | Seguir la fachada desde los Refugios hasta la subida a Plaza de Toros | 17, -137 |
+| C03 | 2 | Centro Paseo y Purchena | [Paseo, Refugios, Purchena y calle Granada hasta el Bonillo y el Hotel Sevilla](http://127.0.0.1:4173/?real&offline&barrio=Centro&vista=Bonillo) | Prolongar las dos aceras de Granada desde la calle Cruz hacia la avenida de Vilches | Subir desde Purchena y volver por la acera de los pares hasta Barea | 117, -286 |
 | C04 | 2 | Centro, Mercado y Orberá | [Nave del Mercado, Apolo, EMMA y Diputación](http://127.0.0.1:4173/?real&offline&barrio=Centro&vista=NaveMercado) | Completar San Leonardo y los laterales del mercado hacia las paradas | Salir por la otra puerta y volver desde la marquesina | 93, -34 |
 | C05 | 2 | Centro, Reyes Católicos y la Rambla | [Méndez Núñez, Casa Sindical y San Nicolás](http://127.0.0.1:4173/?real&offline&barrio=Centro&vista=MendezNunez) | Resolver bajos y accesos del tramo de Rueda López hacia la Rambla | Cruzar Javier Sanz y llegar a la fuente sin saltar de acera | 148, 152 |
 | C06 | 2 | Altamira y carretera de Ronda | [Plaza del Museo, Los Pacos y galería de Altamira con salida a Gregorio Marañón](http://127.0.0.1:4173/?real&offline&barrio=Altamira&vista=PatioAltamira) | Seguir desde la farmacia por Gregorio Marañón hasta la esquina de Hermanos Pinzón | Enlazar los portales del lado del centro comercial y volver por la acera opuesta | 724, 246 |

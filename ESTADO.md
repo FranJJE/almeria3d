@@ -1,5 +1,11 @@
 # Almería · A tu aire
 
+## Desde Puerta de Purchena hasta el Bonillo · 28 de diciembre de 2026
+
+El [paseo de Granada](http://127.0.0.1:4173/?real&offline&plan=PaseoGranada) sube 170 m desde la esquina de Orberá por la acera de los impares, con un ramal a la terraza de Barea. Frente al Hotel Sevilla se cruza hacia la farmacia y el Bonillo. Se han rehecho las balconadas de las casas bajas, los miradores, la esquina del Triunfo y los escaparates a ambos lados de la calle. El [plano aproximado](http://127.0.0.1:4173/?local&offline&plan=PaseoGranada) sigue su propio trazado en 162 m.
+
+Se puede [entrar en el Bar Bonillo](http://127.0.0.1:4173/?real&offline&plan=sala-1013) y [pedir las bravas](http://127.0.0.1:4173/?real&offline&plan=Bravas). En cada visita se empieza con la barra libre. El primer pedido trae una ración, el segundo añade las turbo y el tercero retira los platos. Al reanudar una partida guardada en el bar se vuelve a la puerta. [Imágenes del paseo y la barra](docs/galeria.html#capital).
+
 ## Entre los patios de Nueva Andalucía y la barra del Roypa · 28 de diciembre de 2026
 
 El [paseo de Cubillas](http://127.0.0.1:4173/?real&offline&plan=PaseoCubillas) sale del pasaje de Blas Otero y recorre 259 m hasta Padre Méndez. Pasa por el portal del 4 y deja a un lado el [banco de los naranjos](http://127.0.0.1:4173/?real&offline&barrio=Nueva%20Andaluc%C3%ADa&vista=BancoCubillas) antes de girar por Vicente Aleixandre y cruzar Santiago. Las tres torres en cruz tienen frentes de ladrillo claro, rejas y balcones de esquina. Diez bloques completan los tramos de los patios y las calles de alrededor.
