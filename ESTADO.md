@@ -1,5 +1,9 @@
 # Almería · A tu aire
 
+## Santa Rita y Santos Zárate · 28 de diciembre de 2026
+
+El [paseo de Santa Rita](http://127.0.0.1:4173/?real&offline&plan=PaseoSantaRita) recorre 53 m entre el quiosco y el banco de la plaza triangular. La [confitería del número 1](http://127.0.0.1:4173/?real&offline&buscar=Confiter%C3%ADa%20Santa%20Rita) conserva el destino de las partidas antiguas, ahora frente al acceso bajo el toldo curvo. Se puede [tomar un café](http://127.0.0.1:4173/?real&offline&plan=CafeRita) y volver por el paso de Santos Zárate. En el [plano aproximado](http://127.0.0.1:4173/?local&offline&plan=PaseoSantaRita) se accede por un pasaje sin tráfico. Las [capturas de la plaza](docs/galeria.html#capital) muestran la esquina, el escaparate de noche y la terraza. En C01 quedan los portales de Alcalde Muñoz entre las dos plazas.
+
 ## Plan de modelado de la capital · 28 de diciembre de 2026
 
 El [plan por zonas](docs/capital.md) parte de 76 recorridos de trabajo repartidos entre los 34 barrios del menú. Cada fila separa lo visitable de la siguiente intervención. El [mapa de trabajo](http://127.0.0.1:4173/docs/capital.html) lee esa misma tabla con `npm start`, admite búsquedas, filtra por prioridad y abre el acceso en el juego. La prueba de `tests/extract.test.mjs` comprueba las claves de barrio y vista y la posición de cada llegada.

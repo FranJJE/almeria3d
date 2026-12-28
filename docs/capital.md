@@ -4,7 +4,7 @@
 
 ## Por dónde continuar
 
-Empieza en **C01, Santa Rita**. Desde San Sebastián sigue Alcalde Muñoz hasta la plaza. Después, recorre el interior de **El Zapillo (S02)** y la conexión entre el museo y las tiendas de **Altamira (C06)**. Son tres zonas densas en las que completar una plaza o una calle permite salir del itinerario más conocido, hacer una parada y volver por otro lado. Elige a continuación entre las demás filas de prioridad 1 según la laguna que encuentres al caminar.
+Sigue por **El Zapillo interior (S02)** y la conexión entre el museo y las tiendas de **Altamira (C06)**. Son dos zonas densas en las que completar una plaza o una calle permite salir del itinerario más conocido, hacer una parada y volver por otro lado. Elige a continuación entre las demás filas de prioridad 1 según la laguna que encuentres al caminar.
 
 El objetivo es poder reconocer la capital también entre destinos. El punto de partida del inventario es la versión `62bdc2f`, con 34 entradas de barrio, 487 rincones en el mapa incluido y 315 en el aproximado. Hay muchos otros edificios, interiores y puntos del menú Lugares. Los barrios del menú agrupan varios barrios históricos. Por ejemplo, el Tagarete y las 500 Viviendas se encuentran en Ciudad Jardín. El inventario los separa sin cambiar las claves de la partida.
 
@@ -20,7 +20,7 @@ Arranca `npm start` y abre el mapa de trabajo o los enlaces de las tablas. Para 
 
 | ID | P | Zona | ✓ Visitable | □ Siguiente tramo | Comprobación | X, Z |
 | --- | --- | --- | --- | --- | --- | --- |
-| C01 | 1 | Santa Rita y Alcalde Muñoz | [San Sebastián y arranque de Alcalde Muñoz](http://127.0.0.1:4173/?real&offline&barrio=Centro&vista=Sebastian) | Modelar la plaza de Santa Rita, el quiosco y su frente hacia Santos Zárate | Llegar por Alcalde Muñoz, rodear la plaza y salir hacia la Rambla | 89, -227 |
+| C01 | 2 | Santa Rita y Alcalde Muñoz | [San Sebastián, plaza de Santa Rita, quiosco, confitería y terraza](http://127.0.0.1:4173/?real&offline&barrio=Centro&vista=SantaRita) | Completar los portales intermedios de Alcalde Muñoz y la salida hacia la Rambla | Desde San Sebastián llegar a la confitería y continuar hasta el obelisco | 331, -258 |
 | C02 | 2 | Santa Rita y Carreros | [Biblioteca José María Artero](http://127.0.0.1:4173/?real&offline&barrio=Altamira&vista=Artero) | Dar continuidad a las placetas de Amistad y Carreros y a las bocacalles | Volver a la biblioteca desde Carreros sin cruzar un portal | 433, -180 |
 | C03 | 1 | Centro Paseo y Purchena | [Puerta de Purchena, Paseo y Refugios](http://127.0.0.1:4173/?real&offline&barrio=Centro&vista=FuentePurchena) | Revisar el encuentro de las calles Murcia y Granada con la plaza, tiendas y sombra | Seguir la fachada desde los Refugios hasta la subida a Plaza de Toros | 17, -137 |
 | C04 | 2 | Centro, Mercado y Orberá | [Nave del Mercado, Apolo, EMMA y Diputación](http://127.0.0.1:4173/?real&offline&barrio=Centro&vista=NaveMercado) | Completar San Leonardo y los laterales del mercado hacia las paradas | Salir por la otra puerta y volver desde la marquesina | 93, -34 |

@@ -48,6 +48,7 @@ import { vallaFeria } from './valla-feria.js'
 import { recintoConciertos } from './recinto-conciertos.js'
 import { encuentros } from './encuentros.js'
 import { plazaTagarete } from './plaza-tagarete.js'
+import { santaRita } from './santa-rita.js'
 import { plazaCajal } from './ramon-cajal.js'
 import { parqueVallejo } from './vallejo.js'
 import { parqueAdolfo } from './adolfo-suarez.js'
@@ -304,6 +305,8 @@ export class World {
         paseo27(city)
         yield
       }
+      yield* santaRita(this)
+      yield
     }
     city.fountains=[...(city.plazaEspana?.fountains||[]),...(city.litoral?.fountains||[]),
       ...(city.nueva?.fountains||[]),...(city.fuentesBarrio||[])]
