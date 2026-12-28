@@ -577,6 +577,11 @@ export function surveyRoads(map){
     !r.name && (r.layer===-3 && r.points.some(([x,z])=>len2(x+5,z-346.84)<.1) ||
       r.points.some(([x,z])=>len2(x+7.2,z-332.11)<.1)))
   const roads=map.roads.filter(r=>!refugios(r) && !sobreCable(r)).map(road=>{
+    // De Jaén a Amanecer, Ferrocarril se estrecha a un solo carril.
+    // Con el ancho residencial genérico se perdían las dos aceras.
+    if(road.name==='Calle Ferrocarril' && road.oneway && road.lanes===1 &&
+      distance(road.points[0],[1132.04,634.62])<.1 && distance(road.points.at(-1),[986.69,596.54])<.1)
+      return {...road,width:4.28}
     // Bajo el arco del Diezmo sólo cabe un coche. El ancho genérico de
     // seis metros mandaba a los vehículos por las dos jambas de piedra.
     if(road.name==='Calle Padio del Diezmo')return {...road,name:'Patio del Diezmo',width:3.58}

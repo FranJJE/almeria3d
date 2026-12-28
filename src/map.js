@@ -1,6 +1,6 @@
 import { channelOutline } from './travesia.js'
 import { activities,activityMatches,activityMarkers,atEntrance,beginActivity,categories } from './actividades.js'
-import { localMarkers, localMatches, shopAccess } from './map-fronts.js'
+import { addLocalMatches, localMarkers, localMatches, shopAccess } from './map-fronts.js'
 import { lineTrace, requestLater, ridingLine } from './platforms.js'
 import { paintBusLine, upcoming, lineMatches, stopMarkers, busSymbol, setServiceMenu } from './map-transit.js'
 import { shore as lake,island,bridge } from './lago-plan.js'
@@ -838,7 +838,7 @@ export class BigMap {
           candidates.push(...streets.filter(item=>!exact.includes(item)))
         }else candidates.push(...streets)
       }else candidates.push(...streets)
-      if(!roads && term.length)candidates.push(...localMatches(this.sim.city,term,here))
+      if(!roads && term.length)addLocalMatches(this.sim.city,term,here,candidates)
     }
     this.found=candidates.length
     this.list.replaceChildren()

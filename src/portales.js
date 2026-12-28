@@ -10,8 +10,8 @@ import { frontage, orientarPortales, referenciaCalle } from './portales-calle.js
 // A shop node or portal is frequently one of the vertices of a long,
 // straight wall. Join those coplanar pieces for drawing purposes only.
 // The map and the collision hull retain every original vertex.
-function simplified(b,cache){
-  if(cache.has(b))return cache.get(b)
+export function facadeOutline(b,cache){
+  if(cache?.has(b))return cache.get(b)
   const p=area(b.points)>0?b.points.slice().reverse():b.points.slice()
   for(let i=p.length-1;i>=0 && p.length>3;--i){
     const l=p[(i+p.length-1)%p.length],r=p[(i+1)%p.length],m=p[i]
@@ -20,7 +20,7 @@ function simplified(b,cache){
     if(a>.24 && c>.24 && ((m[0]-l[0])*(r[0]-m[0])+(m[1]-l[1])*(r[1]-m[1]))<a*c*.9984)continue
     p.splice(i,1)
   }
-  cache.set(b,p)
+  cache?.set(b,p)
   return p
 }
 function nearestWall(city,item,cache){
@@ -35,7 +35,7 @@ function nearestWall(city,item,cache){
     // comerciales de la plaza. El pabellón acristalado es del museo.
     if(city.survey && b.name==='Refugios subterráneos de Almería')continue
     if(b.x0>x+range||b.x1<x-range||b.z0>z+range||b.z1<z-range)continue
-    const points=simplified(b,cache)
+    const points=facadeOutline(b,cache)
     for(let i=0;i<points.length;i++){
       const a=points[i],end=points[(i+1)%points.length]
       const e=nearest(x,z,a,end)

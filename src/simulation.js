@@ -12,6 +12,7 @@ import { pasoCometa, soltarCometa, vistaCometa } from './cometa.js'
 import { landBoat, nearbyHarbour, sailLook, sailStep, sailView, setSail, toggleHelm } from './travesia.js'
 import { nuevaLocation } from './nueva-plan.js'
 import { accessWalk, walkFromCar } from './acceso-pie.js'
+import { savedPremise } from './map-fronts.js'
 import { fromVisit } from './salidas-pie.js'
 import { activities, parkForActivity } from './actividades.js'
 import { previousParking } from './partida.js'
@@ -644,7 +645,7 @@ export class Simulation {
         this.goal=this.resolve(vistas && Object.hasOwn(vistas,goal.variant)?{...ficha,variant:goal.variant}:ficha)
       }else {
         const plan=goal.activity && activities(this,goal.p).find(a=>a.activity===goal.activity)
-        this.goal=plan||{p:goal.p,name:goal.name,edges:this.city.net.names.get(goal.name)?.edges}
+        this.goal=plan||savedPremise(this.city,goal)||{p:goal.p,name:goal.name,edges:this.city.net.names.get(goal.name)?.edges}
       }
     }
     this.replan()

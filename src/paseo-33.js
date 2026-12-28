@@ -7,6 +7,7 @@ import { contorno, frente, paño } from './levante-arquitectura.js'
 import { alta, colocar, fincasCentro } from './locales-centro.js'
 import { offset, pose } from './math.js'
 import { M } from './mesh.js'
+import { balcones27, mango } from './neuroeducamos.js'
 import { terminal } from './tiendas.js'
 
 const crema=0xffeed6,gris=0x535756,hierro=0x262724,naranja=0xe3681f,verde=0x165555
@@ -57,6 +58,7 @@ function banco(m,w,y,h,detalle){
 }
 
 function entresuelo(m,x,y,w,h,k,detalle){
+  if(k===1)return balcones27(m,x,y,w,h,detalle)
   const fondo=[0xc9ae95,0xe6e1d7,0xa27d6b,0xf4eee2,0xa8553a][k]
   paño(m,x,y+h/2,.014,w,h,fondo,k===4?M.brick:M.marble,[0,0,w/3,1])
   m.box(x,y+.048,.091,w,.185,.446,fondo,M.marble)
@@ -114,7 +116,7 @@ export function paseo33(city){
   const [a,c]=fila
   Object.assign(colocar(a,b,2,40.728,46.469),{title:'Calzedonia',aliases:'Calzedona',number:'31',colorRotulo:0x262421})
   Object.assign(colocar(c,b,2,46.548,52.258),{number:'31'})
-  alta(city,b,2,14.43,28.57,'fashion','Mango','27',entradaModa,calle).colorRotulo=0x242223
+  alta(city,b,2,17.245,28.614,'fashion','Mango','27',mango,calle)
   alta(city,b,2,28.987,40.452,'fashion','Adolfo Domínguez','29',entradaModa,calle)
   alta(city,b,2,52.546,f.w-.147,'food','Popeyes','33',restaurante,calle)
   b.frentesCentro=[]

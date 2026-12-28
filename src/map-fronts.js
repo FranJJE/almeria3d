@@ -25,7 +25,7 @@ export function directory(city){
   if(directories.has(city))return directories.get(city)
   const list=(city.frontage||[]).map(t=>{
     const door=t.kind==='door',name=facadeLabel(t),what=tradeNames[t.kind]
-    const address=t.street+(t.number?', '+t.number:'')
+    const address=t.street+(t.number?', '+t.number:'')+(t.detalleDireccion?' · '+t.detalleDireccion:'')
     const description=door?'Portal':address||what
     const search=terms([what,name,address,t.aliases,t.nombres].join(' ')).join(' ')
     return {name,p:t.wall,description,premise:t,search,door,face:t.face}
@@ -33,6 +33,20 @@ export function directory(city){
   directories.set(city,list)
   return list
 }
+
+// Las partidas guardan nombre y punto de fachada. Reponer el camino a
+// pie cuando la ficha sigue allí o coincide con su posición anterior.
+export function savedPremise(city,{name,p}){
+  if(!name || !p)return
+  const t=city.frontage?.find(t=>{
+    if(!t.arrival)return false
+    if(facadeLabel(t)===name && distance(t.wall,p)<.12)return true
+    const antes=t.anterior
+    return antes && antes.nombre===name && distance(antes.p,p)<.12
+  })
+  if(t)return shopAccess(city,directory(city)[t.id])
+}
+
 export function localMatches(city,term,here,mode){
   const entries=[]
   for(const [kind,places,word] of [['bikes',bicycleBays,'bici'],['scooters',cycleBays,'patinet']]){
@@ -51,12 +65,30 @@ export function localMatches(city,term,here,mode){
     if(term.length && !term.every(t=>numeral(t)?item.search.split(' ').includes(t):item.search.includes(t)))continue
     // Un nombre completo como «HO Paseo de Almería» debe ganar a
     // una mera coincidencia de «ho» en «Sephora» en la misma calle.
-    const priority=!consulta||numeric?0:item.door?2:
-      terms(item.name).join(' ')===consulta || nombreExacto(item.premise,consulta)?-1:0
+    // Si varios locales comparten número, una dirección que se ha
+    // asociado expresamente con el portal abre la puerta de la finca.
+    const priority=!consulta?0:nombreExacto(item.premise,consulta)?-1:numeric?0:item.door?2:
+      terms(item.name).join(' ')===consulta?-1:0
     entries.push({item,priority,d:distance(here,item.p)})
   }
   entries.sort((a,b)=>a.priority-b.priority||a.d-b.d)
   return entries.map(t=>t.item)
+}
+
+// En «Todos los lugares» también aparecen planes que citan el local o
+// terminan en su puerta. Intro debe abrir el comercio que se ha escrito.
+export function addLocalMatches(city,term,here,results){
+  const found=localMatches(city,term,here)
+  const first=found[0],t=first?.premise,query=term.join(' ')
+  if(t?.arrival && (nombreExacto(t,query) || terms(first.name).join(' ')===query)){
+    // La vista de barrio y la ficha que comparten acceso son una sola
+    // visita. Conservar el paseo como opción aparte, después de la ficha.
+    const doors=new Set(found.map(r=>r.premise?.arrival?.access).filter(Boolean))
+    for(let i=results.length-1;i>=0;i--)
+      if(results[i].rincon && doors.has(results[i].access))results.splice(i,1)
+    results.unshift(found.shift())
+  }
+  results.push(...found)
 }
 
 // Choose a spot with an unobstructed view of the sign on the same side

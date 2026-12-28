@@ -1,5 +1,11 @@
 # Almería · A tu aire
 
+## La calle Ferrocarril y el portal del 27 del Paseo · 28 de diciembre de 2026
+
+En la cartografía incluida, el [paseo de Ferrocarril](http://127.0.0.1:4173/?real&offline&plan=PaseoFerrocarril) recorre 158 m desde la Casa Hermandad del Encuentro hasta El Rincón Goloso. El portón granate está en el 13, a la izquierda del antiguo local de Baterías Cazorla. Tras cruzar Andalucía y Jaén, el jugador encuentra en la misma acera Dulces Travesuras, el portal del 65, Pescadería La Mar Chica y El Rincón Goloso. Buscar el nombre anterior, Dulce Mar, lleva a Travesuras. El GPS reconoce los destinos antiguos de las partidas guardadas.
+
+[Neuroeducamos](http://127.0.0.1:4173/?real&offline&buscar=Neuroeducamos) se encuentra buscando también «psicología infantil». En el 27 del Paseo de Almería se distinguen la puerta del edificio, la placa de la tercera planta y el escaparate de Mango. En coche se continúa a pie desde Navarro Rodrigo. Los dos tramos tienen [vistas en la galería](docs/galeria.html#portales).
+
 ## El arco y los títeres del Diezmo · 28 de diciembre de 2026
 
 En los dos planos se puede [pasar bajo el arco](http://127.0.0.1:4173/?real&offline&plan=PaseoDiezmo) y volver por el patio. La ruta a pie mide 54 m en la cartografía incluida y 34 m en la aproximada. Los dos accesos conservan la plaza de aparcamiento fuera de la portada. El mapa incluido permite buscar 15 portales. La [galería del barrio](docs/galeria.html#diezmo) muestra las garitas, la portada, las casas y la función.
@@ -519,7 +525,7 @@ Después de cada commit en `master`, publica las dos ramas juntas con `npm run p
 
 ## Qué ha quedado integrado
 
-- **M → Lugares → Rincones de barrio** ofrece 481 vistas en la cartografía incluida y 315 en el plano aproximado. Se ordenan desde la posición del jugador. La [guía de paseos](GUIA.md#paseos-por-los-34-barrios) incluye accesos directos a los Refugios, la Escuela de Arte, la ballena de La Goleta, Nube y el circuito de educación vial.
+- **M → Lugares → Rincones de barrio** ofrece 487 vistas en la cartografía incluida y 315 en el plano aproximado. Se ordenan desde la posición del jugador. La [guía de paseos](GUIA.md#paseos-por-los-34-barrios) incluye accesos directos a los Refugios, la Escuela de Arte, la ballena de La Goleta, Nube y el circuito de educación vial.
 - Los 34 barrios tienen llegada a pie o en coche y un banco disponible en ambos planos. Se mantienen los 79 lugares del recorrido, el guardado y los controles de teclado, mando y pantalla táctil.
 - Hay animaciones de descanso, lectura, conversación, café, pedaleo, columpios, bandadas, ropa al viento y navegación. Se revisaron las fachadas, las farolas, los bancos, los cruces con ciclistas y el menú en pantallas bajas.
 - Ambos planos incluyen el Teatro Cervantes. El mapa incluido incorpora además los museos de Almería y de la Guitarra, los depósitos de Santa Isabel y el Molino de la Torre. Se puede tocar la guitarra, manejar la compuerta del molino y ver la función desde el palco.

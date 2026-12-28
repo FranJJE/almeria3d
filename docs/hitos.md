@@ -97,6 +97,10 @@ La [galería de las cuatro visitas](galeria.html#visitas) reúne los accesos a p
 
 7. En [El Diezmo](galeria.html#diezmo), pasa [bajo el farol de la portada](http://127.0.0.1:4173/?real&offline&plan=PaseoDiezmo) y recorre el patio hasta [el teatro de títeres](http://127.0.0.1:4173/?real&offline&plan=Titeres). Da tres toques de campanilla y vuelve al arco. Prueba también el [último tramo a pie hasta el 2A](http://127.0.0.1:4173/?real&offline&buscar=Patio%20del%20Diezmo%202A&coche).
 
+8. En la [calle Ferrocarril](galeria.html#portales), sal [del 13 hacia el 65](http://127.0.0.1:4173/?real&offline&plan=PaseoFerrocarril), pasa por Andalucía y Jaén y comprueba la posición del portal entre Dulces Travesuras y La Mar Chica. A continuación viene El Rincón Goloso.
+
+9. En el [27 del Paseo](http://127.0.0.1:4173/?real&offline&buscar=Neuroeducamos&coche), sigue a pie desde Navarro Rodrigo hasta la placa de Neuroeducamos. Comprueba que buscar Mango lleva al escaparate y buscar el número lleva a la puerta.
+
 ## Cómo cerrar cada tramo
 
 1. Abrir la visita antes de editar. Anotar lo que ya está construido y contrastar las diferencias con fotos fechadas, fuentes municipales y la planta incluida. Mantener las fotos de trabajo fuera de Git.

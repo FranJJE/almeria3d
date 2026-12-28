@@ -111,6 +111,8 @@ import { Mesh } from './mesh.js'
 import { LandmarkMesh } from './landmark-mesh.js'
 import { landscape, roadMesh, terrainMesh } from './ground.js'
 import { linkPortals } from './portales.js'
+import { calleFerrocarril } from './ferrocarril.js'
+import { paseo27 } from './neuroeducamos.js'
 import { drawBuilding } from './buildings.js'
 import { drawProp } from './props.js'
 import { swingStops } from './balanceo.js'
@@ -294,6 +296,14 @@ export class World {
       yield
       horacioFerrer(this)
       yield
+      // Añadir las nuevas puertas al final del directorio para conservar
+      // los índices de los locales y sus referencias en las terrazas.
+      if(city.survey){
+        yield* calleFerrocarril(city)
+        yield
+        paseo27(city)
+        yield
+      }
     }
     city.fountains=[...(city.plazaEspana?.fountains||[]),...(city.litoral?.fountains||[]),
       ...(city.nueva?.fountains||[]),...(city.fuentesBarrio||[])]

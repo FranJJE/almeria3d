@@ -465,6 +465,43 @@ export function checkCentroActual(check,city,world,plan){
     }
   })
 
+  check(plan+' · Neuroeducamos comparte el 27 con Mango y se llega por el directorio del portal',()=>{
+    const busca=nombre=>addressEntry(city,nombre,[56,80])
+    const consulta=busca('Neuroeducamos'),t=consulta?.premise
+    const portal=busca('Paseo de Almería 27'),tienda=busca('Mango')
+    assert.equal(t?.kind,'clinic')
+    assert.equal(t?.street,'Paseo de Almería')
+    assert.equal(consulta.description,'Paseo de Almería, 27 · 3.ª planta, oficina 5')
+    assert.equal(busca('centro de psicología infantil').premise.id,t.id)
+    assert.equal(busca('Neuro Educamos').premise.id,t.id)
+    assert.equal(portal.premise.kind,'door')
+    assert.equal(tienda.premise.title,'Mango')
+    assert.equal(tienda.premise.id,4560)
+    assert.equal(portal.premise.r,t.l)
+    assert.equal(tienda.premise.l,t.r)
+    assert.ok(city.frontage[t.id]===t && t.modelo && tienda.premise.modelo && portal.premise.modelo)
+    const sim=new Simulation(city)
+    assert.ok(sim.visit(consulta,false))
+    assert.ok(distance(at(sim.walker),consulta.access)<.01 && !city.net.surface(...consulta.access,.34,true))
+    assert.match(sim.location.name,/Neuroeducamos/)
+    const antiguo=new Simulation(city)
+    antiguo.resumeFrom(restorable({...snapshot(sim),gps:{name:'Mango',p:[54.6,75.3]}},city.map))
+    assert.equal(antiguo.goal?.premise?.id,tienda.premise.id)
+    for(const v of [consulta,tienda,portal]){
+      assert.ok(sim.visit(v,true) && sim.drive && sim.walkPreview?.total<45)
+      assert.equal(city.net.nearest(...at(sim.car),{drive:true}).e.road.name,'Calle Navarro Rodrigo')
+      advance(sim,.4)
+      sim.interact()
+      advance(sim,1.67)
+      assert.ok(!sim.drive && sim.route)
+      const vuelta=new Simulation(city)
+      vuelta.resumeFrom(restorable(snapshot(sim),city.map))
+      assert.equal(vuelta.goal?.premise?.id,v.premise.id)
+      follow(vuelta,vuelta.route.points.slice(1))
+      assert.ok(!vuelta.goal && distance(at(vuelta.player),v.access)<.17)
+    }
+  })
+
   check(plan+' · Centro y Rambla enlazan los escaparates del Paseo con la acera y la dirección de cada local',()=>{
     const sim=new Simulation(city)
     for(const [nombre,numero] of [['Plaza Suizos',4],['Pepco',5],['PrimaPrix',7],['HO Paseo de Almería',9],
