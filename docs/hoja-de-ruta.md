@@ -24,7 +24,7 @@ Las casillas recogen trabajo comprobable. Al cerrar una, anotar en el [registro]
 | --- | --- | --- |
 | [Memoria al volver al mismo sitio](#santa-rita-la-plaza-del-zapillo-y-el-patio-de-altamira) | En WebGL, 40,85 MiB menos de búferes de JavaScript y 8,02 MiB menos de mallas. Ambas cifras se estabilizaron tras dos vueltas. | Contrastar el consumo total en un teléfono físico. |
 | [Entrada en la partida](#primera-imagen-del-html-por-software) | La pausa más larga durante la primera llegada al Anexo por software bajó de 355 a 96 ms. | Reducir la espera total y las pausas de más de 50 ms, también [en la web con caché](#entrada-con-los-cambios-de-texturas-y-modelos). |
-| [Partidas de 30 segundos](#dibujo-por-software-en-la-pista-del-anexo) | En el Anexo por software, la mediana subió de 26,7 a 28,9 fps. En el Paseo Marítimo, WebGL sostuvo 30 fps de media con pantalla táctil emulada. | Probar el mismo recorrido en un móvil físico. |
+| [Partidas de 30 segundos](#comprobación-con-baraka-y-el-tren-turístico) | En el [Anexo por software](#dibujo-por-software-en-la-pista-del-anexo), la mediana subió de 26,7 a 28,9 fps. En el Paseo Marítimo, WebGL sostuvo 30 fps de media con pantalla táctil emulada. | Probar el mismo recorrido en un móvil físico. |
 | [Calidad automática](#calidad-automática--28-de-diciembre-de-2026) | Por software, de 26,3 a 28,6 fps y de 135 a 64 intervalos de más de 50 ms al pasar de la cabina a la playa. En WebGL con tacto emulado se recuperó la resolución inicial. | Comprobar la temperatura y la autonomía en un móvil de gama media. |
 | [Vehículos cercanos](#dos-vueltas-por-el-centro-con-ambos-cambios) | Por software, el trabajo al ver de cerca el primer ejemplar de cada modelo pasó de 5,4 a 2,2 ms de mediana. En dos vueltas por el centro, de 15 a 4 dibujos de más de 50 ms. | En [Manuel Azaña](#objetos-tapados-por-software) se ganaron 4,2 fps con tráfico y todavía se queda en 26,9 fps. |
 
@@ -582,3 +582,18 @@ En la copia normal se probaron los prismáticos del mirador a 2×, 4× y 8× con
 En una pasada adicional [de la cabina a la playa por software](#de-la-cabina-a-la-playa-por-software) se comprobó el ajuste automático con los cambios de tráfico. Pasó de Equilibrado a Fluido tras 5,51 s en la cabina y recuperó Equilibrado tras 12,11 s en la playa. En unos 50 s se midieron 28,6 fps, un p95 de 48,5 ms y 64 intervalos de más de 50 ms. El máximo fue de 92,4 ms. La cabina se quedó en 24,6 fps contando el tiempo inicial en Equilibrado.
 
 En `98c7ee6`, `npm test` superó las 1.896 pruebas, sin omisiones. También se verificaron los 84 archivos del manifiesto de `dist/`. El medidor y el desglose de tiempos solo estaban en `Almeria-fluidez.html`.
+
+#### Comprobación con Baraka y el tren turístico
+
+En `a032692` se incorporó la versión publicada `461480d`, con el patio de Baraka y el ajuste de cámara junto al tren. Se repitieron los [18 recorridos al volante](#autobuses-taxis-y-peatones). Coincidieron con `98c7ee6` los tiempos simulados, las distancias y los recuentos de coches y peatones que se enviaron a dibujar.
+
+Se abrió el HTML normal sin conexión con `?real&offline&plan=TeMoruno`. En WebGL 2 y por software se vieron el chorro y el nivel del té en primer plano, se cerró el grifo en la cenefa y se cambió de vaso. Se probaron también la cámara, la foto, el mapa y la pausa. El primer plano usa una cámara interior. Solo la vista de cabina al volante necesita los retrovisores.
+
+Se regeneraron `Almeria.html`, `Almeria-fluidez.html` y la web local. Se verificaron los 84 archivos del manifiesto y la ausencia del medidor en las copias normales. Con Node.js 22.23.2, `npm test` superó **1.906 pruebas sin fallos ni omisiones**. Se ejecutó con prioridad baja, un límite del 75 % de un núcleo y sin memoria de intercambio.
+
+Se repitieron las dos [partidas de 30 s](#partidas-sin-conexión-tras-integrar-el-mirador-del-cip) con los mismos ajustes. La media se mantuvo en ambos recorridos. Los intervalos que superaron 50 ms pasaron de 0 a 1 en el Paseo Marítimo y de 8 a 10 en el Anexo. Se trata de una medición por escena. Queda por medir el rendimiento sostenido, la temperatura y el consumo de batería en un teléfono de gama media.
+
+| Escena | fps | p95 (ms) | p99 (ms) | Máximo (ms) | Intervalos de más de 50 ms |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Paseo Marítimo, WebGL 2 y tacto emulado | 30,0 | 37,3 | 40,1 | 50,3 | 1 de 900 |
+| Anexo, software en un núcleo | 28,9 | 40,9 | 51,9 | 67,6 | 10 de 867 |
