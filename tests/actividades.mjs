@@ -4,6 +4,7 @@ import { accessWalk } from '../src/acceso-pie.js'
 import { bikeStations } from '../src/bicicleta.js'
 import { stopChoices } from '../src/choices.js'
 import { freeStep,parkingClear } from '../src/contactos.js'
+import { carCollision } from '../src/driving.js'
 import { along,distance,offset } from '../src/math.js'
 import { markerAt } from '../src/map-places.js'
 import { restorable,snapshot } from '../src/partida.js'
@@ -14,6 +15,7 @@ import { terms } from '../src/search.js'
 import { at,Simulation } from '../src/simulation.js'
 import { Traffic } from '../src/traffic.js'
 import { suggest } from '../src/tutorial.js'
+import { advance,follow } from './a-pie.mjs'
 
 function active(sim,item){
   const {activity:key,start:p,action,goal,seat}=item
@@ -30,7 +32,9 @@ function active(sim,item){
     return true
   }
   if(action==='scope')return sim.camera.scope
-  if(action==='tren')return sim.passenger?.train
+  if(p.trainStop)return action==='tren'?sim.passenger?.train:sim.boarding?.train
+  if(key==='Damas')return sim.damas
+  if(key==='Cometa')return sim.cometa
   if(action==='bike')return sim.bike
   if(key==='noria')return sim.ride
   if(item.category==='ride')return sim.scooter
@@ -157,6 +161,41 @@ export function checkActivities(check,city,plan){
       s.interact()
       assert.ok(active(s,item),key)
       assert.deepEqual(at(s.car),parked)
+    }
+  })
+  check(title+'Llegar en coche deja el GPS hasta la actividad, incluso con el tren en la parada',()=>{
+    const keys=['TrenTuristico','TrenRegente','TrenAlcazaba','TrenEstacion','PaseoGaleno',
+      'PaseoMediterraneo','PaseoTorrecardenas','PaseoDarrical','PaseoGredos','Damas','Cometa',
+      'PartidoPuche','sala-1012','PortadaVoz','RadioAlmeria','Hipermercado','Frescos','Cajas',
+      'RiegoVillamaria','RiegoEsmeralda','RiegoAntoniaMerce']
+    if(city.survey)keys.push('PaseoAzara','PaseoMendez','PaseoSanLuis','PaseoCostacabana',
+      'Chicles','CafeMendez','CafeLagarto','CafeAmigos')
+    for(const key of keys){
+      const s=new Simulation(city),item=activityEntry(s,key)
+      assert.ok(item && beginActivity(s,item,true) && s.drive,key)
+      advance(s,.63)
+      const car=at(s.car)
+      assert.ok(!carCollision(city,...car,s.car.yaw),key)
+      assert.equal(s.goal?.activity,key)
+      assert.ok(s.walkPreview?.total>0,key)
+      assert.ok(distance(s.walkPreview.points.at(-1),item.access)<.2,key)
+      s.interact()
+      advance(s,1.82)
+      assert.ok(!s.drive && s.route,key)
+      follow(s,s.route.points.slice(1))
+      assert.ok(distance(at(s.player),item.access)<.2,key)
+      if(item.start.trainStop)assert.ok(s.boarding?.train,key)
+      s.interact()
+      advance(s,.79)
+      if(item.start.trainStop)assert.equal(s.passenger?.stop?.i,item.start.i,key)
+      else if(key==='Chicles')assert.ok(s.chicle,key)
+      else if(key.startsWith('Riego'))assert.ok(s.riego,key)
+      else assert.ok(active(s,item),key)
+      if(item.start.insideAt){
+        const punto=s.room.point(...s.room.arrivals[item.start.insideAt])
+        assert.ok(distance(at(s.player),punto)<.02,key)
+      }
+      assert.deepEqual(at(s.car),car,key)
     }
   })
   check(plan+' · Cada aparcabicis tiene una salida practicable y solo se retira la bici elegida',()=>{

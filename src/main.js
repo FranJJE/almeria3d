@@ -319,9 +319,7 @@ async function chooseCity(data) {
   }
   else if(options.has('plan')){
     const item=activityEntry(game,options.get('plan'))
-    if(item?.start?.trainStop && options.has('coche')){
-      if(game.visit(item.start,true))game.target(item)
-    }else if(item)beginActivity(game,item)
+    if(item)beginActivity(game,item,options.has('coche'))
     else missing='Plan no disponible en este mapa'
   }
   else if(options.has('buscar')){

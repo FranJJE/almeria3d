@@ -1,5 +1,11 @@
 # Almería · A tu aire
 
+## Del coche a la actividad · 28 de diciembre de 2026
+
+**Llegar en coche** en los enlaces de planes de la galería permite aparcar y seguir el GPS a pie. El navegador indica los metros que quedan a pie. El juego conserva el plan elegido al bajar, incluso si varias actividades comparten la misma puerta en Alcampo o en La Voz. La plaza del Niño Jesús y los dos lados de Darrícal se identifican como 500 Viviendas tanto en coche como a pie. En ambos mapas las tres paradas del tren tienen una ruta por el lado de embarque. Se puede probar desde [Reina Regente](http://127.0.0.1:4173/?real&offline&plan=TrenRegente&coche), [la Alcazaba](http://127.0.0.1:4173/?real&offline&plan=TrenAlcazaba&coche) o [la estación](http://127.0.0.1:4173/?real&offline&plan=TrenEstacion&coche).
+
+La publicación de Costacabana dejó `master` en `7d629ed` y `web` en `1ade4fe`. Pasaron las 1.569 pruebas y coincidían los 83 archivos de la distribución.
+
 ## Costacabana, del jardín de Casa Luxor al mar · 28 de diciembre de 2026
 
 El [paseo de 301 m](http://127.0.0.1:4173/?real&offline&plan=PaseoCostacabana) del mapa incluido enlaza el 92 de Brighton con la arena por Dickens, Luxor, Milton y el paseo de la Marinera. Hay diez direcciones para buscar, seis sillas libres en [El Lagarto](http://127.0.0.1:4173/?real&offline&plan=CafeLagarto), cuatro en el [patio de Los Amigos](http://127.0.0.1:4173/?real&offline&plan=CafeAmigos) y cuatro pasarelas más en el extremo de levante. La [galería de Costacabana](docs/galeria.html#costacabana) reúne 23 vistas.
@@ -505,7 +511,7 @@ Después de cada commit en `master`, publica las dos ramas juntas con `npm run p
 
 ## Qué ha quedado integrado
 
-- **M → Lugares → Rincones de barrio** ofrece 440 vistas en la cartografía incluida y 292 en el plano aproximado. Se ordenan desde la posición del jugador. La [guía de paseos](GUIA.md#paseos-por-los-34-barrios) incluye accesos directos a los Refugios, la Escuela de Arte, la ballena de La Goleta, Nube y el circuito de educación vial.
+- **M → Lugares → Rincones de barrio** ofrece 476 vistas en la cartografía incluida y 310 en el plano aproximado. Se ordenan desde la posición del jugador. La [guía de paseos](GUIA.md#paseos-por-los-34-barrios) incluye accesos directos a los Refugios, la Escuela de Arte, la ballena de La Goleta, Nube y el circuito de educación vial.
 - Los 34 barrios tienen llegada a pie o en coche y un banco disponible en ambos planos. Se mantienen los 79 lugares del recorrido, el guardado y los controles de teclado, mando y pantalla táctil.
 - Hay animaciones de descanso, lectura, conversación, café, pedaleo, columpios, bandadas, ropa al viento y navegación. Se revisaron las fachadas, las farolas, los bancos, los cruces con ciclistas y el menú en pantallas bajas.
 - Ambos planos incluyen el Teatro Cervantes. El mapa incluido incorpora además los museos de Almería y de la Guitarra, los depósitos de Santa Isabel y el Molino de la Torre. Se puede tocar la guitarra, manejar la compuerta del molino y ver la función desde el palco.

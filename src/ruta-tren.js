@@ -1,5 +1,6 @@
 import { along, angle, distance, heading, mix, offset } from './math.js'
 import { real, local } from './itinerario-tren.js'
+import { walkingPath } from './paseos.js'
 
 // Desde el centro del segundo remolque. Tanto el dibujo como los contactos
 // y el enganche usan las mismas medidas. Frente en −Z, ejes a ±batalla/2.
@@ -8,6 +9,20 @@ export const cochesTren=[
   ...[4.84,0,-4.84].map(avance=>({avance,ancho:1.82,largo:3.94,batalla:2.62,radio:.327}))
 ]
 const rutas=new WeakMap()
+
+// Al llegar a pie el tren ya está esperando. Entrar por el lado de
+// las puertas sin atravesar los vagones ni aparcar sobre su recorrido.
+// Cada camino empieza en una calle donde se puede dejar el coche.
+const aceras=[
+  [[67.5,570.1],[73,573],[66,583]],
+  [[-586.18,6.18],[-581,.5],[-568,.88],[-559,2.03],[-553.6,3.75],[-551.7,2.38]],
+  [[654.2,596.22],[662,594],[676,591]]
+]
+const acerasLocales=[
+  [[73.31,574.34],[65,576],[61.5,583],[59.83,588.32]],
+  [[-581.03,54.62],[-578,46.2],[-568,36.1],[-561,30.25],[-553,28.96]],
+  [[637.03,604.76],[644,601],[654,599]]
+]
 
 // Los ejes de las calles se cruzan en ángulo. Enlazar ambas tangentes y
 // medir longitud sobre la curva para que no salte la velocidad en los giros.
@@ -42,14 +57,17 @@ export function rutaTren(city){
   add(vias[0])
   const total=lengths.at(-1)
   const ruta={points,lengths,paradas,total}
-  const aparcamientos=city.survey?[[134,576],[-599,5],[634,544]]:[[113,530],[-467,110],[605,576]]
   ruta.stops=paradas.map((index,i)=>{
     const s=lengths[index],centro=points[index]
     const yaw=heading(puntoTren(ruta,s-1),puntoTren(ruta,s+1))
     const access=offset(centro,!city.survey && i===1?3.06:4.54,.48,yaw)
     const face=offset(centro,0,-.83,yaw)
-    return {i,s,yaw,trainStop:true,name:['Reina Regente','Alcazaba','Estación de ferrocarril'][i],
-      p:access,access,face,pitch:.038,carAccess:aparcamientos[i]}
+    const name=['Reina Regente','Alcazaba','Estación de ferrocarril'][i]
+    const [carAccess,...camino]=(city.survey?aceras:acerasLocales)[i]
+    const calle=walkingPath(carAccess)
+    calle.leg('Tren turístico · '+name,...camino,access)
+    return {i,s,yaw,trainStop:true,name,p:access,access,face,pitch:.038,carAccess,
+      continueOnFoot:true,streetWalk:{points:calle.points,edges:calle.edges}}
   })
   rutas.set(city,ruta)
   return ruta

@@ -339,14 +339,25 @@ export function activityEntry(sim,key){
   return list.find(item=>terms(item.activity).join(' ')===name)
 }
 
-export function beginActivity(sim,item){
-  if(!sim.visit(item.start,false))return false
+// Los trayectos en autobús o taxi y los aparcamientos ya traen
+// vehículo. Al tren sí se puede llegar en coche y seguir a pie.
+export function parkForActivity(item){
+  return !!item.activity && (item.category!=='travel' || !!item.start?.trainStop)
+}
+
+export function beginActivity(sim,item,drive=false){
+  const byCar=drive && parkForActivity(item)
+  if(!sim.visit(item.start,byCar))return false
+  if(item.goal && Number.isFinite(item.parkWalk?.hour))sim.hour=item.parkWalk.hour
+  if(byCar){
+    sim.target(item)
+    return true
+  }
   if(item.action==='tren' || item.activity==='Damas' || item.activity==='Cometa')return sim.interact()
   if(item.action==='bike')return takeBike(sim)
   if(item.action==='scooter')return sim.toggleScooter()
   else if(item.action==='scope')observe(sim,sim.nearbyScope)
   else if(item.goal){
-    if(Number.isFinite(item.parkWalk?.hour))sim.hour=item.parkWalk.hour
     sim.target(item.goal)
     faceWalk(sim)
   }

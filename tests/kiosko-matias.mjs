@@ -65,6 +65,7 @@ export function checkMatias(check,city,plan){
     for(const k of ['Matias','CafeMatias','TaxisDarrical','Farmacia500','PlazaNino']){
       const lugar=vista(k),meta=s.resolve(lugar).access
       assert.ok(s.visit(lugar,true) && s.drive)
+      assert.equal(s.location.area,'500 Viviendas',k)
       const limite=city.survey && (k==='TaxisDarrical'||k==='PlazaNino')?41:21
       assert.ok(s.walkPreview?.total<limite,k)
       advance(s,.34)
@@ -73,6 +74,7 @@ export function checkMatias(check,city,plan){
       assert.ok(!s.drive && s.route)
       follow(s,s.route.points.slice(1))
       assert.ok(distance(at(s.player),meta)<.4)
+      assert.equal(s.location.area,'500 Viviendas',k)
     }
   })
   check(titulo+'El paseo cruza Darrícal por la cebra, se guarda en el quiosco y regresa desde la farmacia',()=>{

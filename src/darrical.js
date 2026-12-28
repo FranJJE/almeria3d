@@ -2,7 +2,7 @@ import { linkFootpaths } from './enlaces-pie.js'
 import { jardinDarrical } from './jardin-darrical.js'
 import { distance, nearest, offset } from './math.js'
 import { connectStreet, walkingPath } from './paseos.js'
-import { vistaBarrio } from './vistas-barrio.js'
+import { rotuloPasaje, vistaBarrio } from './vistas-barrio.js'
 
 // La fila está al norte de Darrícal. En la acera del quiosco el
 // estacionamiento cortaría el paso peatonal entre las dos calles de servicio.
@@ -33,6 +33,9 @@ export function* paseoDarrical(world,origen,ramales,calles){
     return
   }
   const {fila,inicio,esquina,paso,cebra,final}=real?mapas.real:mapas.local
+  // La acera norte y la farmacia comparten barrio, aunque el centro
+  // de Cortijo Grande quede más cerca que el de Ciudad Jardín.
+  rotuloPasaje(city,'500 Viviendas',null,esquina,final,real?21:15)
   const pasos=[[esquina,paso]]
   if(real)pasos.push([[1382.96,742.81],[1388.42,742.11]],[p(.301,1.923),final])
   const cruce=(x,z)=>pasos.some(([a,b])=>nearest(x,z,a,b).d<1.78)

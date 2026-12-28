@@ -1050,12 +1050,20 @@ const shops=new Map([
   ['Quincho','El Quincho'],
   ['Plazuela','La Plazuela'],
 ])
+// Conservar la acción elegida al bajar del coche, también si varias
+// fotos comparten la misma entrada física (Alcampo y la redacción).
+const planes=new Map(tren.map(([key,,foto])=>[foto,key]))
+for(const [id,,foto] of list)if(typeof id==='string' &&
+  (id==='Cometa' || id==='CafeLagarto' || id==='CafeAmigos' || id===foto && (id.startsWith('Paseo') || id==='Damas')))
+  planes.set(foto,id)
+for(const key of ['Hipermercado','Frescos','Cajas','PortadaVoz','RadioAlmeria','Chicles','CafeMendez',
+  'RiegoVillamaria','RiegoEsmeralda','RiegoAntoniaMerce'])planes.set(key,key)
+planes.set('Redaccion','sala-1012')
+planes.set('PistaPuche','PartidoPuche')
 function href(id,image=id){
   if(garageImages.has(image))return garageImages.get(image)
   const car=mode.checked?'&coche':''
-  if(tren.some(([,,foto])=>foto===image) || id==='Cometa' || id==='CafeLagarto' || id==='CafeAmigos' ||
-    id===image && typeof id==='string' && (id.startsWith('Paseo') || id==='Damas'))
-    return '../Almeria.html?real&offline&plan='+id+car
+  if(planes.has(image))return '../Almeria.html?real&offline&plan='+planes.get(image)+car
   if(shops.has(image))return '../Almeria.html?real&offline&buscar='+encodeURIComponent(shops.get(image))+car
   const stop=walking.get(String(image))
   if(stop){

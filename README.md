@@ -23,7 +23,7 @@
 </a>
 <p align="center"><sub>Mirador del Cable Inglés · <a href="https://almeria3d.es/?real&amp;lugar=33&amp;vista=Bahia">Empezar aquí</a></sub></p>
 
-Recorre **34 barrios de Almería** desde el navegador. Busca tu calle, entra en el Teatro Cervantes o sube al mirador para ver los ferris. Puedes ir a pie, en bici, en patinete, en coche, en taxi o en autobús y cruzar la bahía a vela. Tú eliges la ruta y la hora del día.
+Recorre **34 barrios de Almería** desde el navegador. Busca tu calle, entra en el Teatro Cervantes o sube al mirador para ver los ferris. Puedes ir a pie, en bici, en patinete, en coche, en taxi o en autobús. También puedes subir al [tren turístico](GUIA.md#una-vuelta-en-el-tren-turístico) o cruzar la bahía a vela. Tú eliges la ruta y la hora del día.
 
 ## Contenido
 
@@ -91,6 +91,8 @@ Pulsa una foto para ir allí. Cuando vuelvas a [la página principal](https://al
 | [Sube a la Alcazaba](https://almeria3d.es/?real&lugar=0) | [Recorre el Zapillo en patinete](https://almeria3d.es/?real&lugar=4&vista=PatineteMar) |
 | :---: | :---: |
 | [![Escalinata de la Alcazaba entre las murallas](docs/capturas/galInicioAlcazaba.jpg)](https://almeria3d.es/?real&lugar=0) | [![Carril bici del paseo marítimo junto a la playa del Zapillo](docs/capturas/galInicioZapillo.jpg)](https://almeria3d.es/?real&lugar=4&vista=PatineteMar) |
+| **[Sube al tren turístico en Reina Regente](https://almeria3d.es/?real&offline&plan=TrenTuristico)** | **[Vuela la cometa en Costacabana](https://almeria3d.es/?real&offline&plan=Cometa)** |
+| [![Tren rojo y blanco con tres vagones entre las palmeras de Reina Regente](docs/capturas/galTrenRegente.jpg)](https://almeria3d.es/?real&offline&plan=TrenTuristico) | [![Cometa de colores junto al primer aro sobre el mar](docs/capturas/galCometa.jpg)](https://almeria3d.es/?real&offline&plan=Cometa) |
 | **[Conduce el autobús de la L11](https://almeria3d.es/?real&lugar=30&vista=Conducir11)** | **[Visita la Feria de noche](https://almeria3d.es/?real&lugar=63&vista=Feria)** |
 | [![Autobús articulado de la línea 11 en la avenida del Mediterráneo](docs/capturas/galInicioBus.jpg)](https://almeria3d.es/?real&lugar=30&vista=Conducir11) | [![Luces de la portada de la Feria de Almería](docs/capturas/galInicioFeria.jpg)](https://almeria3d.es/?real&lugar=63&vista=Feria) |
 | **[Toca el metalófono en San Luis](https://almeria3d.es/?real&offline&barrio=San%20Luis&vista=Metalofono)** | **[Busca el xilófono de La Loma](https://almeria3d.es/?real&offline&barrio=La%20Loma&vista=Xilofono)** |
@@ -107,6 +109,8 @@ Pulsa una foto para ir allí. Cuando vuelvas a [la página principal](https://al
 | [![Balanza con mandarinas, peras y manzanas en el mercado](docs/capturas/galBalanza.jpg)](https://almeria3d.es/?real&offline&plan=Balanza) | [![Salida del túnel de la Puerta de Sombra hacia la arena](docs/capturas/galPuertaSombra.jpg)](https://almeria3d.es/?real&offline&barrio=Plaza%20de%20Toros) |
 | **[Juega a la rayuela en Padre Méndez](https://almeria3d.es/?real&offline&plan=Rayuela)** | **[Entra en la iglesia de Montserrat](https://almeria3d.es/?real&offline&plan=Montserrat)** |
 | [![Salto sobre la piedra del patio del colegio](docs/capturas/galRayuela.jpg)](https://almeria3d.es/?real&offline&plan=Rayuela) | [![Nave de Montserrat con bancos de madera y vidrieras](docs/capturas/galNaveMontserrat.jpg)](https://almeria3d.es/?real&offline&plan=Montserrat) |
+
+En el [tren turístico](GUIA.md#una-vuelta-en-el-tren-turístico) pulsa **V** para cambiar de vista y **F** para pedir parada. Si prefieres ir a pie, recorre los [murales de Ítaca en El Puche](https://almeria3d.es/?real&offline&plan=PaseoPuche), da la vuelta a la [plaza Galeno](https://almeria3d.es/?real&offline&plan=PaseoGaleno) o cruza las galerías de [Mediterráneo y Torrecárdenas](docs/galeria.html#comerciales).
 
 En Cortijo Grande puedes [escalar en Climbbox](https://almeria3d.es/?real&offline&plan=Escalada) y [entrenar en CrossFit O3](https://almeria3d.es/?real&offline&plan=CrossFit). Sigue el aro de la primera vía o prueba el salto al cajón. Consulta las [vías, los ejercicios y los controles](docs/deporte.md).
 

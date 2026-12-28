@@ -41,6 +41,8 @@ Abre **M → Qué hacer**, toca el radar y elige esa pestaña o entra desde **Pa
 
 Los planes disponibles dependen del plano y del tráfico. Para viajar como pasajero activa el tráfico en Pausa. Los enlaces con `?plan=` dejan a salvo tu posición guardada, igual que los de la galería.
 
+Con **Llegar en coche** en la galería o añadiendo `&coche` a un plan, empiezas al volante cerca de la actividad. Prueba [el tren en Reina Regente](https://almeria3d.es/?real&offline&plan=TrenRegente&coche) o [la cometa en Costacabana](https://almeria3d.es/?real&offline&plan=Cometa&coche). Pulsa **F**, **A** o el botón de caminar para bajar y sigue el GPS. Al llegar, vuelve a pulsar la acción para subir al tren o volar la cometa. Los viajes en autobús y taxi y los planes de aparcamiento mantienen su propia salida.
+
 En la [galería de El Puche, Alcampo, plaza Galeno y La Voz](docs/galeria.html#visitas) puedes empezar en cualquiera de las cuatro visitas. Las tres primeras también aparecen como noticias en [la redacción de La Voz](#de-la-portada-de-la-voz-al-estudio-de-radio).
 
 ### Gente de Almería

@@ -12,7 +12,7 @@ import { landBoat, nearbyHarbour, sailLook, sailStep, sailView, setSail, toggleH
 import { nuevaLocation } from './nueva-plan.js'
 import { accessWalk, walkFromCar } from './acceso-pie.js'
 import { fromVisit } from './salidas-pie.js'
-import { activities } from './actividades.js'
+import { activities, parkForActivity } from './actividades.js'
 import { previousParking } from './partida.js'
 import { villaPlaza } from './villa-plan.js'
 import { accelerate,finishStep,takeOff } from './marcha.js'
@@ -528,12 +528,12 @@ export class Simulation {
     // Para el rótulo de la calle usar los caminos de la superficie.
     const nearest=this.city.net.nearest(x,z,{named:true,drive:this.drive,radius:36,
       filter:e=>!(e.road.foot && e.road.layer<0)})
-    const area=district(x,z)
+    const corner=rotuloBarrio(this.city,x,z,this.drive)
+    const area=corner?.area||district(x,z)
     if(!this.drive){
       const star=placaCercana(this.city,x,z)
       if(star)return {name:star.name,area:'Paseo de la Fama · '+star.year}
-      const corner=rotuloBarrio(this.city,x,z)
-      if(corner)return corner
+      if(corner?.name)return corner
       const {adela,pickup,vega,nueva}=this.city
       const garden=nuevaLocation(nueva,x,z)
       if(garden)return {name:garden,area:'Nueva Andalucía'}
@@ -1293,7 +1293,7 @@ export class Simulation {
   // el inicio al lado por el que haya salido el personaje.
   parkingPreview(place,route,left=route?.total){
     if(!this.drive || this.car.work || this.taxiRank ||
-      !place.start?.person && !(place.continueOnFoot && (place.streetWalk || place.id===33 || place.deck)))return null
+      !parkForActivity(place) && !(place.continueOnFoot && (place.streetWalk || place.id===33 || place.deck)))return null
     const start=at(this.car)
     if(!nearArrival(distance(start,destination(place,true)),route,left))return null
     const walk=this.planRoute(place,start,false)
@@ -1405,7 +1405,7 @@ export class Simulation {
       // El fin de la calzada no tiene por qué coincidir con el destino.
       // Conservar la puerta al bajar del vehículo y terminar a pie.
       const plan=this.goal.activity && this.goal
-      const approach=!this.car.work && (plan && (this.rider || this.drive) && plan.category!=='travel' ||
+      const approach=!this.car.work && ((this.rider || this.drive) && parkForActivity(this.goal) ||
         this.drive && !this.tour && this.goal.continueOnFoot)
       if(arrived && approach){
         if(!this.lastMetres)this.announce(this.drive?'Aparca y sigue a pie':'Baja para continuar a pie')
