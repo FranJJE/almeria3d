@@ -56,6 +56,20 @@ test('Software path shades and depth-tests overlapping surfaces in either submis
   assert.notEqual(r.buf[0],day)
   assert.ok(r.buf.every(c=>c>>>24===255))
 })
+test('El destello del faro por software sigue al reloj desde el primer fotograma',()=>{
+  const r=cpu(),m=new Mesh()
+  m.quad([-1,-1,-2],[1,-1,-2],[1,1,-2],[-1,1,-2],0x995522,M.beacon)
+  const items=[{mesh:r.upload(m)}]
+  const luz=t=>{
+    r.render(items,cam,driver,t,23)
+    return r.buf[45*160+80]&255
+  }
+  const encendido=luz(0)
+  assert.equal(luz(1/60),encendido)
+  assert.ok(luz(.5)<encendido)
+  assert.equal(luz(2.1),encendido)
+  assert.equal(luz(0),encendido)
+})
 test('La proyección por software sigue a cada modelo al cambiar de cámara y resolución',()=>{
   const r=cpu(),face=quad(r,0,0xff1212)
   for(const [model,distance,w,h] of [

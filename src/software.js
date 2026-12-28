@@ -183,6 +183,10 @@ export class SoftwareRenderer {
     this.maps[M.signLED]=this.maps[M.backlit]=this.maps[M.decal]
     this.vertex=new Float64Array(0)
     this.serial=0
+    // drawFrame asigna el tiempo antes de dibujar. Reservar desde aquí un
+    // número de coma flotante evita que V8 recompile el dibujo al pasar
+    // del instante inicial (0) a la primera fracción de segundo.
+    this.time=NaN
     this.poly=new Int32Array(4)
     this.color=new Float32Array(6)
     this.mat=new Float64Array(12)
