@@ -145,6 +145,29 @@ test('La proyección por software sigue a cada modelo al cambiar de cámara y re
     assert.equal(r.z[0],0)
   }
 })
+test('Una pared tapa el modelo completo solo desde el lado cubierto y sin perder piezas ampliadas',()=>{
+  const r=cpu(),wall=quad(r,-4,0xff1212)
+  const part={...quad(r,0,0x1515ff),model:pose(0,0,-10,.2),parked:true}
+  r.render([wall],cam,driver,2,13)
+  const pixels=r.buf.slice(),depth=r.z.slice()
+  r.render([wall,part],cam,driver,2,13)
+  // El grupo oculto se descarta antes de transformar su primer vértice.
+  assert.notEqual(r.used[0],r.serial)
+  assert.deepEqual(r.buf,pixels)
+  assert.deepEqual(r.z,depth)
+  const side={...cam,eye:[3,0,0],target:[3,0,-1]}
+  r.render([wall,part],side,driver,2,13)
+  assert.equal(r.used[0],r.serial)
+  assert.ok(r.z.some(z=>z>.09 && z<.11))
+  // El centro queda detrás de la pared, pero sobresale un extremo.
+  part.model=pose(2.2,0,-10)
+  r.render([wall,part],cam,driver,2,13)
+  assert.ok(r.z.some(z=>Math.abs(z-.1)<1e-6))
+  part.model=pose(0,0,-10)
+  part.model[5]=3
+  r.render([wall,part],cam,driver,2,13)
+  assert.ok(r.z.some(z=>Math.abs(z-.1)<1e-6))
+})
 test('Al recuperar Equilibrado vuelven el alcance, la imagen y la profundidad por software',()=>{
   const r=cpu(),sign=new Mesh(2)
   sign.quad([-25,-12,-270],[25,-12,-270],[25,12,-270],[-25,12,-270],0xffcc00)

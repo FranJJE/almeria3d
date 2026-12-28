@@ -508,17 +508,21 @@ export class SoftwareRenderer {
     const zx=t[8],zy=t[9],zz=t[10],zw=t[11]
     const {sx,sy,fx,fy,hx,hy,focal,width,height,z:depthBuffer}=this
     const maxDepth=this.far*1.3,serial=++this.serial
+    // Las poses de vehículos y peatones también pueden quedar detrás
+    // de una pared. El radio local sirve si la transformación no amplía
+    // el grupo en ninguno de los tres ejes de la cámara. Dar margen al
+    // redondeo de las matrices de precisión simple.
+    const testDepth=m===id || xx*xx+xy*xy+xz*xz<=1.00001 && yx*yx+yy*yy+yz*yz<=1.00001 &&
+      zx*zx+zy*zy+zz*zz<=1.00001
     for(let ix=0,bin=0;ix<idx.length;ix+=groupSize,bin+=4){
       const bx=bounds[bin],by=bounds[bin+1],bz=bounds[bin+2],rad=bounds[bin+3]
       const depth=bx*zx+by*zy+bz*zz+zw
       if(depth+rad<near || (m===id && depth-rad>maxDepth && depth+rad<2000) ||
         Math.abs(bx*xx+by*xy+bz*xz+xw)>depth*sx+rad*fx ||
         Math.abs(bx*yx+by*yy+bz*yz+yw)>depth*sy+rad*fy)continue
-      // Static batches already hidden by a closer wall do not need any
-      // vertex transforms. Bound the perspective projection by a box around
-      // the sphere, rounded outwards. Include glass in the test only as an
-      // object being tested. It never writes opaque depth.
-      if(m===id && depth>rad+near && rad*focal<27*(depth-rad)){
+      // Comprobar el rectángulo completo antes de transformar los vértices.
+      // El cristal se puede descartar, pero nunca escribe profundidad opaca.
+      if(testDepth && depth>rad+near && rad*focal<27*(depth-rad)){
         const x=bx*xx+by*xy+bz*xz+xw
         const y=-(bx*yx+by*yy+bz*yz+yw)
         const closest=focal/(depth-rad),farthest=focal/(depth+rad)
