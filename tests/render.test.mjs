@@ -54,6 +54,86 @@ test('Software path shades and depth-tests overlapping surfaces in either submis
   assert.notEqual(r.buf[0],day)
   assert.ok(r.buf.every(c=>c>>>24===255))
 })
+test('El modo por software omite la iluminación de las caras tapadas y conserva las visibles en parte',()=>{
+  const r=cpu(),front=quad(r,-2,0xff1212),back=quad(r,-4,0x1515ff)
+  let lit=0
+  const shade=r.shade
+  r.shade=function(...args){lit++;shade.apply(this,args)}
+  r.render([front],cam,driver,2,13)
+  const pixels=r.buf.slice(),calls=lit
+  assert.ok(calls>0)
+  lit=0
+  r.render([front,back],cam,driver,2,13)
+  assert.equal(lit,calls)
+  assert.deepEqual(r.buf,pixels)
+  const wall=new Mesh()
+  wall.quad([-2,-2,-5],[2,-2,-5],[2,2,-5],[-2,2,-5],0xe9e9ee,M.granito)
+  const textured={mesh:r.upload(wall)}
+  r.render([back,textured],cam,driver,2,13)
+  assert.equal(r.z[45*160+80],.25)
+  assert.equal(r.z[45*160+108],Math.fround(.2))
+  const partial=r.buf.slice()
+  r.render([textured,back],cam,driver,2,13)
+  assert.deepEqual(r.buf,partial)
+})
+test('Las ventanas se encienden por huecos y mantienen la luz al mover la cámara',()=>{
+  const r=cpu(),m=new Mesh()
+  r.maps[M.levante]=Array.from({length:7},(_,i)=>new Uint32Array((256>>i)**2).fill(0xff32281d))
+  m.quad([-1,-1,-2],[1,-1,-2],[1,1,-2],[-1,1,-2],0xffffff,M.levante)
+  const block={mesh:r.upload(m)}
+  const windows=()=>Array.from({length:16},(_,i)=>{
+    const x=50+(i%4)*20,y=15+(i>>2)*20
+    return (r.buf[y*160+x]&255)>128
+  })
+  r.render([block],cam,driver,2,13)
+  assert.ok(windows().every(on=>!on))
+  r.render([block],cam,driver,2,23)
+  const lit=windows()
+  assert.ok(lit.some(Boolean) && lit.some(on=>!on))
+  r.render([block],{...cam,eye:[.025,0,0],target:[.025,0,-1]},driver,3,23)
+  assert.deepEqual(windows(),lit)
+})
+test('El mar por software conserva la profundidad y refleja el cielo según la distancia y la hora',()=>{
+  const r=cpu(),m=new Mesh()
+  m.floor(0,-1.7,-500,2000,1000,0xffffff,M.sea)
+  const sea={mesh:r.upload(m)}
+  const near=83*160+80,far=45*160+80
+  r.render([sea],cam,driver,2,13)
+  const day=r.buf.slice(),depth=r.z.slice()
+  assert.ok(depth[near]>depth[far] && depth[far]>0)
+  assert.equal(depth[30*160+80],0)
+  assert.ok((day[far]&255)>(day[near]&255)+40)
+  assert.ok(((day[near]>>8)&255)>(day[near]&255)+50)
+  r.render([sea],cam,driver,3,13)
+  assert.notDeepEqual(r.buf,day)
+  assert.deepEqual(r.z,depth)
+  r.render([sea],cam,driver,2,13)
+  assert.deepEqual(r.buf,day)
+  r.render([sea],cam,driver,2,23)
+  assert.ok(((r.buf[near]>>8)&255)<((day[near]>>8)&255)*.5)
+  assert.deepEqual(r.z,depth)
+  const wall=quad(r,-2,0xff1212)
+  for(const order of [[wall,sea],[sea,wall]]){
+    r.render(order,cam,driver,2,13)
+    assert.equal(r.z[near],.5)
+    assert.ok((r.buf[near]&255)>((r.buf[near]>>8)&255))
+    assert.equal(r.buf[83*160+12],day[83*160+12])
+  }
+  r.render([],cam,driver,2,13)
+  assert.ok(r.z.every(d=>d===0))
+  assert.notEqual(r.buf[near],day[near])
+  assert.equal(r.buf[near],r.buf[far])
+})
+test('El cielo por software cruza la costura del panorama sin mostrar el lado opuesto',()=>{
+  const r=cpu()
+  const {width:w}=r.sky
+  for(let i=0;i<r.clouds.length;i++)r.clouds[i]=i%w===0 || i%w===w-1?0xff0000ff:0xff00ff00
+  r.render([],{...cam,target:[-1,.52,0]},driver,2,13)
+  for(let x=75;x<=85;x++){
+    const color=r.buf[45*160+x]
+    assert.ok((color&255)>((color>>8)&255))
+  }
+})
 test('Software path clips a triangle at the camera and can update the rear view independently',()=>{
   const r=cpu()
   const m=new Mesh()
