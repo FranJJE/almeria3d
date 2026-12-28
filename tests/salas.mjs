@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { districtRooms } from '../src/rooms.js'
 
-const paso=.35,alturas=[.75,1.2,1.55]
+const alturas=[.75,1.2,1.55]
 
 // Copia independiente de la sala. Construirla no toca la malla ni los
 // obstáculos que ya usan otras pruebas.
@@ -53,6 +53,8 @@ function paredes(r){
 
 // Avanza como el jugador y anota también dónde lo detiene cada pared.
 function recorrido(r){
+  // La fuente y el mobiliario del patio dejan pasos entre pilares.
+  const paso=r.id===districtRooms.baraka?.24:.35
   const seen=new Map(),cola=[],topes=[]
   const add=p=>{
     const k=[Math.round(p[0]/paso),Math.round(p[1]/paso),Math.round(p[2]/1.5)].join()

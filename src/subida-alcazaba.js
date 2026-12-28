@@ -148,17 +148,20 @@ export function* escaleraLocal(world){
   const [a,b]=accesoLocal,largo=distance(a,b),giro=heading(a,b)
   const {t,fondo}=guardiaLocal,d=fondo/(2*largo)
   const cortes=[.157,.232,.314,t-d,t+d,.581,.676,.761,.839,.913]
-  const traza=cortes.map(t=>{
+  const perfil=cortes.map(t=>{
     const q=along(a,b,t)
-    return [...q,land.base(...q)+.116]
+    return [...q,land.base(...q)]
   })
   const centro=(cortes.at(-1)+cortes[0])/2
   land.platform(...along(a,b,centro),1.946,(centro-cortes[0])*largo,giro,2.4,0,v=>{
     const u=centro-v/largo
     let i=1
     while(i<cortes.length-1 && u>cortes[i])i++
-    return mix(traza[i-1][2],traza[i][2],(u-cortes[i-1])/(cortes[i]-cortes[i-1]))-.116
+    return mix(perfil[i-1][2],perfil[i][2],(u-cortes[i-1])/(cortes[i]-cortes[i-1]))
   })
+  // La pendiente de la rampa se suma a la primera tabica. Rebajar la
+  // entrada sin alterar el terreno ni la altura bajo la puerta.
+  const traza=perfil.map(([x,z,y],i)=>[x,z,y+(i?.116:.064)])
   const rng=random(1158)
   for(let i=0;i<traza.length-1;i++){
     tramo(city,m,traza,i,i===3,i===4?.077:0,i===2?.893:i===3?0:1)

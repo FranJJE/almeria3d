@@ -1,5 +1,11 @@
 # Almería · A tu aire
 
+## Desde la tetería hasta la fuente de la Culebra · 28 de diciembre de 2026
+
+El [paseo de Almanzor](http://127.0.0.1:4173/?real&offline&plan=PaseoAlmanzor) empieza en Almedina Baraka, cruza al pie de la Alcazaba y sube por las puertas de la Guardia y de la Justicia hasta la fuente de la Culebra, en el primer recinto. Son 231 m en el plano incluido y 182 m en el [aproximado](http://127.0.0.1:4173/?local&offline&plan=PaseoAlmanzor), donde se cruzan Almanzor y La Hoya antes del único giro de la escalinata. Al mirar atrás desde la acera, la cámara se eleva sobre los vagones del tren turístico, incluso con el tráfico desactivado.
+
+En el [patio de la tetería](http://127.0.0.1:4173/?real&offline&plan=sala-1016) se puede rodear la fuente octogonal, pasar junto a los arcos y [servir un té](http://127.0.0.1:4173/?real&offline&plan=TeMoruno). El nivel sube hasta que cierras el grifo. Se corta también si te alejas o se llena el vaso. [Ver las imágenes](docs/galeria.html#capital).
+
 ## Bajo los arcos y sobre la Plaza Vieja · 28 de diciembre de 2026
 
 El [paseo de los soportales](http://127.0.0.1:4173/?real&offline&plan=PaseoSoportales) parte de las Claras en Jovellanos. Entra por Marín, recorre las cuatro galerías y termina en el [Centro de Interpretación Patrimonial](http://127.0.0.1:4173/?real&offline&barrio=Centro&vista=PuertaCIP). Son 288 m en el plano incluido y 193 en el [aproximado](http://127.0.0.1:4173/?local&offline&plan=PaseoSoportales). La guía a pie también conecta la plaza con la fuente de Real en el plano incluido.

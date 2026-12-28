@@ -93,7 +93,7 @@ function maquina(m,detalle){
   m.box(0,.994,1,1.65,.878,1.737,blanco,M.paint)
   m.box(0,1.411,1,1.673,.044,1.76,carbon,M.metal)
   m.box(0,2.292,1,1.7,.12,1.8,blanco,M.paint)
-  techo(m,2.47,1,1,.938)
+  techo(m,cochesTren[0].techo,1,1,.938)
   m.box(0,2.634,1.177,1.253,.132,.804,marfil,M.paint)
   m.box(0,2.706,1.177,1.226,.034,.821,blanco,M.paint)
   for(const s of [-1,1]){
@@ -148,7 +148,7 @@ function panel(m,s,z){
 
 function vagon(m,detalle){
   bastidor(m,cochesTren[1])
-  techo(m,2.284,0,2.037,.98)
+  techo(m,cochesTren[1].techo,0,2.037,.98)
   for(const s of [-1,1]){
     m.box(0,.923,s*1.912,1.772,.737,.059,blanco,M.paint)
     m.box(0,1.292,s*1.912,1.792,.049,.075,acero,M.chrome)

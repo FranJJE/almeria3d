@@ -1,6 +1,7 @@
 import { trafficSpec } from './body-spec.js'
 import { vehicleParts } from './contactos.js'
 import { smooth } from './math.js'
+import { cochesTren } from './ruta-tren.js'
 
 // Primer corte entre el rayo del personaje al ojo y una carrocería,
 // expresado en metros sobre la proyección horizontal de la cámara.
@@ -27,14 +28,19 @@ function entry(x,z,dx,dz,w,front,rear){
 // puede quedar justo detrás de una rueda y el techo algo más lejos.
 // En el articulado cada una de las dos cajas tiene su propio giro.
 export function roofAngle(traffic,p,ax,ay,az,forward,range){
-  if(!traffic?.enabled)return 0
+  // Los vagones también están en la parada con el tráfico desactivado.
+  const tren=traffic?.tren?.coches
+  if(!traffic?.enabled && !tren)return 0
+  const cars=traffic.enabled && traffic.cars || []
   const dx=(ax-p.x)/range-forward[0],dz=(az-p.z)/range-forward[1]
   const focus=p.y+.39,extra=(ay-focus)/range
   let pitch=0
-  for(const a of traffic.cars||[]){
+  const nCoches=cars.length+(tren?.length||0)
+  for(let i=0;i<nCoches;i++){
+    const j=i-cars.length,a=j<0?cars[i]:tren[j]
     const limit=range+(a.bus?a.articulated?14.6:7.6:4)
     if(Math.abs(a.x-p.x)>limit || Math.abs(a.z-p.z)>limit)continue
-    for(const b of vehicleParts(a)){
+    for(const b of j<0?vehicleParts(a):[a.huella]){
       const u=p.x-b.x,v=p.z-b.z
       const x=u*b.u+v*b.v,z=v*b.u-u*b.v
       const sx=dx*b.u+dz*b.v,sz=dz*b.u-dx*b.v
@@ -53,7 +59,12 @@ export function roofAngle(traffic,p,ax,ay,az,forward,range){
         pitch=Math.max(pitch,angle)
       }
       const y=a.y??p.y
-      if(a.bus){
+      if(j>=0){
+        // Contar el vuelo de la cubierta, la caja del aire de la máquina
+        // y la diferencia de cota entre los ejes en la cuesta de Almanzor.
+        const altura=cochesTren[j].techo+(j?.263:.372)
+        over(w+.119,-n-.111,n+.111,y+altura+n*Math.abs(a.pitch)+w*Math.abs(a.roll))
+      }else if(a.bus){
         over(w+.08,-n,n,Math.max(y,a.trailerY??y)+(a.line===1?3.13:3.47))
       }else{
         const spec=trafficSpec(a)
