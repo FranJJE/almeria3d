@@ -1,5 +1,11 @@
 # Almería · A tu aire
 
+## Desde los murales a las galerías de El Puche · 28 de diciembre de 2026
+
+El [paseo de las galerías](http://127.0.0.1:4173/?real&offline&plan=PaseoGalerias) recorre 441 m desde Ítaca hasta Santa María Madre de Dios. Cruza Mar de Alborán hacia los dúplex, entra en Malagueñas y pasa por Romances y Tangos. Siete pórticos dan a Mare Nostrum. Las lámparas quedan bajo las pasarelas. Desde los murales también se puede volver a la grada para [ver el partido](http://127.0.0.1:4173/?real&offline&plan=PartidoPuche).
+
+Hay dos desvíos cortos. La [escalera de Malagueñas](http://127.0.0.1:4173/?real&offline&barrio=El%20Puche&vista=GaleriaPuche) sube en dos tramos al descansillo. El [patio de los Tangos](http://127.0.0.1:4173/?real&offline&barrio=El%20Puche&vista=PatioTangos) tiene un banco bajo los listones frente a la ropa tendida. El [plano aproximado](http://127.0.0.1:4173/?local&offline&plan=PaseoGalerias) reúne las galerías en una calle y enlaza las dos visitas en 350 m. [Imágenes del recorrido](docs/galeria.html#capital).
+
 ## Dos plazas y las calles de los pájaros en San Luis · 28 de diciembre de 2026
 
 El [paseo de Mirlo](http://127.0.0.1:4173/?real&offline&plan=PaseoMirlo) sale junto a las [damas](http://127.0.0.1:4173/?real&offline&plan=Damas). En 277 m dobla por las casas de Avión, cruza Jilguero, pasa ante las rejas y las pérgolas de Ruiseñor y busca el toldo de la Bodega Sánchez. Desde Mirlo se llega hasta las capotas y la escalera del templete. Allí se puede [tocar el metalófono](http://127.0.0.1:4173/?real&offline&plan=Metalofono).

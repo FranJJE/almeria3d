@@ -54,6 +54,14 @@ export function sueloRambla(x,z,margen=0){
 // calzadas son de sentido único y las casas quedan a la derecha de ambas.
 // La acera interior termina antes del carril bici y de los jardines.
 export function aceraCentro(e,real){
+  // Los apliques de las pasarelas iluminan las dos aceras estrechas
+  // de los dúplex. Un poste a pie de escalera cortaría la salida.
+  if(real && e.a[0]>2820 && e.a[0]<2843 && e.a[1]<-450 && e.a[1]>-675 &&
+    /^Calle (Malagueñas|Romances|Tangos|Tonás|Soleares|Seguirillas|Verdiales)$/.test(e.road.name)){
+    e.luzEnFachada=true
+    e.pavement=[2.19,2.19]
+    return
+  }
   if(real && e.road.name==='Calle Ruiseñor'){
     e.pavement=[2.19,1.832]
     e.terrazo=0xbc795e
