@@ -397,7 +397,7 @@ Empieza [junto al lago](https://almeria3d.es/?real&offline&plan=PaseoAndarax). S
 
 ### De Casa Luxor a la cometa de Costacabana
 
-En el mapa incluido, [sal de la cancela de Casa Luxor](https://almeria3d.es/?real&offline&plan=PaseoCostacabana) y sigue los **301 m** del GPS. Al final de Charles Dickens gira por la avenida de Luxor. Antes de cruzar, asómate al [jardín con la piscina](https://almeria3d.es/?real&offline&barrio=Costacabana&vista=PiscinaLuxor) o [toma un café bajo el toldo de El Lagarto](https://almeria3d.es/?real&offline&plan=CafeLagarto). La piscina es decorativa. Cruza en el paso de peatones y baja por Milton hasta las palmeras del paseo de la Marinera.
+En el mapa incluido, [sal de la cancela de Casa Luxor](https://almeria3d.es/?real&offline&plan=PaseoCostacabana) y sigue los **301 m** del GPS. Al final de Charles Dickens gira por la avenida de Luxor. Tras el muro rojo del 79 tienes [el patio de Los Amigos](https://almeria3d.es/?real&offline&plan=CafeAmigos). Antes de cruzar, asómate al [jardín con la piscina](https://almeria3d.es/?real&offline&barrio=Costacabana&vista=PiscinaLuxor) o [toma un café bajo el toldo de El Lagarto](https://almeria3d.es/?real&offline&plan=CafeLagarto). La piscina es decorativa. Cruza en el paso de peatones y baja por Milton hasta las palmeras del paseo de la Marinera.
 
 Al llegar a la [pasarela de la playa](https://almeria3d.es/?real&offline&barrio=Costacabana&vista=BajadaMilton), pulsa **F**, **A** del mando o el botón de la cometa. También puedes buscar **cometa** en **M → Qué hacer → Mar y playa** en ambos mapas o [empezar a volar](https://almeria3d.es/?real&offline&plan=Cometa).
 

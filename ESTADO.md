@@ -2,7 +2,7 @@
 
 ## Costacabana, del jardín de Casa Luxor al mar · 28 de diciembre de 2026
 
-El [paseo de 301 m](http://127.0.0.1:4173/?real&offline&plan=PaseoCostacabana) del mapa incluido enlaza el 92 de Brighton con la arena por Dickens, Luxor, Milton y el paseo de la Marinera. Hay diez direcciones para buscar, seis sillas libres en [El Lagarto](http://127.0.0.1:4173/?real&offline&plan=CafeLagarto) y cuatro pasarelas más en el extremo de levante. La [galería de Costacabana](docs/galeria.html#costacabana) reúne 21 vistas.
+El [paseo de 301 m](http://127.0.0.1:4173/?real&offline&plan=PaseoCostacabana) del mapa incluido enlaza el 92 de Brighton con la arena por Dickens, Luxor, Milton y el paseo de la Marinera. Hay diez direcciones para buscar, seis sillas libres en [El Lagarto](http://127.0.0.1:4173/?real&offline&plan=CafeLagarto), cuatro en el [patio de Los Amigos](http://127.0.0.1:4173/?real&offline&plan=CafeAmigos) y cuatro pasarelas más en el extremo de levante. La [galería de Costacabana](docs/galeria.html#costacabana) reúne 23 vistas.
 
 En ambos mapas se puede [volar una cometa](http://127.0.0.1:4173/?real&offline&plan=Cometa) con tres cámaras, cinco aros y vuelo libre. El plano aproximado tiene una pasarela propia desde la carretera de la Universidad. Las [pruebas de Costacabana](tests/costacabana.mjs) cubren la llegada en coche, la vuelta a pie, la partida guardada y el movimiento de la cometa a distintas tasas de fotogramas.
 

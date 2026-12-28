@@ -145,7 +145,7 @@ export function checkCostacabana(check,city,world,plan){
   check(titulo+'La puerta, los patios, la terraza y la playa tienen acceso desde el coche',()=>{
     const s=new Simulation(city)
     const vistas=districtCorners(city).filter(v=>v.name==='Costacabana')
-    for(const k of ['CasaLuxor','GaleriasLuxor','PiscinaLuxor','TerrazaLagarto','CafeLagarto','EsquinaLuxor','Milton','BajadaMilton']){
+    for(const k of ['CasaLuxor','GaleriasLuxor','PiscinaLuxor','TerrazaLagarto','CafeLagarto','CafeAmigos','EsquinaLuxor','Milton','BajadaMilton']){
       const vista=vistas.find(v=>v.key===k)
       assert.ok(vista,k)
       accesoNorte(s,vista)
@@ -170,7 +170,7 @@ export function checkCostacabana(check,city,world,plan){
   check(titulo+'Los chalés, las dos alas y el pabellón bajo conservan sus siluetas a distancia',()=>{
     const casas=city.buildings.filter(b=>b.patioMilton)
     const m=new Mesh()
-    assert.ok(casas.length>=18)
+    assert.ok(casas.length>=16 && casas.every(b=>!b.comercio && b.type!=='retail'))
     const b=city.frontage.find(t=>t.title==='Casa Luxor')
     assert.equal(b?.number,'92')
     const alas=city.buildings.find(o=>o.facades?.get(11)?.includes(b))
@@ -185,23 +185,40 @@ export function checkCostacabana(check,city,world,plan){
     }
   })
 
-  check(titulo+'Se llega a las seis sillas bajo la lona de El Lagarto y se puede dejar la mesa',()=>{
-    const s=new Simulation(city),a=activityEntry(s,'CafeLagarto')
-    assert.ok(a && beginActivity(s,a))
-    const lugar=at(s.player)
-    const libres=city.cafeSeats.filter(t=>distance(at(t),lugar)<18)
-    assert.equal(libres.length,6)
-    for(const silla of libres){
-      const antes=offset(silla.cafe.stand,-.584,0,silla.yaw+(silla.cafe.side>0?Math.PI:0))
-      paso(city,antes,silla.cafe.stand)
-    }
-    advance(s,3)
-    assert.ok(s.walker.bench?.seat.cafe)
-    s.interact()
-    advance(s,4)
-    assert.ok(!s.walker.bench && !city.collision(...at(s.walker),.328))
-    assert.ok(distance(at(s.player),a.start.access)<.17)
-  })
+  for(const [key,nombre,n] of [['CafeLagarto','El Lagarto',6],['CafeAmigos','Los Amigos',4]]){
+    check(titulo+'Se llega a las '+n+' sillas de '+nombre+' y se puede dejar la mesa',()=>{
+      const s=new Simulation(city),a=activityEntry(s,key)
+      if(key==='CafeAmigos'){
+        const porche=city.buildings.find(b=>Math.abs(b.cx-7471.115)<.01 && Math.abs(b.cz-192.145)<.01)
+        assert.ok(porche?.modelled && porche.minHeight>2.6 && !porche.comercio)
+        assert.equal(addressEntry(city,'Café Bar Los Amigos',[0,0])?.premise?.number,'79')
+      }
+      assert.ok(a && s.visit(a,true) && s.drive)
+      advance(s,.47)
+      s.interact()
+      advance(s,1.8)
+      assert.ok(!s.drive && s.route?.guidedWalk)
+      follow(s,s.route.points.slice(1))
+      assert.ok(!s.goal && s.nearbyBench?.seat===a.seat)
+      s.interact()
+      advance(s,2.1)
+      assert.ok(s.walker.bench?.seat===a.seat)
+      assert.ok(beginActivity(s,a))
+      const lugar=at(s.player)
+      const libres=city.cafeSeats.filter(t=>distance(at(t),lugar)<18)
+      assert.equal(libres.length,n)
+      for(const silla of libres){
+        const antes=offset(silla.cafe.stand,-.584,0,silla.yaw+(silla.cafe.side>0?Math.PI:0))
+        paso(city,antes,silla.cafe.stand)
+      }
+      advance(s,3)
+      assert.ok(s.walker.bench?.seat.cafe)
+      s.interact()
+      advance(s,4)
+      assert.ok(!s.walker.bench && !city.collision(...at(s.walker),.328))
+      assert.ok(distance(at(s.player),a.start.access)<.17)
+    })
+  }
 
   check(titulo+'Las cuatro pasarelas de levante prolongan el paseo hasta la arena sin escalones ni sombrillas en medio',()=>{
     const pasos=[...new Set(city.steps.scan(7350,200,7700,451))].filter(b=>b.profile && b.w<1.1 && b.d>8)

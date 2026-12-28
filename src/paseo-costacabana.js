@@ -59,7 +59,7 @@ export function* paseoCostacabana(world){
   const puerta=casaLuxor(city)
   if(!puerta)return
   const p=yield* jardinLuxor(world)
-  const portales=yield* casasMilton(world,p,origenLuxor[2])
+  const {portales,silla}=yield* casasMilton(world,p,origenLuxor[2])
   const cruce=[p(-13.817,9.614),p(-13.817,14.09),p(-13.817,18.652)]
   city.net.assignCrossings([cruce[1]])
   const coche=p(80.171,-39.374),acera=p(75.892,-35.879)
@@ -104,6 +104,18 @@ export function* paseoCostacabana(world){
     access:p(4.915,69.027),face:p(.172,56.121),pitch:-.068,hour:16.791},
   p(9.511,60.381),p(9.473,65.442),aceraMilton)
   const calles=[inicio,fin,galeria,jardin,esquina,palmera].map(v=>v?.streetWalk).filter(Boolean)
+  if(silla){
+    const patio=vista(city,{key:'CafeAmigos',access:silla.cafe.stand,face:p(42.21,6.123),
+      description:'Un café en el patio de Los Amigos',pitch:-.066,hour:15.812,seat:silla,
+      activityInfo:{group:'cafe',icon:'cafe',title:'Un café en Los Amigos',venue:'Avenida de Luxor, 79 · Costacabana',
+        hint:'Cruza la cancela del muro rojo y gira a la izquierda hacia las mesas bajo la cubierta blanca.',
+        aliases:'Costacabana terraza avenida de Luxor 79 Los Amigos'}},
+    p(52.365,14.028),p(48.51,14.126),p(48.51,9.746),p(48.51,6.12))
+    if(patio){
+      calles.push(patio.streetWalk)
+      desvio.push([patio.description,p(48.51,9.746),p(48.51,6.12),patio.access])
+    }
+  }
   for(const t of portales)calles.push(t.arrival.streetWalk)
   terraza(world,p,cruce,calles,desvio)
   yield

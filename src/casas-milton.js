@@ -7,6 +7,7 @@ import { alta, fincasCentro } from './locales-centro.js'
 import { distance, offset, pose } from './math.js'
 import { placaCalle } from './mendez-nunez.js'
 import { M } from './mesh.js'
+import { patioAmigos } from './patio-luxor.js'
 import { balaustrada } from './paseo-historico.js'
 import { connectStreet } from './paseos.js'
 import { ventana } from './ventanas.js'
@@ -74,9 +75,10 @@ function murete(s,u,v,w,tono,altura,remate=true){
 // a la cancela del lindero. La puerta de la casa queda tras el jardín.
 function parcela(world,desde,hasta,cancel,calle,n,tono,fondo,opciones={}){
   const {city}=world,w=distance(desde,hasta),a=Math.atan2(hasta[1]-desde[1],hasta[0]-desde[0])
-  const {ancho=1.382,alto=1.084,garaje=false,remate=true}=opciones
+  const {ancho=1.382,alto=1.084,garaje=false,remate=true,patio}=opciones
   const l=cancel-ancho/2,r=cancel+ancho/2
-  const {p}=forecourt(world,[...desde,a],s=>{
+  const p=(u,v)=>offset(desde,u,v,a)
+  if(!patio)forecourt(world,[...desde,a],s=>{
     const {at,m,rect,tree,rng}=s
     if(fondo>0){
       s.patch(w/2,-fondo/2,w,fondo,tono===miel?0xeed4b9:0x9dab5d,tono===miel?M.tile:M.grass,-.017)
@@ -109,14 +111,15 @@ function parcela(world,desde,hasta,cancel,calle,n,tono,fondo,opciones={}){
       for(let i=0;i<5;i++)mata(m,...s.on(x-1.616+i*.8,-.664),.409,i%2?0xd2305b:0xf68b3c,rng)
     }else at(l-.976,-.443,0,()=>maceta(m,0,.031,0,.265))
   },w+6,194)
-  const t=alta(city,{outer:[desde,hasta]},0,l,r,'door','',n,null,calle)
+  const t=alta(city,{outer:[desde,hasta]},0,l,r,patio?'cafe':'door',patio?'Café Bar Los Amigos':'',n,null,calle)
   if(!t)return
   const {mirar=2.914,distancia=2.067}=opciones
   const access=p(cancel+mirar,distancia)
   const paso=city.net.nearest(...access,{drive:true,filter:e=>e.road.name===calle,radius:14})
   if(!paso)return
   const coche=paso.t*paso.e.len+(paso.t>.5?-4.192:4.192)
-  t.arrival={access,face:p(cancel-(mirar<0?1.361:2.389),.052),pitch:-.177,continueOnFoot:true,
+  const face=patio?p(cancel-.913,-1.642):p(cancel-(mirar<0?1.361:2.389),.052)
+  t.arrival={access,face,pitch:patio?-.128:-.177,continueOnFoot:true,
     carAccess:[paso.e.a[0]+coche*paso.e.dx,paso.e.a[1]+coche*paso.e.dz]}
   connectStreet(city,t.arrival,[paso.x,paso.z])
   return t
@@ -183,11 +186,10 @@ export function* casasMilton(world,p,giro){
     [7486.56,172.72,miel,3],[7479.78,175.38,miel],[7442.6,238.87,cal,2,'MILTON'],
     [7434.03,253.42,cal,3],[7441.79,268.61,cal,11],[7446.1,273.92,cal,8],
     [7459.96,288.1,0xf5e2c7,6],[7468.13,301.14,0xeed8be,1],
-    [7471.76,303.54,0xeed8be],[7471.1,309.97,0xeed8be,9],[7476.62,261.08,cal,4],
-    [7471.12,192.15,0xf5d8bf,4],[7467.66,181.18,0xf5d8bf]
+    [7471.76,303.54,0xeed8be],[7471.1,309.97,0xeed8be,9],[7476.62,261.08,cal,4]
   ]){
     const b=edificio(world.city,x,z,'')
-    if(!b)continue
+    if(!b || b.comercio)continue
     // En Dickens el fondo del porche se conserva. Sólo se retranquea el
     // testero que llegaba hasta el bordillo en el plano de las calles.
     if(x===7491.51 && contorno(b).length===8){
@@ -205,7 +207,9 @@ export function* casasMilton(world,p,giro){
   const portales=[]
   const registrar=(...args)=>{const t=parcela(world,...args);if(t)portales.push(t)}
   registrar(p(56.185,8.279),p(71.713,8.279),9.47,luxor,'81',miel,.813,{distancia:1.525})
-  registrar(p(37.141,8.279),p(56.185,8.279),11.199,luxor,'79',0xa65540,0,{remate:false,distancia:1.524})
+  const silla=patioAmigos(world,p,giro)
+  if(silla)registrar(p(37.141,8.279),p(56.185,8.279),11.369,luxor,'79',0xa65540,0,
+    {patio:true,distancia:1.821,mirar:1.438,ancho:2.29})
   yield
   registrar(p(15.903,20.36),p(15.903,40.927),8.567,milton,'14',cal,3.994,{alto:.897,distancia:1.665})
   registrar(p(14.913,42.66),p(14.913,54.561),5.72,milton,'10',arena,0,{alto:.717,distancia:1.163,mirar:-2.642})
@@ -215,5 +219,5 @@ export function* casasMilton(world,p,giro){
   registrar(p(14.628,59.93),p(14.628,68.892),6.214,milton,'6',arena,2.447,{alto:.986,ancho:2.764,distancia:1.311,mirar:-2.641,garaje:true})
   registrar(p(.923,93.851),p(.923,73.858),11.46,milton,'3',arena,3.122,{alto:1.509,ancho:3.116,garaje:true,remate:false,distancia:2.947})
   yield
-  return portales
+  return {portales,silla}
 }

@@ -664,7 +664,9 @@ const costacabana=[
   ['PaseoCostacabana','Desde Dickens a la arena por la avenida de Luxor','PaseoCostacabana'],
   ['Costacabana','La casa ocre en la esquina de Dickens','LuxorEsquina','EsquinaLuxor'],
   ['Costacabana','La balaustrada del 81 de Luxor','Luxor81'],
-  ['Costacabana','El porche y el seto del 79','Luxor79'],
+  ['Costacabana','La cancela y la reja del 79 de Luxor','Luxor79'],
+  ['CafeAmigos','El patio de Los Amigos','CafeAmigos'],
+  ['Costacabana','El porche de las mesas al anochecer','PatioLuxor79','CafeAmigos'],
   ['Costacabana','La piscina curva desde la baranda','PiscinaLuxor'],
   ['Costacabana','El Lagarto, con el toldo verde desplegado','ElLagarto','TerrazaLagarto'],
   ['CafeLagarto','El café bajo el toldo, en primera persona','CopaLagarto'],
@@ -1051,7 +1053,7 @@ const shops=new Map([
 function href(id,image=id){
   if(garageImages.has(image))return garageImages.get(image)
   const car=mode.checked?'&coche':''
-  if(tren.some(([,,foto])=>foto===image) || id==='Cometa' || id==='CafeLagarto' ||
+  if(tren.some(([,,foto])=>foto===image) || id==='Cometa' || id==='CafeLagarto' || id==='CafeAmigos' ||
     id===image && typeof id==='string' && (id.startsWith('Paseo') || id==='Damas'))
     return '../Almeria.html?real&offline&plan='+id+car
   if(shops.has(image))return '../Almeria.html?real&offline&buscar='+encodeURIComponent(shops.get(image))+car
