@@ -16,6 +16,7 @@ import { SURFACE } from './terrain.js'
 import { caveTerrace } from './meson-plan.js'
 import { mallPaving } from './mall-plan.js'
 import { pasoPavia } from './pavia-plan.js'
+import { andenCentral, calzadasVilches } from './vilches-plan.js'
 import { callesChanca } from './chanca-plan.js'
 import { callesJardin, pasosJardin } from './ciudad-jardin-plan.js'
 import { enlaceCable, sobreCable } from './cable-plan.js'
@@ -124,7 +125,7 @@ export function medianPools(x,z){
 }
 
 export function customGardens(x,z){
-  if(huellaHoya(x,z))return true
+  if(huellaHoya(x,z) || andenCentral(x,z))return true
   // La terraza de Chamberí ocupa el arranque de Méndez Núñez.
   if(x>150.461 && x<159.585 && z>152.081 && z<155.489)return true
   if(Math.abs(x-1328)<4.39 && Math.abs(z+133.5)<3.57)return true
@@ -765,7 +766,7 @@ export function* surveyRoads(map){
   // Algunos ajustes dividen una vía en varias. El siguiente necesita
   // ver el resultado del anterior, también al reanudar la carga.
   for(const apply of [bocacallesPaseo,acerasLachambre,acerasTejar,salidaPorLachambre,salidaDiputacion,
-    salidaRueda,pasoPavia,callesChanca,callesJardin,plataformaLeonardo,salidasPurchena,
+    salidaRueda,pasoPavia,callesChanca,calzadasVilches,callesJardin,plataformaLeonardo,salidasPurchena,
     acerasSantiago,juntoAlConvento,calleValente,calzadaReal,callesSebastian,calleManuelLuque,callesAlmanzor]){
     yield
     apply(roads)

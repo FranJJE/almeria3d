@@ -1,5 +1,11 @@
 # Almería · A tu aire
 
+## El paseo de Vilches y las tiendas de la avenida · 28 de diciembre de 2026
+
+El [paseo de la calle Granada a la plaza de toros](http://127.0.0.1:4173/?real&offline&plan=PaseoVilches) recorre 211 m. Cruza junto a la torre de Quintana, se acerca a los balcones del 13 y vuelve al banco del andén central. Desde los cuatro arcos de la huevería puedes desviarte hacia las [casas bajas](http://127.0.0.1:4173/?real&offline&barrio=Plaza%20de%20Toros&vista=CasasVilches) o seguir por los impares hasta la heladería.
+
+Se han dibujado 18 edificios con portales que se pueden buscar. La mediana queda libre de coches aparcados y conserva el giro de Quintana. Las tres salidas del aparcamiento se ven desde la calle. El [plano aproximado](http://127.0.0.1:4173/?local&offline&plan=PaseoVilches) conserva una sola calzada, tres edificios y un paseo de 70 m. [Galería](docs/galeria.html#capital) · [Paseos y fichas destacados](docs/capital.md#paseos-y-fichas-destacados).
+
 ## Compañía de María en Lugares de interés · 28 de diciembre de 2026
 
 La [Compañía de María](http://127.0.0.1:4173/?real&offline&lugar=79) se puede marcar desde el mapa, el buscador y **Cultura y patrimonio**. Es el lugar 80 de la lista. Su identificador es el 79 porque la numeración empieza en cero. Se conservan los anteriores, los enlaces de Centro y el [paseo hasta el Celia Viñas](http://127.0.0.1:4173/?real&offline&plan=PaseoJavierSanz).

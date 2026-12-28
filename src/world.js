@@ -92,6 +92,7 @@ import { parqueAndarax } from './parque-andarax.js'
 import { connectVega } from './paseo-vega.js'
 import { connectParks } from './paseo-pajaros.js'
 import { connectRestoy } from './paseo-restoy.js'
+import { paseoVilches } from './paseo-vilches.js'
 import { walkingSigns, senalesFeria } from './senales-paseos.js'
 import { dogPark } from './pista-canina.js'
 import { bizet } from './bizet.js'
@@ -369,6 +370,8 @@ export class World {
     clearEntrances(city)
     if(city.survey)centreEntrances(city)
     yield* connectRestoy(city)
+    yield
+    yield* paseoVilches(this)
     yield
     yield [78,'Marcando los aparcamientos…']
     yield* addBays(city)
