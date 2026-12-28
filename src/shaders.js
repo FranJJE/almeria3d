@@ -82,19 +82,26 @@ float noise(vec2 p){
   return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+1.),f.x),f.y);
 }
 vec3 sky(vec3 d, bool disc) {
-  vec2 uv=vec2(atan(d.z,d.x)*.15915494+.5+uTime.x*.0001,clamp(.992-asin(clamp(d.y,0.,1.))*.73,.006,.994));
-  vec3 cloud=textureLod(uSky,uv,disc?0.:1.8).rgb;
+  vec2 uv;
+  if(disc || uTime.z<1.)uv=vec2(atan(d.z,d.x)*.15915494+.5+uTime.x*.0001,clamp(.992-asin(clamp(d.y,0.,1.))*.73,.006,.994));
   float sun=max(0.,dot(d,uSun));
-  float horizon=1.-smoothstep(-.04,.21,d.y);
-  vec3 c=mix(cloud,vec3(.32,.43,.65)+vec3(.49,.2,.08)*horizon+.3*cloud.r,uTime.y*.64);
-  c=mix(c,uHaze,horizon*(.64+.35*uTime.y));
-  vec3 night=mix(vec3(.027,.053,.128),vec3(.17,.24,.335),pow(1.-clamp(d.y,0.,1.),4.));
-  if(disc && uTime.z>.1){
-    vec2 grid=uv*vec2(950.,470.);
-    float star=smoothstep(.997,1.,hash(floor(grid)))*(1.-smoothstep(.0,.32,length(fract(grid)-.5)));
-    night+=vec3(.95,.91,.72)*star*smoothstep(.08,.35,d.y);
+  vec3 c=vec3(0.);
+  if(uTime.z<1.){
+    vec3 cloud=textureLod(uSky,uv,disc?0.:1.8).rgb;
+    float horizon=1.-smoothstep(-.04,.25,d.y);
+    vec3 sunset=vec3(.234,.309,.522)+vec3(.554,.228,.106)*horizon+.38*cloud.r;
+    c=mix(cloud,sunset,uTime.y*.76);
+    c=mix(c,uHaze,horizon*(.64+.31*uTime.y));
   }
-  c=mix(c,night,uTime.z);
+  if(uTime.z>0.){
+    vec3 night=mix(vec3(.034,.061,.142),vec3(.183,.253,.36),pow(1.-clamp(d.y,0.,1.),4.));
+    if(disc && uTime.z>.1){
+      vec2 grid=uv*vec2(950.,470.);
+      float star=smoothstep(.997,1.,hash(floor(grid)))*(1.-smoothstep(.0,.32,length(fract(grid)-.5)));
+      night+=vec3(.95,.91,.72)*star*smoothstep(.08,.35,d.y);
+    }
+    c=mix(c,night,uTime.z);
+  }
   vec3 glow=mix(vec3(1.,.86,.64),vec3(1.,.46,.18),uTime.y);
   c+=mix(glow,vec3(.42,.58,.9),uTime.z)*(.25*pow(sun,6.)+.35*pow(sun,45.)+.56*pow(sun,420.))*(1.-.84*uTime.z);
   if(disc) c+=vec3(1.,.98,.9)*smoothstep(.99989,.999962,sun);
@@ -115,6 +122,7 @@ void main(){
     vec4 tex=texture(uTexture,vec3(vUV,float(kind-1)));
     if(tex.a<.42) discard;
     c*=tex.rgb;
+    if(kind==8 || kind==9)c*=1.+.62*(1.-tex.a);
   }else if(kind==71)c*=texture(uTexture,vec3(vPos.xz/8.5,0)).rgb;
   else if(kind==126)c*=texture(uTexture,vec3(vUV,1.)).rgb;
   else if(kind>=39 && kind<=42) {
@@ -185,8 +193,10 @@ float sunVisibility(vec3 n,float lambert) {
   return mix(s*.25,1.,edge);
 }
 vec3 environment(vec3 d) {
-  vec3 c=sky(d,false);
-  if(uProbeSize>0. && length(vPos.xz-uCar.xy)<2.78) {
+  vec2 delta=vPos.xz-uCar.xy;
+  bool probe=uProbeSize>0. && dot(delta,delta)<2.78*2.78;
+  vec4 t;
+  if(probe){
     vec2 cell,st;
     vec3 a=abs(d);
     if(a.x>=a.y && a.x>=a.z) {
@@ -200,35 +210,66 @@ vec3 environment(vec3 d) {
       st=vec2(d.x,d.z*sign(d.y))/a.y;
     }
     vec2 uv=(cell+.5+.5*st*(1.-1./uProbeSize))/vec2(3.,2.);
-    vec4 t=textureLod(uProbe,uv,0.);
+    t=textureLod(uProbe,uv,0.);
+    if(t.a>=1.)return t.rgb;
+  }
+  if(uRoom==-2){
+    // En Fluido el garaje no captura el entorno. Proyectar el aro y las
+    // cuatro luminarias del techo de la plataforma, también bajo el suelo.
+    float y=vPos.y<0.?-d.y:d.y;
+    vec3 studio=mix(vec3(.244,.267,.296),vec3(.092,.119,.157),smoothstep(-.4,.28,y));
+    if(y>.08){
+      vec2 p=abs(vPos.xz+d.xz*(4.83-abs(vPos.y))/y);
+      float ring=1.-smoothstep(.096,.387,abs(length(p)-4.19));
+      float strip=min(abs(p.x-2.33),abs(p.x-4.6));
+      float bars=(1.-smoothstep(.14,.46,strip))*(1.-smoothstep(3.21,3.8,p.y));
+      studio+=vec3(.934,1.,1.07)*max(bars,ring);
+    }
+    return probe?studio*(1.-t.a)+t.rgb:studio;
+  }
+  vec3 ground=vec3(.21,.225,.24)*(1.-.7*uTime.z);
+  if(!probe && d.y<=-.16)return ground;
+  vec3 c=sky(d,false);
+  if(probe){
     vec3 base=mix(vec3(.16,.18,.2)*(1.-uTime.z*.7),c,smoothstep(-.21,.02,d.y));
     return base*(1.-t.a)+t.rgb;
   }
+  if(d.y>=.4)return c;
   float a=atan(d.x,d.z)*2.8;
   float skyline=.09+.3*noise(vec2(a*2.,.7));
   vec3 walls=textureLod(uTexture,vec3(a,-d.y*2.,3.),2.3).rgb*(.5+.25*noise(vec2(a,1.)));
   c=mix(walls*(1.-.85*uTime.z),c,smoothstep(skyline-.045,skyline+.01,d.y));
-  return mix(vec3(.21,.225,.24)*(1.-.7*uTime.z),c,smoothstep(-.16,.04,d.y));
+  return mix(ground,c,smoothstep(-.16,.04,d.y));
 }
 vec3 ocean(vec3 viewDir, float dist) {
   vec2 q=vPos.xz;
   float t=uTime.x;
-  float drift=noise(q*.18+vec2(-.35,.17)*t);
-  vec2 tex=vec2(noise(q*vec2(1.1,2.1)+t*vec2(.12,1.3)),noise(q*vec2(.42,.64)+t*vec2(.08,.72)))-.5;
-  float a=sin(dot(q,vec2(.57,2.4))+1.8*t+drift*4.)+.47*sin(dot(q,vec2(3.6,4.7))-2.3*t);
-  float b=sin(dot(q,vec2(1.7,-.31))+t*1.6)+.82*cos(dot(q,vec2(1.9,5.1))+3.*t+drift);
-  float waves=1.-smoothstep(22.,132.,dist);
-  float farRipple=noise(q*vec2(.047,.214)+t*vec2(.01,.12))-.5;
-  vec3 n=normalize(vec3(waves*(a*.038+tex.x*.26)+farRipple*.079,1.,waves*(b*.056+tex.y*.28)+farRipple*.106));
+  // El oleaje y el rizo del viento cruzan la costa en direcciones distintas.
+  // Filtrar por metros que abarca el píxel, también con zoom y a ras del mar.
+  vec2 span=fwidth(q);
+  float px=max(span.x,span.y);
+  float drift=noise(mat2(.079,-.048,.023,.163)*q+vec2(-.035,.13)*t);
+  float swell=(drift-.5)*(1.-smoothstep(2.,11.,px));
+  float chop=0.;
+  if(px<4.)chop=(noise(mat2(.19,.328,-.112,.417)*q+vec2(.075,.37)*t)-.5)*(1.-smoothstep(.64,4.,px));
+  vec2 slope=swell*vec2(.073,.123)+chop*vec2(-.138,.102);
+  if(px<.86){
+    float ripple=noise(q*vec2(1.1,2.1)+t*vec2(.12,1.3))-.5;
+    float a=sin(dot(q,vec2(.57,2.4))+1.8*t+drift*4.);
+    float b=sin(dot(q,vec2(1.7,-.31))+t*1.6);
+    slope+=(vec2(a*.038,b*.056)+ripple*vec2(.16,.22))*(1.-smoothstep(.12,.86,px));
+  }
+  vec3 n=normalize(vec3(slope.x,1.,slope.y));
   vec3 r=reflect(-viewDir,n);
-  float f=pow(1.-max(0.,dot(n,viewDir)),3.);
-  vec3 c=mix(vec3(.028,.54,.56),vec3(.024,.27,.419),smoothstep(4.,94.,dist));
+  float f=pow(1.-clamp(dot(n,viewDir),0.,1.),3.);
+  vec3 c=mix(vec3(.027,.572,.564),vec3(.021,.291,.441),smoothstep(5.,141.,dist));
+  c*=1.+.17*swell+.14*chop;
   if(kind==86){
     vec3 deep=mix(vec3(.132,.313,.283),vec3(.205,.373,.311),drift);
     c=mix(deep,environment(r),.174+.629*f);
   }else c=mix(c,sky(r,false),.09+.65*f);
   float light=dot(uSun,r);
-  c+=vec3(1.,.88,.62)*pow(max(light,0.),188.)*2.;
+  c+=mix(vec3(1.,.9,.7),vec3(1.,.61,.29),uTime.y)*pow(max(light,0.),188.)*1.52;
   if(kind==49){
     float shore=vUV.y;
     float f=noise(q*.63+vec2(t*.3,t*.24));
@@ -247,15 +288,61 @@ vec3 groundTexture(vec2 uv,vec2 cell) {
   vec2 q=abs(fract(uv*.5)*2.-1.);
   return texture(uTexture,vec3(cell*.5+.011+q*.478,14.)).rgb;
 }
+// Un encendido por hueco, sin partir la ventana en dos por la cota del
+// terreno. Al perder el detalle del cristal queda el marco, y al perder
+// también el marco se integra la luz media de la fachada lejana.
+void windowLight(vec2 grid,float frame,float glass,inout vec3 alb,inout float emissive){
+  if(uTime.z<=0.)return;
+  vec2 span=fwidth(grid);
+  float px=max(span.x,span.y);
+  float room=hash(floor(grid)+round(vNormal.xz*31.));
+  float lamp=smoothstep(.642,.69,room);
+  float pane=mix(glass,.76*frame,smoothstep(.084,.31,px));
+  float lit=uTime.z*mix(lamp*pane,.081,smoothstep(.39,1.12,px));
+  vec3 tint=mix(vec3(.984,.578,.236),vec3(.739,.716,.577),smoothstep(.76,1.,room));
+  alb+=tint*lit;
+  emissive=.91*lit;
+}
+
+vec3 atmosphere(vec3 color,vec3 V,float dist,float night){
+  float sunFacing=pow(max(0.,dot(-V,uSun)),6.);
+  vec3 haze=uHaze+vec3(.17,.096,.041)*sunFacing*(1.-night);
+  float density=kind==15?.00048:kind==35?.000127:.00034+.00045*uTime.y;
+  float fog=1.-exp(-dist*density);
+  if(kind==45 || kind==46 || kind==107){
+    fog=mix(fog,1.,smoothstep(uFar*.72,uFar,dist));
+    // La neblina pierde fuerza con la altura. Sin esto, un cerro próximo
+    // queda más blanco que la sierra que tiene detrás.
+    if(kind!=45)fog*=1.-.42*smoothstep(12.,90.,vPos.y);
+  }else if(kind!=35 && kind!=15)fog=mix(fog,.61,smoothstep(uFar*.86,uFar*1.11,dist)*.21);
+  fog*=1.-uTime.w*(1.-smoothstep(.72,.99,fog));
+  return mix(color,haze,clamp(fog,0.,1.));
+}
 void main() {
   vec3 diff=uEye-vPos;
+  // Descartar el horizonte que queda bajo las calles antes de leer texturas.
+  if(kind==45 || kind==46 || kind==107){
+    if(dot(diff.xz,diff.xz)<uNearTiles.z*uNearTiles.z ||
+       (uNearTiles.w>0. && distance(vPos.xz,uNearTiles.xy)<uNearTiles.w))discard;
+  }
   float dist=length(diff);
   vec3 V=diff/max(dist,.001);
+  float night=uTime.z;
+  // El mar ya refleja la luz del cielo. Solo el lago usa también la sombra.
+  if(kind==15 || kind==49 || kind==86 || (kind==32 && uRoom!=1004)){
+    vec3 water=ocean(V,dist);
+    if(kind==86){
+      vec3 n=normalize(vNormal);
+      if(dot(n,V)<0.)n=-n;
+      water*=.7+.3*sunVisibility(n,max(0.,dot(n,uSun)));
+    }
+    frag=vec4(atmosphere(water,V,dist,night),1.);
+    return;
+  }
   vec3 n=normalize(vNormal);
   if(dot(n,V)<0.) n=-n;
   vec3 alb=vColor;
   float gloss=0.,power=26.,emissive=0.,reflectivity=0.,alpha=1.;
-  float night=uTime.z, warm=uTime.y;
   bool foliage=kind==8 || kind==9;
   if(kind==48){
     if(uShowMap==2){
@@ -296,7 +383,6 @@ void main() {
     // tracks. Both the grain and the patches continue across tile seams.
     vec2 p=vPos.xz;
     float macro=noise(p*.087);
-    float grain=texture(uTexture,vec3(p/8.5,0)).g;
     float wear=texture(uTexture,vec3(p/23.61,0)).r;
     float lane=abs(fract(vUV.x*2.+.057*(macro-.5))-.5);
     float tread=1.-smoothstep(.043,.142,abs(lane-.236));
@@ -305,7 +391,7 @@ void main() {
     vec3 surface=texture(uTexture,vec3(p/8.5,0)).rgb;
     alb*=mix(surface,surface.bgr,.68);
     alb+=.052*(muck-.59)+.103*(macro-.49)+.106*(wear-.35);
-    alb*=1.-.136*polish+.07*grain;
+    alb*=1.-.136*polish+.07*surface.g;
     gloss=.077+.091*polish;power=21.;
     if(dist<54.){
       // Narrow, irregular sealant at the old longitudinal saw cut.
@@ -322,10 +408,12 @@ void main() {
     float aa=clamp(fwidth(wave),.006,.49);
     float diagonal=.5+.5*clamp((abs(fract(wave)-.5)-.24)/aa,-1.,1.);
     float red=mix(diagonal,.52,smoothstep(.18,.67,length(delta)));
-    float seam=(1.-smoothstep(.002,.021+length(delta)*.21,min(edge.x,edge.y)))*(1.-smoothstep(.13,.41,length(delta)));
+    vec2 gap=(1.-smoothstep(vec2(.002),vec2(.021)+delta*.56,edge))*
+      (1.-smoothstep(vec2(.015),vec2(.19),delta));
+    float seam=max(gap.x,gap.y);
     vec3 tiles=mix(vec3(.94,.89,.81),vec3(.764,.477,.396),red);
     float fleck=texture(uTexture,vec3(vPos.xz*.323,0)).g-.33;
-    alb*=tiles*(.952+.111*hash(floor(q))+.51*fleck-.374*seam);
+    alb*=tiles*(.952+.111*hash(floor(q))+.51*fleck-.27*seam);
     gloss=.068;power=44.;
   } else if(kind==126){
     // Losas mojadas de las fuentes a ras de calle. El reflejo se mueve
@@ -349,7 +437,7 @@ void main() {
     float variation=hash(floor(q))-.5;
     float fleck=texture(uTexture,vec3(vPos.xz*.211,0)).g-.33;
     float dirt=noise(vPos.xz*.66)-.5;
-    float lines=max(joint.x,joint.y)*.376+max(grip.x,grip.y)*.164;
+    float lines=max(joint.x,joint.y)*.278+max(grip.x,grip.y)*.107;
     alb*=.988+.089*variation+.374*fleck+.108*dirt-lines;
     gloss=.066;power=37.;
   } else if(kind==73){
@@ -510,9 +598,12 @@ void main() {
     emissive=.15*night;
   } else if(kind==45){
     alb*=texture(uTexture,vec3(vUV,3.)).rgb;
-    float lit=step(.87,hash(floor(vUV*4.)+floor(vPos.xz*.08)))*night;
-    alb+=vec3(.62,.44,.28)*lit;
-    emissive=.76*lit;
+    if(night>0.){
+      vec2 grid=vUV*4.;
+      vec2 pane=1.-smoothstep(vec2(.217,.249),vec2(.365,.387),abs(fract(grid)-.5));
+      float frame=pane.x*pane.y;
+      windowLight(grid,frame,.76*frame,alb,emissive);
+    }
   } else if(kind==107){
     alb*=texture(uOrtho,vUV).rgb;
   } else if(kind==46){
@@ -520,22 +611,30 @@ void main() {
   } else if(kind>=101 && kind<=103){
     vec3 tex=texture(uTexture,vec3(vUV,float(kind-74))).rgb;
     vec2 grid=kind==101?vec2(4.):kind==102?vec2(2.,4.):vec2(3.);
-    vec2 cell=floor(vUV*grid),q=fract(vUV*grid);
+    vec2 q=fract(vUV*grid);
     vec2 margin=kind==101?vec2(.132,.172):kind==102?vec2(.035,.081):vec2(.269,.092);
     vec2 aperture=smoothstep(margin,margin+.055,min(q,1.-q));
-    float glass=aperture.x*aperture.y*(1.-smoothstep(.247,.58,tex.r));
-    if(kind==102)glass*=1.-smoothstep(.728,.802,q.y);
-    float lit=night*smoothstep(.745,.78,hash(cell+floor(vPos.y*.31)));
+    float frame=aperture.x*aperture.y;
+    if(kind==102)frame*=1.-smoothstep(.728,.802,q.y);
+    float glass=frame*(1.-smoothstep(.247,.58,tex.r));
     alb*=tex;
-    alb+=mix(vec3(.941,.581,.27),vec3(.69,.653,.517),hash(cell+42.))*lit*glass;
-    emissive+=.913*glass*lit;
+    windowLight(vUV*grid,frame,glass,alb,emissive);
     reflectivity=glass*.209;
     gloss=glass*.38;
     power=58.;
   } else if(kind>=39 && kind<=42){
     vec3 tex=texture(uTexture,vec3(vUV,float(kind-30))).rgb;
     alb*=tex;
-    if(kind==40) reflectivity=.17*(1.-smoothstep(.2,.52,tex.r));
+    if(kind==40){
+      float glass=1.-smoothstep(.2,.52,tex.r);
+      reflectivity=.17*glass;
+      if(night>0.){
+        vec2 grid=vUV*vec2(2.,4.);
+        vec2 pane=1.-smoothstep(vec2(.318,.157),vec2(.413,.31),abs(fract(grid)-.5));
+        float frame=pane.x*pane.y;
+        windowLight(grid,frame,frame*glass,alb,emissive);
+      }
+    }
     if(kind==42){
       float pane=smoothstep(.03,.24,tex.b-tex.r+.046)*smoothstep(.21,.62,tex.g);
       reflectivity=.139*pane;
@@ -545,6 +644,9 @@ void main() {
     vec4 tex=texture(uTexture,vec3(vUV,float(kind-1)));
     if(foliage){
       if(tex.a<.42 || dist<1.334)discard;
+      // Los mipmaps mezclan el borde de la hoja con el negro del
+      // fondo transparente. Recuperar parte del color sin otra lectura.
+      tex.rgb*=1.+.62*(1.-tex.a);
       // Cross-fade the crown as the chase camera passes through its edge.
       if(dist<3.51 && smoothstep(1.334,3.51,dist)<hash(floor(gl_FragCoord.xy)))discard;
     }
@@ -559,14 +661,11 @@ void main() {
     } else if (kind>=4 && kind<=7) {
       vec2 div=kind==4?vec2(4.,4.):kind==5?vec2(4.,3.):kind==6?vec2(5.,4.):vec2(2.,4.);
       vec2 panel=fract(vUV*div);
-      vec2 cell=floor(vUV*div);
       if(kind!=7){
         float windows=smoothstep(.025,.135,panel.x)*(1.-smoothstep(.87,.97,panel.x))*
                       smoothstep(.075,.24,panel.y)*(1.-smoothstep(.73,.98,panel.y));
-        float lit=smoothstep(.71,.74,hash(cell+floor(vPos.y*.26)))*night;
         float glass=(1.-smoothstep(.21,.57,tex.r))*windows;
-        alb+=vec3(.75,.49,.19)*glass*lit;
-        emissive+=glass*lit*.9;
+        windowLight(vUV*div,windows,glass,alb,emissive);
         reflectivity=.2*glass;
       } else {
         emissive=night*.4*smoothstep(.22,.6,tex.r);
@@ -610,9 +709,9 @@ void main() {
     vec2 coord=kind==35?vUV:vPos.xz;
     // Los laterales de los setos recortados proyectan en vertical.
     if(kind==16 && abs(n.y)<.39)coord=abs(n.x)>abs(n.z)?vPos.zy:vPos.xy;
-    float pattern=texture(uTexture,vec3(coord*.085,0)).r;
     float macro=noise(coord*.043);
     if(kind==18 || kind==35) {
+      float pattern=texture(uTexture,vec3(coord*.085,0)).r;
       vec2 uv=kind==35?vUV*.31:(vPos.xz+vPos.y*vec2(.27,-.82))*.102;
       vec3 rock=groundTexture(uv,vec2(1.,0.));
       vec3 detail=groundTexture(uv*2.7+vec2(.15,.83),vec2(1.,0.));
@@ -915,7 +1014,7 @@ void main() {
   if((kind>=111 && kind<=114) || kind==120 || kind==128){
     // Wide, warm soft fill on skin. Preserve facial features in shade.
     float soft=max(0.,dot(n,uSun)*.73+.27);
-    illumination=ambient+vec3(1.,.959,.957)*(.196-.149*night)+uDirect*soft*(.82*light+.07);
+    illumination=ambient+vec3(1.,.930,.862)*(.196-.10*night)+uDirect*soft*(.82*light+.07);
   }
   if(uHall.z>0.) {
     vec2 p=vPos.xz-uHall.xy;
@@ -1141,8 +1240,9 @@ void main() {
     if(vAccent>.005){
       // Keep spotlights fixed in world space across a curved or faceted wall.
       float spread=.61+.39*pow(.5+.5*cos(vPos.x*.327)*cos(vPos.z*.37),2.);
-      float tilt=mix(1.,.52,abs(n.y));
-      illumination+=night*vec3(1.33,.75,.33)*vAccent*spread*tilt;
+      // Los focos bañan la fachada. En las cubiertas solo queda luz rebotada.
+      float wash=mix(spread,.038,max(0.,n.y));
+      illumination+=night*vec3(1.33,.75,.33)*vAccent*wash;
     }
     vec2 delta=vPos.xz-uCar.xy;
     float beam=dot(delta,uCar.zw);
@@ -1174,6 +1274,7 @@ void main() {
         if(i>=uLampCount)break;
         vec3 u=uLamp[i].xyz-vPos;
         float dd=dot(u,u);
+        if(dd>=280. || u.y<=-1.)continue;
         float cone=smoothstep(-1.,3.,u.y);
         float cosL=max(0.,dot(n,u)*inversesqrt(max(dd,.01)));
         float bulb=uLamp[i].w*cone*(1.-smoothstep(74.,280.,dd))*(.2+.8*cosL)*46./(21.+dd);
@@ -1182,6 +1283,7 @@ void main() {
       for(int i=0;i<5;i++){
         if(i>=uTrafficCount)break;
         vec3 v=vPos-uTraffic[i].xyz;
+        if(abs(v.y)>=2.7 || dot(v.xz,v.xz)>23.*23.+9.*9.)continue;
         vec2 vec=vec2(sin(uTraffic[i].w),-cos(uTraffic[i].w));
         float front=dot(v.xz,vec);
         float side=abs(v.x*vec.y-v.z*vec.x);
@@ -1198,7 +1300,13 @@ void main() {
       }
       illumination+=local*(1.-smoothstep(57.,95.,dist))*night;
     }
-    if(kind==1 || kind==2 || kind==71 || kind==72) illumination+=night*vec3(.124,.075,.037)*smoothstep(.52,.92,noise(vPos.xz*.079));
+    // La luz lejana sigue la calzada, sin teñir de naranja el suelo
+    // genérico de toda la ciudad ni las paredes alicatadas.
+    if(kind==1 || kind==19 || kind==71 || kind==72){
+      float pool=smoothstep(.36,.86,noise(vPos.xz*.079));
+      float light=kind==71 || kind==19?.23+.77*pool:.49*pool;
+      illumination+=night*vec3(.218,.129,.054)*light;
+    }
   }
   vec3 color=alb*sqrt(illumination+emissive*emissive);
   if(gloss>0.){
@@ -1207,9 +1315,10 @@ void main() {
   }
   if(reflectivity>0.) {
     vec3 r=reflect(-V,n);
-    float f=pow(1.-max(0.,dot(n,V)),3.);
-    vec3 refl=kind==50?sky(r,false):environment(r);
-    if(uRoom!=0)refl=vec3(.21,.199,.18)+vec3(.456,.409,.337)*smoothstep(-.1,.78,r.y);
+    float f=pow(1.-clamp(dot(n,V),0.,1.),3.);
+    vec3 refl;
+    if(uRoom!=0 && uRoom!=-2)refl=vec3(.21,.199,.18)+vec3(.456,.409,.337)*smoothstep(-.1,.78,r.y);
+    else refl=kind==50?sky(r,false):environment(r);
     if(kind==11)refl=mix(refl,vec3(dot(refl,vec3(.29,.57,.14))),.34);
     color=mix(color,refl,reflectivity*(.4+.55*f))+refl*reflectivity*.18;
   }
@@ -1217,24 +1326,8 @@ void main() {
     float ripple=noise(vPos.xz*4.21+uTime.x*.77)+noise(vPos.xz*9.38-uTime.x*.516);
     float line=pow(max(0.,1.-abs(ripple-1.11)),8.);
     color=color*.568+vec3(.032,.15,.142)*(.577+line)*(.452+.548*light);
-  }else if(kind==15 || kind==32 || kind==49) color=ocean(V,dist);
-  if(kind==86)color=ocean(V,dist)*(.7+.3*light);
-  float sunFacing=pow(max(0.,dot(-V,uSun)),6.);
-  vec3 haze=uHaze+vec3(.17,.096,.041)*sunFacing*(1.-night);
-  float fog=1.-exp(-dist*(.00034+.00045*warm));
-  if(kind==35 || kind==15) fog=kind==15?1.-exp(-dist*.00048):1.-exp(-dist*.000127);
-  else if(kind==45 || kind==46 || kind==107) {
-    // The distant mesh is a coarse substitute. Suppress it under
-    // detailed ground, including when looking at it from high above.
-    if(distance(vPos.xz,uEye.xz)<uNearTiles.z || distance(vPos.xz,uNearTiles.xy)<uNearTiles.w)discard;
-    fog=mix(fog,1.,smoothstep(uFar*.72,uFar,dist));
-    // La neblina pierde fuerza con la altura. Sin esto, un cerro próximo
-    // queda más blanco que la sierra que tiene detrás.
-    if(kind!=45)fog*=1.-.42*smoothstep(12.,90.,vPos.y);
-  } else fog=mix(fog,.61,smoothstep(uFar*.86,uFar*1.11,dist)*.21);
-  fog*=1.-uTime.w*(1.-smoothstep(.72,.99,fog));
-  color=mix(color,haze,clamp(fog,0.,1.));
-  frag=vec4(color,alpha);
+  }
+  frag=vec4(atmosphere(color,V,dist,night),alpha);
 }`
 
 export const fullscreen = `#version 300 es
@@ -1268,21 +1361,22 @@ uniform float uQuality, uNight, uNear;
 out vec4 frag;
 float gray(vec3 c){return dot(c,vec3(.299,.587,.114));}
 // Plano cercano real de la cámara. El lejano está siempre a 14 km.
-float depth(vec2 uv) {return uNear/(1.+uNear/14000.-texture(uDepth,uv).r);}
-vec3 filterEdges(vec3 col,vec2 uv) {
+float linearDepth(float z) {return uNear/(1.+uNear/14000.-z);}
+vec3 filterEdges(vec3 col,vec2 uv,float z) {
   vec3 l=texture(uScene,uv-vec2(uPixel.x,0)).rgb;
   vec3 r=texture(uScene,uv+vec2(uPixel.x,0)).rgb;
   vec3 t=texture(uScene,uv+vec2(0,uPixel.y)).rgb;
   vec3 b=texture(uScene,uv-vec2(0,uPixel.y)).rgb;
   // Un detalle de un solo píxel tiene vecinos iguales y no deja borde. Limitarlo
   // a la gama de los cuatro, salvo las estrellas y parte de las luces lejanas.
-  if(texture(uDepth,uv).r<.999992)
+  if(z<.999992)
     col=mix(col,clamp(col,min(min(l,r),min(t,b)),max(max(l,r),max(t,b))),1.-.6*uNight);
   float gx=gray(l-r), gy=gray(t-b);
   float edge=clamp((abs(gx)+abs(gy)-.08)*1.6,0.,.78);
+  if(edge==0.)return col;
   vec2 d=vec2(gy,gx)/(max(abs(gx),abs(gy))+.001)*uPixel;
-  vec3 mid=.5*(texture(uScene,uv-d*.65).rgb+texture(uScene,uv+d*.65).rgb);
-  vec3 edgeCol=.5*(texture(uScene,uv-d*1.45).rgb+texture(uScene,uv+d*1.45).rgb);
+  vec3 mid=.5*(textureLod(uScene,uv-d*.65,0.).rgb+textureLod(uScene,uv+d*.65,0.).rgb);
+  vec3 edgeCol=.5*(textureLod(uScene,uv-d*1.45,0.).rgb+textureLod(uScene,uv+d*1.45,0.).rgb);
   return mix(col,mix(mid,edgeCol,.36),edge);
 }
 float ao(vec2 uv, float d) {
@@ -1294,7 +1388,8 @@ float ao(vec2 uv, float d) {
   for(int i=0;i<8;i++){
     float a=2.39996*float(i)+turn*3.14159;
     vec2 o=vec2(cos(a),sin(a))*uPixel*span*(.2+.8*sqrt((float(i)+turn)*.125));
-    float l=d-depth(uv+o), r=d-depth(uv-o);
+    float l=d-linearDepth(textureLod(uDepth,uv+o,0.).r);
+    float r=d-linearDepth(textureLod(uDepth,uv-o,0.).r);
     float k=max(.035,.004*d);
     float delta=max(l,r);
     sum+=smoothstep(k,4.*k,delta)*smoothstep(k,k*3.,l+r)*(1.-smoothstep(.55,2.2,delta));
@@ -1312,10 +1407,12 @@ float contact(vec2 uv,float d){
 void main(){
   vec2 uv=texcoord;
   vec3 color=texture(uScene,uv).rgb;
-  float d=depth(uv);
-  if(uQuality>.4) color=filterEdges(color,uv);
-  if(uQuality>1.5) color*=contact(uv,d);
-  if(uSunScreen.z>.0 && uSunScreen.x>0. && uSunScreen.x<1. && uSunScreen.y>0. && uSunScreen.y<1.) {
+  if(uQuality>.4){
+    float z=texture(uDepth,uv).r;
+    color=filterEdges(color,uv,z);
+    if(uQuality>1.5) color*=contact(uv,linearDepth(z));
+  }
+  if(uSunScreen.w>0. && uSunScreen.z>.0 && uSunScreen.x>0. && uSunScreen.x<1. && uSunScreen.y>0. && uSunScreen.y<1.) {
     float vis=step(.999992,texture(uDepth,uSunScreen.xy).r);
     vec2 rel=uv-uSunScreen.xy;
     rel.x*=uPixel.y/uPixel.x;

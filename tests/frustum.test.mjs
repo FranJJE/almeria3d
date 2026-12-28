@@ -3,12 +3,35 @@ import assert from 'node:assert/strict'
 import { Mesh, M } from '../src/mesh.js'
 import { frustum, drawRanges, groupBounds, groupSize } from '../src/frustum.js'
 import { look, mul, ortho, perspective, pose } from '../src/math.js'
+import { lighting, presets, shadowProjection } from '../src/render.js'
 
 const ranges=(matrix,eye,mesh,model=null)=>{
   const out=[]
   drawRanges(frustum(matrix,eye),{count:mesh.count,groups:groupBounds(mesh)},model,out)
   return out
 }
+
+test('La sombra de un punto fijo solo se desplaza en texeles enteros al caminar',()=>{
+  const point=[5139.27,8.48,1294.74]
+  for(const {shadow:size} of presets)for(const hour of [7.55,13.4,17.17,19.65,22.25]){
+    const {sun}=lighting(hour)
+    const radius=size>1536?68:50
+    let previous
+    for(let i=0;i<32;i++){
+      const center=[point[0]+i*.073,point[1]+i*.014,point[2]-i*.089]
+      const m=shadowProjection(center,sun,radius,size)
+      const project=([x,y,z],k)=>size*.5*(m[k]*x+m[k+4]*y+m[k+8]*z+m[k+12])
+      for(const k of [0,1]){
+        assert.ok(Math.abs(project(center,k))<.51)
+        if(previous){
+          const delta=project(point,k)-previous[k]
+          assert.ok(Math.abs(delta-Math.round(delta))<.01)
+        }
+      }
+      previous=[project(point,0),project(point,1)]
+    }
+  }
+})
 
 test('El recorte tiene en cuenta la cámara, la transformación del coche y la luz de las sombras',()=>{
   const mesh=new Mesh()

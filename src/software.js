@@ -1,12 +1,13 @@
 // Depth-buffered renderer for browsers that cannot create a WebGL 2 context.
 // It consumes the same packed meshes, transforms, atlases and camera as the GPU path.
-import { cross, diff, dot, identity, smooth, unit } from './math.js'
+import { cross, diff, dot, identity, mix, random, smooth, unit } from './math.js'
 import { M, STRIDE } from './mesh.js'
 import { backing, backupView, guideColor } from './reverse.js'
 import { mirrorViews } from './mirrors.js'
 import { lighting } from './render.js'
 import { signalColor } from './network.js'
 import { breeze } from './brisa.js'
+import { elevationFloors, elevationModules } from './balcones.js'
 
 const near=.115, levels=7, groupSize=64*3
 const profiles=[
@@ -51,10 +52,19 @@ function greyMap(size,at){
   return mips(data,size)
 }
 
+// Ruido continuo para el oleaje. La tabla de 1 KiB se reutiliza en todas
+// las filas y vistas, sin calcular funciones trigonométricas por píxel.
+function seaNoise(values,x,z){
+  const i=Math.floor(x),j=Math.floor(z),k=i+j*37,u=x-i
+  return mix(mix(values[k&1023],values[(k+1)&1023],u),
+    mix(values[(k+37)&1023],values[(k+38)&1023],u),z-j)/128
+}
+
 // Coarse culling on small consecutive batches of triangles avoids processing
 // whole blocks of windows, railings and scenery behind the camera.
 function batchBounds(v,idx,colors) {
-  const out=[]
+  const out=new Float32Array(Math.ceil(idx.length/groupSize)*4)
+  let pos=0
   for(let i=0;i<idx.length;i+=groupSize){
     let x0=1e7,x1=-1e7,y0=1e7,y1=-1e7,z0=1e7,z1=-1e7
     const end=Math.min(idx.length,i+groupSize)
@@ -67,9 +77,10 @@ function batchBounds(v,idx,colors) {
       x0=Math.min(x0,x);y0=Math.min(y0,floor);z0=Math.min(z0,z)
       x1=Math.max(x1,x);y1=Math.max(y1,y);z1=Math.max(z1,z)
     }
-    out.push((x0+x1)/2,(y0+y1)/2,(z0+z1)/2,Math.hypot(x1-x0,y1-y0,z1-z0)*.5+extra)
+    out[pos++]=(x0+x1)/2;out[pos++]=(y0+y1)/2;out[pos++]=(z0+z1)/2
+    out[pos++]=Math.sqrt((x1-x0)**2+(y1-y0)**2+(z1-z0)**2)*.5+extra
   }
-  return Float32Array.from(out)
+  return out
 }
 export class SoftwareRenderer {
   constructor(canvas,surfaces,q=1){
@@ -78,6 +89,8 @@ export class SoftwareRenderer {
     this.sky=surfaces.sky
     const sky=pixels(surfaces.sky)
     this.clouds=new Uint32Array(sky.buffer,sky.byteOffset,sky.byteLength/4)
+    const seed=random(183)
+    this.noise=Int8Array.from({length:1024},()=>seed()*256-128)
     this.maps=[]
     for(let i=0;i<Math.min(14,surfaces.layers.length);i++)this.maps[i<9?i+1:i===13?M.purchena:i+30]=mips(surfaces.layers[i],surfaces.size)
     for(let i=15;i<surfaces.layers.length;i++){
@@ -190,6 +203,8 @@ export class SoftwareRenderer {
     this.rgba=this.ctx.createImageData(w,h)
     this.buf=new Uint32Array(this.rgba.data.buffer)
     this.z=new Float32Array(w*h)
+    // Los retrovisores y la cámara de marcha atrás comparten este espacio.
+    this.covered=new Uint16Array(2*Math.max(128,h))
   }
   upload(mesh){
     const gpu={}
@@ -270,6 +285,7 @@ export class SoftwareRenderer {
     this.right=unit(cross(this.cam,[0,1,0]))
     this.up=cross(this.right,this.cam)
     this.light=lighting(hour,camera.room)
+    this.sunDot=dot(this.cam,this.light.sun)
     this.time=time
     this.car=car
     this.rider=camera.rider
@@ -285,32 +301,138 @@ export class SoftwareRenderer {
     this.fx=Math.hypot(1,this.sx);this.fy=Math.hypot(1,this.sy)
     this.triangles=0
     this.z.fill(0)
+    this.covered.fill(0)
     for(const obj of items)if(!obj.blend && (!obj.hidden || mirror) && obj.mesh?.count)this.draw(obj)
     for(const obj of items)if(obj.blend && !obj.hidden && obj.mesh?.count)this.draw(obj)
     this.drawSky()
   }
   drawSky(){
-    const {buf,z,cam,up,right,focal,hx,hy,width:w,height:h,clouds}=this
+    const {buf,z,cam,up,right,focal,hx,hy,width:w,height:h,clouds,covered}=this
     const {night,warm,haze,sun}=this.light
     const sw=this.sky.width,sh=this.sky.height
-    const k=1/focal
+    const k=1/focal,day=1-night,across=dot(right,sun)
+    const red=haze[0]*255,green=haze[1]*255,blue=haze[2]*255
     for(let y=0;y<h;y++) {
-      const t=(hy-y)*k,ay=cam[1]+t*up[1],ax=cam[0]+t*up[0],az=cam[2]+t*up[2]
-      for(let x=0,i=y*w;x<w;x++,i++){
+      const start=covered[y*2],end=w-covered[y*2+1]
+      if(start>=end)continue
+      const t=(hy-y-.5)*k,ay=cam[1]+t*up[1],ax=cam[0]+t*up[0],az=cam[2]+t*up[2]
+      const along=ax*sun[0]+ay*sun[1]+az*sun[2]
+      const step=Math.min(12,1+Math.floor(focal*.034*Math.sqrt(ax*ax+az*az)))
+      let next=-1,ex=0,ey=0,dx=0,dy=0
+      for(let x=start,i=y*w+x;x<end;x++,i++){
         if(z[i])continue
-        const u=(x-hx)*k, dx=ax+right[0]*u,dz=az+right[2]*u
+        const u=(x+.5-hx)*k
         const len=1/Math.sqrt(1+t*t+u*u)
-        const v=Math.max(0,ay*len)
-        const y0=Math.max(0,(.992-Math.asin(v)*.73)*sh)|0
-        const x0=((Math.atan2(dz,dx)*.15915494+.5)*sw)|0
+        const v=Math.min(1,Math.max(0,ay*len))
+        const glow=Math.max(0,(along+across*u)*len)
+        const g2=glow*glow,g4=g2*g2,g8=g4*g4
+        const spot=glow>.9999?1:g8*g8*.39
+        // De noche basta el degradado del cielo y la luna. Evitar la
+        // proyección esférica y la lectura de las nubes que no se ven.
+        let r=0,g=0,b=0
+        if(night){
+          const low=(1-v)*(1-v),rim=low*low
+          r=night*(9+38*rim+spot*93);g=night*(16+49*rim+spot*122);b=night*(36+56*rim+spot*163)
+          if(!day){buf[i]=packed(r,g,b);continue}
+        }
+        // Interpolar los ángulos en tramos cortos, más cortos cerca del
+        // cenit. El acimut vuelve al origen al cruzar el borde del panorama.
+        if(x>=next){
+          const a=x===next?ex:Math.atan2(az+right[2]*u,ax+right[0]*u)*.15915494+.5
+          const b=x===next?ey:Math.asin(v)
+          const to=u+step*k
+          ex=Math.atan2(az+right[2]*to,ax+right[0]*to)*.15915494+.5
+          ey=Math.asin(Math.min(1,Math.max(0,ay/Math.sqrt(1+t*t+to*to))))
+          dx=(ex-a-Math.round(ex-a))/step;dy=(ey-b)/step
+          next=x+step
+        }
+        const tx=ex-dx*(next-x),ty=ey-dy*(next-x)
+        const y0=Math.max(0,(.992-ty*.73)*sh)|0
+        const x0=((tx-Math.floor(tx))*sw)|0
         const c=clouds[y0*sw+x0]
-        const glow=Math.max(0,(dx*sun[0]+ay*sun[1]+dz*sun[2])*len)
-        const sunspot=glow>.9999?1:glow**16*.36
-        const f=(.72+warm*.24)*(1-smooth(0,.27,v))
-        const b=(1-f)*(1-night)*(.99-warm*.31)
-        const add=(1-night)*(sunspot*252+warm*29)
-        buf[i]=packed((c&255)*b+f*haze[0]*255+night*8+add,((c>>8)&255)*b+f*haze[1]*255+night*13+add*.78,((c>>16)&255)*b+f*haze[2]*255+night*34+add*.53)
+        const f=day*(.68+warm*.27)*(1-smooth(0,.27,v))
+        const sky=(day-f)*(1-warm*.47),sunset=(day-f)*warm,add=day*spot*252
+        buf[i]=packed((c&255)*sky+f*red+r+sunset*68+add,
+          ((c>>8)&255)*sky+f*green+g+sunset*52+add*(.86-.35*warm),
+          ((c>>16)&255)*sky+f*blue+b+sunset*74+add*(.64-.42*warm))
       }
+    }
+  }
+  // El mar es un plano horizontal. A una altura de pantalla le corresponde
+  // una sola distancia, incluso si la fila cruza los dos triángulos del mar.
+  seaLine(y,start,end,d,zx,zy,surf,v,vx){
+    const {buf,z,width:w,cam,right,up,eye,focal,hx,hy,time,noise}=this
+    const row=y*w,last=row+end
+    const {night,haze,sun,warm}=this.light
+    const dist=1/d,t=(hy-y-.5)/focal,ax=cam[0]+t*up[0],az=cam[2]+t*up[2]
+    const tilt=Math.abs(cam[1]+t*up[1]),deep=smooth(5,141,dist)
+    const mirror=.08+.6*Math.max(0,1-tilt)**4
+    const mist=mirror+(1-mirror)*smooth(120,3200,dist)
+    const light=(1-.78*night)*(1-mist),shallow=Math.min(1,tilt)*(1-deep)
+    const r=(9+6*shallow)*light+haze[0]*255*mist
+    const g=(146-72*deep+15*shallow)*light+haze[1]*255*mist
+    const b=(144-32*deep+19*shallow)*light+haze[2]*255*mist
+    // Dos direcciones ancladas en el mundo. Suavizar las olas que ya
+    // ocupan menos de un píxel para evitar destellos al mover la cámara.
+    const span=Math.max(dist/focal,Math.abs(zy)*dist*dist)
+    const facing=1-smooth(.1,.39,tilt)*(1-smooth(23,48,dist))
+    const ripple=(1-smooth(1.7,9,span))*(1-.79*night)*facing
+    const detail=1-smooth(.4,2.1,span)
+    const x0=eye[0]+ax*dist,z0=eye[2]+az*dist
+    const along=ax*sun[0]+tilt*sun[1]+az*sun[2],across=dot(right,sun)
+    // Mirando hacia abajo predomina el color del agua. El brillo del sol
+    // solo alcanza la fila si su parábola en u tiene un máximo positivo.
+    const focus=48
+    if(!surf && !ripple && (along<=0 || along*along<=(1-across*across)*(1+t*t-1/focus))){
+      const color=packed(r,g,b)
+      for(let i=row+start;i<last;i++)if(d>z[i]){z[i]=d;buf[i]=color}
+      return
+    }
+    const crest=surf?.8+.075*Math.sin(time*1.48):0
+    // Interpolar entre muestras separadas alrededor de un metro. Alinear
+    // los tramos entre triángulos. La orilla sí requiere precisión de píxel.
+    const shift=surf?0:!ripple?4:dist<focal*.048?5:dist<focal*.105?4:dist<focal*.26?3:2
+    const step=1<<shift,rb=0xff00ff,green=0xff00
+    let i=row+start,prev=0
+    for(let x=start & -step;i<last;x+=step){
+      const u=(x+.5-hx)/focal,lateral=dist*u
+      const wx=x0+lateral*right[0],wz=z0+lateral*right[2]
+      let wave=0
+      if(ripple || surf){
+        wave=seaNoise(noise,.084*wx+.03*wz-time*.058,.21*wz-.052*wx+time*.19)
+        if(detail)wave+=detail*.72*seaNoise(noise,.214*wx-.11*wz+time*.16,.324*wx+.63*wz+time*.59)
+      }
+      let white=0
+      if(surf){
+        const edge=v/d-crest-wave*.09
+        v+=vx
+        if(edge>0 || d<=z[i]){i++;d+=zx;continue}
+        white=smooth(-.32,0,edge)*(.8+.18*wave)*(1-.7*night)
+      }
+      wave*=ripple
+      const sunward=along+across*u
+      const glint=sunward>0?Math.max(0,1-focus*(1+t*t+u*u-sunward*sunward)):0
+      const shine=glint*glint*(1-.89*night)*Math.max(0,123+136*wave)
+      const color=packed(Math.max(0,r+wave*(11+24*mist)+shine+white*185),
+        g+wave*18+shine*(.9-.28*warm)+white*125,b+wave*16+shine*(.7-.41*warm)+white*90)
+      if(surf){
+        buf[i]=color;z[i]=d;i++;d+=zx
+      }else if(x>start){
+        // Rojo y azul caben juntos con hasta cinco bits de fracción.
+        // La profundidad se sigue comprobando para cada píxel.
+        const stop=Math.min(last,row+x),offset=i-row-x+step
+        if(color===prev){
+          for(;i<stop;i++)if(d>z[i]){z[i]=d;buf[i]=color}
+          continue
+        }
+        const drb=(color&rb)-(prev&rb),dg=(color&green)-(prev&green)
+        let a=((prev&rb)<<shift)+drb*offset,c=((prev&green)<<shift)+dg*offset
+        for(;i<stop;i++,a+=drb,c+=dg)if(d>z[i]){
+          buf[i]=0xff000000|((a>>shift)&rb)|((c>>shift)&green)
+          z[i]=d
+        }
+      }
+      prev=color
     }
   }
   draw(obj){
@@ -340,7 +462,7 @@ export class SoftwareRenderer {
       // vertex transforms. Bound the perspective projection by a box around
       // the sphere, rounded outwards. Include glass in the test only as an
       // object being tested. It never writes opaque depth.
-      if(m===id && depth>rad+near && rad*this.focal<15*(depth-rad)){
+      if(m===id && depth>rad+near && rad*this.focal<27*(depth-rad)){
         const x=bx*t[0]+by*t[1]+bz*t[2]+t[3]
         const y=-(bx*t[4]+by*t[5]+bz*t[6]+t[7])
         const closest=this.focal/(depth-rad),farthest=this.focal/(depth+rad)
@@ -351,14 +473,17 @@ export class SoftwareRenderer {
         const bottom=Math.min(this.height,Math.ceil(this.hy+(y+rad)*(y< -rad?farthest:closest)-.499))
         if(top>=bottom)continue
         const iz=1.00001/(depth-rad)
-        let covered=true
-        scan:for(let row=top;row<bottom;row++){
-          const end=row*this.width+right
-          for(let index=row*this.width+left;index<end;index++)if(this.z[index]<=iz){
-            covered=false;break scan
+        // Si el centro está a la vista no merece la pena recorrer el rectángulo.
+        if(this.z[((top+bottom)>>1)*this.width+((left+right)>>1)]>iz){
+          let covered=true
+          scan:for(let row=top;row<bottom;row++){
+            const end=row*this.width+right
+            for(let index=row*this.width+left;index<end;index++)if(this.z[index]<=iz){
+              covered=false;break scan
+            }
           }
+          if(covered)continue
         }
-        if(covered)continue
       }
       const end=Math.min(idx.length,ix+groupSize)
       for(let j=ix;j<end;j+=3){
@@ -434,11 +559,11 @@ export class SoftwareRenderer {
     let r=(col[i+16]+col[j+16]+col[k+16])/3,g=(col[i+17]+col[j+17]+col[k+17])/3,bl=(col[i+18]+col[j+18]+col[k+18])/3
     let sunlight=nx*sun[0]+ny*sun[1]+nz*sun[2]
     sunlight=leaves?.41+.51*Math.abs(sunlight):Math.max(0,sunlight)
-    const accent=mat===M.shade?0:(1-col[i+19]/255)*night
+    const accent=mat===M.shade?0:(1-col[i+19]/255)*night*(1-.95*Math.max(0,ny))
     let power=accent*.72,shine=0
     if(accent>0){r*=1+accent*.22;bl*=1-accent*.34}
     if(mat>=M.portrait && mat<=M.skin || mat===M.portraitC || mat===M.efigie){
-      power+=.215-.15*night
+      power+=.215-.11*night
       sunlight*=.76
     }
     if(mat===M.paint){ r*=tint[0];g*=tint[1];bl*=tint[2] }
@@ -447,7 +572,8 @@ export class SoftwareRenderer {
       const f=reflect*(.4+.6*(1-Math.abs(d))**3)
       const sky=cam[1]-2*d*ny
       const a=smooth(-.32,.52,sky)
-      shine=Math.max(0,dot(cam,sun)-2*sunlight*d)**34*(1-night)*155
+      const highlight=this.sunDot-2*sunlight*d
+      if(highlight>.6 && night<1)shine=highlight**34*(1-night)*155
       r=r*(1-f)+f*(41+108*a)
       g=g*(1-f)+f*(49+151*a)
       bl=bl*(1-f)+f*(58+183*a)
@@ -527,9 +653,7 @@ export class SoftwareRenderer {
     if(this.hall?.id===1002 && mat===M.balustrade){
       power=.37+.097*Math.sin(this.time*.72+v[a*7]*2.61+v[a*7+2])
     }
-    if(mat===M.sea){r=34;g=125;bl=154;power=.38*lit}
-    if(mat===M.surf){r=116;g=184;bl=192;power=.32*lit}
-    if(warm>0 && (mat===M.sea || mat===M.surf || mat===M.lake)){
+    if(warm>0 && mat===M.lake){
       const t=.17*warm*(1-night)
       r+=(haze[0]*255-r)*t;g+=(haze[1]*190-g)*t;bl+=(haze[2]*190-bl)*t
     }
@@ -538,8 +662,8 @@ export class SoftwareRenderer {
     const hemi=.94+.15*ny
     // La misma curva que en WebGL. El horizonte continúa la niebla de las
     // calles próximas y sólo se cierra al final de su propio alcance.
-    let fog=mat===M.sea?.35*smooth(150,5200,dist)*(1+.8*warm):mat===M.cliff?.48:1-Math.exp(-dist*(.00034+.00045*warm))
-    if(mat!==M.sea && mat!==M.cliff){
+    let fog=mat===M.cliff?.48:1-Math.exp(-dist*(.00034+.00045*warm))
+    if(mat!==M.cliff){
       if(this.distant)fog+=(1-fog)*smooth(this.far*.72,this.far,dist)
       else fog+=(.61-fog)*.21*smooth(this.far*.86,this.far*1.11,dist)
     }
@@ -584,15 +708,8 @@ export class SoftwareRenderer {
     if(Math.abs(det)<.028)return
     const nearDist=Math.min(p[i+2],p[j+2],p[k+2])
     if(nearDist>this.far*1.3 && nearDist<2000)return
-    const iz=p[i+5],u=p[i+6],v=p[i+7]
-    const slopeA=(x2-x0)/long,slopeB=(x1-x0)/(short||1),slopeC=(x2-x1)/(y2-y1||1)
-    const q=1/det
-    const zx=((p[j+5]-iz)*long-(p[k+5]-iz)*short)*q
-    const zy=(p[k+5]-iz)/long-slopeA*zx
-    const ux=((p[j+6]-u)*long-(p[k+6]-u)*short)*q
-    const uy=(p[k+6]-u)/long-slopeA*ux
-    const vx=((p[j+7]-v)*long-(p[k+7]-v)*short)*q
-    const vy=(p[k+7]-v)/long-slopeA*vx
+    const iz=p[i+5],dist=3/(iz+p[j+5]+p[k+5])
+    if(Math.abs(det)<.22 && dist>11)return
     const mat=this.mesh.c[a*28+15]
     if(mat===M.farWall || mat===M.farLand || mat===M.ortho){
       const v=this.mesh.v
@@ -601,24 +718,23 @@ export class SoftwareRenderer {
          (x-this.target[0])**2+(z-this.target[2])**2<this.innerAim)return
     }
     const maps=this.maps[mat],blend=mat===M.shade || mat===M.lampGlow || mat===M.balustrade || mat===M.autoGlass
-    const az=(iz+p[j+5]+p[k+5])/3
-    const dist=1/az
-    const area=Math.abs(det)
-    if(area<.22 && dist>11)return
+    const slopeA=(x2-x0)/long,slopeB=(x1-x0)/(short||1),slopeC=(x2-x1)/(y2-y1||1)
+    const q=1/det
+    const zx=((p[j+5]-iz)*long-(p[k+5]-iz)*short)*q
+    const zy=(p[k+5]-iz)/long-slopeA*zx
     this.triangles++
-    this.shade(a,b,c,dist)
+    const sea=mat===M.sea || mat===M.surf
     const co=this.color
-    const lr=co[0]/255,lg=co[1]/255,lb=co[2]/255,tr=co[3],tg=co[4],tb=co[5]
-    const rgb=packed(co[0]+tr,co[1]+tg,co[2]+tb)
-    let tex=null,size=0
-    if(maps){
-      const au=(u+p[j+6]+p[k+6])*dist/3,av=(v+p[j+7]+p[k+7])*dist/3
-      const base=Math.sqrt(maps[0].length)
-      const stretch=Math.max(Math.abs(ux-au*zx),Math.abs(vx-av*zx),Math.abs(uy-au*zy),Math.abs(vy-av*zy))*dist*base
-      const level=Math.min(levels-1,Math.max(0,Math.floor(Math.log2(stretch)+.12)))
-      tex=maps[level];size=base>>level
+    let ready=false,rgb=0,lr=0,lg=0,lb=0,tr=0,tg=0,tb=0
+    let lamp=0,cols=0,rows=0,salt=0
+    const u=p[i+6],v=p[i+7]
+    let tex=null,size=0,ux=0,uy=0,vx=0,vy=0
+    if(maps || blend || mat===M.surf){
+      ux=((p[j+6]-u)*long-(p[k+6]-u)*short)*q
+      uy=(p[k+6]-u)/long-slopeA*ux
+      vx=((p[j+7]-v)*long-(p[k+7]-v)*short)*q
+      vy=(p[k+7]-v)/long-slopeA*vx
     }
-    const mask=size-1
     const {buf,z}=this
     const opacity=mat===M.shade?.68*this.mesh.c[a*STRIDE+19]/255:mat===M.balustrade?.46:mat===M.autoGlass?.37:this.light.night*.54
     for(let y=lo;y<hi;y++){
@@ -626,9 +742,41 @@ export class SoftwareRenderer {
       const l=x0+dy*slopeA,r=y+.5<y1?x0+dy*slopeB:x1+(y+.5-y1)*slopeC
       const start=Math.max(0,Math.ceil(Math.min(l,r)-.5)),end=Math.min(w,Math.ceil(Math.max(l,r)-.5))
       if(end<=start) continue
-      const dx=start+.5-x0
-      let d=iz+zy*dy+zx*dx
+      // El mar es opaco, incluso cuando lo oculta un objeto más cercano.
+      // No volver a recorrer esas franjas al completar el cielo.
+      if(mat===M.sea){
+        if(!start)this.covered[y*2]=end
+        if(end===w)this.covered[y*2+1]=w-start
+      }
       let ix=y*w+start,last=y*w+end
+      let d=iz+zy*dy+zx*(start+.5-x0)
+      // Esperar al primer píxel visible para calcular la iluminación y
+      // elegir el nivel de textura. Una cara puede estar tapada por completo.
+      for(;ix<last && d<=z[ix];ix++)d+=zx
+      if(ix===last)continue
+      const dx=ix-y*w+.5-x0
+      if(sea){
+        this.seaLine(y,ix-y*w,end,d,zx,zy,mat===M.surf,v+vy*dy+vx*dx,vx)
+        continue
+      }
+      if(!ready){
+        this.shade(a,b,c,dist)
+        if(maps){
+          const au=(u+p[j+6]+p[k+6])*dist/3,av=(v+p[j+7]+p[k+7])*dist/3
+          const base=Math.sqrt(maps[0].length)
+          const stretch=Math.max(Math.abs(ux-au*zx),Math.abs(vx-av*zx),Math.abs(uy-au*zy),Math.abs(vy-av*zy))*dist*base
+          const level=Math.min(levels-1,Math.max(0,Math.floor(Math.log2(stretch)+.12)))
+          tex=maps[level];size=base>>level
+          lr=co[0]/255;lg=co[1]/255;lb=co[2]/255;tr=co[3];tg=co[4];tb=co[5]
+          if(this.light.night && (mat>=M.levante && mat<=M.zapillo || mat===M.vega ||
+            mat===M.farWall || mat>=M.exposed && mat<=M.lime)){
+            cols=elevationModules(mat);rows=elevationFloors(mat)
+            salt=this.mesh.s[a*STRIDE+12]+7*this.mesh.s[a*STRIDE+14]
+            lamp=this.light.night*(1-smooth(.06,.22,stretch/base))
+          }
+        }else rgb=packed(co[0]+co[3],co[1]+co[4],co[2]+co[5])
+        ready=true
+      }
       if(!tex && !blend){
         for(;ix<last;ix++,d+=zx) if(d>z[ix]){
           z[ix]=d;buf[ix]=rgb
@@ -637,12 +785,21 @@ export class SoftwareRenderer {
       }
       let xx=u+uy*dy+ux*dx,yy=v+vy*dy+vx*dx
       if(tex){
+        const mask=size-1
         for(;ix<last;ix++,d+=zx,xx+=ux,yy+=vx) {
           if(d<=z[ix])continue
-          const f=size/d
-          const col=tex[(Math.floor(xx*f)&mask)+(Math.floor(yy*f)&mask)*size]
+          const f=size/d,tx=xx*f,ty=yy*f
+          const col=tex[(Math.floor(tx)&mask)+(Math.floor(ty)&mask)*size]
           if((col>>>24)<108)continue
-          buf[ix]=packed((col&255)*lr+tr,((col>>8)&255)*lg+tg,((col>>16)&255)*lb+tb)
+          // Solo los cristales oscuros del centro de cada hueco. Mantener
+          // el mismo encendido a ambos lados de la diagonal del paño.
+          let lit=0
+          if(lamp && (col&255)<145){
+            const x=tx*cols/size,y=ty*rows/size,u=Math.floor(x),v=Math.floor(y)
+            if(Math.abs(x-u-.5)<.34 && Math.abs(y-v-.5)<.3 && this.noise[(u+37*v+salt)&1023]>39)
+              lit=(145-(col&255))*1.56*lamp
+          }
+          buf[ix]=packed((col&255)*lr+tr+lit,((col>>8)&255)*lg+tg+.61*lit,((col>>16)&255)*lb+tb+.28*lit)
           z[ix]=d
         }
       } else {

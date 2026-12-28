@@ -37,6 +37,18 @@ export const presets=[
   {name:'Alto',far:720,near:194,shadow:2048,pixels:3000000},
   {name:'Ultra',far:940,near:238,shadow:3072,pixels:5300000}
 ]
+
+// Al caminar, un punto fijo debe caer en la misma fracción de texel de la
+// sombra. Ajustar los dos ejes de la luz, independientemente del rumbo del sol.
+export function shadowProjection(center,dir,radius,size){
+  const from=center.map((v,i)=>v+dir[i]*185)
+  const matrix=mul(ortho(radius,radius,10,384),look(from,center))
+  const half=size/2
+  matrix[12]=Math.round(matrix[12]*half)/half
+  matrix[13]=Math.round(matrix[13]*half)/half
+  return matrix
+}
+
 export function lighting(hour,room=null) {
   const hourAngle=(hour-7)*Math.PI/13
   const elevation=Math.sin(hourAngle)
@@ -62,13 +74,13 @@ export function lighting(hour,room=null) {
       direct:dim?[.29,.21,.17]:room.id===3?[.461,.449,.36]:[.258,.261,.246],
       haze:dim?[.19,.13,.11]:[.63,.651,.646]}
   }
-  const warm=(1-smooth(.03,.6,elevation))*(1-night)
+  const warm=(1-smooth(.03,.79,elevation))*(1-night)
   const sun=unit([Math.cos(hourAngle),Math.max(.15,elevation*.93),.45+.25*elevation])
   const color=(day,evening,dark)=>day.map((v,i)=>mix(mix(v,evening[i],warm),dark[i],night))
   return {night,warm,sun,
-    ambient:color([.37,.426,.504],[.34,.31,.324],[.046,.068,.126]),
-    direct:color([.98,.901,.748],[1.24,.648,.255],[.06,.105,.17]),
-    haze:color([.755,.851,.914],[1.,.693,.439],[.102,.157,.239])}
+    ambient:color([.361,.421,.513],[.326,.334,.423],[.069,.098,.165]),
+    direct:color([.964,.883,.727],[1.19,.618,.264],[.067,.109,.166]),
+    haze:color([.755,.851,.914],[.981,.674,.51],[.137,.191,.287])}
 }
 
 // Hand every program to the driver before asking for any result. Reading
@@ -524,16 +536,15 @@ export class Renderer {
     const tan=Math.tan(fov*.5)
     const dir=light.sun, size=this.profile.shadow
     const radius=camera.aerial?Math.min(149,Math.max(46,camera.radius*.61)):camera.studio?10:camera.room?Math.min(42,camera.room.d*1.1):this.quality>1?68:50
-    const center=target.map((v,i)=>Math.round((v+forward[i]*(camera.aerial || i===1?0:radius*.43))*4)/4)
-    const from=center.map((v,i)=>v+dir[i]*185)
-    let shadowMatrix=mul(ortho(radius,radius,10,384),look(from,center))
+    const center=target.map((v,i)=>v+forward[i]*(camera.aerial || i===1?0:radius*.43))
     // «Fluido» renders the shadow map on alternate frames. The previous
     // map and its matrix stay valid while the view has barely moved.
     const kept=this.keptShadow
     const reuse=this.quality===0 && !camera.aerial && !camera.studio && !camera.room && kept && !kept.reused &&
       kept.radius===radius && Math.hypot(center[0]-kept.center[0],center[1]-kept.center[1],center[2]-kept.center[2])<2 &&
       dir[0]*kept.dir[0]+dir[1]*kept.dir[1]+dir[2]*kept.dir[2]>.999999
-    if(reuse){shadowMatrix=kept.matrix;kept.reused=true}
+    const shadowMatrix=reuse?kept.matrix:shadowProjection(center,dir,radius,size)
+    if(reuse)kept.reused=true
     else this.keptShadow={matrix:shadowMatrix,center,dir,radius,reused:false}
     this.bindTexture(0,this.atlas,true)
     this.bindTexture(1,this.skyTexture)
@@ -578,7 +589,10 @@ export class Renderer {
     this.scene.int('uShowMap',this.backup?2:this.dash?1:0)
     if(this.backup)this.scene.vec4('uGuide',...this.backup.guide)
     this.scene.float('uProbeSize',camera.room?0:this.probeSize)
-    this.scene.int('uRoom',camera.room?.id||(this.hall?.carPark?-1:this.hall?.skylight?37:0))
+    // El garaje es una vista independiente. No hereda la sala ni el
+    // aparcamiento que se estaba visitando al abrirlo.
+    const hall=camera.studio?null:this.hall
+    this.scene.int('uRoom',camera.studio?-2:camera.room?.id||(hall?.carPark?-1:hall?.skylight?37:0))
     this.scene.float('uShadowSize',size)
     this.scene.float('uFar',this.profile.far)
     const inner=this.profile.far
@@ -592,7 +606,6 @@ export class Renderer {
     this.scene.vec4('uRider',lamp?.x||0,lamp?.y||0,lamp?.z||0,lamp?(lamp.on?lamp.power??1:-1):0)
     if(lamp)this.scene.vec3('uRiderAxis',[lamp.dx,lamp.pitch,lamp.dz])
     this.scene.vec4('uEffects',car.y,car.lights?1:0,Math.tan(car.pitch||0),backing(car)||car.speed<-.12?-1:car.brake?1:0)
-    const hall=this.hall
     if(hall){
       this.scene.vec4('uHall',hall.x,hall.z,hall.w,hall.d)
       this.scene.vec4('uInterior',hall.cos,hall.sin,hall.y,hall.h)
@@ -636,7 +649,7 @@ export class Renderer {
     this.finish.int('uDepth',1)
     this.finish.vec2('uPixel',1/w,1/h)
     const depth=dot(forward,dir)
-    this.finish.vec4('uSunScreen',.5+.5*dot(right,dir)/(depth*tan*w/h),.5+.5*dot(up,dir)/(depth*tan),depth,camera.room?0:1-light.night)
+    this.finish.vec4('uSunScreen',.5+.5*dot(right,dir)/(depth*tan*w/h),.5+.5*dot(up,dir)/(depth*tan),depth,camera.room || camera.studio?0:1-light.night)
     this.finish.float('uNight',light.night)
     this.finish.float('uNear',near)
     this.finish.float('uQuality',this.quality)

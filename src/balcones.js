@@ -32,6 +32,10 @@ export function elevationModules(mat){
   return mat===M.vega || mat===M.veranda?2:mat===M.lime?3:mat===M.zapillo || mat===M.barrio?5:4
 }
 
+export function elevationFloors(mat){
+  return mat===M.lime || mat===M.centro?3:4
+}
+
 export function elevationUV(mat,w,stories,seed){
   const modules=elevationModules(mat)
   if(mat===M.barrio){
@@ -41,7 +45,7 @@ export function elevationUV(mat,w,stories,seed){
     const u=n<modules && seed%2?(modules-n)/modules:0
     return [u,stories===1?.466:.003,u+n/modules,.997]
   }
-  const floors=mat===M.lime || mat===M.centro?3:4
+  const floors=elevationFloors(mat)
   const pitch=mat===M.vega?6.6:mat===M.veranda?5.443:mat===M.centro?2.9:mat===M.exposed?3.486:3.325
   const count=Math.max(1,Math.round(w/pitch))
   const u=(seed%modules)/modules,v=((seed>>>1)%floors)/floors
