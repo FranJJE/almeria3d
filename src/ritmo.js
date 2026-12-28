@@ -4,6 +4,7 @@ export class FramePacer {
   constructor(){this.reset()}
   reset(){
     this.next=0
+    this.late=false
     this.limit=0
     this.lastAction=null
     this.idle=false
@@ -18,9 +19,13 @@ export class FramePacer {
     const change=limit!==this.limit
     this.idle=idle
     this.limit=limit
-    if(!change && now+.65<this.next)return false
+    // Con el reloj redondeado, el mismo refresco puede adelantarse unas
+    // veces 0,63 ms y otras 0,67. Tras esperar un refresco más, reducir la
+    // tolerancia para no alternar intervalos de 50 y 16,7 ms a 30 fps.
+    if(!change && now+(this.late ? .15 : .65)<this.next)return false
     const period=1000/limit
     if(change || now-this.next>=period)this.next=now
+    this.late=now-this.next>1
     this.next+=period
     return true
   }

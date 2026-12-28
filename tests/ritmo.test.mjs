@@ -19,6 +19,23 @@ test('Los límites siguen el reloj de la pantalla y respetan el tiempo simulado'
   }
 })
 
+test('Un reloj redondeado cerca de 60 o 120 Hz no hace oscilar el ahorro entre dos refrescos',()=>{
+  for(const period of [16.666,8.333]){
+    const pace=new FramePacer()
+    let last=0,frames=0,irregular=0
+    for(let i=0;i*period<60000;i++){
+      const now=Math.round(10*i*period)/10
+      if(!pace.due(now,'eco',true))continue
+      if(frames && Math.abs(now-last-1000/30)>1)irregular++
+      last=now
+      frames++
+    }
+    // El adelanto acumulado solo justifica esperar una vez un refresco más.
+    assert.ok(irregular<=1,period+' ms, '+irregular+' intervalos irregulares')
+    assert.ok(Math.abs(frames-1800)<=1)
+  }
+})
+
 test('El modo automático descansa por etapas y despierta al primer toque',()=>{
   const pace=new FramePacer()
   assert.equal(pace.due(1200,'auto',false),true)
