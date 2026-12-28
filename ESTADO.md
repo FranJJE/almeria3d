@@ -1,5 +1,9 @@
 # Almería · A tu aire
 
+## Plan de modelado de la capital · 28 de diciembre de 2026
+
+El [plan por zonas](docs/capital.md) parte de 76 recorridos de trabajo repartidos entre los 34 barrios del menú. Cada fila separa lo visitable de la siguiente intervención. El [mapa de trabajo](http://127.0.0.1:4173/docs/capital.html) lee esa misma tabla con `npm start`, admite búsquedas, filtra por prioridad y abre el acceso en el juego. La prueba de `tests/extract.test.mjs` comprueba las claves de barrio y vista y la posición de cada llegada.
+
 ## La calle Ferrocarril y el portal del 27 del Paseo · 28 de diciembre de 2026
 
 En la cartografía incluida, el [paseo de Ferrocarril](http://127.0.0.1:4173/?real&offline&plan=PaseoFerrocarril) recorre 158 m desde la Casa Hermandad del Encuentro hasta El Rincón Goloso. El portón granate está en el 13, a la izquierda del antiguo local de Baterías Cazorla. Tras cruzar Andalucía y Jaén, el jugador encuentra en la misma acera Dulces Travesuras, el portal del 65, Pescadería La Mar Chica y El Rincón Goloso. Buscar el nombre anterior, Dulce Mar, lleva a Travesuras. El GPS reconoce los destinos antiguos de las partidas guardadas.
