@@ -1,5 +1,13 @@
 # Almería · A tu aire
 
+## Tres huertos y la cuesta de Araceli · 28 de diciembre de 2026
+
+El [paseo de Villamaría a Gredos](http://127.0.0.1:4173/?real&offline&plan=PaseoGredos) tiene 78 m en el mapa incluido y 44 m en el aproximado. Se puede [regar el bancal de tomates](http://127.0.0.1:4173/?real&offline&plan=RiegoVillamaria) sin perder el itinerario. Las otras dos llaves están en la [Esmeralda](http://127.0.0.1:4173/?real&offline&plan=RiegoEsmeralda) y en [Antonia Mercé](http://127.0.0.1:4173/?real&offline&plan=RiegoAntoniaMerce). La partida conserva el recorrido. Los aspersores y la humedad son efectos temporales.
+
+La [galería de Araceli y los huertos](docs/galeria.html#gredos) reúne 18 vistas. El mapa incluido suma el canal de Villamaría, el cauce seco con su arboleda y siete portales. La escalinata del 4 y los accesos desde el coche se comprueban en [las pruebas de Gredos](tests/gredos.mjs). El siguiente tramo del [plan de visitas](docs/hitos.md#propuestas-para-continuar) está en Costacabana.
+
+La publicación de San Luis dejó `master` en `22ca9e2` y `web` en `ef1e965`. Pasaron las 1.545 pruebas y coincidían los 83 archivos de la distribución.
+
 ## San Luis, de la calle Avión a la mesa de damas · 28 de diciembre de 2026
 
 En ambos mapas se puede [jugar a las damas](http://127.0.0.1:4173/?real&offline&plan=Damas) contra el dispositivo. Las fichas se mueven con el tiempo de simulación. El tablero conserva la partida mientras siga abierta la sesión, incluso si se vuelve a la plaza durante una captura. La posición del personaje se guarda como en el resto del juego.

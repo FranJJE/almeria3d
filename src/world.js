@@ -88,6 +88,7 @@ import { zapilloSquares } from './zapillo.js'
 import { vegaGardens } from './jardines-vega.js'
 import { drawDogs } from './perro.js'
 import { dibujarDamas } from './mesa-damas.js'
+import { dibujarRiego } from './riego.js'
 import { araceli } from './araceli.js'
 import { prepareBikeVisits } from './bicicleta.js'
 import { addCycleParking, parkedRides } from './aparcabicis.js'
@@ -502,6 +503,7 @@ export class World {
     if(this.washer)for(const mesh of Object.values(this.washer))this.renderer.free(mesh)
     if(this.scaleMeshes)for(const mesh of this.scaleMeshes)this.renderer.free(mesh)
     if(this.damasMeshes)for(const mesh of this.damasMeshes)this.renderer.free(mesh)
+    if(this.mallasRiego)for(const mesh of this.mallasRiego)this.renderer.free(mesh)
     if(this.boom)this.renderer.free(this.boom)
     if(this.ducks)for(const model of this.ducks.models)this.renderer.free(model)
     if(this.bay)for(const mesh of this.bay.models.values())this.renderer.free(mesh)
@@ -700,6 +702,7 @@ export class World {
     if(this.city.flocks)drawBirds(this,list,camera)
     if(this.city.courses)drawDogs(this,list,camera)
     if(this.damasMeshes)dibujarDamas(this,list,camera)
+    if(this.mallasRiego)dibujarRiego(this,list,camera)
     if(this.wheel)drawWheel(this.wheel,list,camera)
     for(const h of this.hands)if(len2(h.x-eye[0],h.z-eye[2])<228){
       const theta=handAngle(camera.hour,h.minute)

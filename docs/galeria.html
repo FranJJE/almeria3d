@@ -636,6 +636,27 @@ const sanluis=[
   ['San Luis','El tablero bajo la lámpara','LamparaLuis','Damas'],
 ]
 groups.push(['San Luis y las damas de la plaza Cuevas de Almanzora','San Luis',sanluis])
+const gredos=[
+  ['Araceli','La entrada del huerto de Villamaría','Villamaria'],
+  ['PaseoGredos','De los bancales al número 4 de Gredos','PaseoGredos'],
+  ['Araceli','Los aspersores entre las tomateras','RiegoVillamaria'],
+  ['Araceli','La caseta junto al sendero','CasetaGredos','BancalesVillamaria'],
+  ['Araceli','El canal desde el puente','CauceVillamaria'],
+  ['Araceli','La arboleda al otro lado de Gredos','CauceSur','CauceVillamaria'],
+  ['Araceli','Las dos cocheras de la esquina','CasasGredos'],
+  ['Araceli','La pérgola desde el paso de peatones','CruceGredos','Gredos4'],
+  ['Araceli','La luz sobre la escalera del 4','NocheGredos','Gredos4'],
+  ['Araceli','La cancela y los barrotes de Nuestra Señora del Río, 23','Rio23'],
+  ['Araceli','Al pie de la pérgola en Virgen del Pilar, 24','Pilar24'],
+  ['Araceli','La esquina de Virgen del Rocío, 1','Rocio1'],
+  ['Araceli','La terraza del 30 de Virgen de Siracusa','Siracusa30'],
+  ['Araceli','La hilera de rejas blancas desde el 26','Siracusa'],
+  ['Los Ángeles','La caseta de aperos de la Esmeralda','Esmeralda'],
+  ['Los Ángeles','Girasoles junto a la llave azul','RiegoEsmeralda'],
+  ['Piedras Redondas','La entrada por Antonia Mercé','AntoniaMerce'],
+  ['Piedras Redondas','El riego de las calabazas','RiegoAntoniaMerce'],
+]
+groups.push(['De Villamaría a Sierra de Gredos y el riego de los huertos','Araceli y los huertos',gredos])
 const luteria=[
   ['Casco histórico','Las bóvedas del claustro','GaleriaCatedral'],
   ['Casco histórico','Al pie de la escalera sur','RondaGuitarra','PuertaGuitarra'],
@@ -912,7 +933,7 @@ groups.push(['Paseos por los barrios','Barrios',walks])
 const el=s=>document.querySelector(s),viewer=el('dialog'),mode=el('#mode'),list=groups.flatMap(g=>g[2])
 const src=id=>'capturas/gal'+id+'.jpg'
 const walking=new Map(walks.map(([id,,name,angle])=>[name,{id,angle}]))
-for(const [id,,name,angle=name] of [...centro,...poniente,...parque,...ferrocarril,...cine,...litoral,...calles,...abastos,...toros,...infantil,...parques,...campus,...hospital,...quinientas,...mendez,...sanluis,...luteria,...refugios,...santaisabel,...ciudadjardin,...apolo,...puras,...villaespesa,...gerona,...circular,...belen,...sanjuan,...fischer,...visitas,...comerciales])walking.set(String(name??id),{id,angle,street:true})
+for(const [id,,name,angle=name] of [...centro,...poniente,...parque,...ferrocarril,...cine,...litoral,...calles,...abastos,...toros,...infantil,...parques,...campus,...hospital,...quinientas,...mendez,...sanluis,...gredos,...luteria,...refugios,...santaisabel,...ciudadjardin,...apolo,...puras,...villaespesa,...gerona,...circular,...belen,...sanjuan,...fischer,...visitas,...comerciales])walking.set(String(name??id),{id,angle,street:true})
 // Visitas de barrio que comparten sección con lugares numerados, como
 // las dos casetas de La Goleta. El GPS sigue hasta la mesa al aparcar.
 for(const angle of ['Aulario','Biblioteca'])walking.set(angle,{id:19,angle,street:true})
@@ -920,6 +941,8 @@ for(const [id,,name] of list)if(typeof id==='string' && !walking.has(name))
   walking.set(name,{id,angle:name,street:true})
 const garageImages=new Map(list.filter(v=>Number.isInteger(v[3])).map(([id,,name,c])=>[name,'../Almeria.html?garaje='+id+'&color='+c]))
 const shops=new Map([
+  ['Rio23','Nuestra Señora del Río 23'],['Pilar24','Virgen del Pilar 24'],
+  ['Rocio1','Virgen del Rocío 1'],['Siracusa30','Virgen de Siracusa 30'],
   ['Avion40A','Avión 40A'],['Avion4','Plaza Cuevas de Almanzora 4'],
   ['Avion41','Avión 41'],['Halcon8','Halcón 8'],
   ['Mamuhi','Mamuhi'],['NafNaf','NAF NAF'],['Anglophone','Anglophone'],
@@ -1016,7 +1039,7 @@ function href(id,image=id){
 let current=0
 groups.forEach(([title,label,items],i)=>{
   const link=document.createElement('a')
-  const anchor=items===walks?'barrios':items===centro?'centro':items===poniente?'poniente':items===parque?'parque':items===ferrocarril?'ferrocarril':items===cine?'cine':items===litoral?'litoral':items===calles?'calles':items===abastos?'abastos':items===toros?'toros':items===infantil?'infantil':items===parques?'parques':items===campus?'campus':items===hospital?'hospital':items===quinientas?'quinientas':items===mendez?'mendez':items===sanluis?'sanluis':items===luteria?'luteria':items===refugios?'refugios':items===santaisabel?'santaisabel':items===ciudadjardin?'ciudadjardin':items===apolo?'apolo':items===puras?'puras':items===villaespesa?'villaespesa':items===gerona?'gerona':items===circular?'circular':items===belen?'belen':items===sanjuan?'sanjuan':items===fischer?'fischer':items===visitas?'visitas':items===tren?'tren':items===comerciales?'comerciales':'grupo'+i
+  const anchor=items===walks?'barrios':items===centro?'centro':items===poniente?'poniente':items===parque?'parque':items===ferrocarril?'ferrocarril':items===cine?'cine':items===litoral?'litoral':items===calles?'calles':items===abastos?'abastos':items===toros?'toros':items===infantil?'infantil':items===parques?'parques':items===campus?'campus':items===hospital?'hospital':items===quinientas?'quinientas':items===mendez?'mendez':items===sanluis?'sanluis':items===gredos?'gredos':items===luteria?'luteria':items===refugios?'refugios':items===santaisabel?'santaisabel':items===ciudadjardin?'ciudadjardin':items===apolo?'apolo':items===puras?'puras':items===villaespesa?'villaespesa':items===gerona?'gerona':items===circular?'circular':items===belen?'belen':items===sanjuan?'sanjuan':items===fischer?'fischer':items===visitas?'visitas':items===tren?'tren':items===comerciales?'comerciales':'grupo'+i
   link.textContent=label;link.href='#'+anchor
   el('nav').insertBefore(link,el('nav label'))
   const section=document.createElement('section')

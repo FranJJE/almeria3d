@@ -91,9 +91,11 @@ La [galería de las cuatro visitas](galeria.html#visitas) reúne los accesos a p
 
 4. En [San Luis](galeria.html#sanluis), recorre los [69 m desde Avión hasta el tablero](http://127.0.0.1:4173/?real&offline&plan=PaseoSanLuis). Mira las terrazas del [40A](http://127.0.0.1:4173/?real&offline&buscar=Avión+40A), cruza hacia la roseta y juega [una partida de damas](http://127.0.0.1:4173/?real&offline&plan=Damas). Comprueba que se puede dejar la partida, salir hacia las [casas escalonadas](http://127.0.0.1:4173/?real&offline&barrio=San+Luis&vista=CasasAvion) y continuar después. La mesa funciona también en el [plano aproximado](http://127.0.0.1:4173/?local&offline&plan=Damas).
 
+5. En [Araceli](galeria.html#gredos), sigue [el paseo de Villamaría al 4 de Sierra de Gredos](http://127.0.0.1:4173/?real&offline&plan=PaseoGredos). Abre la llave de los tomates, sal del huerto hacia el paso de peatones y sube los seis escalones. Mira el canal [desde la baranda](http://127.0.0.1:4173/?real&offline&barrio=Araceli&vista=CauceVillamaria) y prueba el riego en [Los Ángeles](http://127.0.0.1:4173/?real&offline&plan=RiegoEsmeralda) y [Piedras Redondas](http://127.0.0.1:4173/?real&offline&plan=RiegoAntoniaMerce). El GPS se puede recuperar a mitad de camino.
+
 ## Propuestas para continuar
 
-1. En Araceli, seguir a pie desde [el huerto de Villamaría](http://127.0.0.1:4173/?real&offline&barrio=Araceli&vista=Villamaria) hasta las casas de Sierra de Gredos. Comprobar la pendiente y los accesos del barrio.
+1. En [Costacabana](http://127.0.0.1:4173/?real&offline&barrio=Costacabana), revisar la conexión entre el barrio, el paseo de la Marinera y la playa.
 
 ## Cómo cerrar cada tramo
 

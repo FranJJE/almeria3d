@@ -1,5 +1,6 @@
 import { random, smooth } from './math.js'
 import { coastZ } from './almeria.js'
+import { caudal } from './riego.js'
 
 import { personal } from './body-spec.js'
 import { Announcements } from './announcements.js'
@@ -12,10 +13,16 @@ import { chimes } from './repique.js'
 // Se suma el caudal audible y se proyecta hacia la derecha de la cámara.
 export function fountainSound(sim){
   const fountains=sim.city?.fountains
-  if(!fountains || sim.room || sim.passenger || sim.ride || sim.voyage)return
-  const {player,camera,time}=sim
+  if(!fountains && !sim.riego || sim.room || sim.passenger || sim.ride || sim.voyage)return
+  const {player,camera,time,riego}=sim
   let volume=0,side=0
-  for(const {x,z,index} of fountains){
+  if(riego){
+    const dx=riego.toma.x-player.x,dz=riego.toma.z-player.z
+    const d=Math.hypot(dx,dz)
+    volume=.104*caudal(riego,time)*(1-smooth(1.7,12,d))/(1+d*d/19)
+    side=volume*(dx*Math.cos(camera.yaw)+dz*Math.sin(camera.yaw))/Math.max(1,d)
+  }
+  for(const {x,z,index} of fountains||[]){
     const dx=x-player.x,dz=z-player.z,d2=dx*dx+dz*dz
     if(d2>=24*24)continue
     const d=Math.sqrt(d2),wave=.5+.5*Math.sin(time*2.08-index*.46)

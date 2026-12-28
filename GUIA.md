@@ -395,6 +395,14 @@ Para ir a la playa, abre [Parque de las Familias → El Palmeral](https://almeri
 
 Empieza [junto al lago](https://almeria3d.es/?real&offline&plan=PaseoAndarax). Sigue la orilla hasta la escalinata y sube a la plataforma del quiosco de música. Hay un [banco a la sombra](https://almeria3d.es/?real&offline&plan=Vega+de+Ac%C3%A1-BancoTemplete). En **M → Lugares → Rincones de barrio → Vega de Acá** encontrarás también el merendero, el jardín de cactus y el paseo bajo las buganvillas.
 
+### Los huertos y la cuesta de Sierra de Gredos
+
+En **Araceli**, [empieza el paseo en Villamaría](https://almeria3d.es/?real&offline&plan=PaseoGredos). Sigue el pasillo hasta los tomates. Junto al primer bancal hay una llave azul. Pulsa **F**, **A** en el mando o el botón de la válvula para abrirla y vuelve a pulsar para cerrarla. Si te marchas, el agua se corta sola a los diez segundos. Puedes caminar, girar la cámara o pulsar **V** para salir del primer plano.
+
+El GPS sigue activo mientras riegas. En el mapa incluido recorre **78 m** hasta el [número 4 de Sierra de Gredos](https://almeria3d.es/?real&offline&buscar=Sierra+de+Gredos+4). Cruza por el paso de peatones y sube los seis peldaños hasta la cancela. También puedes visitar el [puente junto al canal](https://almeria3d.es/?real&offline&barrio=Araceli&vista=CauceVillamaria) y la [hilera de casas de Siracusa](https://almeria3d.es/?real&offline&barrio=Araceli&vista=Siracusa). En el plano aproximado hay un recorrido más corto de 44 m.
+
+En **M → Qué hacer**, busca **regar** para ir directamente a las tres llaves. Encontrarás [tomates en Villamaría](https://almeria3d.es/?real&offline&plan=RiegoVillamaria), [girasoles en la Esmeralda](https://almeria3d.es/?real&offline&plan=RiegoEsmeralda) y [calabazas en Antonia Mercé](https://almeria3d.es/?real&offline&plan=RiegoAntoniaMerce). Funcionan sin conexión en ambos mapas.
+
 ### Una partida de damas en San Luis
 
 En el mapa incluido puedes empezar [junto a las columnas de la calle Avión](https://almeria3d.es/?real&offline&plan=PaseoSanLuis). El GPS te lleva 69 m por el paso de peatones y el mosaico de la plaza Cuevas de Almanzora hasta el toldo verde. Desde la [acera de enfrente](https://almeria3d.es/?real&offline&barrio=San+Luis&vista=BalaustradaAvion) se ven las balaustradas. Al otro lado de la plaza empiezan las [casas escalonadas de Avión](https://almeria3d.es/?real&offline&barrio=San+Luis&vista=CasasAvion).

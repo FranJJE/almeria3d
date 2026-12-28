@@ -1,10 +1,14 @@
+import { recolocar } from './callejas-plaza-vieja.js'
+import { pose, TAU } from './math.js'
 import { M, UP, tint } from './mesh.js'
 import { forecourt } from './forecourt.js'
 import { panel } from './viviendas.js'
 import { letters } from './lettering.js'
+import { connectStreet } from './paseos.js'
 import { settleGarden } from './suelo.js'
 import { libre, maceta } from './levante-arquitectura.js'
 import { vistaBarrio } from './vistas-barrio.js'
+import { instalarRiego } from './riego.js'
 
 const madera=0xb38962,pino=0xd4b484,verde=0x33654b,hierro=0x4d5650,cal=0xebe4d2
 
@@ -20,6 +24,57 @@ function roseta(m,x,y,z,r,verdura,tono){
     m.tri(raiz,borde,der,tint(c,.835),M.plaster,UP)
   }
   if(verdura)m.ellipsoid(x,y+r*.6,z,r*.55,r*.603,r*.55,0xb6c653,M.plaster,5,3)
+}
+
+function hoja(m,[x,y,z],giro,r,c){
+  const u=Math.cos(giro)*r,v=Math.sin(giro)*r
+  const borde=[x+u,y+.19*r,z+v],nervio=[x+u*.591,y+.394*r,z+v*.591]
+  for(const s of [-1,1]){
+    const lado=[x+u*.518+s*v*.274,y+.172*r,z+v*.518-s*u*.274]
+    m.quad([x,y,z],lado,borde,nervio,s<0?c:tint(c,1.19),M.plaster,undefined,UP)
+  }
+}
+
+function tomatera(m,pt,i,j,s){
+  const [x,y,z]=pt,a=i*2.39+j*.814
+  for(let k=0;k<5;k++)hoja(m,pt,a+k*TAU/5,.177+.059*Math.cos(a+k),j%2?0x529137:0x3c7b31)
+  const pos=[x+.072*Math.sin(a),y-.036,z+s*.091]
+  m.tube(pt,pos,.012,.008,0x597430,M.plaster,4,false)
+  m.ellipsoid(pos[0],y-.103,pos[2],.083,.076,.081,(j+i)%4===1?0xf08d19:0xe13f22,M.plaster,7,4)
+  for(let k=0;k<4;k++)hoja(m,pos,k*Math.PI*.5,.054,0x578432)
+}
+
+function girasol(m,x,y,z,alto,i){
+  const ang=-.919+Math.cos(i*1.28)*.32
+  m.post(x,y,z,alto,.013,0x49722e,M.plaster,4)
+  for(const s of [-1,1])hoja(m,[x,y+alto*(.523+s*.152),z],ang+s*1.53,.207,0x468331)
+  m.at(pose(x,y+alto,z,ang,-.217),()=>{
+    const p=(a,d,h)=>[Math.cos(a)*d,Math.sin(a)*d,h]
+    for(let i=0;i<13;i++){
+      const a=i*TAU/13
+      m.quad(p(a,.034,0),p(a-.233,.108,.016),p(a,.163,i%2?.032:.009),
+        p(a+.233,.108,.016),i%2?0xffba24:0xffdf37,M.plaster,undefined,[0,.27,.963])
+    }
+    m.ellipsoid(0,0,0,.079,.077,.037,0x754024,M.plaster,8,4)
+    m.ellipsoid(0,0,.023,.052,.054,.021,0x4e301e,M.dirt,7,3)
+  })
+}
+
+function calabaza(m,x,y,z,r,c){
+  // Nervaduras en torno a un centro ligeramente hundido.
+  const cortes=[[.047,.138,-1],[.682,.131,-.722],[.949,.412,-.359],
+    [1,.703,0],[.872,1.118,.649],[.53,1.299,.922],[.087,1.176,.987]]
+  for(let j=0;j<=16;j++)for(const [k,[d,h,v]] of cortes.entries()){
+    const a=TAU*j/16,u=r*d*(j%2?1:.891),l=Math.sqrt(1-v*v)
+    const p=[x+u*Math.cos(a),y+r*h,z+.878*u*Math.sin(a)]
+    const n=[l*Math.cos(a),v,l*Math.sin(a)]
+    const i=m.vertex(p,n,j%2?c:tint(c,.836),M.plaster,0,0),prev=i-cortes.length
+    if(j && k){
+      m.index(prev-1,prev,i)
+      m.index(prev-1,i,i-1)
+    }
+  }
+  m.tube([x,y+1.109*r,z],[x-.038,y+r*1.553,z+.028],.037,.018,0x6a7735,M.bark,6)
 }
 
 function bancal(site,u,v,w,cultivo){
@@ -54,25 +109,25 @@ function bancal(site,u,v,w,cultivo){
       roseta(m,u+x,y,v+z,.258+rng()*.077,cultivo===1,.782+rng()*.437)
       if(tomate){
         m.tube(q(x,z,.097),q(x,-.068*s,1.671),.028,.018,pino,M.iroko,5)
+        let pie=q(x,z,.184)
         for(let j=0;j<3;j++){
           const base=.491+j*.304+rng()*.082,pt=q(x,z*(1-base*.67),base)
-          m.ellipsoid(...pt,.178,.177,.153,j%2?0x559337:0x467c32,M.grass,5,3)
-          m.ellipsoid(pt[0]+(j%2?.103:-.086),pt[1]-.064,pt[2]+s*.103,.078,.079,.077,
-            (j+i)%4===1?0xf08d19:0xce4125,M.plaster,5,3)
+          pt[0]+=.058*Math.sin(i*1.213+j*2.347)
+          m.tube(pie,pt,.017,.013,0x53813a,M.plaster,4,false)
+          if(!j)hoja(m,pt,-1.03*i,.287,0x3e8034)
+          pie=pt
+          tomatera(m,pt,i,j,s)
         }
       }else if(cultivo===2){
         const d=.194+rng()*.075
-        m.ellipsoid(u+x+.083,y+.151,v+z+.073,d,d*.707,d*.848,i%2?0xd6852a:0xdfa33c,M.plaster,7,4)
-        m.post(u+x+.075,y+.243,v+z+.073,.135,.021,0x687a34,M.plaster,5)
+        calabaza(m,u+x+.083,y,v+z+.073,d,i%2?0xeb8527:0xf2a331)
       }else if(cultivo===3){
-        const alto=.493+rng()*.317
-        m.post(u+x,y,v+z,alto,.013,0x49722e,M.plaster,4)
-        m.ellipsoid(u+x,y+alto,v+z,.129,.125,.061,0xf5c23b,M.plaster,7,3)
-        m.ellipsoid(u+x,y+alto,v+z+.043,.067,.067,.025,0x7d4a2d,M.plaster,6,3)
+        girasol(m,u+x,y,v+z,.544+rng()*.391,i+s*.647)
       }
     }
   }
   rect(u,v,w,d*2,tomate?1.637:.683)
+  return {lado:Math.sign(u),v,w,cultivo}
 }
 
 function caseta({m,p,city,a,at,rect},u,v){
@@ -148,12 +203,38 @@ function entrada({m,at,rect,city,p,a},u,v,texto){
   rect(u,v,2.676,.122,2.011)
 }
 
+function accesoHuerto(city,{zona,key,calle,calleLocal},p){
+  if(!calle)return
+  const vistas=city.vistasBarrio.get(zona)
+  const puerta=vistas?.get(key),toma=vistas?.get('Riego'+key)
+  if(!puerta || !toma)return
+  const [coche,...pasos]=city.survey?calle:calleLocal
+  if(city.survey && key==='Esmeralda')pasos.push(p(-.086,13.231))
+  // El acceso de la Esmeralda está dentro del huerto. En el plano
+  // aproximado de Antonia Mercé se llega por el lateral de la parcela.
+  for(const vista of city.survey && key==='AntoniaMerce'?[puerta,toma]:[toma,puerta]){
+    vista.carAccess=coche
+    vista.continueOnFoot=true
+    connectStreet(city,vista,...pasos)
+    pasos.push(vista.access)
+  }
+}
+
 function huerto(world,plan){
   const {city}=world,{zona,key,texto,description}=plan
   const [x,z,a,w,d]=city.survey?plan.real:plan.local
   const first=city.streetProps.length
+  const filas=[]
   const {p}=forecourt(world,[x,z,a],site=>{
     const {m,patch,tree,at,prop,p}=site
+    // Los troncos que coincidían con el pasillo del huerto quedan a
+    // ambos lados de los bancales.
+    if(city.survey && key==='Esmeralda')recolocar(city,'tree',510.28,-1437.58,p(7.826,4.421))
+    if(city.survey && key==='Villamaria'){
+      recolocar(city,'palm',876.69,-1755.73,p(-8.526,2.966))
+      recolocar(city,'tree',873.54,-1759.6,p(8.573,-2.163))
+      recolocar(city,'palm',867.54,-1762.07,p(-8.684,-5.074))
+    }
     patch(0,0,2.187,d*2,0xd9bf94,M.dirt,-.032)
     const fondo=-d+2.057,ancho=Math.min(5.077,w-3.1)
     const poses=key==='Esmeralda'?[1,-1]:[-1,1]
@@ -166,7 +247,8 @@ function huerto(world,plan){
       const rows=d>8?4:3
       for(let j=0;j<rows;j++){
         const v=d-1.914-j*(2*d-6.995)/(rows-1)
-        bancal(site,s*(1.367+ancho/2),v,ancho,(j+(s<0?1:0)+plan.giro)%4)
+        const fila=bancal(site,s*(1.367+ancho/2),v,ancho,(j+(s<0?1:0)+plan.giro)%4)
+        if(fila)filas.push(fila)
       }
       for(const v of [-d+2.547,d-2.565]){
         const u=(w-.854)*s
@@ -176,6 +258,7 @@ function huerto(world,plan){
       }
     }
     entrada(site,3.328,d+.28,texto)
+    instalarRiego(site,plan,filas.sort((a,b)=>b.v-a.v))
     if(libre(city,...p(-1.741,d+.416),.772,.734,a)){
       at(-1.741,d+.416,0,()=>maceta(m,0,-.106,0,.324,0xb9475a))
       prop(-1.741,d+.416,.261,.62)
@@ -183,6 +266,8 @@ function huerto(world,plan){
   },Math.hypot(w,d)+5,190)
   settleGarden(city,first)
   vistaBarrio(city,zona,{key,description,access:p(...(city.survey?plan.play:plan.visita)),face:p(0,-d*.374),pitch:.035,hour:plan.hour})
+  accesoHuerto(city,plan,p)
+  return p
 }
 
 // El triángulo entre Gredos y Teresa de Calcuta es el huerto de
@@ -190,14 +275,20 @@ function huerto(world,plan){
 export function* huertosNorte(world){
   huerto(world,{zona:'Piedras Redondas',key:'AntoniaMerce',texto:'PIEDRAS REDONDAS',description:'Huerto de Antonia Mercé',
     real:[1169,-2119,.239+Math.PI,9.197,8.483],local:[1176.9,-2031.4,.239,6.759,7.165],
+    calle:[[1178.27,-2132.47],[1173.18,-2133.92]],
+    calleLocal:[[1209.326,-2036.887],[1210.17,-2031.46],[1201.69,-2028.43],[1196.14,-2027.229],
+      [1191.113,-2026.47],[1186.93,-2026.79],[1177.09,-2027.61]],
     play:[-.317,10.06],visita:[-.313,8.991],giro:1,hour:15.23})
   yield
   huerto(world,{zona:'Los Ángeles',key:'Esmeralda',texto:'LOS ÁNGELES',description:'Bancales de la Esmeralda',
     real:[511.06,-1448.61,.112,9.391,12.113],local:[512.6,-1438,.112,9.491,9.027],
+    calle:[[527.577,-1437.713],[525.97,-1432.79],[518.42,-1434.19],[512.21,-1435.116]],
+    calleLocal:[[550.98,-1435.516],[550.95,-1430.39],[516.123,-1431.873],[513.28,-1432.22]],
     play:[.164,7.293],visita:[0,6.743],giro:2,hour:15.984})
   yield
-  huerto(world,{zona:'Araceli',key:'Villamaria',texto:'VILLAMARÍA',description:'Huerto de Villamaría · Sierra de Gredos',
+  const villamaria=huerto(world,{zona:'Araceli',key:'Villamaria',texto:'VILLAMARÍA',description:'Huerto de Villamaría · Sierra de Gredos',
     real:[874.9,-1758,-.676,10.268,10.744],local:[871.1,-1759.4,-.676,9.748,9.48],
     play:[-1.049,12.082],visita:[-.125,11.551],giro:3,hour:12.213})
   yield
+  return villamaria
 }

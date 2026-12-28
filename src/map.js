@@ -136,7 +136,8 @@ export class Atlas {
     for(const a of city.map.areas){
       if(a.kind==='pitch' && city.map.source==='local' && city.pitches.some(f=>f.track &&
         a.points.every(([x,z])=>Math.abs(x-f.x)<78 && Math.abs(z-f.z)<106)))continue
-      const path=(this.areas[a.kind]??=new Path2D())
+      const kind=city.land.ramblasGredos?.includes(a)?'river':a.kind
+      const path=(this.areas[kind]??=new Path2D())
       line(path,a.points);path.closePath()
     }
     for(const points of city.land.channel.outlines){

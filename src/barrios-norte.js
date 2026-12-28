@@ -5,6 +5,8 @@ import { sanAgustin } from './barrios-norte-franciscanos.js'
 import { murallaFuentecica } from './barrios-norte-fuentecica.js'
 import { fuentesNorte } from './barrios-norte-fuentes.js'
 import { huertosNorte } from './barrios-norte-huertos.js'
+import { paseoGredos } from './paseo-gredos.js'
+import { ramblaVillamaria } from './rambla-villamaria.js'
 import { mercadoAngeles } from './barrios-norte-mercado.js'
 import { molineta } from './barrios-norte-molineta.js'
 import { cruzCaravaca, derechosHumanos } from './barrios-norte-plazas.js'
@@ -36,7 +38,9 @@ export function* barriosNorte(world){
     yield
     yield* fuentesNorte(world)
   }
-  yield* huertosNorte(world)
+  yield* ramblaVillamaria(world)
+  const villamaria=yield* huertosNorte(world)
+  yield* paseoGredos(world,villamaria)
   aveMaria(world)
   yield
   yield* juegosAmatisteros(world)

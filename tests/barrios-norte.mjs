@@ -10,17 +10,20 @@ import { restorable, snapshot } from '../src/partida.js'
 import { districtEntry, districtOptions } from '../src/rincones.js'
 import { at, Simulation } from '../src/simulation.js'
 import { advance, follow } from './a-pie.mjs'
+import { checkGredos } from './gredos.mjs'
 
 const ambos=[['Torrecárdenas','Atalaya'],['Piedras Redondas','AntoniaMerce'],['Araceli','Villamaria'],
   ['Araceli','Romero'],['Araceli','Chimenea'],['Torrecárdenas','Bernardino'],
   ['Los Ángeles','Esmeralda'],['El Quemadero','AveMaria'],['Barrio Alto','Amatisteros'],
   ['Los Ángeles','Caravaca'],['Plaza de Toros','DerechosHumanos'],['Los Ángeles','TresArcos'],
-  ['Los Ángeles','Campita'],['El Quemadero','Fuentecica']]
+  ['Los Ángeles','Campita'],['El Quemadero','Fuentecica'],['Araceli','BancalesVillamaria'],
+  ['Araceli','Gredos4'],['Araceli','RiegoVillamaria'],['Piedras Redondas','RiegoAntoniaMerce'],['Los Ángeles','RiegoEsmeralda']]
 const plano=[['Plaza de Toros','VillaCecilia'],['Los Ángeles','MercadoAngeles'],['Barrio Alto','SanJose'],
   ['Plaza de Toros','Franciscanos'],['Barrio Alto','Palomas'],['Piedras Redondas','LosAlmendros'],
-  ['Torrecárdenas','JardinDelgado']]
+  ['Torrecárdenas','JardinDelgado'],['Araceli','CauceVillamaria'],['Araceli','CasasGredos'],['Araceli','Siracusa']]
 
 export function checkNorte(check,plan,city,world){
+  checkGredos(check,plan,city,world)
   check(plan+' · Los rincones del norte conservan su llegada y permiten volver en coche',()=>{
     const sim=new Simulation(city)
     for(const [name,key] of (city.survey?ambos.concat(plano):ambos)){

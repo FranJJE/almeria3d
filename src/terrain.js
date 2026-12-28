@@ -63,9 +63,18 @@ export class Terrain {
     this.pads=new Grid(83)
     this.paint(this.coast.points,SURFACE.sea)
     if (this.coast.coarse) for (const q of quays) this.paint(q,SURFACE.quay)
+    this.ramblasGredos=[]
     let painted=0
     for (const a of map.areas) {
-      this.paint(a.points,SURFACE[a.kind] || 0)
+      // El extracto clasifica como agua los dos tramos de rambla a
+      // ambos lados de Sierra de Gredos. El PNOA muestra el lecho seco.
+      // Conservar los contornos originales para el mapa y las barandas.
+      const {kind,points}=a
+      const rambla=survey && kind==='water' && (
+        points.length===15 && distance(points[0],[863.87,-1732.85])<.1 ||
+        points.length===22 && distance(points[0],[847.44,-1423.01])<.1)
+      if(rambla)this.ramblasGredos.push(a)
+      this.paint(points,rambla?SURFACE.river:SURFACE[kind] || 0)
       if(++painted%512===0)yield
     }
     for(const p of this.channel.outlines)this.paint(p,SURFACE.river)

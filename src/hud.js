@@ -430,14 +430,16 @@ export class Hud {
       const seatIcon=seat?.exercise?'exercise':seat?.swing?'swing':seat?.cafe?'cafe':seat?.bars?'music':'bench'
       const bench=seatAction(seat,activity)
       const chicles=free && sim.nearbyGumballs
-      const lever=chicles?'Girar la manivela':sim.roomAction
+      const llave=free && sim.nearbyValve
+      const abierta=llave && sim.riego?.toma===llave && sim.time<sim.riego.fin
+      const lever=chicles?'Girar la manivela':llave?abierta?'Cerrar el riego':'Regar '+llave.cultivo:sim.roomAction
       const rayuela=sim.nearbyRayuela,penalty=sim.nearbyPenalty
       const scale=sim.nearbyScale
       const damas=sim.nearbyDamas
       const school=sim.nearbySchool
       const rink=free && sim.nearbyRink
       const course=free && sim.nearbyCourse
-      const walk=free && !scope && !bench && sim.nearbyWalk
+      const walk=free && !scope && !bench && !llave && sim.nearbyWalk
       const harbour=sim.nearbyHarbour
       const plan=sim.nearbyPlan
       const portrait=plan?.start.person?plan.start:!plan && free && !scope && !bench && !walk && sim.nearbyEncounter
