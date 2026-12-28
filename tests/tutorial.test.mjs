@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { Tutorial } from '../src/tutorial.js'
 
-function guide(){
+function guide(today){
   const nodes=new Map(),events=[]
   let focus,items
   const get=id=>{
@@ -18,6 +18,7 @@ function guide(){
     addEventListener(){}
   }
   const tutorial=new Tutorial(root,{
+    today,
     plans:()=>{events.push('lista');return items},
     openMap:item=>events.push(['mapa',item]),
     play:item=>events.push(['jugar',item])
@@ -46,6 +47,22 @@ test('El tutorial se puede saltar antes de consultar los planes y repetir sin vo
   assert.equal(get('introSkip').textContent,'Volver a Pausa')
   assert.equal(get('firstParking').hidden,true)
   assert.equal(get('introWalk').hidden,false)
+})
+
+test('La destacada se consulta en el último paso y al volver se mantienen el plan y el foco',()=>{
+  let actual='¿Me lleva?'
+  const {events,tutorial,get,open,click,focus}=guide(()=>actual)
+  open([{name:'La noria',icon:'wheel'}],true)
+  click('introNext')
+  click('introNext')
+  assert.equal(get('introMission').textContent,actual)
+  actual='¿Me lleva? ✓'
+  tutorial.resume()
+  assert.equal(get('introMission').textContent,actual)
+  assert.equal(focus(),'introToday')
+  assert.equal(get('introSkip').textContent,'Volver a Pausa')
+  assert.equal(get('introName').textContent,'La noria')
+  assert.deepEqual(events,['lista'])
 })
 
 test('Otra idea cambia el plan, Atrás lo conserva y sólo Empezar lo pone en marcha',()=>{

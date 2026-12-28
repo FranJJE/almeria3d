@@ -2,6 +2,10 @@
 
 Las texturas se empaquetan en WebP para su uso local. Las imágenes generadas con la herramienta integrada se documentan a continuación con sus indicaciones originales.
 
+### recuerdos.webp y descubrir.webp
+
+El álbum de **Hoy en Almería** reúne sesenta [capturas del juego](capturas/). [El generador](../tools/recuerdos.mjs) las reparte en dos láminas de cinco columnas y seis filas según el orden de [las misiones](../src/misiones.js). Cada postal mide 480 × 270 píxeles. La interfaz carga cada lámina cuando necesita mostrar una de sus postales y la conserva sin reducir en la versión ligera.
+
 ### gente.webp
 
 Lámina de nueve ilustraciones creada con la herramienta integrada de imágenes. Las siete primeras casillas se usan en las fichas y en la calle. Las dos últimas muestran la Alcazaba y el faro. Esta es la indicación de creación con el nombre del cantante sustituido por su descripción. En el juego aparece como «Cantante Internacional».

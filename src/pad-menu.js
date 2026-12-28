@@ -80,6 +80,7 @@ export class PadMenu {
       for(let el=current[step];el;el=el[step]){
         if(!visible(el))continue
         if(current.dataset?.padColumn && el.dataset?.padColumn!==current.dataset.padColumn)continue
+        if(current.parentElement.hasAttribute('data-pad-grid') && el.offsetLeft!==current.offsetLeft)continue
         focusControl(el)
         return true
       }

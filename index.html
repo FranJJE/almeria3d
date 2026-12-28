@@ -74,6 +74,8 @@
     <symbol id="i-sail" viewBox="0 0 24 24"><path d="M2 16h20l-4 5H6zM11 3v10H3zM14 5v8h6z"/></symbol>
     <symbol id="i-bike" viewBox="0 0 24 24"><circle cx="5" cy="16" r="4"/><circle cx="19" cy="16" r="4"/><path d="m19 16-4-12h3M5 16l4-8h7l-4 8H5m7 0L8 5H6m2 0h2"/></symbol>
     <symbol id="i-wheel" viewBox="0 0 24 24"><circle cx="12" cy="10" r="8"/><path d="M12 2v8m-7-4 14 8M5 14 19 6M7 22l5-12 5 12M5 22h14"/><circle cx="12" cy="10" r="1"/></symbol>
+    <symbol id="i-today" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="17" rx="3"/><path d="M7.5 2v5M16.5 2v5M3 9.5h18M8.5 15.5l2.4 2.4 4.9-5"/></symbol>
+    <symbol id="i-postcard" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="2"/><circle cx="15.5" cy="9.5" r="1.5"/><path d="M2 17l6-6 6 6 4-3 4 3"/></symbol>
     <symbol id="i-album" viewBox="0 0 24 24"><rect x="4" y="2.5" width="17" height="19" rx="2"/><path d="M2 7h4M2 12h4M2 17h4M9 17c0-4.1 8-4.1 8 0"/><circle cx="13" cy="9" r="2.6"/></symbol>
     <symbol id="i-plans" viewBox="0 0 24 24"><path d="M12 22c3-3.1 8-8.3 8-13a8 8 0 0 0-16 0c0 4.7 5 9.9 8 13Z"/><path d="m12 4.2 1.4 3.1 3.3.4-2.5 2.4.7 3.4-2.9-1.6-2.9 1.6.7-3.4-2.5-2.4 3.3-.4Z" fill="currentColor" stroke="none"/></symbol>
     <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M3 6h2c6 0 8 12 14 12h2m-4-4 4 4-4 4M3 18h2c2 0 3.5-1.5 5-3.5m4-5c1.5-2 3-3.5 5-3.5h2m-4-4 4 4-4 4"/></symbol>
@@ -297,8 +299,14 @@
         <time><span id="dayIcon" data-icon="sun"></span><span id="clock">17:10</span></time>
         <button id="audio" data-icon="sound" title="Sonido (N)" aria-label="Sonido"></button>
         <button id="screen" data-icon="full" title="Pantalla completa" aria-label="Pantalla completa"></button>
+        <button id="todayMedal" data-action="today" aria-controls="today" hidden>
+          <span data-icon="postcard"></span><span id="todayShort" aria-hidden="true"></span><span aria-live="polite"></span>
+        </button>
         <button id="pauseBtn" data-icon="pause" title="Pausa (Esc)" aria-label="Pausa"></button>
       </div>
+      <button id="todayChip" class="glass" data-action="today" aria-controls="today" hidden>
+        <span data-icon="today"></span><span aria-live="polite" aria-atomic="true"><small></small><b></b></span><span data-icon="right"></span>
+      </button>
       <button id="navigation" hidden title="Ver ruta"></button>
       <button id="runPanel" class="glass" hidden title="Salir de la vuelta o repetir al terminar (U)" data-action="assist">
         <span><b id="runTime">0:00,00</b><strong id="runMeters"></strong></span>
@@ -582,6 +590,70 @@
       </div>
       <div id="garageInfo" aria-live="polite"></div>
     </section>
+    <section id="today" class="overlay" role="dialog" aria-modal="true" aria-labelledby="todayHeading" hidden>
+      <div class="todayBook glass">
+        <header>
+          <span data-icon="today"></span><h1 id="todayHeading" tabindex="-1">Hoy en Almería</h1>
+          <span id="todayDate"></span>
+          <button class="close" id="todayClose" data-icon="close" aria-label="Volver" title="Volver (Esc)"></button>
+        </header>
+        <div class="panel" id="todayPages">
+          <article id="todayCard">
+            <div class="todayScene">
+              <figure>
+                <div id="todayImage" class="postcardArt"></div>
+                <figcaption><span data-icon="sun"></span><span id="todayCaption"></span></figcaption>
+              </figure>
+              <div>
+                <p id="todayMeta"></p>
+                <h2 tabindex="-1" id="todayName"></h2>
+                <p id="todayStory"></p>
+              </div>
+            </div>
+            <ol id="todaySteps"></ol>
+            <div id="todayChallenge" hidden>
+              <p id="todayQuestion"></p>
+              <div id="todayAnswers" role="group" aria-labelledby="todayQuestion"></div>
+              <p id="todayClue" role="status"></p>
+            </div>
+            <div id="todayInfo">
+              <p id="todayHint"></p>
+              <button id="todayLater" hidden>Dejar para luego</button>
+            </div>
+            <button id="todayNext" hidden>
+              <span data-icon="today"></span><span><small>¿Te apetece otra?</small><b></b></span><span data-icon="right"></span>
+            </button>
+            <div id="todayOptions">
+              <button id="todayMore"><span data-icon="plans"></span>Más misiones</button>
+              <button id="todaySuggestions"></button>
+            </div>
+          </article>
+          <div id="todayPending" hidden>
+            <div class="todayTotal">
+              <h2 tabindex="-1" id="todayChoose">Elige una misión</h2>
+              <select id="todayFilter" aria-label="Tipo de misión"></select>
+            </div>
+            <p id="todayLeft" role="status"></p>
+            <div id="todayList" data-pad-list data-pad-grid></div>
+          </div>
+          <div id="todayAlbum" hidden>
+            <div class="todayTotal">
+              <h2 id="todayCount" tabindex="-1"></h2>
+              <p id="todayDays"></p>
+            </div>
+            <p id="todayIntro"></p>
+            <ol id="todayBadges"></ol>
+            <div id="todayGrid" data-pad-list data-pad-grid></div>
+          </div>
+          <p id="todayWarning" role="status" hidden></p>
+        </div>
+        <footer>
+          <button id="todayBook"><span data-icon="postcard"></span><span></span></button>
+          <button id="todayHere"></button>
+          <button id="todayMain" class="primary"></button>
+        </footer>
+      </div>
+    </section>
     <section id="album" class="overlay" role="dialog" aria-modal="true" aria-labelledby="albumHeading" hidden>
       <div class="albumBook glass">
         <header>
@@ -694,6 +766,10 @@
           </div>
           <div class="lesson" id="introPlans" hidden>
             <h2>Encuentra un plan</h2>
+            <button id="introToday" data-action="today" aria-controls="today">
+              <span data-icon="today"></span><span><b>Hoy en Almería</b><strong id="introMission"></strong></span><span data-icon="right"></span>
+            </button>
+            <p id="introDaily">Cada día destacamos una misión. Gana una postal y elige otra si te apetece. Puedes ocultar las sugerencias.</p>
             <p class="forKeys">Abre <b>Pausa</b> con <b>Esc</b> o el <b>Mapa</b> con <b>M</b> y elige <b>Qué hacer</b>.</p>
             <p class="forTouch">Toca <b>Pausa</b> o abre el <b>Mapa</b> tocando el radar. Después elige <b>Qué hacer</b>.</p>
             <p class="forPad">Abre <b>Pausa</b> con el botón de menú y elige <b>Qué hacer</b>. También está en el <b>Mapa</b>.</p>
@@ -726,6 +802,7 @@
             <button data-action="resume" class="primary"><span data-icon="play"></span>Continuar</button>
             <button data-action="map"><span data-icon="map"></span>Mapa y viaje rápido<kbd>M</kbd></button>
             <button data-action="activities"><span data-icon="plans"></span>Qué hacer</button>
+            <button id="todayButton" data-action="today" aria-controls="today"><span data-icon="today"></span>Hoy en Almería<small id="todayProgress"></small></button>
             <button id="albumButton" data-action="album" aria-controls="album"><span data-icon="album"></span>Gente de Almería<small id="albumProgress"></small></button>
             <button id="tutorialButton" data-action="tutorial" aria-controls="tutorial"><span data-icon="walk"></span>Tutorial</button>
             <button data-action="garage"><span data-icon="car"></span>Garaje<kbd>I</kbd></button>

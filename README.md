@@ -84,6 +84,8 @@ Más capturas en los mosaicos de [vehículos](docs/movilidad.jpg), [transporte](
 
 Abre **[Qué hacer](GUIA.md#qué-hacer)** desde el mapa o la pausa. Busca un plan, como [subir a la noria](https://almeria3d.es/?real&offline&plan=noria), o elige **Por cercanía**. Pulsa **Ir** para empezar o abre la ficha y marca **Ruta GPS** para llegar por tu cuenta.
 
+En **[Hoy en Almería](https://almeria3d.es/?hoy)** tienes una [misión destacada cada día y más misiones opcionales](GUIA.md#hoy-en-almería). Lleva a dos pasajeros en taxi, conduce la L11 o prueba el piano del Maestro Padilla. Cada misión te da una de las 60 postales del álbum. El juego recuerda cuáles has completado en este navegador para que no se repitan.
+
 En **[Gente de Almería](GUIA.md#gente-de-almería)** puedes reunir siete retratos. Empieza por el [Cantante Internacional](https://almeria3d.es/?real&offline&plan=Cantante) en el recinto ferial y sigue las pistas. Para abrir tu álbum, entra en **Pausa → Gente de Almería**.
 
 Pulsa una foto para ir allí. Cuando vuelvas a [la página principal](https://almeria3d.es/), podrás continuar donde dejaste tu partida.

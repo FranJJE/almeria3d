@@ -8,9 +8,10 @@ export function suggest(plans,previous,random=Math.random){
 }
 
 export class Tutorial {
-  constructor(root,{plans,openMap,play}){
+  constructor(root,{plans,openMap,play,today}){
     this.root=root
     this.plans=plans
+    this.today=today
     const get=id=>root.querySelector('#intro'+id)
     this.body=get('Body')
     this.pages=[...root.querySelectorAll('.lesson')]
@@ -25,6 +26,8 @@ export class Tutorial {
     this.example=get('Example')
     this.travel=get('Travel')
     this.all=get('All')
+    this.mission=get('Today')
+    this.name=get('Mission')
     this.previous.onclick=()=>this.page(this.index-1)
     this.next.onclick=()=>this.page(this.index+1)
     this.map.onclick=()=>openMap(this.item)
@@ -49,6 +52,9 @@ export class Tutorial {
     this.root.querySelector('#firstParking').hidden=replay
     this.page(0)
   }
+  resume(){
+    this.page(this.pages.length-1)
+  }
   close(){
     // Los planes contienen referencias al mapa que se puede sustituir.
     this.options=null
@@ -65,11 +71,12 @@ export class Tutorial {
       this.options=this.plans()
       this.pick()
     }
+    if(last && this.today)this.name.textContent=this.today()
     this.previous.hidden=index===0
     this.next.hidden=last
     this.play.hidden=this.map.hidden=!last || !this.item
     this.body.scrollTop=0
-    const target=last?(this.item?this.map:this.all):this.next
+    const target=last?(this.today?this.mission:this.item?this.map:this.all):this.next
     // Al avanzar con Intro se mantiene el mismo botón. Volver a enfocarlo
     // permite que el lector de pantalla anuncie las instrucciones nuevas.
     target.blur()
