@@ -1,5 +1,11 @@
 # Almería · A tu aire
 
+## Del Museo a la galería de Altamira · 28 de diciembre de 2026
+
+El [paseo de Altamira](http://127.0.0.1:4173/?real&offline&plan=PaseoAltamira) recorre 231 m desde la plaza del Museo hasta la calle Doctor Gregorio Marañón. Baja los peldaños, sigue Azorín y cruza frente a [Los Pacos](http://127.0.0.1:4173/?real&offline&plan=CafePacos). Después de la terraza, el ábaco de colores anuncia la llegada al centro comercial. El acceso desde Ronda lleva al [patio de las palmeras](http://127.0.0.1:4173/?real&offline&barrio=Altamira&vista=PatioAltamira). Hay un banco bajo el voladizo y carteles que identifican las dos salidas.
+
+El [plano aproximado](http://127.0.0.1:4173/?local&offline&plan=PaseoAltamira) permite cruzar el patio en 19 m desde el luminoso hasta Juan de la Cosa. Queda por detallar el resto de la manzana hacia Hermanos Pinzón. [Fotos del juego](docs/galeria.html#capital).
+
 ## De San Pío X a la plaza del Zapillo · 28 de diciembre de 2026
 
 El [paseo de Tejar](http://127.0.0.1:4173/?real&offline&plan=PaseoTejar) lleva en 89 m del atrio al banco de la plaza por los pasos de Manuel Sánchez y Villaricos. La cubierta de San Pío X se abre en abanico desde el lucernario. En la plaza se puede [desayunar churros](http://127.0.0.1:4173/?real&offline&plan=ChurrosZapillo), rodear el recinto infantil y salir por el buzón junto a la parada. La [galería](docs/galeria.html#capital) permite ver el recorrido antes de jugar.

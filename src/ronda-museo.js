@@ -195,7 +195,10 @@ function terraza(world,b,t){
   forecourt(world,[...t.wall,yaw],site=>{
     // Las sillas se abordan desde la acera ancha entre la terraza y la
     // cafetería. El extremo de Ronda conserva su señal y el giro libre.
-    const h=(u,v)=>site.h(u,v)+.055+.064*smooth(1.34,2.221,v)
+    // El enlosado baja hacia la acera en ambos testeros. En el centro
+    // conserva la misma cota para las patas de las mesas y las sillas.
+    const h=(u,v)=>site.h(u,v)+.055+.064*smooth(1.34,2.221,v)-
+      .147*(1-smooth(-2.973,-2.192,u)+smooth(2.297,3.283,u))
     const acera={...site,h,on:(u,v,z)=>[u,h(u,v)+z,v]}
     const borde=[[-2.973,0],[3.283,0],[3.283,3.737],[-2.973,3.737]]
     paving(acera,borde,0xe5ccab,M.paving,0,2.27,[],.624)

@@ -718,6 +718,9 @@ const portales=[
 ]
 groups.push(['La calle Ferrocarril y el 27 del Paseo de Almería','Portales',portales])
 const capital=[
+  ['CafePacos','Desayuno en la esquina de Azorín con Ronda','CafePacos'],
+  ['Altamira','El patio de palmeras y las galerías de Altamira','PatioAltamira'],
+  ['Altamira','El pasaje y la farmacia de Gregorio Marañón','SalidaAltamira'],
   ['PaseoTejar','El abanico de San Pío X y la calle Tejar desde arriba','PaseoTejar'],
   ['El Zapillo','La torre de colores y la celosía del atrio','AtrioPio'],
   ['El Zapillo','La plaza del Zapillo hacia la avenida de Cabo de Gata','PlazaZapillo'],
@@ -1107,7 +1110,7 @@ const planes=new Map(tren.map(([key,,foto])=>[foto,key]))
 for(const [id,,foto] of list)if(typeof id==='string' &&
   (id==='Cometa' || id==='Titeres' || id==='CafeLagarto' || id==='CafeAmigos' || id===foto && (id.startsWith('Paseo') || id==='Damas')))
   planes.set(foto,id)
-for(const key of ['ChurrosZapillo','CafeRita','Hipermercado','Frescos','Cajas','PortadaVoz','RadioAlmeria','Chicles','CafeMendez',
+for(const key of ['ChurrosZapillo','CafePacos','CafeRita','Hipermercado','Frescos','Cajas','PortadaVoz','RadioAlmeria','Chicles','CafeMendez',
   'RiegoVillamaria','RiegoEsmeralda','RiegoAntoniaMerce'])planes.set(key,key)
 planes.set('Redaccion','sala-1012')
 planes.set('PistaPuche','PartidoPuche')
