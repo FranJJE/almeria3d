@@ -993,6 +993,15 @@ export class Traffic {
   }
 }
 
+// Velocidad relativa proyectada sobre la separación. A pie se puede
+// andar de lado o de espaldas y al derrapar el rumbo difiere del giro.
+function approaching(player,a){
+  const dx=a.x-player.x,dz=a.z-player.z
+  const yaw=player.travel??player.yaw
+  const vx=player.vx??Math.sin(yaw)*player.speed,vz=player.vz??-Math.cos(yaw)*player.speed
+  return dx*vx+dz*vz>(Math.sin(a.yaw)*dx-Math.cos(a.yaw)*dz)*a.speed
+}
+
 export class TrafficView {
   constructor(renderer,people){
     this.people=people
@@ -1025,6 +1034,7 @@ export class TrafficView {
     }
     if(!traffic.enabled) return
     const yaw=camera.yaw,nx=camera.aerial?0:Math.sin(yaw),nz=camera.aerial?0:-Math.cos(yaw)
+    const detail=24+this.r.quality*6.8
     for (const a of traffic.cars) {
       const dist=len2(player.x-a.x,player.z-a.z)
       if (dist>185 || (!camera.inside && nx*(a.x-player.x)+nz*(a.z-player.z)<-20)) continue
@@ -1046,8 +1056,11 @@ export class TrafficView {
         this.surbus.draw(items,a,model,dist)
         continue
       }
-      if(dist<24+this.r.quality*6.8)this.fleet.draw(items,a,model,vehiclePaints[a.style])
+      if(dist<detail)this.fleet.draw(items,a,model,vehiclePaints[a.style])
       else {
+        const style=a.modelId??a.style
+        if(!camera.aerial && !a.hire && dist<detail+this.fleet.gap && !this.fleet.models[style] && approaching(player,a))
+          this.fleet.approach(style,vehiclePaints[a.style],dist-detail)
         const mesh=this.bodies[a.style]
         items.push({mesh,model,vehicle:a,cast:dist<115,tint:[1,1,1,a.braking?1:0]})
       }

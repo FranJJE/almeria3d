@@ -569,6 +569,7 @@ export class World {
     }
     this.resident=this.pending=0
     this.last=this.local=null
+    this.cars?.fleet.discard()
     this.reflecting=this.landmarkJob=this.job=null
     this.drafts=null
     if(this.neighborhood && this.renderer.neighborhood===this.neighborhood){
@@ -705,6 +706,7 @@ export class World {
     }
     const start=performance.now(),photo=ms===Infinity
     const moved=this.last?len2(eye[0]-this.last[0],eye[2]-this.last[2]):Infinity
+    const from=!photo && !camera.aerial && moved>.01 && moved<5?this.last:null
     this.reflectionBudget=Math.max(1,ms*.4)
     // Al viajar falta todo el barrio. Gastar algo más en los primeros
     // fotogramas para que aparezca pronto, sin construirlo de una vez.
@@ -780,7 +782,7 @@ export class World {
           if(tile)this.occlusion.blockers(tile.blocks)
         }
       }
-      if (block.parked.length)this.cars.draw(list,block.parked,eye,dx/d,dz/d,cutoff,camera.aerial?target:null)
+      if (block.parked.length)this.cars.draw(list,block.parked,eye,dx/d,dz/d,cutoff,camera.aerial?target:null,from)
       if (block.shade && !behind) list.push({mesh:block.shade,blend:true})
     }
     // Durante la carga la cámara está quieta. Cubrir primero el suelo
@@ -829,15 +831,24 @@ export class World {
       this.pending+=this.horizon.append(list,eye,dx/d,dz/d,cutoff,far,Math.max(.67,budget))
     }
     if(preload)return
+    this.finishView(list,camera,dx/d,dz/d,cutoff)
+    // Aprovechar solo el tiempo que sobre tras preparar la ciudad. El
+    // tráfico se dibuja después y aporta candidatos para el próximo paso.
+    const fleet=this.cars.fleet
+    if(fleet.next>=0)fleet.prime(!photo && !camera.aerial && moved<5 && !late())
+    return list
+  }
+  finishView(list,camera,dx,dz,cutoff){
+    const {eye}=camera
     this.occlusion.filter(list)
-    this.fair.draw(list,camera,dx/d,dz/d,cutoff)
+    this.fair.draw(list,camera,dx,dz,cutoff)
     parkedRides(this,list,camera)
     if(this.washer)drawWasher(this,list,camera)
     if(this.city.quemadero?.scale)drawScale(this,list,camera)
     if(this.city.abastosAngeles?.scale)drawScale(this,list,camera,this.city.abastosAngeles.scale)
     if(this.boom)drawGates(this,list,camera)
     if(this.ducks)drawDucks(this.ducks,list,camera)
-    if(this.bay)drawBay(this,list,camera,dx/d,dz/d,cutoff)
+    if(this.bay)drawBay(this,list,camera,dx,dz,cutoff)
     for(const p of this.proyecciones)if(len2(p.x-eye[0],p.z-eye[2])<84)list.push(fotoActual(p,camera.time))
     for(const part of this.movingParts)if(len2(part.x-eye[0],part.z-eye[2])<part.range){
       const active=camera.swing??camera.exercise??camera.music
@@ -858,6 +869,5 @@ export class World {
     for(const item of this.background)list.push(item)
     const limit=this.renderer.quality===0?62:154
     for (const [k,v] of this.cache) if (this.frame-v.used>240 || (this.bytes>limit*1048576 && v.used!==this.frame)) this.evict(k)
-    return list
   }
 }
