@@ -87,11 +87,12 @@ La [galería de las cuatro visitas](galeria.html#visitas) reúne los accesos a p
 
 2. Desde la [plaza de las Flores](galeria.html#calles), el [paseo de Azara](http://127.0.0.1:4173/?real&offline&plan=PaseoAzara) va por el lado del hotel entre las sombrillas y la marquesina. Pasa por el secadero de Muñoz y los balcones del 3, gira por las Tiendas y baja por Real a la fuente de Jovellanos. Son 138 m en el mapa incluido. También se puede [visitar de noche](http://127.0.0.1:4173/?real&offline&barrio=Centro&vista=FarolesAzara). Cubierto en `tests/real-tiendas.mjs`.
 
+3. En [Méndez Núñez](galeria.html#mendez), el [paseo de 118 m](http://127.0.0.1:4173/?real&offline&plan=PaseoMendez) sale del cruce de Reyes Católicos y termina arriba de los cuatro escalones de la Casa Sindical. Prueba [el café del 19](http://127.0.0.1:4173/?real&offline&plan=CafeMendez), la [máquina de chicles del 23](http://127.0.0.1:4173/?real&offline&plan=Chicles) y la vuelta a la [esquina de XAXO](http://127.0.0.1:4173/?real&offline&buscar=XAXO) por la acera de Javier Sanz.
+
 ## Propuestas para continuar
 
-Estas revisiones quedan fuera de los 50 puntos anteriores. Se pueden hacer por separado.
-
-3. En [Méndez Núñez](http://127.0.0.1:4173/?real&offline&barrio=Centro&vista=MendezNunez), seguir desde los escaparates de Reyes Católicos hasta la [Casa Sindical](http://127.0.0.1:4173/?real&offline&barrio=Centro&vista=CasaSindical). Revisar los locales del lado de Javier Sanz y la continuidad de las aceras.
+1. En San Luis, comprobar el paso bajo el toldo de la [plaza Cuevas de Almanzora](http://127.0.0.1:4173/?real&offline&barrio=San+Luis&vista=Almanzora), dar uso al tablero de damas y revisar los edificios que se ven desde la mesa.
+2. En Araceli, seguir a pie desde [el huerto de Villamaría](http://127.0.0.1:4173/?real&offline&barrio=Araceli&vista=Villamaria) hasta las casas de Sierra de Gredos. Comprobar la pendiente y los accesos del barrio.
 
 ## Cómo cerrar cada tramo
 

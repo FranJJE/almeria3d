@@ -1,5 +1,11 @@
 # Almería · A tu aire
 
+## Del Torreluz a Jovellanos y de Reyes Católicos a la Casa Sindical · 28 de diciembre de 2026
+
+En el mapa incluido se han cerrado los dos tramos del centro que quedaban en [el plan de visitas](docs/hitos.md#revisiones-a-pie-después-de-los-50-puntos). El [paseo de Azara](http://127.0.0.1:4173/?real&offline&plan=PaseoAzara) discurre 138 m entre la terraza del hotel y la fuente de Jovellanos. Se pueden buscar el [2](http://127.0.0.1:4173/?real&offline&buscar=Azara+2) y el [3](http://127.0.0.1:4173/?real&offline&buscar=Azara+3) y volver junto a la [droguería con los faroles encendidos](http://127.0.0.1:4173/?real&offline&barrio=Centro&vista=FarolesAzara). Ver [las imágenes](docs/galeria.html#calles) y [las pruebas de Tiendas y Real](tests/real-tiendas.mjs).
+
+El [paseo de Méndez Núñez](http://127.0.0.1:4173/?real&offline&plan=PaseoMendez) acaba 118 m más adelante, arriba de los cuatro escalones de Javier Sanz, 14. Hay ocho sillas libres repartidas entre tres terrazas. [Chi·tón](http://127.0.0.1:4173/?real&offline&plan=CafeMendez) empieza con el personaje tomando asiento. La [máquina del 23](http://127.0.0.1:4173/?real&offline&plan=Chicles) permite girar la manivela, ver la caída de la bola y probar cuatro sabores. En las [pruebas de Méndez Núñez](tests/mendez.mjs) se comprueban el giro por la acera de Javier Sanz, la partida guardada, los portales, la altura de las sillas y el movimiento de la máquina. [Galería del tramo](docs/galeria.html#mendez).
+
 ## Las 500 Viviendas a pie y en taxi · 28 de diciembre de 2026
 
 El [paseo de Darrícal](http://127.0.0.1:4173/?real&offline&plan=PaseoDarrical) recorre 78 m desde la fila de taxis hasta la farmacia. En el [plano aproximado](http://127.0.0.1:4173/?local&offline&plan=PaseoDarrical) son 43 m. En ambos se puede tomar el café, sentarse en el banco del jardín y elegir destino en un taxi. Ver [las trece capturas](docs/galeria.html#quinientas).
@@ -330,7 +336,7 @@ La plaza de las Flores se publicó en `df7f03f` (web `77782b4`). Pasaron las 1.4
 - **Punto 50.** El [paseo desde Orberá](http://127.0.0.1:4173/?real&offline&plan=PaseoColegios) conserva las vistas generales y los vuelos. Las cuatro vistas de cerca de `src/colegios-centro.js` comparten el eje de cada fachada. Se han revisado el portón de la Compañía de María, el balcón de La Salle, la reja del Celia Viñas y la puerta del Stella Maris. Al aparcar junto a las Jesuitinas, el último tramo se ha reducido de 150 m a 12 m en el mapa incluido.
 - Las 144 pruebas dirigidas incluyen la ida y vuelta por la escalera, la partida guardada y la llegada desde el coche a las entradas de ambos planos. Las vistas se revisaron de día y de noche en WebGL 2 y por software. El visor comprobó 709 fichas de la [galería](docs/galeria.html#centro) a pie y en coche.
 
-**Siguiente propuesta.** Recorrer [Darrícal desde el Kiosko Matías](http://127.0.0.1:4173/?real&offline&buscar=Kiosko+Matías) hasta la farmacia. En [el plan](docs/hitos.md#propuestas-para-continuar) quedan también la vuelta por Azara y la continuación de Méndez Núñez hacia Javier Sanz.
+Las tres propuestas siguientes se han completado en [Darrícal, Azara y Méndez Núñez](docs/hitos.md#revisiones-a-pie-después-de-los-50-puntos).
 
 ## Gente de Almería · 26 de diciembre de 2026
 

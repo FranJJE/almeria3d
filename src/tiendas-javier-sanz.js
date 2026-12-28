@@ -2,6 +2,7 @@ import { dulces, expositor, vitrina } from './comercios-norte-escaparates.js'
 import { escaparates } from './escaparates-centro.js'
 import { entradaModa } from './escaparate-moda.js'
 import { pisosSobre, replantear, sobreZocalo } from './fincas.js'
+import { numero, toldo } from './huecos-tiendas.js'
 import { letters } from './lettering.js'
 import { contorno, paño } from './levante-arquitectura.js'
 import { alta, colocar } from './locales-centro.js'
@@ -12,12 +13,25 @@ const rojo=0xbd1b25,crema=0xffedd7,acero=0x333439
 const calle='Calle Javier Sanz',mendez='Calle Méndez Núñez'
 
 function hortensia(m,t,w,h,detalle){
-  return vitrina(m,t,w,h,detalle,{fondo:0x80502b,marco:0xf9dcab,rotulo:crema,muestra:dulces})
+  const rosa=0xac3854
+  vitrina(m,t,w,h,detalle,{fondo:0xfff6ea,marco:0xf9dcab,rotulo:rosa,muestra:dulces})
+  toldo(m,0,h-.677,w-.219,1.446,0xec9466)
+  if(detalle){
+    m.box(-w/2+.011,h-.368,.344,.743,.683,.669,0xfff7f0,M.metal)
+    m.box(-w/2+.011,h-.746,.404,.711,.043,.548,crema,M.lamp)
+    for(let i=0;i<7;i++){
+      const a=i*.322-.966
+      m.ellipsoid(-w/2+.048+.238*Math.sin(a),h-.476+.227*Math.cos(a),.679,
+        .036+.023*Math.cos(a),.039+.039*Math.cos(a),.017,rosa,M.plaster,7,4)
+    }
+    m.at(pose(0,0,.165),()=>numero(m,w/2-.169,h-.938,t.number,0xb54635))
+  }
+  return true
 }
 
 function caramelos(m,t,w,h,detalle){
   const c=[0xb83c38,0xe68c30,0x71ac44,0x9acae6,0xe9c145,0xe57099,0xf3aec5]
-  return vitrina(m,t,w,h,detalle,{fondo:0xb02f65,marco:crema,muestra:(m,w)=>{
+  vitrina(m,t,w,h,detalle,{fondo:0xba2258,marco:0xebb6bf,muestra:(m,w)=>{
     expositor(m,w,3,.4,(u,y,k)=>{
       m.post(u,y,.19,.276,.138,0xa8c6ce,M.glass,6)
       m.post(u,y+.275,.19,.048,.14,c[k%7],M.metal,6)
@@ -25,6 +39,17 @@ function caramelos(m,t,w,h,detalle){
         m.box(u,y+.045+j*.072,.203,.196,.072,.191,c[(j+2*k)%7],M.plaster)
     },.439,.526)
   }})
+  if(detalle){
+    m.at(pose(0,0,.165),()=>numero(m,-w/2+.189,h-1.024,t.number,0xba2258))
+    for(let j=0;j<2;j++)for(let i=0;i<5;i++){
+      const x=(j?1:-1)*(w/2-.133)
+      m.ellipsoid(x,.777+i*.371,.273,.127,.121,.072,c[(j+3*i)%7],M.metal,7,4)
+    }
+    m.box(-w/2+.547,h+.381,.207,.914,.655,.445,0xe4dbce,M.metal)
+    m.tube([-w/2+.627,h+.396,.428],[-w/2+.627,h+.396,.451],.263,.263,acero,M.metal,12)
+    for(let i=-3;i<=3;i++)paño(m,-w/2+.627,h+.396+i*.062,.459,.465,.023,crema,M.metal)
+  }
+  return true
 }
 
 function cafe(m,w){
@@ -86,8 +111,8 @@ export function tiendasJavierSanz(city,finca){
   const b=finca(229.84,127.18),tienda=b?.facades?.get(0)?.[0],moda=b?.facades?.get(1)?.[0]
   if(tienda?.title!=='Mundo de los chuches' || moda?.title!=='Lala' || !b.plinth || contorno(b).length!==6)return
   colocar(tienda,b,0,.068,5.391)
-  Object.assign(tienda,{title:'El Mundo de las Chuches',aliases:tienda.title,modelo:caramelos})
-  alta(city,b,0,5.506,10.122,'bakery','Hortensia','',hortensia,mendez)
+  Object.assign(tienda,{title:'El Mundo de las Chuches',aliases:tienda.title,number:'23',modelo:caramelos})
+  alta(city,b,0,5.506,10.122,'bakery','Hortensia','25',hortensia,mendez)
   colocar(moda,b,1,6.476,14.334)
   Object.assign(moda,{title:'Lalá',number:'12',modelo:entradaModa,colorRotulo:0x373534})
   alta(city,b,1,.053,3.985,'cafe','XAXO','12',xaxo,calle)

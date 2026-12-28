@@ -52,9 +52,9 @@ export function losasReyes(e,start,end,detail,plane){
   const n=Math.ceil((fin-inicio)/3.261)
   for(let i=0;i<n;i++){
     const d=inicio+(fin-inicio)*i/n,f=inicio+(fin-inicio)*(i+1)/n
-    // En el tramo del Educador los adoquines grises alternan junta
+    // En Méndez Núñez los adoquines grises alternan junta
     // entre las dos bandas oscuras, sin travesaños de granito.
-    if(e.entradaMendez)losa(-1.342,1.342,d,f,0xb7b6b9,true)
+    if(e.bocacalleReyes && e.road.name==='Calle Méndez Núñez')losa(-1.342,1.342,d,f,0xb7b6b9,true)
     else{
       const l=i?d+.108:d
       if(i)losa(-1.342,1.342,d,l,0x98b5ce)

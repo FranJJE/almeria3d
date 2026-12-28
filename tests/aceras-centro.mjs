@@ -1949,7 +1949,7 @@ export function checkAcerasCentro(check,city,plan){
     const sim=new Simulation(city),desde=[239,146]
     destinos(city,sim,desde,[
       ['Alain Afflelou','30'],['Café Veracruz','34'],['Tramas','38'],['Barista38','38'],
-      ['Luis Gázquez','2'],['XAXO','12'],['Hortensia',''],['Mundo de las Chuches',''],['Javier Sanz 14','14']
+      ['Luis Gázquez','2'],['XAXO','12'],['Hortensia','25'],['Mundo de las Chuches','23'],['Javier Sanz 14','14']
     ])
     assert.equal(addressEntry(city,'Luis Gázquez',desde).premise.street,'Calle Javier Sanz')
     assert.equal(city.frontage.filter(t=>t.title==='Luis Gázquez').length,1)

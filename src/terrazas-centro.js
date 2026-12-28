@@ -33,5 +33,5 @@ export function mesaCalle({city,m,p,h,y,a,prop,rect},u,v,ang,i,abierta=true,lona
   rect(u,v,.965,2.042,i%2?1.57:1.04,ang)
   if(!toldo)prop(...offset([u,v],.724,0,ang),.067,3.081)
   if(i%2)cafePair(city,p(u,v),y+cota,a+ang,1+i%5,1.118*i)
-  else freeTable(city,p(u,v),y+cota,a+ang)
+  else return freeTable(city,p(u,v),y+cota,a+ang)
 }

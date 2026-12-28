@@ -31,7 +31,7 @@ export function zapateria(m,t,w,h,detalle){
   const cartel=t.colorRotulo??0x422f28
   paño(m,0,h/2-.38,.02,w,h+.76,0x80614e,M.iroko)
   m.box(0,h-.406,.135,w,.786,.3,cartel,M.metal)
-  letters(m,t.title,[0,h-.403,.302],[1,0],w-.437,.699,claro,null,M.backlit)
+  letters(m,t.title,[0,h-.403,.302],[1,0],w-.437,.699,t.tinta??claro,null,t.tinta?M.decal:M.backlit)
   paño(m,0,alto/2,.082,puerta,alto,0x384546,M.glass)
   for(const s of [-1,1]){
     const x=s*(puerta+d+.14)/2

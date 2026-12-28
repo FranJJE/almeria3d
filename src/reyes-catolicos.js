@@ -23,6 +23,7 @@ import { paresRueda } from './pares-rueda.js'
 import { pasajeAvenida } from './pasaje-avenida.js'
 import { paseo49 } from './paseo-49.js'
 import { connectStreet } from './paseos.js'
+import { paseoMendez } from './paseo-mendez.js'
 import { vistaBarrio } from './vistas-barrio.js'
 import { zaragoza } from './reyes-12.js'
 
@@ -80,5 +81,6 @@ export function* reyesCatolicos(world){
   if(real){
     vista('MendezNunez','Reyes Católicos con Méndez Núñez',[147.825,152.221],[138.417,147.037],-.255,11.31)
     vista('Reyes24','Reyes Católicos, 24 · Esquina de Méndez Núñez',[145.353,149.618],[136.27,161.24],-.127,12.682)
+    yield* paseoMendez(world,fincasCentro(city))
   }
 }

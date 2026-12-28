@@ -692,7 +692,8 @@ export class World {
     if(this.bay)drawBay(this,list,camera,dx/d,dz/d,cutoff)
     for(const p of this.proyecciones)if(len2(p.x-eye[0],p.z-eye[2])<84)list.push(fotoActual(p,camera.time))
     for(const part of this.movingParts)if(len2(part.x-eye[0],part.z-eye[2])<part.range){
-      for(const motion of part.motions)list.push({mesh:part.mesh,model:motion(camera.time??0,camera.swing??camera.exercise??camera.music),cast:true})
+      const active=camera.swing??camera.exercise??camera.music
+      for(const motion of part.motions)list.push({mesh:part.mesh,model:motion(camera.time??0,active,camera),cast:true})
     }
     if(this.city.flocks)drawBirds(this,list,camera)
     if(this.city.courses)drawDogs(this,list,camera)

@@ -1,4 +1,5 @@
 import { balconera, vuelo } from './escaparates-centro.js'
+import { oficinasMendez } from './fachadas-mendez.js'
 import { alturaZocalo, pisosSobre, sobreZocalo } from './fincas.js'
 import { letters } from './lettering.js'
 import { contorno, frente, paño, volumen } from './levante-arquitectura.js'
@@ -125,7 +126,7 @@ function fachada(m,b,city,detalle){
 
 // Al girar por Méndez Núñez, las tres plantas bajas de la Casa Sindical
 // comparten parcela con otro inmueble en el plano simplificado.
-function ala({m,b,w,y,top,base,cota,detalle}){
+function ala({m,b,w,y,top,base,cota,detalle,filas}){
   const corte=10.635,d=w-corte
   paño(m,0,(top+y)/2,0,w,top-y,cal,M.plaster,[0,0,w/3,(top-y)/3])
   const nivel=b.nivelSindical
@@ -139,6 +140,15 @@ function ala({m,b,w,y,top,base,cota,detalle}){
       for(let k=0;k<2;k++)ventana(m,x,principal+1.773+k*3.342,1.928,4+k+j,detalle)
     }
   })
+  if(filas?.length){
+    m.at(pose(corte/2,0,0),()=>{
+      const planta=base+(top-base)/3
+      paño(m,0,(y+planta)/2,.012,d,planta-y,piedra,M.ashlar)
+      m.box(0,planta-.09,.126,d,.171,.267,metal,M.metal)
+      oficinasMendez(m,d,planta,top,detalle)
+    })
+    return
+  }
   for(let i=0;i<5;i++){
     const x=corte/2+(i-2)*d/5
     const primera=base+(top-base)/3

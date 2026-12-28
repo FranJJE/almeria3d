@@ -24,6 +24,7 @@ import { Traffic } from '../src/traffic.js'
 import { advance, follow } from './a-pie.mjs'
 import { checkAcerasCentro, paso } from './aceras-centro.mjs'
 import { checkJovellanos } from './jovellanos.mjs'
+import { checkMendez } from './mendez.mjs'
 import { checkBelen } from './belen.mjs'
 import { checkMercadoCentral } from './mercado-central.mjs'
 import { checkPurchena } from './purchena.mjs'
@@ -894,6 +895,7 @@ export function checkCentroActual(check,city,world,plan){
 
   checkPurchena(check,city,plan)
   checkJovellanos(check,city,plan)
+  checkMendez(check,city,world,plan)
   checkAcerasCentro(check,city,plan)
 
   check(plan+' · Centro y Rambla dejan paso a ambos lados de los juegos y entre las pérgolas y la cascada',()=>{
