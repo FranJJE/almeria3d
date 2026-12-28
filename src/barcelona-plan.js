@@ -1,6 +1,11 @@
 // Las dos cartografías conservan el chaflán orientado hacia la fuente.
 // Las galerías al otro lado de la rotonda sólo figuran en la incluida.
 export const estacionLangle=real=>real?[675.375,365.53,-.30199]:[682.22,345.971,-.423]
+// Entre la calzada y las galerías hay un carril bici. El recorrido a pie
+// comparte la acera interior con el enlace que llega desde el museo.
+export const aceraGalerias=[[723.818,383.86],[712.39,385.11],[709.127,388.812],[707.144,393.84],
+  [705.949,398.273],[703.489,403.193],[696.109,413.033],[694.51,424.09]]
+export const aceraCano=[aceraGalerias.at(-1),[697.79,429.01],[698.61,429.83],[706.81,432.91],[713.47,432.858]]
 export const vistasBarcelona={
   Langle:[27,'Antigua estación de autobuses',[660.354,380.69],[675.14,363.572],-.215],
   Mercadona:[27,'Bajo la marquesina',[681.621,364.823],[675.456,362.579],-.168],

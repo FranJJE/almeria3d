@@ -5,7 +5,7 @@ import { reserveCrossings } from './cruces.js'
 import { walkingPath } from './paseos.js'
 import { footAccess, linkedWalk, linkFootpaths } from './enlaces-pie.js'
 import { fincasCentro } from './locales-centro.js'
-import { estacionLangle } from './barcelona-plan.js'
+import { aceraCano, aceraGalerias, estacionLangle } from './barcelona-plan.js'
 import { juntaBarcelona } from './barcelona-junta.js'
 import { galeriasBarcelona } from './barcelona-galerias.js'
 
@@ -32,7 +32,7 @@ function* paseos(city,site){
     ['Marquesina de la estación',p(0,.258),p(0,-3.228)]
   ]
   if(real){
-    const cruce=[660.79,369.738],junta=[722.51,378.53],viajes=[723.818,383.86]
+    const cruce=[660.79,369.738],junta=[722.51,378.53],viajes=aceraGalerias[0]
     const rondaSur=[693.24,412.42],sur=[684.828,414.174],oeste=[677.2,413.85]
     const picos=[659.56,386.15]
     tramos.push(
@@ -42,9 +42,9 @@ function* paseos(city,site){
       ['Avenida de la Estación',chaflan.at(-1),[665.392,369.612],[663.4,369.64],cruce],
       ['Avenida de la Estación',cruzar([658.55,374],cruce),[657.29,378.2],Langle.access,picos],
       ['Avenida de Nuestra Señora de Montserrat',site.access,[721.361,373.706],cruzar(junta,viajes)],
-      ['Galerías de la plaza',viajes,[712.39,385.11],[709.127,388.812],[707.144,393.84],
-        [705.949,398.273],[704.06,401.361],[700.891,405.22],rondaSur],
-      ['Carretera de Ronda',rondaSur,[693.733,415.123],[694.51,424.09]],
+      ['Galerías de la plaza',...aceraGalerias],
+      ['Carretera de Ronda',rondaSur,aceraGalerias.at(-2)],
+      ['Plaza Carlos Cano',...aceraCano],
       ['Carretera de Ronda',sur,cruzar([688.61,413.89],rondaSur)],
       ['Carretera de Ronda',sur,cruzar([681.22,414.45],oeste)],
       ['Galerías de la plaza',oeste,[674.97,412.18],[670.78,409.65],[667.93,405.68],[664.91,402.38],

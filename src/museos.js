@@ -7,6 +7,7 @@ import { casaMontoya } from './casa-montoya.js'
 import { volumen, paño, arco, contorno, frente, maceta, libre } from './levante-arquitectura.js'
 import { fronton, columna, oculo, tejado } from './portadas.js'
 import { ventana, cristalera, banderola } from './ventanas.js'
+import { cartelBahia, celosia, salidaArte } from './portico-preventorio.js'
 import { forecourt } from './forecourt.js'
 import { surface, ribbon, walkway, paving } from './suelo.js'
 
@@ -195,7 +196,20 @@ function museo(m,b,city,detalle,puerta){
           m.box(4.261,h-.913,-5.616,17.889,1.879,10.869,pared,M.plaster)
           m.box(4.261,h+.083,-5.616,18.384,.204,11.316,friso,M.marble)
           tejado(m,4.261,h+.171,-5.569,18.444,11.454,1.309,detalle,0x796551)
-        }else chalet(m,3.14,base,detalle)
+        }else{
+          chalet(m,3.914,base,detalle)
+          cartelBahia(m,-1.286,base+3.553,.135,detalle)
+        }
+      }else if(i===13){
+        cristalera(m,0,base+.407,4.355,3.719,castaño,azul,detalle)
+        m.box(0,base+3.647,.189,3.976,.536,.106,forja,M.metal)
+        letters(m,'MUSEO DE ARTE',[0,base+3.638,.255],[1,0],3.526,.359,crema)
+      }else if(i===11 || i===12 || i===14){
+        const y=i===11?6.365:6.183
+        ventana(m,0,y,.094,1.392,2.416,castaño,azul,detalle,2,true)
+        oculo(m,0,y+1.221,.128,.624,castaño,azul,detalle,true)
+        m.box(0,y-1.304,.141,1.617,.183,.354,piedra,M.ashlar)
+        if(i!==12)ventana(m,0,2.321,.073,1.133,2.226,forja,azul,detalle,2)
       }else if(i===18)chalet(m,0,base,detalle)
       else if(w>4.5){
         const n=Math.floor(w/2.444)
@@ -205,7 +219,10 @@ function museo(m,b,city,detalle,puerta){
         }
       }
     }else if(w>4.6){
-      if(i===28||(!city.survey && w>14)){
+      if(i===28)salidaArte(m,w,base,detalle)
+      else if(i===43 || !city.survey && i===0)celosia(m,w,base,top,detalle)
+      else if(i===29)cartelBahia(m,-.241,base+4.066,.136,detalle)
+      else if(!city.survey && w>14){
         cristalera(m,0,base-.077,w*.621,3.644,forja,azul,detalle)
         letters(m,'MUSEO DE ARTE',[0,5.208,.062],[1,0],w*.879,.897,forja)
         letters(m,'ESPACIO 2',[0,4.383,.062],[1,0],w*.64,.793,0x763a26)
@@ -225,6 +242,8 @@ export function espacioDos(world){
     alto:city.survey?8.429:10.172,dibuja:museo,hora:13.681})
   if(!b)return
   const {x,z,yaw}=frente(contorno(b),city.survey?16:1)
+  const puerta=frente(contorno(b),city.survey?28:1)
+  city.preventorio={b,eje:[x,z,yaw],puerta:offset([puerta.x,puerta.z],city.survey?0:-4.837,0,puerta.yaw),yaw:puerta.yaw}
   forecourt(world,[x,z,yaw],site=>{
     const {m,p,h,rect}=site
     const l=city.survey?-5.642:-8.869,r=city.survey?14.16:8.819,d=city.survey?11.642:4.83
@@ -233,7 +252,7 @@ export function espacioDos(world){
     surface(site,plaza,.032)
     ribbon(site,plaza,.187,piedra,M.ashlar,.053,true)
     if(city.survey){
-      walkway(site,[[.354,d],[.317,16.414],[-2.873,20.543]],3.592,0xe4cfae,M.paving,.041)
+      walkway(site,[[.354,d],[.317,14.217],[-2.873,16.552]],3.592,0xe4cfae,M.paving,.041)
       for(const u of [-1.714,7.36,11.927])ribbon(site,[[u,1.411],[u,d-.668]],.11,piedra,M.marble,.052)
       for(const [u,v] of [[4.809,6.638],[9.836,7.639]]){
         const y=h(u,v)

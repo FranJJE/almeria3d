@@ -96,6 +96,7 @@ const rooms=[
   ['Nueva Andalucía','Batuta','Dirigir el cuarteto'],
   ['Nueva Almería','Piano','Tocar el piano de cola'],
   ['Oliveros','Maqueta','Tren en miniatura'],
+  ['Oliveros','TresVientos','Tres vientos · Sala de Espacio 2','PuertaArte'],
   ['Casco histórico','Tocar','Tocar la guitarra'],
   ['Casco histórico','CajaGuitarra','Ver la guitarra desde arriba'],
   ['Casco histórico','Taller','Subir al taller de guitarras']

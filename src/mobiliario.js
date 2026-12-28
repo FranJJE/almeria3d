@@ -95,6 +95,12 @@ export function bench(m,finish,detail,name){
   if(family==='prefabricado'){
     m.box(0,h-.084,0,1.976,.169,.579,cream,M.marble)
     m.box(0,h*.5-.174,0,1.82,h+.017,.483,paint,M.ashlar)
+    if(finish.respaldo){
+      for(const s of [-1,1])m.box(.768*s,.531,.226,.047,.693,.071,0x453e3a,M.metal)
+      m.at(pose(0,.556,.217,0,.146),()=>{
+        for(let i=0;i<3;i++)m.box(0,.128*i,0,1.872,.105,.047,0xb36a33,M.iroko)
+      })
+    }
     if(detail)for(const y of [.054,h-.175])m.box(0,y,0,1.853,.021,.5,0x89796d,M.marble)
     return
   }

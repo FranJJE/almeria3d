@@ -26,6 +26,7 @@ import { checkPaseoMirlo } from './paseo-mirlo.mjs'
 import { checkGalerias } from './paseo-galerias.mjs'
 import { checkCubillas } from './paseo-cubillas.mjs'
 import { checkCostaSol } from './paseo-costa-sol.mjs'
+import { checkPreventorio } from './paseo-preventorio.mjs'
 import { checkGranada } from './paseo-granada.mjs'
 import { checkInteriorNorte } from './interior-norte.mjs'
 import { checkAlcampo } from './alcampo.mjs'
@@ -101,6 +102,7 @@ export function checkDistricts(check,city,world,plan){
   checkCubillas(check,city,plan)
   checkGranada(check,city,plan)
   checkCostaSol(check,city,plan)
+  checkPreventorio(check,city,plan)
   checkDepositos(check,city,plan)
   checkBiblioteca(check,city,plan)
   checkCarAccess(check,city,plan)
