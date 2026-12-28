@@ -5,7 +5,7 @@ import { M } from './mesh.js'
 const eye=1.617,finish=0x456064,graphite=0x2d3539,rim=0xd0c2a8,brass=0xb9854b
 const ratio=[2,4,8]
 
-function viewer(m){
+export function viewer(m){
   m.post(0,0,0,.063,.364,graphite,M.metal,16,.339)
   for(let i=0;i<6;i++)m.at(pose(0,0,0,i*TAU/6),()=>{
     m.post(.289,.058,0,.033,.026,rim,M.metal,6)

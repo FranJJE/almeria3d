@@ -4,7 +4,7 @@
 
 ## Por dónde continuar
 
-Las ocho zonas de mayor densidad señaladas abajo y el entorno de las estaciones ya tienen un primer tramo revisado. Sigue por los soportales de la **Plaza Vieja (H01)**, la subida a la **Alcazaba (H02)** y las casas entre **Pavía y el Socorro (H08)**. Quedan frentes y conexiones por terminar en los barrios ya visitados.
+Las ocho zonas de mayor densidad señaladas abajo, las estaciones y los soportales de la Plaza Vieja ya tienen un primer tramo revisado. Sigue por la subida a la **Alcazaba (H02)**, las casas entre **Pavía y el Socorro (H08)** y los patios de las **500 Viviendas (S06)**. Quedan frentes y conexiones por terminar en los barrios ya visitados.
 
 El objetivo es poder reconocer la capital también entre destinos. El punto de partida del inventario es la versión `62bdc2f`, con 34 entradas de barrio, 487 rincones en el mapa incluido y 315 en el aproximado. Hay muchos otros edificios, interiores y puntos del menú Lugares. Los barrios del menú agrupan varios barrios históricos. Por ejemplo, el Tagarete y las 500 Viviendas se encuentran en Ciudad Jardín. El inventario los separa sin cambiar las claves de la partida.
 
@@ -36,7 +36,7 @@ Arranca `npm start` y abre el mapa de trabajo o los enlaces de las tablas. Para 
 
 | ID | P | Zona | ✓ Visitable | □ Siguiente tramo | Comprobación | X, Z |
 | --- | --- | --- | --- | --- | --- | --- |
-| H01 | 1 | Casco histórico y Plaza Vieja | [Plaza Vieja, soportales y Casas Consistoriales](http://127.0.0.1:4173/?real&offline&barrio=Centro&vista=Coloraos) | Cerrar el recorrido bajo los soportales hacia las bocacalles de la plaza y Real | Entrar desde Jovellanos, rodear la plaza sin salir de la sombra y volver por las tiendas | -289, -43 |
+| H01 | 2 | Casco histórico y Plaza Vieja | [Cuatro soportales, entrada al CIP y terraza con vistas a la Alcazaba](http://127.0.0.1:4173/?real&offline&barrio=Centro&vista=PuertaCIP) | Detallar las traseras del Pósito y el enlace desde Juez hacia la calle de la Reina | Subir al mirador, volver por Marín y buscar la salida hacia la calle Real al pasar las Claras | -292, -66 |
 | H02 | 1 | Almedina y Alcazaba | [Subida, jardines y los tres recintos](http://127.0.0.1:4173/?real&offline&barrio=Casco%20hist%C3%B3rico&vista=Jazmines) | Detallar la subida por Almanzor desde la Almedina, tapias y puertas laterales | Subir desde San Juan y volver a pie por el Mesón Gitano | -539, 65 |
 | H03 | 2 | Catedral, Puras y Guitarra | [Plaza de la Catedral, claustro y Puras](http://127.0.0.1:4173/?real&offline&barrio=Casco%20hist%C3%B3rico&vista=Episcopal) | Revisar estrechamientos de Eduardo Pérez y enlace con el museo | Rodear la Catedral por ambas fachadas con la cámara a ras de calle | -289, 159 |
 | H04 | 2 | Santiago, Aljibes y las Tiendas | [Jovellanos, Torreluz, Azara y Casa Puga](http://127.0.0.1:4173/?real&offline&barrio=Centro&vista=CasaPuga) | Completar los accesos desde Trajano y los laterales de Real | Salir de la barra y pasar entre terrazas hasta San Pedro | -210, -42 |

@@ -8,7 +8,9 @@ const paso=.35,alturas=[.75,1.2,1.55]
 function copia(room){
   const r=Object.create(room)
   Object.assign(r,{ready:false,obstacles:[],guests:[],mobiles:null,deck:0})
-  return r.ensure()
+  r.ensure()
+  r.drawExterior?.(r.mesh)
+  return r
 }
 
 // Trazas de la malla a la altura del cuerpo, en una rejilla de un metro.
@@ -59,6 +61,10 @@ function recorrido(r){
   add([r.entry[0],r.entry[1],r.entry[4]||0])
   while(cola.length){
     const [u,v,deck]=cola.pop()
+    // Solo se cambia de planta donde se puede accionar el ascensor.
+    // El resto de cada terraza debe poder recorrerse desde su desembarco.
+    const destino=r.lift?.(u,v,deck)
+    if(destino)add(destino)
     for(const [a,b] of [[paso,0],[-paso,0],[0,paso],[0,-paso]]){
       const [x,z]=r.point(u,v),o={x,z,jump:0}
       r.deck=deck
@@ -73,7 +79,8 @@ function recorrido(r){
 
 export function checkRooms(check,city){
   check('Salas · Ninguna pared dibujada alcanza el centro del jugador y todas las acciones siguen a mano',()=>{
-    assert.equal(city.rooms.size,21)
+    const ids=[3,8,15,18,23,30,49,...Object.values(districtRooms)]
+    assert.deepEqual([...city.rooms.keys()].sort((a,b)=>a-b),ids)
     for(const room of city.rooms.values()){
       const r=copia(room),cerca=paredes(r),{puntos,topes}=recorrido(r)
       // En el Bonillo solo se recorre el espacio de público hasta la barra.

@@ -139,6 +139,10 @@ export function* laConstitucion(world){
   const mon=registrada?[-293.22,-39.96]:[-293,-40]
   if(registrada)entrada.coloraos={face:mon,access:offset(mon,0,-5.382,lados[1].a)}
   const sitio={city,world,y,real:registrada,lados,mon}
+  // El mismo vano sitúa el rótulo, el ascensor y la terraza sobre el soportal.
+  const portal=lados[0].bandas[10]
+  portal.cip=true
+  city.plazaVieja={lados,y,portal}
   nivelar(sitio)
   // El solado usa sólo polígonos, sin cajas diferidas que comprimir.
   const suelo=new Mesh(22528)
