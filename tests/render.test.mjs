@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import { Writable } from 'node:stream'
 import { finished } from 'node:stream/promises'
 import { Mesh, M, STRIDE } from '../src/mesh.js'
+import { point, pose } from '../src/math.js'
 import { SoftwareRenderer } from '../src/software.js'
 import { PlayerCar } from '../src/car.js'
 import { People, playerAppearance } from '../src/people.js'
@@ -53,6 +54,21 @@ test('Software path shades and depth-tests overlapping surfaces in either submis
   assert.equal(r.z[center],.25)
   assert.notEqual(r.buf[0],day)
   assert.ok(r.buf.every(c=>c>>>24===255))
+})
+test('La proyección por software sigue a cada modelo al cambiar de cámara y resolución',()=>{
+  const r=cpu(),face=quad(r,0,0xff1212)
+  for(const [model,distance,w,h] of [
+    [pose(13,1,-9,.82,.16,.4),3,161,91],
+    [pose(-5,3,7,-1.62,-.28),6,129,33],
+    [pose(0,0,-2),2,161,91]
+  ]){
+    r.resize(w,h)
+    const eye=point(model,[0,0,distance]),target=point(model,[0,0,0])
+    r.render([{...face,model}],{eye,target,fov:1},driver,1,14)
+    // Con dimensiones impares, el rayo central pasa por el centro de la cara.
+    assert.ok(Math.abs(r.z[(w*h-1)/2]-1/distance)<1e-6)
+    assert.equal(r.z[0],0)
+  }
 })
 test('El modo por software omite la iluminación de las caras tapadas y conserva las visibles en parte',()=>{
   const r=cpu(),front=quad(r,-2,0xff1212),back=quad(r,-4,0x1515ff)

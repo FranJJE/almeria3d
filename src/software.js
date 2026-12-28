@@ -436,7 +436,7 @@ export class SoftwareRenderer {
     }
   }
   draw(obj){
-    const {mesh}=obj,{v,idx,bounds}=mesh
+    const {mesh}=obj,{v,idx,bounds,c:colors,s:normals}=mesh
     const m=obj.model||id, {eye,cam,up,right,used,flags,mat:t,vertex:p}=this
     this.tint=obj.tint||white;this.mesh=mesh;this.ownCar=obj.ownCar
     this.far=this.aerial?Math.max(obj.far||this.profile.far,this.aerial+155):obj.far||this.profile.far
@@ -451,34 +451,40 @@ export class SoftwareRenderer {
       t[j+4]=up[0]*x+up[1]*y+up[2]*z
       t[j+8]=cam[0]*x+cam[1]*y+cam[2]*z
     }
-    const serial=++this.serial
+    // Los vértices del objeto comparten la misma transformación. Leer las
+    // tres filas una vez por dibujo, también en las cámaras de los espejos.
+    const xx=t[0],xy=t[1],xz=t[2],xw=t[3]
+    const yx=t[4],yy=t[5],yz=t[6],yw=t[7]
+    const zx=t[8],zy=t[9],zz=t[10],zw=t[11]
+    const {sx,sy,fx,fy,hx,hy,focal,width,height,z:depthBuffer}=this
+    const maxDepth=this.far*1.3,serial=++this.serial
     for(let ix=0,bin=0;ix<idx.length;ix+=groupSize,bin+=4){
       const bx=bounds[bin],by=bounds[bin+1],bz=bounds[bin+2],rad=bounds[bin+3]
-      const depth=bx*t[8]+by*t[9]+bz*t[10]+t[11]
-      if(depth+rad<near || (m===id && depth-rad>this.far*1.3 && depth+rad<2000) ||
-        Math.abs(bx*t[0]+by*t[1]+bz*t[2]+t[3])>depth*this.sx+rad*this.fx ||
-        Math.abs(bx*t[4]+by*t[5]+bz*t[6]+t[7])>depth*this.sy+rad*this.fy)continue
+      const depth=bx*zx+by*zy+bz*zz+zw
+      if(depth+rad<near || (m===id && depth-rad>maxDepth && depth+rad<2000) ||
+        Math.abs(bx*xx+by*xy+bz*xz+xw)>depth*sx+rad*fx ||
+        Math.abs(bx*yx+by*yy+bz*yz+yw)>depth*sy+rad*fy)continue
       // Static batches already hidden by a closer wall do not need any
       // vertex transforms. Bound the perspective projection by a box around
       // the sphere, rounded outwards. Include glass in the test only as an
       // object being tested. It never writes opaque depth.
-      if(m===id && depth>rad+near && rad*this.focal<27*(depth-rad)){
-        const x=bx*t[0]+by*t[1]+bz*t[2]+t[3]
-        const y=-(bx*t[4]+by*t[5]+bz*t[6]+t[7])
-        const closest=this.focal/(depth-rad),farthest=this.focal/(depth+rad)
-        const left=Math.max(0,Math.ceil(this.hx+(x-rad)*(x<rad?closest:farthest)-.501))
-        const right=Math.min(this.width,Math.ceil(this.hx+(x+rad)*(x< -rad?farthest:closest)-.499))
+      if(m===id && depth>rad+near && rad*focal<27*(depth-rad)){
+        const x=bx*xx+by*xy+bz*xz+xw
+        const y=-(bx*yx+by*yy+bz*yz+yw)
+        const closest=focal/(depth-rad),farthest=focal/(depth+rad)
+        const left=Math.max(0,Math.ceil(hx+(x-rad)*(x<rad?closest:farthest)-.501))
+        const right=Math.min(width,Math.ceil(hx+(x+rad)*(x< -rad?farthest:closest)-.499))
         if(left>=right)continue
-        const top=Math.max(0,Math.ceil(this.hy+(y-rad)*(y<rad?closest:farthest)-.501))
-        const bottom=Math.min(this.height,Math.ceil(this.hy+(y+rad)*(y< -rad?farthest:closest)-.499))
+        const top=Math.max(0,Math.ceil(hy+(y-rad)*(y<rad?closest:farthest)-.501))
+        const bottom=Math.min(height,Math.ceil(hy+(y+rad)*(y< -rad?farthest:closest)-.499))
         if(top>=bottom)continue
         const iz=1.00001/(depth-rad)
         // Si el centro está a la vista no merece la pena recorrer el rectángulo.
-        if(this.z[((top+bottom)>>1)*this.width+((left+right)>>1)]>iz){
+        if(depthBuffer[((top+bottom)>>1)*width+((left+right)>>1)]>iz){
           let covered=true
           scan:for(let row=top;row<bottom;row++){
-            const end=row*this.width+right
-            for(let index=row*this.width+left;index<end;index++)if(this.z[index]<=iz){
+            const end=row*width+right
+            for(let index=row*width+left;index<end;index++)if(depthBuffer[index]<=iz){
               covered=false;break scan
             }
           }
@@ -492,27 +498,27 @@ export class SoftwareRenderer {
           const index=idx[l]
           if(used[index]===serial)continue
           used[index]=serial
-          const k=index*7,i=index*8,mat=mesh.c[index*28+15]
+          const k=index*7,i=index*8,mat=colors[index*28+15]
           let x=v[k],y=v[k+1],z=v[k+2]
           if(mat===M.fountain){
             const wave=.5+.5*Math.sin(this.time*2.08-v[k+5]*.46)
             y-=v[k+6]*.81*(1-wave*wave)
           }else if(mat===M.pennant || mat===M.linen){
-            const j=index*28,nx=mesh.s[j+12],ny=mesh.s[j+13],nz=mesh.s[j+14]
+            const j=index*28,nx=normals[j+12],ny=normals[j+13],nz=normals[j+14]
             const worldX=x*m[0]+y*m[4]+z*m[8]+m[12],worldY=x*m[1]+y*m[5]+z*m[9]+m[13]
             const worldZ=x*m[2]+y*m[6]+z*m[10]+m[14]
             const wave=breeze(worldX,worldY,worldZ,this.time,v[k+(mat===M.pennant?5:6)])
             const d=wave/Math.hypot(nx,ny,nz)
             x+=nx*d;y+=ny*d+.157*wave;z+=nz*d
           }
-          const d=x*t[8]+y*t[9]+z*t[10]+t[11]
-          const u=x*t[0]+y*t[1]+z*t[2]+t[3], r=x*t[4]+y*t[5]+z*t[6]+t[7]
+          const d=x*zx+y*zy+z*zz+zw
+          const u=x*xx+y*xy+z*xz+xw, r=x*yx+y*yy+z*yz+yw
           p[i]=u;p[i+1]=r;p[i+2]=d
-          const oc=(u<-this.sx*d?1:0)|(u>this.sx*d?2:0)|(r<-this.sy*d?4:0)|(r>this.sy*d?8:0)|(d<near?16:0)
+          const oc=(u<-sx*d?1:0)|(u>sx*d?2:0)|(r<-sy*d?4:0)|(r>sy*d?8:0)|(d<near?16:0)
           flags[index]=oc
           if(d>=near){
             const iz=1/d
-            p[i+3]=this.hx+u*this.focal*iz;p[i+4]=this.hy-r*this.focal*iz
+            p[i+3]=hx+u*focal*iz;p[i+4]=hy-r*focal*iz
             p[i+5]=iz;p[i+6]=v[k+5]*iz;p[i+7]=v[k+6]*iz
           }
         }
