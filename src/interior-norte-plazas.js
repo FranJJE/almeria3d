@@ -2,6 +2,8 @@ import { M, UP, tint } from './mesh.js'
 import { pose, TAU } from './math.js'
 import { forecourt } from './forecourt.js'
 import { letters } from './lettering.js'
+import { damero, prepararMesa } from './mesa-damas.js'
+import { connectStreet } from './paseos.js'
 import { libre, maceta } from './levante-arquitectura.js'
 import { paving, settleGarden, surface } from './suelo.js'
 import { vistaBarrio } from './vistas-barrio.js'
@@ -15,14 +17,7 @@ function tablero(site,x,z){
     m.post(0,-.17,0,.852,.188,piedra,M.ashlar,10,.108)
     m.post(0,-.078,0,.173,.314,hueso,M.marble,10)
     m.box(0,.691,0,.982,.119,.982,hueso,M.marble)
-    m.box(0,.744,0,.813,.032,.813,0x765540,M.iroko)
-    for(let i=0;i<8;i++)for(let j=0;j<8;j++){
-      const u=(i-3.5)*.094,v=(j-3.5)*.094,blanca=(i+j)%2===0
-      m.floor(u,.762,v,.094,.094,blanca?hueso:verde,M.marble)
-      if(blanca || j>2 && j<5 || i===5 && j===2)continue
-      m.post(u,.764,v,.026,.037,j<4?0x3e3731:0xca5c3c,M.marble,8)
-    }
-    m.post(.047,.764,-.047,.026,.037,0x3e3731,M.marble,8)
+    damero(m)
   })
   prop(x,z,.561,.757)
   for(const s of [-1,1])tree(x+s*1.928,z,'bench',.944,-s*Math.PI/2)
@@ -78,11 +73,12 @@ function roseta({m,on},x,z){
   }
 }
 
-function cuevas(site){
-  const {tree,patch}=site
-  patch(-3.969,-8.747,11.279,7.089,0xd1bb93,M.paving)
-  sombra(site,-3.969,-8.747,verde,'PLAZA CUEVAS DE ALMANZORA')
-  tablero(site,-3.969,-8.747)
+function cuevas(site,u,v){
+  const {tree,patch,city}=site
+  patch(u,v,11.279,city.survey?7.089:5.991,0xd1bb93,M.paving)
+  sombra(site,u,v,verde,'PLAZA CUEVAS DE ALMANZORA')
+  tablero(site,u,v)
+  if(!city.survey)return
   const borde=[[-7.99,13.728],[-3.568,4.868],[-4.974,-5.251],[-2.374,-5.251],
     [1.737,1.441],[4.844,-1.558],[9.615,-10.751],[13.581,-10.828],[5.551,1.833],
     [10.149,8.126],[14.629,7.427],[14.48,10.294],[8.788,11.51],[3.42,5.519],
@@ -101,11 +97,29 @@ function cuevas(site){
 }
 
 export function plazaCuevas(world){
-  const {city}=world,first=city.streetProps.length
-  const {p}=forecourt(world,[1352,-1137,-.268],cuevas,23,177)
+  const {city}=world,first=city.streetProps.length,real=!!city.survey
+  const [u,v]=real?[-3.969,-8.747]:[0,0]
+  const {p}=forecourt(world,real?[1352,-1137,-.268]:[1336.73,-1134.16,-.104],site=>{
+    cuevas(site,u,v)
+    prepararMesa(world,site,u,v)
+  },23,177)
   settleGarden(city,first)
-  vistaBarrio(city,'San Luis',{key:'Almanzora',description:'Plaza Cuevas de Almanzora · Mesas de juego',
-    access:p(2.84,7.867),carAccess:[1354.422,-1119.454],face:p(-3.219,-6.308),pitch:.045,hour:15.527})
+  const carAccess=real?[1354.422,-1119.454]:[1340.12,-1143.13]
+  const plaza={key:'Almanzora',description:'Plaza Cuevas de Almanzora · Mesas de juego',
+    access:real?p(2.84,7.867):p(3.199,2.155),carAccess,face:p(u,v),pitch:.045,hour:15.527}
+  const mesa={key:'Damas',description:'Tablero de damas · San Luis',
+    access:city.mesaDamas.access,carAccess,face:p(u,v),pitch:.319,hour:14.526,continueOnFoot:true,
+    activityInfo:{group:'games',title:'Jugar a las damas',venue:'Plaza Cuevas de Almanzora · San Luis',
+      icon:'damas',hint:'Mueve las fichas claras. Captura en diagonal y llega al otro extremo para coronar.',
+      aliases:'tablero damas españolas fichas Calle Avión'}}
+  // Dejar sitio al coche junto al bordillo y pasar entre los bancos
+  // antes de torcer hacia la roseta de la plaza.
+  const entrada=real?[[1357.947,-1120.513],p(.54,13.672),p(.54,10.193),p(.54,7.867)]:
+    [[1336.02,-1142.384],p(3.199,-3.1)]
+  connectStreet(city,plaza,...entrada)
+  connectStreet(city,mesa,...entrada,...(real?[p(.537,4.391),p(-3.969,-4.344)]:[plaza.access,p(0,2.155)]))
+  vistaBarrio(city,'San Luis',plaza)
+  vistaBarrio(city,'San Luis',mesa)
 }
 
 function libro(m,x,y,z,u,tono,ancho=.124){

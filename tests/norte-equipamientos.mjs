@@ -39,9 +39,10 @@ export function accesoNorte(sim,vista){
 export function checkNorteEquipamientos(check,city,world,plan){
   check(plan+' · El aparcamiento de cada visita deja salir a pie hasta la calle y volver',()=>{
     const sim=new Simulation(city)
-    const zonas=['Chocillas','SanGabriel','PlazaNinos','Amatisteros','Chimenea','Beltraneja']
+    const zonas=['Chocillas','SanGabriel','PlazaNinos','Amatisteros','Chimenea','Beltraneja','Almanzora','Damas']
     if(city.survey)zonas.push('Palomas','SierraValenzuela','PaseoIngenio',
-      'TresArcos','VillaCecilia','Almanzora','Atalaya','Bernardino','SanJose','LosAlmendros')
+      'TresArcos','VillaCecilia','Atalaya','Bernardino','SanJose','LosAlmendros',
+      'CasasAvion','PorticosAvion','BalaustradaAvion')
     const vistas=districtCorners(city)
     for(const key of zonas){
       const vista=vistas.find(v=>v.key===key)

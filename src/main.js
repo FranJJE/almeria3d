@@ -10,6 +10,7 @@ import { playPiano, silencePiano } from './teclado.js'
 import { conduct } from './batuta.js'
 import { playGuitar } from './cuerdas.js'
 import { weigh } from './balanza.js'
+import { accionDamas } from './damas.js'
 import { playBars } from './eco.js'
 import { walkAshore } from './paseo-litoral.js'
 import { followPark } from './paseo-vega.js'
@@ -147,7 +148,7 @@ document.addEventListener('keydown',e=>{
 byId('choices').onclick=e=>{if(e.target===e.currentTarget)action('resume')}
 let lastScroll=0
 const input=new Input({act:action,look:(x,y)=>{pace.wake();sim?.look(x,y)},unlock:()=>sound.unlock(),
-  playing:()=>!panel && (sim?.roomState?.practica?sim.room.juego.modo:sim?.penalties?'penaltis':sim?.weighing?'balanza':sim?.agility?'agility':sim?.music?'bars':
+  playing:()=>!panel && (sim?.roomState?.practica?sim.room.juego.modo:sim?.penalties?'penaltis':sim?.damas?'damas':sim?.weighing?'balanza':sim?.agility?'agility':sim?.music?'bars':
     sim?.roomState?.playing && (sim.roomState.conductor?'batuta':sim.roomState.piano?'piano':'guitar')),
   active:()=>!!sim && !busy && !panel,drive:()=>!panel && (sim?.drive||!!sim?.rider),
   menu:()=>!busy && panel && panel!=='air'?byId(panel):null,device:kind=>hud.device(kind),scroll:(x,y,zoom)=>{
@@ -582,6 +583,7 @@ function action(name,direct=false){
     return
   }
   if(!panel && sim.penalties?.phase==='finished' && name==='view' && input.padMode)name='photo'
+  if(!panel && sim.damas && accionDamas(sim,name)){hud.update(0);return}
   if(!panel && (weigh(sim.weighing,name)||conduct(sim,name)||playPiano(sim,name)||playGuitar(sim,name)||playBars(sim,name))){hud.update(0);return}
   if(!panel && (name==='scooter' && walkAshore(sim) || (sim.agility || sim.weighing) && name==='parkWalk' && followPark(sim))){
     changed=true
@@ -660,7 +662,7 @@ function action(name,direct=false){
         if(sim.room.juego.elegir?.(sim.roomState.practica,name,sim))return
         if(!['jump','enter','view','time','hud'].includes(name))return
       }
-      if(sim.penalties && !['enter','view','time','hud'].includes(name))return
+      if((sim.penalties || sim.damas) && !['enter','view','time','hud'].includes(name))return
       if(name==='enter'){
         if(offerChoices('',direct))break
         if(sim.interact()==='taxi')show('map')

@@ -619,6 +619,23 @@ const mendez=[
   ['Centro','Los veladores por la noche','VeladoresMendez','CafeMendez'],
 ]
 groups.push(['Méndez Núñez y la esquina de Javier Sanz','Méndez Núñez',mendez])
+const sanluis=[
+  ['PaseoSanLuis','De las columnas de Avión al tablero de damas','PaseoSanLuis'],
+  ['San Luis','La cancela y los peldaños del 40A','Avion40A'],
+  ['San Luis','El 4 de la plaza bajo la terraza','Avion4'],
+  ['San Luis','Las balaustradas vistas desde los árboles','BalaustradaAvion'],
+  ['San Luis','La esquina desde el 41 de Avión','Avion41'],
+  ['San Luis','La puerta blanca de Halcón, 8','Halcon8'],
+  ['San Luis','Las casas de ladrillo junto a la plaza','TesteroLuis','CasasAvion'],
+  ['San Luis','La cuesta entre los arcos de los garajes','CasasAvion'],
+  ['San Luis','El mosaico de la plaza Cuevas de Almanzora','Almanzora'],
+  ['San Luis','Entre las palmeras hasta el toldo verde','ToldoLuis','Almanzora'],
+  ['San Luis','La mesa entre los bancos','MesaAlmanzora','Damas'],
+  ['Damas','Una partida con las fichas claras','Damas'],
+  ['San Luis','Los pórticos al encenderse las luces','NocheAvion','PorticosAvion'],
+  ['San Luis','El tablero bajo la lámpara','LamparaLuis','Damas'],
+]
+groups.push(['San Luis y las damas de la plaza Cuevas de Almanzora','San Luis',sanluis])
 const luteria=[
   ['Casco histórico','Las bóvedas del claustro','GaleriaCatedral'],
   ['Casco histórico','Al pie de la escalera sur','RondaGuitarra','PuertaGuitarra'],
@@ -895,7 +912,7 @@ groups.push(['Paseos por los barrios','Barrios',walks])
 const el=s=>document.querySelector(s),viewer=el('dialog'),mode=el('#mode'),list=groups.flatMap(g=>g[2])
 const src=id=>'capturas/gal'+id+'.jpg'
 const walking=new Map(walks.map(([id,,name,angle])=>[name,{id,angle}]))
-for(const [id,,name,angle=name] of [...centro,...poniente,...parque,...ferrocarril,...cine,...litoral,...calles,...abastos,...toros,...infantil,...parques,...campus,...hospital,...quinientas,...mendez,...luteria,...refugios,...santaisabel,...ciudadjardin,...apolo,...puras,...villaespesa,...gerona,...circular,...belen,...sanjuan,...fischer,...visitas,...comerciales])walking.set(String(name??id),{id,angle,street:true})
+for(const [id,,name,angle=name] of [...centro,...poniente,...parque,...ferrocarril,...cine,...litoral,...calles,...abastos,...toros,...infantil,...parques,...campus,...hospital,...quinientas,...mendez,...sanluis,...luteria,...refugios,...santaisabel,...ciudadjardin,...apolo,...puras,...villaespesa,...gerona,...circular,...belen,...sanjuan,...fischer,...visitas,...comerciales])walking.set(String(name??id),{id,angle,street:true})
 // Visitas de barrio que comparten sección con lugares numerados, como
 // las dos casetas de La Goleta. El GPS sigue hasta la mesa al aparcar.
 for(const angle of ['Aulario','Biblioteca'])walking.set(angle,{id:19,angle,street:true})
@@ -903,6 +920,8 @@ for(const [id,,name] of list)if(typeof id==='string' && !walking.has(name))
   walking.set(name,{id,angle:name,street:true})
 const garageImages=new Map(list.filter(v=>Number.isInteger(v[3])).map(([id,,name,c])=>[name,'../Almeria.html?garaje='+id+'&color='+c]))
 const shops=new Map([
+  ['Avion40A','Avión 40A'],['Avion4','Plaza Cuevas de Almanzora 4'],
+  ['Avion41','Avión 41'],['Halcon8','Halcón 8'],
   ['Mamuhi','Mamuhi'],['NafNaf','NAF NAF'],['Anglophone','Anglophone'],
   ['Impasto','Impasto'],['Trote','Calzados Trote'],['Chiton','Chitón'],
   ['GatoCabo','El Gato del Cabo'],['Chuches','El Mundo de las Chuches'],
@@ -981,7 +1000,7 @@ const shops=new Map([
 function href(id,image=id){
   if(garageImages.has(image))return garageImages.get(image)
   const car=mode.checked?'&coche':''
-  if(tren.some(([,,foto])=>foto===image) || id===image && typeof id==='string' && id.startsWith('Paseo'))
+  if(tren.some(([,,foto])=>foto===image) || id===image && typeof id==='string' && (id.startsWith('Paseo') || id==='Damas'))
     return '../Almeria.html?real&offline&plan='+id+car
   if(shops.has(image))return '../Almeria.html?real&offline&buscar='+encodeURIComponent(shops.get(image))+car
   const stop=walking.get(String(image))
@@ -997,7 +1016,7 @@ function href(id,image=id){
 let current=0
 groups.forEach(([title,label,items],i)=>{
   const link=document.createElement('a')
-  const anchor=items===walks?'barrios':items===centro?'centro':items===poniente?'poniente':items===parque?'parque':items===ferrocarril?'ferrocarril':items===cine?'cine':items===litoral?'litoral':items===calles?'calles':items===abastos?'abastos':items===toros?'toros':items===infantil?'infantil':items===parques?'parques':items===campus?'campus':items===hospital?'hospital':items===quinientas?'quinientas':items===mendez?'mendez':items===luteria?'luteria':items===refugios?'refugios':items===santaisabel?'santaisabel':items===ciudadjardin?'ciudadjardin':items===apolo?'apolo':items===puras?'puras':items===villaespesa?'villaespesa':items===gerona?'gerona':items===circular?'circular':items===belen?'belen':items===sanjuan?'sanjuan':items===fischer?'fischer':items===visitas?'visitas':items===tren?'tren':items===comerciales?'comerciales':'grupo'+i
+  const anchor=items===walks?'barrios':items===centro?'centro':items===poniente?'poniente':items===parque?'parque':items===ferrocarril?'ferrocarril':items===cine?'cine':items===litoral?'litoral':items===calles?'calles':items===abastos?'abastos':items===toros?'toros':items===infantil?'infantil':items===parques?'parques':items===campus?'campus':items===hospital?'hospital':items===quinientas?'quinientas':items===mendez?'mendez':items===sanluis?'sanluis':items===luteria?'luteria':items===refugios?'refugios':items===santaisabel?'santaisabel':items===ciudadjardin?'ciudadjardin':items===apolo?'apolo':items===puras?'puras':items===villaespesa?'villaespesa':items===gerona?'gerona':items===circular?'circular':items===belen?'belen':items===sanjuan?'sanjuan':items===fischer?'fischer':items===visitas?'visitas':items===tren?'tren':items===comerciales?'comerciales':'grupo'+i
   link.textContent=label;link.href='#'+anchor
   el('nav').insertBefore(link,el('nav label'))
   const section=document.createElement('section')

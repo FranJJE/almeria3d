@@ -1,5 +1,13 @@
 # Almería · A tu aire
 
+## San Luis, de la calle Avión a la mesa de damas · 28 de diciembre de 2026
+
+En ambos mapas se puede [jugar a las damas](http://127.0.0.1:4173/?real&offline&plan=Damas) contra el dispositivo. Las fichas se mueven con el tiempo de simulación. El tablero conserva la partida mientras siga abierta la sesión, incluso si se vuelve a la plaza durante una captura. La posición del personaje se guarda como en el resto del juego.
+
+En la cartografía incluida, el [paseo de 69 m](http://127.0.0.1:4173/?real&offline&plan=PaseoSanLuis) recorre las columnas, cruza al mosaico y rodea la palmera hasta el toldo. El buscador recoge Avión 40A, 40B, 40C y 41, Halcón 8 y el número 4 de la plaza. El [álbum de San Luis](docs/galeria.html#sanluis) muestra también las dos hileras de casas escalonadas. En el [plano aproximado](http://127.0.0.1:4173/?local&offline&plan=Damas) se han adaptado la mesa, los bancos y la cubierta al espacio libre junto a la calle.
+
+La publicación de las 500 Viviendas, Azara y Méndez Núñez dejó `master` en `e3ad4a1` y `web` en `ca0db16`. Pasaron las 1.532 pruebas y coincidían los 83 archivos de la distribución.
+
 ## Del Torreluz a Jovellanos y de Reyes Católicos a la Casa Sindical · 28 de diciembre de 2026
 
 En el mapa incluido se han cerrado los dos tramos del centro que quedaban en [el plan de visitas](docs/hitos.md#revisiones-a-pie-después-de-los-50-puntos). El [paseo de Azara](http://127.0.0.1:4173/?real&offline&plan=PaseoAzara) discurre 138 m entre la terraza del hotel y la fuente de Jovellanos. Se pueden buscar el [2](http://127.0.0.1:4173/?real&offline&buscar=Azara+2) y el [3](http://127.0.0.1:4173/?real&offline&buscar=Azara+3) y volver junto a la [droguería con los faroles encendidos](http://127.0.0.1:4173/?real&offline&barrio=Centro&vista=FarolesAzara). Ver [las imágenes](docs/galeria.html#calles) y [las pruebas de Tiendas y Real](tests/real-tiendas.mjs).

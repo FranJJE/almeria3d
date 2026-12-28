@@ -18,6 +18,7 @@
 </head>
 <body>
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-damas" viewBox="0 0 24 24"><ellipse cx="9" cy="8" rx="6.6" ry="3.3"/><path d="M2.4 8v3.8c0 1.8 3 3.3 6.6 3.3m6.6-7.1v2.3M9 14.5V18c0 4.2 12.6 4.2 12.6 0v-3.5"/><ellipse cx="15.3" cy="14.5" rx="6.3" ry="3.2"/></symbol>
     <symbol id="brand" viewBox="0 0 60 48">
       <path fill="currentColor" d="M7 25a23 23 0 0 1 46 0H35l-5-13-5 13zm-5 3h22l-2 4H0zm34 0h22l-2 4H38zM6 35h14l-2 4H4zm34 0h14l-2 4H42zM9 42h7l-2 4H7zm35 0h7l-2 4h-3z"/>
       <path fill="currentColor" d="M30 22l1 5h-2zm-1 8h2l1 6h-4zm-1.6 9h5.2l1 7h-7.2z"/>
@@ -167,6 +168,22 @@
             <button data-action="jump" data-press><span id="hopAction"></span><span class="keyCap">Espacio</span><span class="padCap">B</span></button>
             <button data-action="scooter" data-press>Dos pies<span class="keyCap">G</span><span class="padCap">↑</span></button>
           </div>
+        </div>
+      </div>
+      <div id="damas" role="group" aria-label="Damas en San Luis" hidden>
+        <div class="damasTools">
+          <button data-action="enter" class="glass" aria-label="Volver a la plaza"><span data-icon="back"></span>Volver<span class="keyCap">F</span><span class="padCap">B</span></button>
+          <button data-action="damasOtra" class="glass" aria-label="Nueva partida" title="Nueva partida"><span data-icon="restart"></span><span class="keyCap">R</span><span class="padCap">X</span></button>
+        </div>
+        <div class="damasMarcador glass">
+          <div><i></i><small>Tú</small><b></b></div>
+          <strong><span data-icon="damas"></span>Damas</strong>
+          <div><i></i><small>Rival</small><b></b></div>
+        </div>
+        <button id="casillasDamas" aria-label="Tablero de damas"></button>
+        <div class="damasTurno glass" role="status" aria-atomic="true">
+          <strong></strong><small></small>
+          <button data-action="damasOtra" hidden>Otra partida</button>
         </div>
       </div>
       <div id="balanza" role="group" aria-label="El peso justo · Frutería de El Quemadero" hidden>

@@ -1210,7 +1210,7 @@ body.padNav :focus {outline:2px solid var(--accent);outline-offset:3px}
 }
 
 /* Los instrumentos ocupan el centro entre las dos bandas de controles. */
-body.playing #hud>:not(#salaDeporte,#penaltis,#rayuela,#balanza,#instrument,#percussion,#piano,#batuta,.utilities,#byline),
+body.playing #hud>:not(#salaDeporte,#penaltis,#rayuela,#balanza,#damas,#instrument,#percussion,#piano,#batuta,.utilities,#byline),
 body.playing .utilities time,body.playing #available,body.playing #toast {display:none!important}
 #instrument {position:absolute;inset:0;--b:clamp(42px,6.1vh,54px);font-size:15px;font-weight:650}
 #instrument .glass {border-radius:13px}
@@ -1712,6 +1712,59 @@ body.skating #available,body.skating #touch .actions,body.skating #touch .pedals
 }
 
 /* El peso justo. Dejar libres los platillos entre el pedido y las frutas. */
+#damas {position:absolute;inset:0;height:100dvh;font-size:14px;font-weight:650}
+#damas .glass {border-radius:14px;background:#10292bf7;box-shadow:0 6px 21px #0004,inset 0 0 0 1px #fff3}
+#damas button {touch-action:manipulation}
+#casillasDamas {position:absolute;left:50%;top:50%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:0}
+#casillasDamas:focus-visible {outline:none}
+.damasTools {position:absolute;top:calc(var(--edge)*.83);left:var(--edge);display:flex;gap:6px}
+.damasTools button {min-width:42px;height:42px;padding:0 12px}
+.damasMarcador,.damasTurno {position:absolute;left:50%;transform:translateX(-50%);text-align:center}
+.damasMarcador {display:flex;align-items:center;gap:14px;top:clamp(7px,2.4vh,30px);padding:10px 15px}
+.damasMarcador>div,.damasMarcador strong {display:flex;align-items:center;gap:6px}
+.damasMarcador i {width:15px;height:15px;border-radius:50%;background:#ffefd2;border:2px solid #ffefd2;box-shadow:inset 0 0 0 1px #925131}
+.damasMarcador>div:last-child i {background:#20343b;border-color:#76a5a9;box-shadow:none}
+.damasMarcador small {font-size:13px;font-weight:500}
+.damasMarcador b {font-size:17px}
+.damasMarcador strong {color:#ffd27a;border-inline:1px solid #ffffff36;padding:0 14px}
+.damasTurno {bottom:calc(max(20px,2.1vh) + env(safe-area-inset-bottom));display:grid;justify-items:center;gap:4px;
+  width:max-content;max-width:92vw;padding:10px 19px;font-size:16px}
+.damasTurno small {font-size:13px;font-weight:500;color:#e0e9e9}
+.damasTurno small:empty {display:none}
+.damasTurno button {padding:8px 15px;border-radius:8px;background:var(--accent);color:#182929;font-size:14px}
+@media (max-width:960px) {
+  .damasTools button {gap:4px;padding:0 8px}
+  .damasTools .keyCap,.damasTools .padCap {display:none}
+  .damasMarcador {gap:9px;padding:9px 11px}
+  .damasMarcador strong {padding:0 9px}
+}
+@media (max-aspect-ratio:1/1) and (min-height:521px) {
+  .damasMarcador {top:max(64px,7vh)}
+  .damasTurno {bottom:calc(max(36px,6vh) + env(safe-area-inset-bottom))}
+}
+@media (min-aspect-ratio:162/100) and (max-height:740px) {
+  .damasMarcador,.damasTurno {top:50%;bottom:auto;transform:translateY(-50%);width:calc(50vw - 48vh);
+    padding:13px 10px;font-size:14px}
+  .damasMarcador {left:var(--edge);display:grid;gap:10px;justify-items:center}
+  .damasMarcador strong {grid-row:1;border:none;padding:0}
+  .damasTurno {left:auto;right:var(--edge);gap:10px}
+  .damasTurno small {font-size:12px;line-height:1.55}
+}
+@media (max-width:580px) and (min-aspect-ratio:1/1), (min-aspect-ratio:1/1) and (max-aspect-ratio:162/100) and (max-height:520px) {
+  #damas:not([hidden])~.utilities :is(#audio,#screen),.damasMarcador strong,.damasTools [data-icon="back"] {display:none}
+  .damasMarcador,.damasTurno {padding:5px 9px;font-size:13px}
+  .damasTurno small {font-size:11px}
+}
+@media (max-height:520px) and (max-aspect-ratio:1/1) {
+  #damas:not([hidden])~.utilities :is(#audio,#screen),.damasMarcador strong,.damasTools [data-icon="back"] {display:none}
+  .damasMarcador,.damasTurno {padding:5px 8px}
+  .damasMarcador {top:14px;left:56%}
+  .damasMarcador small {display:none}
+  .damasTurno {bottom:32px;font-size:13px}
+  .damasTurno small {font-size:11px}
+  .damasTools {top:9px;left:8px}
+  .damasTools button {min-width:36px;height:36px;padding:0 6px}
+}
 #balanza {position:absolute;inset:0;--top:calc(var(--edge)*.83);font-size:14px;font-weight:650}
 #balanza .glass {border-radius:14px;background:#0b2124f2;box-shadow:0 6px 21px #0004,inset 0 0 0 1px #fff3}
 #balanza button {touch-action:manipulation}

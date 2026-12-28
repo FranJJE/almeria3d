@@ -13,6 +13,7 @@ import { PianoPanel } from './ensayo.js'
 import { GuitarPanel } from './tocar.js'
 import { PercussionPanel } from './percusion.js'
 import { ScalePanel } from './pedidos.js'
+import { MarcadorDamas } from './marcador-damas.js'
 import { Helm } from './timon.js'
 import { HopPanel } from './marcador-rayuela.js'
 import { PenaltyPanel } from './marcador-penaltis.js'
@@ -148,6 +149,7 @@ export class Hud {
     this.skate=new SkatePanel(byId('skate'))
     this.dogs=new DogPanel(byId('dogPanel'))
     this.scale=new ScalePanel(byId('balanza'))
+    this.damas=new MarcadorDamas(byId('damas'),act)
     this.helm=new Helm(byId('helm'))
     addEventListener('resize',()=>this.fitStreet())
     byId('tips').addEventListener('click',e=>{
@@ -194,6 +196,10 @@ export class Hud {
         'B lanza, salta con un pie y recoge. ↑ salta con los dos. Y cambia de vista, X repite y A sale.':
         touch?'Pulsa Lanzar al pasar por el centro. Elige Un pie o Dos pies para cada salto. Pulsa Recoger al volver.':
         'Espacio lanza, salta con un pie y recoge. G salta con los dos. V cambia de vista, R repite y F sale.')
+    }else if(this.sim.damas){
+      text='Captura tantas piezas como puedas en cada turno. Al llegar al otro extremo consigues una dama. '+
+        (this.pad?'Elige con la cruceta y pulsa A. B vuelve a la plaza.':touch?
+          'Toca una ficha y después su destino.':'Usa las flechas y Espacio o pulsa sobre la mesa. F vuelve a la plaza.')
     }else if(this.sim.weighing){
       text='Iguala el peso de cada pedido con un máximo de seis piezas. '+(this.pad?
         'Elige con ← y →. Pulsa A para añadir o entregar, ↓ para deshacer, X para vaciar y B para salir.':
@@ -292,8 +298,9 @@ export class Hud {
     this.penalties.update(sim.penalties,this.pad,this.touch?.matches)
     this.deporte.update(sim.roomState?.practica,this.pad,this.touch?.matches)
     this.scale.update(sim.weighing)
+    this.damas.update(sim.damas,this.pad,this.touch?.matches)
     this.helm.update(sim.voyage,this.pad,this.touch?.matches)
-    document.body.classList.toggle('playing',!!(sim.penalties||sim.rayuela||sim.weighing||sim.music||sim.roomState?.playing||sim.roomState?.practica))
+    document.body.classList.toggle('playing',!!(sim.penalties||sim.rayuela||sim.weighing||sim.damas||sim.music||sim.roomState?.playing||sim.roomState?.practica))
     const passenger=sim.passenger
     const looking=!!sim.camera.scope,optic=byId('optics')
     const reading=!!sim.camera.scope?.lens.placa,binoculars=looking && !reading
@@ -426,6 +433,7 @@ export class Hud {
       const lever=chicles?'Girar la manivela':sim.roomAction
       const rayuela=sim.nearbyRayuela,penalty=sim.nearbyPenalty
       const scale=sim.nearbyScale
+      const damas=sim.nearbyDamas
       const school=sim.nearbySchool
       const rink=free && sim.nearbyRink
       const course=free && sim.nearbyCourse
@@ -434,7 +442,7 @@ export class Hud {
       const plan=sim.nearbyPlan
       const portrait=plan?.start.person?plan.start:!plan && free && !scope && !bench && !walk && sim.nearbyEncounter
       byId('enterTouch').dataset.action=cycle && !plan?'bike':'enter'
-      const use=portrait?'Ver ficha · '+portrait.name:plan?plan.goal?'Empezar paseo':plan.name:school?'Practicar en patinete':penalty?'Jugar a los penaltis':rayuela?'Jugar a la rayuela':scale?'Pesar fruta':rink?'Patinar en El Ocho':harbour?'Navegar en la faluca':course?'Jugar con '+course.dog:walk?.label||scope||bench||lever
+      const use=portrait?'Ver ficha · '+portrait.name:plan?plan.goal?'Empezar paseo':plan.name:school?'Practicar en patinete':penalty?'Jugar a los penaltis':rayuela?'Jugar a la rayuela':damas?'Jugar a las damas':scale?'Pesar fruta':rink?'Patinar en El Ocho':harbour?'Navegar en la faluca':course?'Jugar con '+course.dog:walk?.label||scope||bench||lever
       const light=byId('riderLight')
       const lamp=rider||(sim.drive?car:null)
       light.hidden=!lamp
@@ -480,7 +488,7 @@ export class Hud {
       else if(cycle && sim.nearCar)write(door.lastElementChild,'Subir al vehículo')
       else if(exit)write(door.lastElementChild,exit)
       else if(pickup)write(door.lastElementChild,pickName)
-      if(walking)htmlIcon(byId('enterTouch'),portrait?'album':plan?plan.icon:school?'scooter':penalty?'football':rayuela?'rayuela':scale?'scale':rink?'skate':harbour?'sail':course?'paw':walk?'nav':star?'star':scope?'scope':bench?seatIcon:lever?sim.room?.actionIcon||'valve':passenger?.train||offer?.train?'train':passenger?.bus||offer?.stop?'bus':cycle?'bike':pickup?'scooter':sim.room||doorway||ride?'door':'car')
+      if(walking)htmlIcon(byId('enterTouch'),portrait?'album':plan?plan.icon:school?'scooter':penalty?'football':rayuela?'rayuela':damas?'damas':scale?'scale':rink?'skate':harbour?'sail':course?'paw':walk?'nav':star?'star':scope?'scope':bench?seatIcon:lever?sim.room?.actionIcon||'valve':passenger?.train||offer?.train?'train':passenger?.bus||offer?.stop?'bus':cycle?'bike':pickup?'scooter':sim.room||doorway||ride?'door':'car')
       if(walking)htmlIcon(byId('footStatus').firstElementChild,passenger?passenger.train?'train':passenger.bus?'bus':'car':reading?'star':looking?'scope':activity?seatIcon:'walk')
       byId('enterTouch').setAttribute('aria-label',use||(pickup?pickName:'Subir o bajar'))
       const main=rider?(rider.exit?'Cancelar':'Bajar'):ride?sim.ride?'Bajar':'Subir a la noria':walking?sim.room?'Salir':doorway?'Entrar':sim.canBoard?'Subir al mirador':sim.canLeaveDeck?'Bajar del mirador':pickup?pickName:sim.nearCar?'Subir':'Recuperar coche':sim.exitRequested?'Cancelar':'Bajar'

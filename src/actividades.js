@@ -341,7 +341,7 @@ export function activityEntry(sim,key){
 
 export function beginActivity(sim,item){
   if(!sim.visit(item.start,false))return false
-  if(item.action==='tren')return sim.interact()
+  if(item.action==='tren' || item.activity==='Damas')return sim.interact()
   if(item.action==='bike')return takeBike(sim)
   if(item.action==='scooter')return sim.toggleScooter()
   else if(item.action==='scope')observe(sim,sim.nearbyScope)

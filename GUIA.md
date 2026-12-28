@@ -395,6 +395,16 @@ Para ir a la playa, abre [Parque de las Familias → El Palmeral](https://almeri
 
 Empieza [junto al lago](https://almeria3d.es/?real&offline&plan=PaseoAndarax). Sigue la orilla hasta la escalinata y sube a la plataforma del quiosco de música. Hay un [banco a la sombra](https://almeria3d.es/?real&offline&plan=Vega+de+Ac%C3%A1-BancoTemplete). En **M → Lugares → Rincones de barrio → Vega de Acá** encontrarás también el merendero, el jardín de cactus y el paseo bajo las buganvillas.
 
+### Una partida de damas en San Luis
+
+En el mapa incluido puedes empezar [junto a las columnas de la calle Avión](https://almeria3d.es/?real&offline&plan=PaseoSanLuis). El GPS te lleva 69 m por el paso de peatones y el mosaico de la plaza Cuevas de Almanzora hasta el toldo verde. Desde la [acera de enfrente](https://almeria3d.es/?real&offline&barrio=San+Luis&vista=BalaustradaAvion) se ven las balaustradas. Al otro lado de la plaza empiezan las [casas escalonadas de Avión](https://almeria3d.es/?real&offline&barrio=San+Luis&vista=CasasAvion).
+
+Acércate a la [mesa entre los bancos](https://almeria3d.es/?real&offline&barrio=San+Luis&vista=Damas) y pulsa **F**, **A** en el mando o el botón de las fichas. También puedes abrir [la partida](https://almeria3d.es/?real&offline&plan=Damas) directamente. Funciona sin conexión en los dos mapas.
+
+- Juegas con las claras y mueves primero. Toca una ficha con aro dorado y después una casilla marcada. Con teclado usa las flechas y **Espacio** o **Intro**. Con mando usa la cruceta o la palanca y **A**.
+- Avanza en diagonal. Cuando haya captura, elige una de las cadenas más largas. A igualdad de piezas, gana prioridad la que se lleva más damas. Sigue con la misma ficha hasta completar los saltos. En la última fila se convierte en dama y puede recorrer toda la diagonal.
+- Con **F**, **B** en el mando o **Volver** regresas a la plaza. Si vuelves a la mesa durante la misma sesión, puedes continuar la partida. Para empezar otra antes de terminar, pulsa dos veces **R**, **X** en el mando o la flecha circular.
+
 ### El paseo de los pájaros
 
 En **San Luis**, cruza la [plaza de la Libertad](https://almeria3d.es/?real&offline&barrio=San%20Luis) desde los [bancos de la calle Mirlo](https://almeria3d.es/?real&offline&barrio=San%20Luis&vista=Capotas). Sube al [quiosco de música](https://almeria3d.es/?real&offline&barrio=San%20Luis&vista=Quiosco) por cualquiera de las dos escaleras. Acércate por el lado de los mangos y pulsa **F**, **A** en el mando o el botón de la nota musical. También puedes empezar con las baquetas en la mano desde el [metalófono](https://almeria3d.es/?real&offline&barrio=San%20Luis&vista=Metalofono).

@@ -89,10 +89,11 @@ La [galería de las cuatro visitas](galeria.html#visitas) reúne los accesos a p
 
 3. En [Méndez Núñez](galeria.html#mendez), el [paseo de 118 m](http://127.0.0.1:4173/?real&offline&plan=PaseoMendez) sale del cruce de Reyes Católicos y termina arriba de los cuatro escalones de la Casa Sindical. Prueba [el café del 19](http://127.0.0.1:4173/?real&offline&plan=CafeMendez), la [máquina de chicles del 23](http://127.0.0.1:4173/?real&offline&plan=Chicles) y la vuelta a la [esquina de XAXO](http://127.0.0.1:4173/?real&offline&buscar=XAXO) por la acera de Javier Sanz.
 
+4. En [San Luis](galeria.html#sanluis), recorre los [69 m desde Avión hasta el tablero](http://127.0.0.1:4173/?real&offline&plan=PaseoSanLuis). Mira las terrazas del [40A](http://127.0.0.1:4173/?real&offline&buscar=Avión+40A), cruza hacia la roseta y juega [una partida de damas](http://127.0.0.1:4173/?real&offline&plan=Damas). Comprueba que se puede dejar la partida, salir hacia las [casas escalonadas](http://127.0.0.1:4173/?real&offline&barrio=San+Luis&vista=CasasAvion) y continuar después. La mesa funciona también en el [plano aproximado](http://127.0.0.1:4173/?local&offline&plan=Damas).
+
 ## Propuestas para continuar
 
-1. En San Luis, comprobar el paso bajo el toldo de la [plaza Cuevas de Almanzora](http://127.0.0.1:4173/?real&offline&barrio=San+Luis&vista=Almanzora), dar uso al tablero de damas y revisar los edificios que se ven desde la mesa.
-2. En Araceli, seguir a pie desde [el huerto de Villamaría](http://127.0.0.1:4173/?real&offline&barrio=Araceli&vista=Villamaria) hasta las casas de Sierra de Gredos. Comprobar la pendiente y los accesos del barrio.
+1. En Araceli, seguir a pie desde [el huerto de Villamaría](http://127.0.0.1:4173/?real&offline&barrio=Araceli&vista=Villamaria) hasta las casas de Sierra de Gredos. Comprobar la pendiente y los accesos del barrio.
 
 ## Cómo cerrar cada tramo
 
