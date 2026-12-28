@@ -54,6 +54,8 @@ const rooms={
   1011:['Entrar en el Teatro Apolo','Sigue el pasillo hasta las escaleras del escenario o sube al anfiteatro desde el vestíbulo.','door'],
   1012:['Visitar la redacción de La Voz','Atraviesa la redacción y entra en el estudio de SER Almería al fondo.','news'],
   1013:['Entrar en el Bar Bonillo','Busca el hueco entre los taburetes de madera y pide una tapa de bravas en la barra.','cafe'],
+  1014:['Entrar en Espacio 2','Recorre la exposición del juego La bahía en movimiento y busca la escultura de las tres velas.','door'],
+  TresVientos:['Girar las velas de Tres vientos','La escultura se mueve. Acércate a la peana para frenarla y volver a darle impulso.','door'],
   Bravas:['Pedir bravas en el Bonillo','Aquí tienes las bravas. Vuelve a pedir en la barra para añadir una ración de las turbo.','cafe'],
   PortadaVoz:['Elegir la portada de La Voz','Cambia de portada junto al panel y lleva el tema elegido al estudio.','news'],
   RadioAlmeria:['Dar el boletín en SER Almería','Pulsa el botón de la mesa de mezclas para escuchar el boletín. Vuelve a pulsarlo para parar.','news'],

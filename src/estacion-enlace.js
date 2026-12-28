@@ -72,15 +72,20 @@ export function* enlaceEstaciones({world,city,p:q,real}){
   paso('Andén histórico',poniente,anden,salida,levante)
   paso('Andén histórico',salida,p(0,8.042))
 
+  // La acera del plano local dobla a la salida. Apuntar al centro del
+  // paso pintado antes de cruzar el vial hacia el vestíbulo.
+  const vado=real?[]:[[752.11,532.86],[755.668,531.515]]
   // Seguir las puertas y la banda de embarque ya presentes, sin cruzar
   // por el patio de maniobras ni atravesar la dársena de un autocar.
   const eje=q(-14.856,1.31),giro=q(-14.933,25.062),cruce=q(3.425,25.062)
-  paso(central,puerta,acceso,q(-19.459,1.31),eje,giro,cruce)
+  const portal=[puerta,...vado,acceso,q(-19.459,1.31)]
+  city.station.desdeDarsenas=[...portal,eje,q(3.425,1.31),q(3.425,3.236),q(18.793,3.236)].reverse()
+  paso(central,...portal,eje,giro,cruce)
   paso('Taquillas',q(-19.459,1.31),taquilla)
   paso(central,eje,q(3.425,1.31),q(3.425,3.236))
   paso('Dársenas',cruce,q(3.425,3.236),q(18.793,3.236),darsena)
   paso('Andén de embarque',cruce,q(3.425,43.612),q(8.81,47.432),q(12.804,47.432),q(12.804,54.117),patio)
-  camino.leg(central,acceso,q(-19.459,1.31))
+  camino.leg(central,...portal.slice(1))
   camino.leg('Taquillas',taquilla)
   const {points,edges}=camino
   const ruta={points,edges,activity:'PaseoEstaciones',hour:11.46,
@@ -123,7 +128,7 @@ export function* enlaceEstaciones({world,city,p:q,real}){
     a.leg(plaza,estacion.access)
     a.leg(central,...points.slice(points.indexOf(estacion.access)+1,points.indexOf(puerta)+1))
     if(key!=='Intermodal'){
-      a.leg(central,acceso,q(-19.459,1.31))
+      a.leg(central,...portal.slice(1))
       if(key==='Taquillas')a.leg('Taquillas',taquilla)
       else {
         a.leg(central,eje,q(3.425,1.31),q(3.425,3.236))

@@ -380,6 +380,12 @@ test('All destinations generate complete near and distant scenery with valid ver
       assert.ok(sim.interact())
       assert.equal(piezas().length,1)
       sim.placeWalker(...room.point(...room.entry),room.yaw)
+    }else if(id===districtRooms.arte){
+      // Cada vela de Tres vientos tiene su propio corte y giro alrededor del eje.
+      assert.equal(moving.length,3)
+      assert.equal(new Set(moving.map(piece=>piece.mesh)).size,3)
+      assert.ok(moving.every(piece=>piece.model.every(Number.isFinite)))
+      assert.deepEqual(world.visible(sim.viewpoint(.01),Infinity).filter(o=>o.model),moving)
     }else if(id===districtRooms.cistern){
       // El espejo reutiliza la cubierta y refleja a la altura del agua.
       assert.equal(moving.length,1)

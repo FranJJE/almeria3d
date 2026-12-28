@@ -73,7 +73,7 @@ function recorrido(r){
 
 export function checkRooms(check,city){
   check('Salas · Ninguna pared dibujada alcanza el centro del jugador y todas las acciones siguen a mano',()=>{
-    assert.equal(city.rooms.size,20)
+    assert.equal(city.rooms.size,21)
     for(const room of city.rooms.values()){
       const r=copia(room),cerca=paredes(r),{puntos,topes}=recorrido(r)
       // En el Bonillo solo se recorre el espacio de público hasta la barra.

@@ -32,7 +32,7 @@ export function checkEstacionHistorica(check,city,world,plan){
     const sim=new Simulation(city),item=activityEntry(sim,'PaseoEstaciones')
     assert.ok(item?.category==='walk' && beginActivity(sim,item))
     const {points,total}=sim.route
-    assert.ok(sim.route.guidedWalk && Math.abs(total-(city.survey?171:181))<.5)
+    assert.ok(sim.route.guidedWalk && Math.abs(total-(city.survey?171:183))<.5)
     for(const sitio of [anden,reloj,estacion,terminal[0],terminal[1]]){
       const acceso=sim.resolve(sitio).access
       assert.ok(points.some(p=>distance(p,acceso)<.025))
@@ -111,7 +111,7 @@ export function checkEstacionHistorica(check,city,world,plan){
         assert.ok(ruta && distance(ruta.points[0],q)<.06)
         assert.ok(distance(ruta.points.at(-1),lugar.access)<.06)
         if(origen===estacion && destino===terminal[0])assert.ok(ruta.total<85)
-        if(origen===anden && destino===terminal[1])assert.ok(ruta.total<182)
+        if(origen===anden && destino===terminal[1])assert.ok(ruta.total<(city.survey?172:184))
         comprobar(city,ruta.points)
       }
     }
