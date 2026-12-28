@@ -3,8 +3,10 @@
 import '../src/main.js'
 import { Renderer,presets } from '../src/render.js'
 import { SoftwareRenderer } from '../src/software.js'
+import { Traffic, TrafficView } from '../src/traffic.js'
+import { World } from '../src/world.js'
 import { observarMallas } from './medir-mallas.mjs'
-import { times } from './tiempos.js'
+import { medirFase, times } from './tiempos.js'
 
 const webgl=observarMallas(Renderer.prototype)
 const software=observarMallas(SoftwareRenderer.prototype)
@@ -48,7 +50,11 @@ function notify(){
 button.onclick=()=>{
   const cpu=!document.getElementById('planB').hidden
   const engine=(cpu?SoftwareRenderer:Renderer).prototype,original=engine.render
-  const intervals=[]
+  const intervals=[],drawing=[]
+  const traffic=medirFase(Traffic.prototype,'step')
+  const animation=medirFase(TrafficView.prototype,'draw')
+  const city=medirFase(World.prototype,'visible')
+  const phases=[traffic,animation,city]
   let first,previous
   let initial,quality,width,height,changes=0
   let lowest,minQuality=Infinity,minPixels=Infinity
@@ -59,6 +65,7 @@ button.onclick=()=>{
   })
   function finish(text){
     engine.render=original
+    for(const phase of phases)phase.stop()
     panels.disconnect()
     document.removeEventListener('visibilitychange',cancel)
     report.textContent=text
@@ -66,10 +73,15 @@ button.onclick=()=>{
   // Medir la cadencia entre dos dibujos de la partida. No forzar una
   // lectura de la GPU ni contar los refrescos que se salta el limitador.
   engine.render=function(...args){
+    const start=performance.now()
     const result=original.apply(this,args)
     const now=performance.now()
+    for(const phase of phases)phase.frame(first!==undefined)
     if(first===undefined)first=now
-    else intervals.push(now-previous)
+    else {
+      intervals.push(now-previous)
+      drawing.push(now-start)
+    }
     if(this.quality!==quality || this.width!==width || this.height!==height){
       quality=this.quality
       width=this.width
@@ -89,12 +101,16 @@ button.onclick=()=>{
     if(ms>=30000){
       const t=times(intervals),fps=(1000*t.muestras/ms).toFixed(1).replace('.',',')
       const time=v=>v.toLocaleString('es-ES')+' ms'
-      const start=changes?initial+' al inicio · '+changes+(changes===1?' cambio':' cambios')+'\n':''
+      const before=changes?initial+' al inicio · '+changes+(changes===1?' cambio':' cambios')+'\n':''
       const end=image()
       const minimum=lowest!==initial && lowest!==end?'Mínimo · '+lowest+'\n':''
-      finish((cpu?'Software':'WebGL 2')+' · '+end+' al terminar\n'+start+minimum+
+      const pair=t=>t.media.toLocaleString('es-ES')+' / '+t.p95.toLocaleString('es-ES')
+      finish((cpu?'Software':'WebGL 2')+' · '+end+' al terminar\n'+before+minimum+
         fps+' fps · '+t.muestras+' intervalos · '+t['>50']+' de más de 50 ms\n'+
-        'Mediana '+time(t.p50)+' · p95 '+time(t.p95)+' · p99 '+time(t.p99)+' · Máximo '+time(t.máximo))
+        'Mediana '+time(t.p50)+' · p95 '+time(t.p95)+' · p99 '+time(t.p99)+' · Máximo '+time(t.máximo)+'\n'+
+        'Media / p95 por fotograma en ms\n'+
+        'Tráfico '+pair(traffic.stats())+' · Animación '+pair(animation.stats())+'\n'+
+        'Ciudad '+pair(city.stats())+' · '+(cpu?'Dibujo ':'Envío a WebGL ')+pair(times(drawing)))
       notify()
     }
     return result

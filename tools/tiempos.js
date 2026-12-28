@@ -13,3 +13,24 @@ export function times(values){
     p99:percentile(sorted,.99),máximo:percentile(sorted,1),
     '>33,3':sorted.filter(t=>t>1000/30).length,'>50':sorted.filter(t=>t>50).length}
 }
+
+// Solo durante una medición local. Un dibujo puede incluir varios pasos
+// de simulación, o ninguno. Contar su suma una sola vez por fotograma.
+export function medirFase(target,key,now=()=>performance.now()){
+  const original=target[key],samples=[]
+  let elapsed=0
+  target[key]=function(...args){
+    const start=now()
+    const result=original.apply(this,args)
+    elapsed+=now()-start
+    return result
+  }
+  return {
+    frame(include){
+      if(include)samples.push(elapsed)
+      elapsed=0
+    },
+    stats(){return times(samples)},
+    stop(){target[key]=original}
+  }
+}
