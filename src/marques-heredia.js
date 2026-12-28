@@ -1,8 +1,7 @@
-import { breakfast } from './churreria.js'
 import { forecourt } from './forecourt.js'
 import { frentesHeredia } from './frentes-heredia.js'
 import { macizoFlor } from './jardineria-alcazaba.js'
-import { offset, pose } from './math.js'
+import { offset } from './math.js'
 import { M } from './mesh.js'
 import { papelera } from './mobiliario.js'
 import { paseoBurros } from './paseo-burros.js'
@@ -10,8 +9,7 @@ import { connectStreet } from './paseos.js'
 import { flores } from './plazas.js'
 import { quioscoHeredia } from './quiosco-heredia.js'
 import { paving, ribbon, surface } from './suelo.js'
-import { freeTable } from './terraza.js'
-import { mesaCalle } from './terrazas-centro.js'
+import { desayuno, mesaCalle } from './terrazas-centro.js'
 import { rotuloPasaje, vistaBarrio } from './vistas-barrio.js'
 
 const suelo=.029,caliza=0xd4c4ae,franja=0x928982,metal=0x313336
@@ -116,19 +114,6 @@ function mobiliario({m,p,city,y,at,h,prop,rect}){
     at(u,v,.364,()=>m.box(0,.179,0,.48,.644,.484,0xbfb8ab,M.marble))
     rect(u,v,.48,.484,.531,.364)
   }
-}
-
-// La mesa se nivela a la altura de sus patas, dejando el lado de salida
-// en la franja peatonal. El plato y los bocados se comparten con Santiago.
-function desayuno({m,p,y,a,h,city,rect},u,v,ang){
-  const nivel=h(u,v)+.073
-  m.at(pose(u,nivel,v,ang),()=>{
-    m.box(0,-.148,0,1.51,.296,2.24,caliza,M.paving)
-    breakfast(m,false)
-  })
-  city.addStep(...p(u,v),1.51,2.24,a+ang,y+nivel)
-  rect(u,v,.943,2.041,1.05,ang)
-  return freeTable(city,p(u,v),y+nivel,a+ang,{order:'churros'})
 }
 
 function mesas(site){

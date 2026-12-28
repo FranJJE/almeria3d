@@ -4,7 +4,7 @@
 
 ## Por dónde continuar
 
-Sigue por **El Zapillo interior (S02)** y la conexión entre el museo y las tiendas de **Altamira (C06)**. Son dos zonas densas en las que completar una plaza o una calle permite salir del itinerario más conocido, hacer una parada y volver por otro lado. Elige a continuación entre las demás filas de prioridad 1 según la laguna que encuentres al caminar.
+Sigue por la conexión entre el museo y las tiendas de **Altamira (C06)**. Revisa después el entorno del mercado de **Los Ángeles (N09)** y el enlace entre Ferrocarril y Lima en **el Tagarete (S05)**. Para los demás tramos de prioridad 1, comprueba dónde un frente pendiente, una calle o un paso permitirían combinar más visitas en la misma salida.
 
 El objetivo es poder reconocer la capital también entre destinos. El punto de partida del inventario es la versión `62bdc2f`, con 34 entradas de barrio, 487 rincones en el mapa incluido y 315 en el aproximado. Hay muchos otros edificios, interiores y puntos del menú Lugares. Los barrios del menú agrupan varios barrios históricos. Por ejemplo, el Tagarete y las 500 Viviendas se encuentran en Ciudad Jardín. El inventario los separa sin cambiar las claves de la partida.
 
@@ -54,7 +54,7 @@ Arranca `npm start` y abre el mapa de trabajo o los enlaces de las tablas. Para 
 | ID | P | Zona | ✓ Visitable | □ Siguiente tramo | Comprobación | X, Z |
 | --- | --- | --- | --- | --- | --- | --- |
 | S01 | 1 | El Zapillo y Carmen de Burgos | [Playmar, Tres Torres y terrazas](http://127.0.0.1:4173/?real&offline&barrio=El%20Zapillo&vista=Playmar) | Completar el frente de Costa del Sol hacia los accesos de la arena, con separación entre terrazas y carril bici | Recorrer la primera línea al atardecer y entrar desde una perpendicular | 1282, 1579 |
-| S02 | 1 | El Zapillo interior | [San Pío X y acceso de Isla Cristina](http://127.0.0.1:4173/?real&offline&barrio=El%20Zapillo&vista=PioX) | Trabajar los bajos y el espacio ante la parroquia y la salida hacia la playa | Bajar al paseo, volver por otra calle y localizar la plaza desde la acera opuesta | 1373, 1463 |
+| S02 | 2 | El Zapillo interior | [Atrio de San Pío X, calle Tejar, puestos, juegos y terraza de la plaza](http://127.0.0.1:4173/?real&offline&barrio=El%20Zapillo&vista=PlazaZapillo) | Llevar el recorrido desde la parada del Zapillo hasta Isla Cristina, con acceso a la playa | Enlazar el buzón y la pasarela por los pasos de la avenida y regresar por Costa del Sol | 1366, 1520 |
 | S03 | 2 | El Zapillo y El Palmeral | [Mercadillo, pasarela de baño y paseo](http://127.0.0.1:4173/?real&offline&barrio=El%20Zapillo&vista=Mercadillo) | Continuar los corredores del mercadillo al Palmeral por la sombra | Ir desde la última fila de puestos hasta la pasarela con la playa a la vista | 1691, 1458 |
 | S04 | 2 | Ciudad Jardín y plaza de España | [Casas bajas, San Antonio y tres fuentes](http://127.0.0.1:4173/?real&offline&barrio=Ciudad%20Jard%C3%ADn&vista=CasasJardin) | Extender los jardines domésticos y tapias al camino del centro de salud | Salir desde la pérgola y volver entre las casas por una calle lateral | 895, 899 |
 | S05 | 1 | Tagarete | [Bancos de Locomotora y portales de Ferrocarril](http://127.0.0.1:4173/?real&offline&barrio=Ciudad%20Jard%C3%ADn&vista=Tagarete) | Completar la manzana de Leandro de Moratín y el paso hasta Lima | Llegar a la tertulia desde Ferrocarril y salir entre los bloques | 1254, 608 |

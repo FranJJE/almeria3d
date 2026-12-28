@@ -1,5 +1,11 @@
 # Almería · A tu aire
 
+## De San Pío X a la plaza del Zapillo · 28 de diciembre de 2026
+
+El [paseo de Tejar](http://127.0.0.1:4173/?real&offline&plan=PaseoTejar) lleva en 89 m del atrio al banco de la plaza por los pasos de Manuel Sánchez y Villaricos. La cubierta de San Pío X se abre en abanico desde el lucernario. En la plaza se puede [desayunar churros](http://127.0.0.1:4173/?real&offline&plan=ChurrosZapillo), rodear el recinto infantil y salir por el buzón junto a la parada. La [galería](docs/galeria.html#capital) permite ver el recorrido antes de jugar.
+
+El [plano aproximado](http://127.0.0.1:4173/?local&offline&plan=PaseoTejar) condensa el paseo en 28 m, con un único cruce y un puesto. En la cartografía incluida se han ajustado los dos cruces de Tejar y el acceso a la refresquería. El punto de partida de la misión de aparcamiento se conserva en ambos planos. Falta conectar la parada con la playa por Isla Cristina.
+
 ## Santa Rita y Santos Zárate · 28 de diciembre de 2026
 
 El [paseo de Santa Rita](http://127.0.0.1:4173/?real&offline&plan=PaseoSantaRita) recorre 53 m entre el quiosco y el banco de la plaza triangular. La [confitería del número 1](http://127.0.0.1:4173/?real&offline&buscar=Confiter%C3%ADa%20Santa%20Rita) conserva el destino de las partidas antiguas, ahora frente al acceso bajo el toldo curvo. Se puede [tomar un café](http://127.0.0.1:4173/?real&offline&plan=CafeRita) y volver por el paso de Santos Zárate. En el [plano aproximado](http://127.0.0.1:4173/?local&offline&plan=PaseoSantaRita) se accede por un pasaje sin tráfico. Las [capturas de la plaza](docs/galeria.html#capital) muestran la esquina, el escaparate de noche y la terraza. En C01 quedan los portales de Alcalde Muñoz entre las dos plazas.

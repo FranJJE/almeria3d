@@ -54,6 +54,12 @@ export function sueloRambla(x,z,margen=0){
 // calzadas son de sentido único y las casas quedan a la derecha de ambas.
 // La acera interior termina antes del carril bici y de los jardines.
 export function aceraCentro(e,real){
+  if(real && e.road.tejar){
+    e.pavement=[3.278,3.376]
+    e.luzEnFachada=true
+    e.terrazo=0xb47664
+    return
+  }
   if(real && e.road.sebastian)return aceraSebastian(e)
   if(real && e.road.hospital){
     // La línea de farolas ocupaba el centro de la acera, incluso
@@ -324,7 +330,7 @@ export function aceraCentro(e,real){
 // Las puertas y la parada de la Compañía de María comparten acera. Dejar
 // despejados los accesos también en la segunda pasada de estacionamientos.
 export function accesoCentro(e,x,z){
-  if(e.orbera || e.reyes || e.rueda || e.sanLeonardo || e.moscardo || e.alix || e.entradaMendez ||
+  if(e.road.tejar || e.orbera || e.reyes || e.rueda || e.sanLeonardo || e.moscardo || e.alix || e.entradaMendez ||
     e.entornoDiputacion && e.road.name==='Calle Aguilar de Campoo')return true
   if(e.rambla && e.pavement && andenRambla(x,z))return true
   if(e.rambla && e.dz<0){
