@@ -70,6 +70,23 @@ test('El destello del faro por software sigue al reloj desde el primer fotograma
   assert.equal(luz(2.1),encendido)
   assert.equal(luz(0),encendido)
 })
+test('El dibujo por software conserva la fase del semáforo y separa el color de las luces de cada vehículo',()=>{
+  const r=cpu(),center=45*160+80
+  const sample=(mat,time,tint)=>{
+    const m=new Mesh()
+    m.quad([-1,-1,-2],[1,-1,-2],[1,1,-2],[-1,1,-2],0x777777,mat,[2,0,2,1])
+    r.render([{mesh:r.upload(m),tint}],cam,driver,time,23)
+    return r.buf[center]&255
+  }
+  for(const [mat,on,off] of [[M.red,14,7],[M.green,7,13],[M.amber,13,14]]){
+    assert.ok(sample(mat,on)>sample(mat,off))
+  }
+  const left=[2,1,1,0]
+  assert.ok(sample(M.blinkerL,0,left)>sample(M.blinkerR,0,left))
+  assert.equal(sample(M.blinkerL,.5,left),sample(M.blinkerL,0))
+  assert.ok(sample(M.brake,0,[1,1,1,1])>sample(M.brake,0))
+  assert.ok(sample(M.paint,0,[.125,.3,.7,0])<sample(M.paint,0))
+})
 test('El horizonte por software lee el lienzo de la ortofoto sin hacer otra copia',()=>{
   const r=cpu(),size=2048
   const data=new Uint8ClampedArray(size*size*4)

@@ -199,6 +199,7 @@ export class SoftwareRenderer {
     this.time=NaN
     this.poly=new Int32Array(4)
     this.color=new Float32Array(6)
+    this.tint=new Float64Array(4)
     this.mat=new Float64Array(12)
     this.flags=new Uint8Array(0)
     this.used=new Int32Array(0)
@@ -483,7 +484,11 @@ export class SoftwareRenderer {
   draw(obj){
     const {mesh}=obj,{v,idx,bounds,c:colors,s:normals}=mesh
     const m=obj.model||id, {eye,cam,up,right,used,flags,mat:t,vertex:p}=this
-    this.tint=obj.tint||white;this.mesh=mesh;this.ownCar=obj.ownCar
+    // La pintura trae decimales y las luces suelen traer enteros. Un
+    // único formato para los dos evita reoptimizar shade en cada cambio.
+    const tint=obj.tint||white
+    this.tint[0]=tint[0];this.tint[1]=tint[1];this.tint[2]=tint[2];this.tint[3]=tint[3]
+    this.mesh=mesh;this.ownCar=obj.ownCar
     this.far=this.aerial?Math.max(obj.far||this.profile.far,this.aerial+155):obj.far||this.profile.far
     this.distant=obj.horizon
     this.model=m
@@ -679,7 +684,8 @@ export class SoftwareRenderer {
       else power=.3+night*1.35
     }
     if(mat===M.green || mat===M.red || mat===M.amber){
-      const on=M[signalColor(this.time,v[a*7+5])]===mat
+      const color=mat===M.red?'red':mat===M.green?'green':'amber'
+      const on=signalColor(this.time,v[a*7+5])===color
       if(on)power=1.57
       else {r*=.23;g*=.23;bl*=.23}
     }
