@@ -33,7 +33,7 @@ export const score=[
 ]
 const beat=.327
 const empty=()=>({playing:false,piano:true,wide:false,pedal:false,cursor:0,selecting:false,octave:0,mode:'free',
-  index:0,held:new Map(),keys:keys.map(()=>null),fingers:[null,null],bass:0})
+  index:0,held:new Map(),tocadas:new Set(),keys:keys.map(()=>null),fingers:[null,null],bass:0})
 const guided=s=>s.mode==='follow' || s.mode==='listen'
 export const nextNote=s=>guided(s)?score[s.index][0]:null
 
@@ -163,6 +163,8 @@ export function playPiano(sim,command){
     if(!keys[n] || s.held.get(source)===n)return true
     if(s.mode==='listen')lesson(sim,'free')
     if(s.mode==='done')s.mode='free'
+    // La demostración y el acompañamiento no son pulsaciones del jugador.
+    s.tocadas.add(n)
     hit(sim,source,n)
     s.selecting=!!pick
     if(s.mode!=='follow' && n!==12)s.octave=+(n>12)

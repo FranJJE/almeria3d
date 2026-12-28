@@ -2,6 +2,7 @@ import { build } from 'esbuild'
 import { readFile,writeFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import { textures } from '../src/mesh.js'
+import { laminas } from '../src/misiones.js'
 import { assemble } from '../src/pack.js'
 import { gamePage } from './creditos.mjs'
 
@@ -17,7 +18,7 @@ const js='globalThis.ALMERIA_READER='+JSON.stringify(worker)+';\n'+app
 const css=await readFile(root+'src/style.css','utf8')
 let html=await gamePage()
 const files={}
-for(const name of textures.concat('cielo')){
+for(const name of textures.concat('cielo',laminas)){
   const img=await readFile(root+'assets/'+name+'.webp')
   files[name]='data:image/webp;base64,'+img.toString('base64')
 }

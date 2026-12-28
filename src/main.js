@@ -2,6 +2,11 @@ import { addressEntry } from './map-fronts.js'
 import { activityEntry,beginActivity,starterPlans } from './actividades.js'
 import { Tutorial } from './tutorial.js'
 import { Album } from './album.js'
+import { Agenda,claveAgenda,diaAlmeria } from './agenda.js'
+import { Diaria } from './diaria.js'
+import { Hoy } from './hoy.js'
+import { laminas } from './misiones.js'
+import { colocarSombrilla } from './playas.js'
 import { albumKey,leerAlbum } from './gente.js'
 import { takeBike } from './bicicleta.js'
 import { galleryEntry } from './arrivals.js'
@@ -124,8 +129,33 @@ const album=new Album({
     closeMap()
   }
 })
+const diaria=new Diaria(new Agenda(),motivo=>{
+  hoy.aviso(motivo)
+  if(motivo==='fin'){
+    colocarSombrilla(world,diaria.sombrilla)
+    sound.effect('discover')
+    input.rumble('discover')
+    keepGame()
+  }
+})
+const hoy=new Hoy(diaria,{
+  abrir:()=>show('today'),cerrar:desde=>show(desde),jugar:()=>{closeMap();keepGame()},
+  actuar:()=>{show('');action('enter')},
+  interaccion:texto=>{hud.accionDiaria=texto;hud.slow=0}
+})
+function revisarDia(otraPestana=false){
+  if(!sim || busy)return
+  const dia=diaAlmeria()
+  if(dia===diaria.hoy.dia && !otraPestana)return
+  diaria.sincronizar(dia)
+  colocarSombrilla(world,diaria.sombrilla)
+  if(panel==='today')hoy.ficha()
+  if(panel==='tutorial')byId('introMission').textContent=hoy.resumen
+  if(panel==='map' && big.tab==='activities')big.results()
+}
 const tutorial=new Tutorial(byId('tutorial'),{
   plans:()=>starterPlans(sim),
+  today:()=>hoy.resumen,
   openMap:item=>show('map',item),
   play:item=>{
     if(beginActivity(sim,item))closeMap()
@@ -155,7 +185,7 @@ const input=new Input({act:action,look:(x,y)=>{pace.wake();sim?.look(x,y)},unloc
   menu:()=>!busy && panel && panel!=='air'?byId(panel):null,device:kind=>hud.device(kind),scroll:(x,y,zoom)=>{
     const now=performance.now(),dt=Math.min(.05,(now-lastScroll)/1000)
     lastScroll=now
-    if(['credits','pause','dataPage','tutorial','album'].includes(panel))byId(panel).querySelector('.panel').scrollTop+=y*580*dt
+    if(['credits','pause','dataPage','tutorial','album','today'].includes(panel))byId(panel).querySelector('.panel').scrollTop+=y*580*dt
     if(panel!=='map' || !big)return
     big.focus=[big.focus[0]+x*820*dt/big.scale,big.focus[1]+y*820*dt/big.scale]
     big.zoom(Math.exp(zoom*1.7*dt))
@@ -271,6 +301,8 @@ async function chooseCity(data) {
   const game=new Simulation(city,{traffic,announce:(message,duration)=>hud.note(message,duration),event:(name,value)=>{
     sound.effect(name,value)
     input.rumble(name,value)
+    if((name==='pluck' || name==='door' || name==='whistle' || name==='click' && game.room?.id===1004) &&
+      game===sim)diaria.actualizar(name)
     if(name==='finishSkate')syncSkate(game)
     if(name==='finishRayuela')syncRayuela(game)
     if(name==='finishPenalties')syncPenalties(game)
@@ -362,9 +394,13 @@ async function chooseCity(data) {
   }
   world?.dispose()
   sim=game;world=next;atlas=plan
-  if(!big)big=new BigMap(byId('atlas'),atlas,sim,{close:closeMap,album,openAlbum})
+  if(!big)big=new BigMap(byId('atlas'),atlas,sim,{close:closeMap,hoy,album,openAlbum})
   else big.update(atlas,sim)
   hud.bind(sim,atlas)
+  await pause()
+  diaria.vincular(sim,!visiting || !!diaria.seguir)
+  colocarSombrilla(world,diaria.sombrilla)
+  hoy.aviso()
   if(!plan.aerial && !data.aerial && prefs.aerial && webView(plan))openWebView(plan,false)
   if(!plan.aerial && data.aerial) {
     decodeAerial(data.aerial).then(images=>{
@@ -384,6 +420,7 @@ addEventListener('storage',e=>{
   if(!e.newValue)return
   if(e.key===settingsKey)addProgress(readSetting(settingsKey,{}))
   if(e.key===albumKey)leerAlbum(album.seen)
+  if(e.key===claveAgenda)revisarDia(true)
   if(sim && e.key==='almeria.vias.'+sim.city.map.source){
     const streets=readSetting(e.key,[])
     if(Array.isArray(streets))for(const name of streets)if(sim.city.net.names.has(name))sim.visited.add(name)
@@ -402,6 +439,7 @@ function show(name,place=null) {
   // una sola ficha. Al cerrarla se vuelve al mundo en el mismo sitio.
   if(!name && sim.reading){
     name='album'
+    diaria.actualizar('ficha')
     place=sim.reading
     sim.reading=null
     dirty=true
@@ -411,12 +449,14 @@ function show(name,place=null) {
   if(name==='dataPage' && name!==panel)previousPanel=panel
   document.activeElement?.blur()
   if(panel==='air')air.close()
-  if(from==='map' && (!name || name==='album'))atlas.tiles.clear()
-  if(from==='tutorial' && name!==from){
+  if(from==='map' && (!name || name==='album' || name==='today'))atlas.tiles.clear()
+  const desdeTutorial=from==='today' && hoy.origen==='tutorial'
+  if((from==='tutorial' && name!=='today' || desdeTutorial) && name!=='tutorial'){
+    if(from==='tutorial' && !name && !tutorial.replay && !diaria.agenda.completa)hoy.aviso('bienvenida')
     tutorial.close()
     if(!prefs.tutorial){prefs.tutorial=true;save()}
   }
-  for(const key of ['pause','tutorial','map','dataPage','credits','garage','air','choices','album'])byId(key).hidden=name!==key
+  for(const key of ['pause','tutorial','map','dataPage','credits','garage','air','choices','album','today'])byId(key).hidden=name!==key
   if(name){
     silencePiano(sim)
     cancelPenalty(sim.penalties)
@@ -437,11 +477,16 @@ function show(name,place=null) {
     }
   }
   if(name==='album')album.open(sim,place,from)
-  if(name==='tutorial')tutorial.open(from==='pause')
+  if(name==='today')hoy.abrir(from)
+  if(name==='tutorial'){
+    if(desdeTutorial)tutorial.resume()
+    else tutorial.open(from==='pause')
+  }
   if(name==='pause') {
     byId('albumButton').hidden=!sim.city.encuentros?.length
     byId('albumProgress').textContent=album.progress(sim.city.encuentros||[])
     if(from==='album')byId('albumButton').focus()
+    if(from==='today')byId('todayButton').focus()
     hud.pauseHelp()
     if(from==='credits')byId('creditsButton').focus()
     if(from==='tutorial')byId('tutorialButton').focus()
@@ -480,7 +525,15 @@ function show(name,place=null) {
     renderer.setNavigation(atlas.dashboard(sim,software))
   }
   if(name==='map'){
-    if(from==='album' && album.parent==='map' && !place){
+    if(from==='today' && hoy.origen==='map' && !place){
+      const boton=byId('matches').querySelector('.openToday')
+      if(boton){
+        const nuevo=hoy.enMapa()
+        boton.replaceWith(nuevo)
+        nuevo.focus({preventScroll:true})
+      }
+      big.redrawSoon()
+    }else if(from==='album' && album.parent==='map' && !place){
       // Conservar la búsqueda, la posición y la escala al volver del álbum.
       byId('matches').querySelector('.openAlbum')?.focus({preventScroll:true})
       big.redrawSoon()
@@ -603,9 +656,11 @@ function action(name,direct=false){
     case 'pause':
       if(panel==='dataPage')show(previousPanel)
       else if(panel==='album')album.back()
+      else if(panel==='today')hoy.volver()
       else if(panel==='tutorial')show(tutorial.replay?'pause':'')
       else show(!panel || panel==='credits'?'pause':'')
       break
+    case 'today':show('today');break
     case 'album':if(sim.city.encuentros?.length)show('album');break
     case 'tutorial':show('tutorial');break
     case 'map':show(panel==='map'?'':'map');break
@@ -671,6 +726,12 @@ function action(name,direct=false){
       }
       if((sim.penalties || sim.damas || sim.cometa) && !['enter','view','time','hud'].includes(name))return
       if(name==='enter'){
+        if(diaria.activa && diaria.accion){
+          if(diaria.paso.tipo==='elegir')show('today')
+          else if(diaria.paso.tipo==='foto')action('photo')
+          else diaria.resolver('plantar')
+          break
+        }
         if(offerChoices('',direct))break
         if(sim.interact()==='taxi')show('map')
         else if(sim.reading)show('')
@@ -780,8 +841,10 @@ function settings(){
     if(input.padMode && sim && !busy && !panel){show('pause');hud.device('keys');input.padMode=false}
   })
   setInterval(keepGame,12000)
+  setInterval(revisarDia,1000)
   document.addEventListener('visibilitychange',()=>{
     if(document.hidden)keepGame()
+    else revisarDia()
     if(document.hidden && !panel)show('pause')
     keepAwake()
     pace.reset();lastTime=0
@@ -1126,9 +1189,13 @@ function draw(dt,budget,preview=null) {
   dirty=false
   if(takingPhoto){
     takingPhoto=false
+    const confirmar=diaria.fotografiar()
     const name='Almería-'+formatTime(sim.hour).replace(':','-')+'.jpg'
     canvas.toBlob(blob=>{
-      if(blob)saveDownload(blob,name)
+      if(blob){
+        saveDownload(blob,name)
+        confirmar?.()
+      }
       hud.note(blob?'Foto guardada':'No se pudo guardar la foto')
     },'image/jpeg',.965)
   }
@@ -1185,6 +1252,7 @@ function frame(now) {
         if(keys.forward || keys.right || keys.turn)changed=true
         const elapsed=Math.min(dt,.1)
         sim.update(elapsed,keys)
+        diaria.actualizar()
         sound.update(sim,keys)
         hud.update(elapsed)
         adaptive(dt)
@@ -1194,7 +1262,7 @@ function frame(now) {
       } else if(panel==='garage'){
         garage.draw(Math.min(dt,.1),dirty)
         dirty=false
-      } else if (takingPhoto || ((panel==='pause' || panel==='tutorial' || panel==='album') && (dirty || world.pending))) draw(.016,10)
+      } else if (takingPhoto || ((panel==='pause' || panel==='tutorial' || panel==='album' || panel==='today') && (dirty || world.pending))) draw(.016,10)
     }
     requestAnimationFrame(frame)
   }catch(err){fail(err)}
@@ -1250,6 +1318,7 @@ async function start(){
       prefs.quality==='auto' && (!gl || autoQ===0 || navigator.deviceMemory<=4))
     const path=name=>(light && globalThis.ALMERIA_LIGHT?.[name])||globalThis.ALMERIA_FILES?.[name]||'assets/'+name+'.webp'
     byId('album').style.setProperty('--album-image','url("'+new URL(path('gente'),document.baseURI).href+'")')
+    for(const nombre of laminas)byId('today').style.setProperty('--'+nombre,'url("'+new URL(path(nombre),document.baseURI).href+'")')
     const result=await loadSurfaces(path,light?512:1024,(i,n)=>loading(13+18*i/n,'Preparando las texturas · '+i+' / '+n),gl,retrying)
     loading(33,'Iluminando la ciudad…')
     return result
@@ -1376,7 +1445,9 @@ async function start(){
     else garage.update()
   }else if(options.has('vuelo'))show('air',entry)
   else if(sim.reading)show('')
+  else if(options.has('hoy'))show('today')
   else if(firstGame)show('tutorial')
+  else if(!visiting && !diaria.agenda.completa)hoy.aviso('bienvenida')
   if(!offline && !local && !data && navigator.onLine!==false)requestCity(true)
 }
 
