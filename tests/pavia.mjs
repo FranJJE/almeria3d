@@ -49,7 +49,8 @@ function carriles(city){
   for(const [name,ancho,carriles,sentido] of [
     ['Plaza de Pavía',3.35,1,true],['Plaza de Pavía',3.25,1,true],['Plaza de Pavía',5.42,2,true],
     ['Plaza de Pavía',4.83,1,true],['Calle Bergantín',4.94,2,false],['Calle José Garat',4.94,2,false],
-    ['Calle de Juan Goytisolo',5.28,2,false],['Calle Remo',3.78,1,true]
+    ['Calle de Juan Goytisolo',5.28,2,false],['Calle Remo',3.78,1,true],
+    ['Calle Ancla',4.117,1,true],['Calle Hernández',4.117,1,true],['Calle Socorro',3.244,1,true]
   ]){
     const tramos=city.net.names.get(name).edges.filter(e=>e.road.width===ancho)
     assert.ok(tramos.length,name)

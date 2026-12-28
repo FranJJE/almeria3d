@@ -1,5 +1,11 @@
 # Almería · A tu aire
 
+## De las barracas de Pavía al patio del Socorro · 28 de diciembre de 2026
+
+El [paseo del Socorro](http://127.0.0.1:4173/?real&offline&plan=PaseoSocorro) sale del mercado de Pavía, pasa por los balcones del Ancla, dobla junto a las casas bajas y cruza frente a las macetas de El Tintero. Dentro del antiguo colegio, el vestíbulo comunica la puerta del 23 con el [banco del patio](http://127.0.0.1:4173/?real&offline&barrio=La%20Chanca&vista=PatioSocorro). Desde el centro también puedes volver entre las barracas al [quiosco de churros](http://127.0.0.1:4173/?real&offline&plan=DesayunoPavia).
+
+Son 154 m en el mapa incluido. En el [plano aproximado](http://127.0.0.1:4173/?local&offline&plan=PaseoSocorro) se reconocen los balcones y el local rosa en las manzanas de Alfarería y Alborán. El paseo recorre 105 m hasta el portal, donde termina la parcela del colegio. [Imágenes del paseo](docs/galeria.html#capital).
+
 ## Desde la tetería hasta la fuente de la Culebra · 28 de diciembre de 2026
 
 El [paseo de Almanzor](http://127.0.0.1:4173/?real&offline&plan=PaseoAlmanzor) empieza en Almedina Baraka, cruza al pie de la Alcazaba y sube por las puertas de la Guardia y de la Justicia hasta la fuente de la Culebra, en el primer recinto. Son 231 m en el plano incluido y 182 m en el [aproximado](http://127.0.0.1:4173/?local&offline&plan=PaseoAlmanzor), donde se cruzan Almanzor y La Hoya antes del único giro de la escalinata. Al mirar atrás desde la acera, la cámara se eleva sobre los vagones del tren turístico, incluso con el tráfico desactivado.

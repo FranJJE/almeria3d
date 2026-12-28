@@ -31,6 +31,7 @@ import { puras } from './puras.js'
 import { paseoCircular } from './paseo-circular.js'
 import { paseoApolo } from './paseo-apolo.js'
 import { paseoPreventorio } from './paseo-preventorio.js'
+import { paseoSocorro } from './paseo-socorro.js'
 import { paseoAlmanzor } from './paseo-almanzor.js'
 import { paseoSoportales } from './paseo-soportales.js'
 import { paseoCostaSol } from './paseo-costa-sol.js'
@@ -342,6 +343,8 @@ export class World {
       yield* paseoSoportales(this)
       yield
       yield* paseoAlmanzor(this)
+      yield
+      yield* paseoSocorro(this)
       yield
     }
     city.fountains=[...(city.plazaEspana?.fountains||[]),...(city.litoral?.fountains||[]),

@@ -1,3 +1,4 @@
+import { abrirColegio, pasilloSocorro, vanoSocorro } from './patio-socorro.js'
 import { M } from './mesh.js'
 import { offset } from './math.js'
 import { edificio } from './fincas.js'
@@ -27,16 +28,17 @@ function hueco(m,x,y,w,h,n,detalle){
   if(detalle)espiga(m,x,y,w,h,n)
 }
 
-function acceso(m,x,y,w,detalle,real){
+function acceso(m,x,y,w,detalle,real,abierto){
   const alto=real?2.425:2.344
-  panel(m,x,y-.28,.016,w,alto+.28,0x3e3735,M.metal)
+  if(!abierto)panel(m,x,y-.28,.016,w,alto+.28,0x3e3735,M.metal)
   for(let i=0;i<4;i++){
+    if(abierto && (i===1 || i===2))continue
     const u=x+w*(i-1.5)/4
     panel(m,u,y,.029,w*.25-.043,alto-.046,0x395363,M.glass)
     if(detalle && i>1)espiga(m,u,y,w*.25,alto,14)
   }
   if(!detalle)return
-  for(let i=0;i<2;i++)panel(m,x-w*(.29-.08*i),y+.86,.052,.034,.49,0xe4ddca,M.metal)
+  if(!abierto)for(let i=0;i<2;i++)panel(m,x-w*(.29-.08*i),y+.86,.052,.034,.49,0xe4ddca,M.metal)
   m.box(x,y+alto+.042,.048,w+.129,.086,.128,rojo,M.metal)
   const text='CENTRO'
   for(let i=0;i<text.length;i++)letrero(m,text[i],x+w*(i-2.5)*.147,y+alto+.798,.052,.326,.418,roble)
@@ -52,6 +54,11 @@ function patio(m,w,base,detalle){
   for(let i=0;i<n;i++){
     const x=w*((i+.5)/n-.5)
     panel(m,x,base-.68,.028,1.416,3.376,0x31464b,M.glass)
+    if(detalle){
+      for(const s of [-1,1])m.box(x+s*.561,base+1.174,.069,.059,2.95,.072,blanco,M.metal)
+      m.box(x,base+2.55,.069,1.12,.069,.072,blanco,M.metal)
+      m.box(x-.4,base+1.048,.144,.038,.396,.063,rojo,M.metal)
+    }
     for(const s of [-1,1])m.box(x+s*.697,base+.977,.353,.054,3.457,.735,rojo,M.metal)
     m.box(x,base+2.711,.353,1.425,.058,.735,rojo,M.metal)
     for(let k=0;k<2;k++)hueco(m,x,4.646+k*3.153,1.178,1.677,10+k*2,detalle)
@@ -60,12 +67,29 @@ function patio(m,w,base,detalle){
 
 function colegio(m,b,city,detalle,frente){
   const real=city.survey
-  return volumen(m,b,city,blanco,({i,x,z,w,yaw,low,base,wall})=>{
-    wall()
-    if(w>1.82)panel(m,0,low,.008,w,base+.717-low,zocalo,M.plaster)
+  if(b.socorro)pasilloSocorro(m,city,b.socorro,detalle)
+  return volumen(m,b,city,blanco,f=>{
+    const {i,x,z,w,yaw,low,base,wall}=f
+    if(b.socorro && (i===frente || i===9))vanoSocorro(m,f,b,city.land.base(b.cx,b.cz))
+    else{
+      wall()
+      if(w>1.82)panel(m,0,low,.008,w,base+.717-low,zocalo,M.plaster)
+    }
     if(w>3.105)m.box(0,b.height-.068,.012,w,.136,.096,0xcac0b1,M.metal)
     if(real && i===10){
       patio(m,w,base,detalle)
+      return
+    }
+    if(real && b.socorro && (i===9 || i===12)){
+      // Ventanas más estrechas sobre el último portal. La planta alta
+      // sigue la misma línea horizontal a los dos lados del recodo.
+      if(i===12){
+        panel(m,-1.082,base-.641,.024,1.238,3.24,roble,M.iroko)
+        for(const s of [-1,1])m.box(-1.082+s*.612,base+.962,.268,.062,3.313,.547,rojo,M.metal)
+        m.box(-1.082,base+2.604,.268,1.284,.073,.547,rojo,M.metal)
+      }
+      for(const t of i===9?[-3.211,-.36,2.553]:[-1.056,1.041])
+        for(let k=0;k<2;k++)hueco(m,t,4.646+k*3.153,i===9?1.089:.872,1.677,10+k*2,detalle)
       return
     }
     if(i!==frente){
@@ -78,7 +102,7 @@ function colegio(m,b,city,detalle,frente){
     // hacia el Ancla mientras dinteles y antepechos mantienen la cota.
     const puerta=real?8.451:0
     const y=city.land.base(...offset([x,z],puerta,0,yaw))-city.land.base(b.cx,b.cz)
-    acceso(m,puerta,y,real?3.919:3.553,detalle,real)
+    acceso(m,puerta,y,real?4.424:3.553,detalle,real,!!b.socorro)
     if(!real){
       for(const s of [-1,1])for(const x of [3.272,4.99])hueco(m,s*x,1.067,1.134,1.929,9,detalle)
       return
@@ -105,6 +129,7 @@ export function socorro(city){
   const b=edificio(city,{nombre:'',real:[-1004.92,93.835,1],local:[-1004.821,97.489,0],dibuja:colegio})
   if(!b)return
   const real=city.survey
+  if(real)abrirColegio(city,b)
   vistaBarrio(city,'La Chanca',{key:'Socorro',description:'Biblioteca del centro La Chanca · Pescadería',
     access:real?p(12.328,-23.361):p(9.628,-5.488),
     face:real?p(8.138,-11.234):p(5.147,1.793),pitch:real?-.177:-.063,hour:11.314,
