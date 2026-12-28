@@ -1,10 +1,53 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { snapshot, restorable, gameKeyFor } from '../src/partida.js'
+import { snapshot, restorable, gameKeyFor, readGame, writeGame } from '../src/partida.js'
 
 const map={source:'osm',date:'2026-12-17',roads:new Array(7)}
 const game=extra=>({city:{map},drive:false,view:1,distanceDriven:1234.6,distanceWalked:80.2,distanceScooted:0,
   car:{x:10.123,z:-20.456,yaw:.5,lights:true},walker:{x:30,z:40,yaw:1.25},...extra})
+
+function storage(){
+  const data=new Map()
+  return {getItem:k=>data.get(k)??null,setItem:(k,v)=>data.set(k,v)}
+}
+
+test('el HTML portátil recupera la partida de la pestaña si falta la persistente',()=>{
+  const env={location:{protocol:'file:'},localStorage:storage(),sessionStorage:storage()}
+  const key=gameKeyFor(map),saved=snapshot(game())
+  assert.ok(writeGame(key,JSON.stringify(saved),env))
+  env.localStorage=storage()
+  assert.deepEqual(readGame(key,env),saved)
+  assert.equal(restorable(readGame(key,env),map).player.x,30)
+  assert.equal(readGame(gameKeyFor({source:'local'}),env),null)
+  const other=snapshot(game({drive:true}))
+  env.localStorage.setItem(key,JSON.stringify(other))
+  assert.deepEqual(readGame(key,env),other)
+})
+
+test('la copia de pestaña no oculta un bloqueo del guardado permanente',()=>{
+  const denied={getItem(){throw Error()},setItem(){throw Error()}}
+  const env={location:{protocol:'file:'},localStorage:denied,sessionStorage:storage()}
+  const key=gameKeyFor(map),saved=snapshot(game())
+  assert.equal(writeGame(key,JSON.stringify(saved),env),false)
+  assert.deepEqual(readGame(key,env),saved)
+  env.sessionStorage.setItem(key,'{')
+  assert.equal(readGame(key,env),null)
+  env.sessionStorage=denied
+  assert.equal(readGame(key,env),null)
+  env.localStorage=storage()
+  assert.ok(writeGame(key,JSON.stringify(saved),env))
+  assert.deepEqual(readGame(key,env),saved)
+})
+
+test('la web utiliza solo el guardado permanente',()=>{
+  const env={location:{protocol:'https:'},localStorage:storage(),sessionStorage:storage()}
+  const key=gameKeyFor(map),saved=snapshot(game())
+  env.sessionStorage.setItem(key,'{}')
+  assert.equal(readGame(key,env),null)
+  assert.ok(writeGame(key,JSON.stringify(saved),env))
+  assert.deepEqual(readGame(key,env),saved)
+  assert.equal(env.sessionStorage.getItem(key),'{}')
+})
 
 test('la partida guarda la posición a pie y la del coche', () => {
   const saved=snapshot(game())

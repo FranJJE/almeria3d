@@ -35,7 +35,7 @@ import { SoftwareRenderer } from './software.js'
 import { Atlas, BigMap } from './map.js'
 import { Hud, byId, formatTime, write } from './hud.js'
 import { stopChoices, choiceTitle } from './choices.js'
-import { cleanRoute, courseKey, gameKey, gameKeyFor, penaltyKey, rayuelaKey, skateKey, snapshot, restorable, syncBest, syncPenalties, syncRayuela, syncSkate } from './partida.js'
+import { cleanRoute, courseKey, gameKey, gameKeyFor, penaltyKey, rayuelaKey, readGame, skateKey, snapshot, restorable, syncBest, syncPenalties, syncRayuela, syncSkate, writeGame } from './partida.js'
 import { startRayuela } from './rayuela.js'
 import { cancelPenalty, penaltyPress, startPenalties } from './penaltis.js'
 import { tours } from './tours.js'
@@ -78,7 +78,7 @@ function keepGame(){
   const state=snapshot(sim)
   const text=state && JSON.stringify(state)
   if(text && text!==savedGame){
-    if(saveSetting(gameKeyFor(sim.city.map),state))savedGame=text
+    if(writeGame(gameKeyFor(sim.city.map),text))savedGame=text
     else if(!unsaved){
       unsaved=true
       hud.note('Este navegador no permite guardar la partida. Al cerrar se perderán la posición y los ajustes.',7000)
@@ -338,9 +338,9 @@ async function chooseCity(data) {
   game.car.garage=prefs.garage
   game.fitCar()
   const savedGames=[gameKeyFor(data),gameKey].map(key=>{
-    const previous=readSetting(key,null)
+    const previous=readGame(key)
     const current=cleanRoute(previous,game)
-    if(current!==previous)saveSetting(key,current)
+    if(current!==previous)writeGame(key,JSON.stringify(current))
     return current
   })
   if(sim && (changed || sim.goal || sim.distanceWalked || sim.distanceDriven || sim.distanceScooted || sim.distanceCycled))game.resumeFrom(sim)
