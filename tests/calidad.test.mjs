@@ -102,13 +102,31 @@ test('Una subida que pierde el ritmo se deshace y los reintentos se espacian',()
   const q=new AdaptiveQuality(1)
   play(q,5,10)
   assert.deepEqual(play(q,13,30),[[1,1]])
+  for(const delay of [60,120,240,240]){
+    assert.deepEqual(play(q,2.5,25),[[0,1]])
+    q.reset()
+    assert.deepEqual(play(q,delay-5,30),[])
+    assert.deepEqual(play(q,7,30),[[1,1]])
+  }
+  // Una subida que se sostiene borra los fallos anteriores. Tras cambiar
+  // de escena y volver a fallar, el primer reintento tarda un minuto.
+  play(q,7,30)
+  q.reset()
+  assert.deepEqual(play(q,5,10),[[0,1]])
+  assert.deepEqual(play(q,13,30),[[1,1]])
   assert.deepEqual(play(q,2.5,25),[[0,1]])
   q.reset()
   assert.deepEqual(play(q,55,30),[])
-  assert.deepEqual(play(q,6,30),[[1,1]])
-  assert.deepEqual(play(q,2.5,20),[[0,1]])
-  assert.deepEqual(play(q,105,30),[])
-  assert.deepEqual(play(q,20,30),[[1,1]])
+  assert.deepEqual(play(q,7,30),[[1,1]])
+})
+
+test('Una pausa aislada del navegador no deshace la subida aunque coincida con su comprobación',()=>{
+  const q=new AdaptiveQuality(0)
+  play(q,4,10)
+  assert.deepEqual(play(q,12,30),[[0,1]])
+  assert.equal(q.sample(.32,.008,30,false),false)
+  assert.deepEqual(play(q,7,30),[])
+  assert.equal(q.reduced,false)
 })
 
 test('Esperar para reintentar un perfil no impide recuperar antes la resolución de Fluido',()=>{
