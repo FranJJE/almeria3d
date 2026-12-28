@@ -14,11 +14,14 @@ resume.after(button,report)
 
 function notify(){
   const notice=document.createElement('span')
+  notice.id='avisoMedicion'
   notice.className='glass'
   notice.setAttribute('role','status')
-  notice.style.cssText='position:absolute;top:25%;left:50%;transform:translateX(-50%);padding:10px 16px;width:max-content;max-width:90%;pointer-events:none'
+  notice.style.cssText='position:absolute;top:25%;left:50%;transform:translateX(-50%);padding:10px 16px;width:max-content;max-width:90%;pointer-events:none;z-index:3'
+  // Algunas actividades ocultan el HUD de la calle. El aviso debe seguir
+  // viéndose durante la partida y quedar por debajo de los menús.
+  document.getElementById('toast').after(notice)
   notice.textContent='Medición lista · Consulta la pausa'
-  document.getElementById('hud').append(notice)
   setTimeout(()=>notice.remove(),3500)
 }
 

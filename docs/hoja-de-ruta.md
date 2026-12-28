@@ -126,7 +126,7 @@ En WebGL Fluido se dedica algo más de tiempo a construir la ciudad en los fotog
 
 #### Preparación de la ciudad · 28 de diciembre de 2026
 
-La referencia reproducible es `623e97a`, que añade las herramientas al motor de `f06fa1c`. Se comparó con la primera intervención de la rama `fluidez-ciudad`. Se usó un Intel Core 7 240H, Node.js 22.23.2, un núcleo a baja prioridad y el mapa incluido. Cada medición reúne 14.592 posiciones en dos vueltas por los cuatro recorridos, con reflejos y sin tráfico. Los tiempos son de preparación en milisegundos.
+La referencia reproducible es `623e97a`, que añade las herramientas al motor de `f06fa1c`. Se comparó con el motor optimizado en `e0df96c`. Se usó un Intel Core 7 240H, Node.js 22.23.2, un núcleo a baja prioridad y el mapa incluido. Cada medición reúne 14.592 posiciones en dos vueltas por los cuatro recorridos, con reflejos y sin tráfico. Los tiempos son de preparación en milisegundos.
 
 | Perfil y versión | Media | p50 | p95 | p99 | CPU p99 | Más de 33,3 ms | Más de 50 ms | Pendientes p99 | Mallas MiB |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -143,7 +143,7 @@ En la primera visita a la Alcazaba en Fluido, el p99 bajó de 18,04 a 11,50 ms y
 - Con el mapa de `f06fa1c` las 1.522 comparaciones de vértices e índices coincidieron, incluidas 620 mallas distintas. En Equilibrado a 960 × 540 coincidieron las ocho capturas de la prueba con giros, marcha atrás, cambios de cámara, viajes rápidos y una foto durante la carga. Al parar, la cola se vació. En el regreso a la Alcazaba, completar toda la vista requirió 332 fotogramas frente a 365. Se comprobó el suelo desde el primer fotograma.
 - En una partida de 30 segundos por software en la pista del Anexo, con Fluido, 477 × 268 y el límite de 30 fps, la media pasó de 28,2 a 28,0 fps y los intervalos de más de 50 ms de 40 a 52. El p99 pasó de 70,2 a 66,7 ms. Los controles se enviaron en tiempo real, por lo que las posiciones no fueron idénticas.
 - Para aislar la carga de las calles se alternaron los motores por software en las mismas 650 posiciones de la línea 1, con vista de cabina, tráfico y las 17 h. El dibujo pasó de 42,41 a 40,86 ms de media y de 82,3 a 77,6 ms en p99. Se contaron 115 y 95 dibujos de más de 50 ms. Las cinco capturas con la vista cargada coincidieron píxel a píxel.
-- Las pruebas táctiles en Chromium usan una pantalla simulada. Queda abierta la validación en un móvil físico de gama media y en un PC de gama baja.
+- En el Paseo Marítimo, tres pruebas de 30 segundos con patinete y cambios de cámara registraron 30,0 fps de media y 8, 9 y 10 intervalos de más de 50 ms. Se usó WebGL 2 en Fluido a 1357 × 627, con el límite de 30 fps y pantalla táctil simulada en Chromium. Queda abierta la validación en un móvil físico de gama media y en un PC de gama baja.
 
 **Próxima comprobación.** En cada dispositivo, hacer tres pasadas de 30 segundos por versión con los mismos ajustes. Alternar el orden de las versiones para que el calentamiento no favorezca siempre a la misma. Registrar también la primera aparición de una calle cercana después del viaje. Si aumentan los tirones o aparecen huecos próximos, revisar la prioridad de las teselas antes de dar por cerrado el punto 1.1.
 
