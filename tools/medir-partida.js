@@ -51,6 +51,7 @@ button.onclick=()=>{
   const intervals=[]
   let first,previous
   let initial,quality,width,height,changes=0
+  let lowest,minQuality=Infinity,minPixels=Infinity
   const image=()=>presets[quality].name+' · '+width+' × '+height
   const cancel=()=>finish('Medición interrumpida. Juega 30 s sin abrir paneles ni cambiar de aplicación.')
   const panels=new MutationObserver(()=>{
@@ -75,6 +76,13 @@ button.onclick=()=>{
       height=this.height
       if(initial)changes++
       else initial=image()
+      // Si recupera el detalle de partida, el inicio y el final por sí
+      // solos no dicen hasta dónde se redujo la imagen.
+      if(quality<minQuality || quality===minQuality && width*height<minPixels){
+        minQuality=quality
+        minPixels=width*height
+        lowest=image()
+      }
     }
     previous=now
     const ms=now-first
@@ -82,7 +90,9 @@ button.onclick=()=>{
       const t=times(intervals),fps=(1000*t.muestras/ms).toFixed(1).replace('.',',')
       const time=v=>v.toLocaleString('es-ES')+' ms'
       const start=changes?initial+' al inicio · '+changes+(changes===1?' cambio':' cambios')+'\n':''
-      finish((cpu?'Software':'WebGL 2')+' · '+image()+' al terminar\n'+start+
+      const end=image()
+      const minimum=lowest!==initial && lowest!==end?'Mínimo · '+lowest+'\n':''
+      finish((cpu?'Software':'WebGL 2')+' · '+end+' al terminar\n'+start+minimum+
         fps+' fps · '+t.muestras+' intervalos · '+t['>50']+' de más de 50 ms\n'+
         'Mediana '+time(t.p50)+' · p95 '+time(t.p95)+' · p99 '+time(t.p99)+' · Máximo '+time(t.máximo))
       notify()
