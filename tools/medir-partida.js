@@ -50,6 +50,8 @@ button.onclick=()=>{
   const engine=(cpu?SoftwareRenderer:Renderer).prototype,original=engine.render
   const intervals=[]
   let first,previous
+  let initial,quality,width,height,changes=0
+  const image=()=>presets[quality].name+' · '+width+' × '+height
   const cancel=()=>finish('Medición interrumpida. Juega 30 s sin abrir paneles ni cambiar de aplicación.')
   const panels=new MutationObserver(()=>{
     if(document.body.classList.contains('panelOpen'))cancel()
@@ -67,13 +69,20 @@ button.onclick=()=>{
     const now=performance.now()
     if(first===undefined)first=now
     else intervals.push(now-previous)
+    if(this.quality!==quality || this.width!==width || this.height!==height){
+      quality=this.quality
+      width=this.width
+      height=this.height
+      if(initial)changes++
+      else initial=image()
+    }
     previous=now
     const ms=now-first
     if(ms>=30000){
       const t=times(intervals),fps=(1000*t.muestras/ms).toFixed(1).replace('.',',')
       const time=v=>v.toLocaleString('es-ES')+' ms'
-      const profile=presets[this.quality].name
-      finish((cpu?'Software':'WebGL 2')+' · '+profile+' · '+this.width+' × '+this.height+' al terminar\n'+
+      const start=changes?initial+' al inicio · '+changes+(changes===1?' cambio':' cambios')+'\n':''
+      finish((cpu?'Software':'WebGL 2')+' · '+image()+' al terminar\n'+start+
         fps+' fps · '+t.muestras+' intervalos · '+t['>50']+' de más de 50 ms\n'+
         'Mediana '+time(t.p50)+' · p95 '+time(t.p95)+' · p99 '+time(t.p99)+' · Máximo '+time(t.máximo))
       notify()

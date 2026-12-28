@@ -1,0 +1,141 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { AdaptiveQuality } from '../src/calidad.js'
+import { FramePacer } from '../src/ritmo.js'
+
+// Suministrar intervalos ya presentados, incluido el tiempo del limitador.
+function play(q,seconds,fps,{limit=30,work=.005,loading=false}={}){
+  const changes=[]
+  for(let i=0;i<Math.round(seconds*fps);i++){
+    if(q.sample(1/fps,work,limit,loading))changes.push([q.level,q.scale])
+  }
+  return changes
+}
+
+test('Un parón aislado por tramo no equivale a varios segundos lentos',()=>{
+  const q=new AdaptiveQuality(2)
+  for(let i=0;i<10;i++){
+    assert.deepEqual(play(q,1,30,{limit:60}),[])
+    assert.equal(q.sample(1.1,1,60,false),false)
+  }
+  assert.deepEqual(play(q,3.8,20),[])
+  assert.deepEqual(play(q,.5,20),[[1,1]])
+  assert.deepEqual(play(q,4.2,20),[[0,1]])
+})
+
+test('Si ya pasó el atasco, el promedio de los segundos anteriores no quita otro nivel',()=>{
+  const q=new AdaptiveQuality(2)
+  assert.deepEqual(play(q,4,10),[[1,1]])
+  assert.deepEqual(play(q,3,10),[])
+  assert.deepEqual(play(q,10,30),[])
+  assert.deepEqual(play(q,4,30),[[2,1]])
+})
+
+test('Un vaivén sostenido entre 10 y 30 fps no se confunde con salir del atasco',()=>{
+  const q=new AdaptiveQuality(1)
+  for(let i=0;i<3;i++){
+    play(q,1,10)
+    play(q,1,30)
+  }
+  assert.equal(q.level,0)
+})
+
+test('El reposo y las llegadas con calles pendientes cortan las rachas',()=>{
+  const q=new AdaptiveQuality(1)
+  play(q,2.4,10)
+  q.reset()
+  assert.deepEqual(play(q,2.2,10),[])
+  assert.deepEqual(play(q,7,9,{loading:true}),[])
+  assert.deepEqual(play(q,2.2,10),[])
+  assert.deepEqual(play(q,2.2,10),[[0,1]])
+  play(q,10,30)
+  q.reset()
+  assert.deepEqual(play(q,8,30),[])
+  assert.deepEqual(play(q,20,30,{loading:true}),[])
+  assert.deepEqual(play(q,10,30),[])
+  assert.deepEqual(play(q,3,30),[[1,1]])
+})
+
+test('Preparar calles a ratos no oculta que el resto del recorrido también va lento',()=>{
+  const q=new AdaptiveQuality(1)
+  // Uno de cada tres dibujos deja trabajo del barrio para el siguiente.
+  for(let i=0;i<70;i++)q.sample(.1,.06,30,i%3===0)
+  assert.equal(q.level,0)
+  for(let i=0;i<900;i++)q.sample(1/30,.005,30,i%3===0)
+  assert.equal(q.level,0)
+})
+
+test('El dibujo por software protege antes los fotogramas de Equilibrado y conserva la resolución de Fluido',()=>{
+  const q=new AdaptiveQuality(1,true)
+  assert.deepEqual(play(q,15,20),[[0,1]])
+  assert.deepEqual(play(q,15,16),[])
+  assert.deepEqual(play(q,4.5,12),[[0,.85]])
+})
+
+test('El redondeo de los intervalos no reduce la imagen justo en el límite',()=>{
+  for(const [fps,limit,cpu] of [[24,30,true],[24,30,false],[28,60,false],[28,Infinity,false]]){
+    const q=new AdaptiveQuality(1,cpu)
+    assert.deepEqual(play(q,60,fps,{limit}),[])
+    assert.deepEqual(play(q,5,fps-1,{limit}),[[0,1]])
+  }
+})
+
+test('En una pantalla táctil solo se recupera la resolución, sin pasar de Fluido',()=>{
+  const q=new AdaptiveQuality(0)
+  assert.deepEqual(play(q,40,10),[[0,.85],[0,.85**2],[0,.85**3]])
+  assert.deepEqual(play(q,10,30),[])
+  assert.deepEqual(play(q,60,30),[[0,.85**2],[0,.85],[0,1]])
+  assert.equal(q.reduced,false)
+})
+
+test('Alcanzar el límite ocupado todo el fotograma no basta para subir',()=>{
+  const q=new AdaptiveQuality(2)
+  play(q,10,10)
+  assert.deepEqual(play(q,20,30,{work:.031}),[])
+  assert.deepEqual(play(q,20,26),[])
+  assert.deepEqual(play(q,20,30,{limit:60}),[])
+  assert.deepEqual(play(q,20,60,{limit:60,work:.015}),[])
+  assert.deepEqual(play(q,45,60,{limit:60}),[[1,1],[2,1]])
+})
+
+test('Una subida que pierde el ritmo se deshace y los reintentos se espacian',()=>{
+  const q=new AdaptiveQuality(1)
+  play(q,5,10)
+  assert.deepEqual(play(q,13,30),[[1,1]])
+  assert.deepEqual(play(q,2.5,25),[[0,1]])
+  q.reset()
+  assert.deepEqual(play(q,55,30),[])
+  assert.deepEqual(play(q,6,30),[[1,1]])
+  assert.deepEqual(play(q,2.5,20),[[0,1]])
+  assert.deepEqual(play(q,105,30),[])
+  assert.deepEqual(play(q,20,30),[[1,1]])
+})
+
+test('Esperar para reintentar un perfil no impide recuperar antes la resolución de Fluido',()=>{
+  const q=new AdaptiveQuality(1)
+  play(q,4,10)
+  play(q,12,30)
+  assert.deepEqual(play(q,2.2,25),[[0,1]])
+  assert.deepEqual(play(q,4.2,10),[[0,.85]])
+  assert.deepEqual(play(q,35,30),[[0,1]])
+})
+
+test('El limitador de ahorro y las pantallas de alta frecuencia permiten recuperar el detalle',()=>{
+  for(const hz of [60,75,90,120,144,165]){
+    for(const mode of ['eco','auto','60','free']){
+      const q=new AdaptiveQuality(1),pace=new FramePacer()
+      assert.deepEqual(play(q,4,10),[[0,1]])
+      let previous=0
+      const changes=[]
+      for(let i=0;i<24*hz;i++){
+        const now=i*1000/hz
+        if(!pace.due(now,mode,true))continue
+        if(now && q.sample((now-previous)/1000,.004,pace.limit,false))changes.push(now)
+        previous=now
+      }
+      assert.equal(changes.length,1,mode+' a '+hz+' Hz')
+      assert.ok(changes[0]>=11990 && changes[0]<12600,mode+' a '+hz+' Hz, '+changes[0]+' ms')
+      assert.equal(q.level,1)
+    }
+  }
+})

@@ -40,6 +40,7 @@ import { startRayuela } from './rayuela.js'
 import { cancelPenalty, penaltyPress, startPenalties } from './penaltis.js'
 import { tours } from './tours.js'
 import { FramePacer, inMotion } from './ritmo.js'
+import { AdaptiveQuality } from './calidad.js'
 import { startSkate } from './monopatin.js'
 import { startCourse } from './circuito-canino.js'
 import { Input } from './input.js'
@@ -197,7 +198,7 @@ function showHour(){
 const step=()=>new Promise(resolve=>requestAnimationFrame(resolve))
 let opener=null
 let panel='',previousPanel='',busy=true,dirty=true,takingPhoto=false,software=false
-let lastTime=0,autoQ=autoLevel(),slow=0,frames=0,elapsed=0,scale=1
+let lastTime=0,frameWork=0,autoQuality=new AdaptiveQuality(autoLevel())
 let pending=null,controller=null,mapNotice='',changed=false,resetAsked=0
 let originalMap=null,activeKey=prefKey
 function rememberMap(map){
@@ -227,8 +228,11 @@ function loading(percent,message){
   write(byId('loadingNote'),message)
 }
 
+function selectedQuality(){
+  return prefs.quality==='auto'?autoQuality.level:Number(prefs.quality)
+}
 function applyQuality(){
-  const q=prefs.quality==='auto'?autoQ:Number(prefs.quality)
+  const q=selectedQuality()
   if(renderer.quality!==q)renderer.setQuality(q)
   if(sim)sim.traffic.quality=software?0:q
   resize()
@@ -236,7 +240,7 @@ function applyQuality(){
 function resize(){
   if(!renderer)return
   const w=Math.max(2,canvas.clientWidth),h=Math.max(2,canvas.clientHeight)
-  const dpr=Math.min(devicePixelRatio || 1,Math.sqrt(renderer.profile.pixels/(w*h)))*scale
+  const dpr=Math.min(devicePixelRatio || 1,Math.sqrt(renderer.profile.pixels/(w*h)))*autoQuality.scale
   const width=Math.max(2,Math.round(w*dpr)), height=Math.max(2,Math.round(h*dpr))
   if(canvas.width!==width || canvas.height!==height) {
     canvas.width=width;canvas.height=height
@@ -246,20 +250,14 @@ function resize(){
   hud.nextMini=0
   if (panel==='map')big.redraw()
 }
-function adaptive(dt) {
-  if (prefs.quality!=='auto' || dt<=0 || pace.idle || world.pending>0) return
-  elapsed+=dt;frames++
-  if (elapsed<2) return
-  const fps=frames/elapsed
-  frames=elapsed=0
-  if (fps<Math.min(software?15:28,pace.limit*.8)) slow++
-  else slow=0
-  if (slow<2) return
-  slow=0
-  if (autoQ>0) autoQ--
-  else if(scale>.69) scale*=.85
-  else return
-  applyQuality()
+function adaptive(dt){
+  if(prefs.quality!=='auto')return false
+  if(!lastTime || pace.idle || takingPhoto){
+    autoQuality.reset()
+    return false
+  }
+  if(autoQuality.sample(dt,frameWork,pace.limit,world.pending))applyQuality()
+  return autoQuality.reduced
 }
 
 // Share the deterministic construction sequence with the CLI and tests.
@@ -809,15 +807,14 @@ function settings(){
   byId('quality').value=prefs.quality
   byId('quality').onchange=e=>{
     prefs.quality=e.target.value
-    autoQ=software?1:autoLevel()
-    scale=1;frames=slow=elapsed=0
+    autoQuality=new AdaptiveQuality(software?1:autoLevel(),software)
     applyQuality();save()
   }
   byId('pacing').value=prefs.pacing
   byId('pacing').onchange=e=>{
     prefs.pacing=e.target.value
     pace.reset()
-    frames=slow=elapsed=0
+    autoQuality.reset()
     save()
   }
   const swatches=byId('finishes')
@@ -1253,16 +1250,20 @@ function frame(now) {
       // Use all elapsed time since the last simulation step, including
       // display refreshes skipped by the limiter.
       const dt=lastTime?Math.max(.001,(now-lastTime)/1000):1/60
+      // Solo cronometrar el trabajo mientras quede detalle por recuperar.
+      // Redimensionar antes de dibujar evita presentar un lienzo vacío.
+      const measure=!panel && adaptive(dt)
       lastTime=now
       if(!panel) {
+        const start=measure?performance.now():0
         if(keys.forward || keys.right || keys.turn)changed=true
         const elapsed=Math.min(dt,.1)
         sim.update(elapsed,keys)
         diaria.actualizar()
         sound.update(sim,keys)
         hud.update(elapsed)
-        adaptive(dt)
         draw(elapsed,dt<.023?5:3)
+        frameWork=measure?(performance.now()-start)/1000:0
       } else if(panel==='air'){
         drawAir(Math.min(dt,.1),keys)
       } else if(panel==='garage'){
@@ -1321,7 +1322,7 @@ async function start(){
   const bundled=embedded(retrying).catch(err=>{console.warn(err);return {loadError:err}})
   const resources=async gl=>{
     const light=options.has('ligero') || !options.has('hd') && (prefs.quality==='0' ||
-      prefs.quality==='auto' && (!gl || autoQ===0 || navigator.deviceMemory<=4))
+      prefs.quality==='auto' && (!gl || autoQuality.level===0 || navigator.deviceMemory<=4))
     const path=name=>(light && globalThis.ALMERIA_LIGHT?.[name])||globalThis.ALMERIA_FILES?.[name]||'assets/'+name+'.webp'
     byId('album').style.setProperty('--album-image','url("'+new URL(path('gente'),document.baseURI).href+'")')
     for(const nombre of laminas)byId('today').style.setProperty('--'+nombre,'url("'+new URL(path(nombre),document.baseURI).href+'")')
@@ -1342,7 +1343,7 @@ async function start(){
       if(gl && (!slowGPU || options.has('webgl'))) {
         const shaders=startShaders(gl)
         const surfaces=await resources(gl)
-        renderer=new Renderer(gl,surfaces,prefs.quality==='auto'?autoQ:Number(prefs.quality),shaders)
+        renderer=new Renderer(gl,surfaces,selectedQuality(),shaders)
         resize()
         canvas.addEventListener('webglcontextlost',e=>{
           e.preventDefault()
@@ -1359,9 +1360,9 @@ async function start(){
     if(gl && !renderer)gl.getExtension('WEBGL_lose_context')?.loseContext()
   }
   if(!renderer) {
-    software=true;autoQ=1
+    software=true;autoQuality=new AdaptiveQuality(1,true)
     canvas.hidden=true;canvas=byId('planB');canvas.hidden=false
-    renderer=new SoftwareRenderer(canvas,await resources(null),prefs.quality==='auto'?autoQ:Number(prefs.quality))
+    renderer=new SoftwareRenderer(canvas,await resources(null),selectedQuality())
     resize()
   }
   await pause()
