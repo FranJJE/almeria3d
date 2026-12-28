@@ -178,6 +178,16 @@ test('El pavimento de un recinto espera a la cota definitiva de la calle',()=>{
   sube=.2
   for(const dibuja of pendientes)dibuja()
   assert.equal(mallas.length,2)
+  for(const {raw} of mallas){
+    // 5 × 5 baldosas. Cada esquina común ocupa un solo vértice.
+    assert.equal(raw.n,36)
+    assert.equal(raw.count,150)
+    assert.deepEqual([...raw.indices.subarray(0,6)],[1,7,6,1,6,0])
+    for(let i=0;i<raw.n;i++){
+      assert.equal(raw.floats[i*7+5],Math.floor(i/6)*.5)
+      assert.equal(raw.floats[i*7+6],(i%6)*.5)
+    }
+  }
   const [antes,despues]=mallas.map(m=>[...triangulos(m.raw)])
   assert.equal(cota(antes,8,1),-Infinity)
   for(const x of [3.4,4.5,8,12.6]){

@@ -687,7 +687,7 @@ export class World {
     this.reflectionBudget-=spare
     const late=()=>performance.now()-start>=ms+spare
     const column=Math.floor(eye[0]/SIZE),row=Math.floor(eye[2]/SIZE)
-    this.occlusion.start(eye)
+    if(!preload)this.occlusion.start(eye)
     this.frame++
     const count=Math.ceil(range/SIZE)+1
     const requests=[]
@@ -716,13 +716,13 @@ export class World {
       requests.push({x,z,dist,lod:close && !preload?Math.min(lod,1):lod,goal:lod,old,behind,close,priority:middle})
     }
     requests.sort((a,b)=>b.close-a.close || a.priority-b.priority)
-    let steps=0
+    let steps=0,closePending=false
     this.pending=0
     const {job}=this
     // Una captura pide todo el detalle en una sola pasada. La tesela
     // empezada no debe bloquear a las que ahora se necesitan antes.
     if(job && (photo || !requests.some(r=>key(r.x,r.z)===job.k && r.lod===job.lod && r.old?.lod!==job.lod)))this.job=null
-    for (const {x,z,dist,lod,goal,old,behind} of requests) {
+    for (const {x,z,dist,lod,goal,old,behind,close} of requests) {
       let block=old
       if (!old || old.lod!==lod) {
         const k=key(x,z)
@@ -732,7 +732,10 @@ export class World {
           if(this.job?.k===k)this.job=null
           block=this.build(x,z,lod)
         }else if((!this.job || this.job.k===k) && (!steps++ || !late()))block=this.advance(x,z,lod,late)||old
-        if(block?.lod!==goal)this.pending++
+        if(block?.lod!==goal){
+          this.pending++
+          if(close)closePending=true
+        }
       }
       if (!block) continue
       block.used=this.frame
@@ -747,6 +750,9 @@ export class World {
       if (block.parked.length)this.cars.draw(list,block.parked,eye,dx/d,dz/d,cutoff,camera.aerial?target:null)
       if (block.shade && !behind) list.push({mesh:block.shade,blend:true})
     }
+    // Durante la carga la cámara está quieta. Cubrir primero el suelo
+    // cercano. Después, alternar las demás calles con los edificios.
+    if(preload && closePending)return
     // «Fluido» draws singular buildings from a shorter distance. They are
     // most of the triangles once the ordinary blocks have been reduced.
     const close=!camera.aerial && this.renderer.quality===0?.62:1
@@ -778,10 +784,17 @@ export class World {
     for(const {obj,reach,cast,behind} of singular){
       if(obj.plan && !obj.mesh)continue
       obj.last=this.frame
+      if(preload)continue
       list.push({mesh:obj.mesh,box:obj.box,far:reach,inMirror:obj.inMirror,cast:cast && !obj.blend,blend:obj.blend,hidden:behind})
     }
     this.trimLandmarks(eye)
-    if(!camera.aerial || range>=far*.78)this.pending+=this.horizon.append(list,eye,dx/d,dz/d,cutoff,far,ms===Infinity?Infinity:Math.max(.67,ms*.15))
+    if(!camera.aerial || range>=far*.78){
+      // Si la ortofoto aún se está abriendo, evitar rehacer el fondo.
+      // Nunca esperar por ella cuando ya está listo el barrio.
+      if(preload && this.pending && this.city.map.aerial && !this.horizon.images)return
+      const budget=preload && !this.pending?ms-(performance.now()-start):ms*.15
+      this.pending+=this.horizon.append(list,eye,dx/d,dz/d,cutoff,far,Math.max(.67,budget))
+    }
     if(preload)return
     this.occlusion.filter(list)
     this.fair.draw(list,camera,dx/d,dz/d,cutoff)

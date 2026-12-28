@@ -49,20 +49,16 @@ export function* forecourtSteps(world,origin,draw,radius,range=846){
         return
       }
     }
-    const pt=(i,j)=>on(...offset([u,v],(i/nx-.5)*w,(j/nz-.5)*d,turn),t)
-    // Cada cruce de la cuadrícula consulta el relieve solo una vez.
-    // Basta una columna y dos esquinas para mantener el orden y las UV.
-    const column=[]
-    for(let j=0;j<=nz;j++)column.push(pt(0,j))
-    for(let i=0;i<nx;i++){
-      let left=column[0],right=column[0]=pt(i+1,0)
-      for(let j=0;j<nz;j++){
-        const nextLeft=column[j+1],nextRight=pt(i+1,j+1)
-        solo.quad(nextLeft,nextRight,right,left,paint,mat,
-          [i*w/nx/scale,j*d/nz/scale,(i+1)*w/nx/scale,(j+1)*d/nz/scale],UP)
-        column[j+1]=nextRight
-        left=nextLeft;right=nextRight
-      }
+    if(!nx || !nz)return
+    // Las baldosas comparten altura, normal y UV en las esquinas.
+    // Completar cada par de triángulos al llegar a la esquina opuesta.
+    for(let i=0;i<=nx;i++)for(let j=0;j<=nz;j++){
+      const point=on(...offset([u,v],(i/nx-.5)*w,(j/nz-.5)*d,turn),t)
+      const right=solo.vertex(point,UP,paint,mat,i*w/nx/scale,j*d/nz/scale)
+      if(!i || !j)continue
+      const left=right-(nz+1)
+      solo.index(left,right,right-1)
+      solo.index(left,right-1,left-1)
     }
   }
   // One row of bays facing a marked aisle. Do not cover mapped traffic

@@ -172,6 +172,16 @@ test('Durante la carga se prepara una sola versión de cada tesela y se puede em
   const scene=()=>Object.assign(new World(),world,{last:null,job:null,drafts:null,cache:new Map(),bytes:0,
     landmarks:[],horizon:{append:()=>0},renderer:{...renderer,profile:{near:130,far:145}}})
   const first=scene(),calls=[]
+  // La ortofoto del HTML puede seguir decodificándose mientras se hace
+  // el barrio. No rehacer el fondo ni bloquear la entrada si falla.
+  first.city=Object.create(city)
+  first.city.map={...city.map,aerial:[]}
+  let horizon=0
+  first.horizon.append=()=>{
+    assert.ok(first.cache.get(0)?.mesh)
+    assert.equal(first.pending,0)
+    return ++horizon===1?1:0
+  }
   first.construct=function(x,z,lod,...args){
     calls.push([x,z,lod])
     return world.construct.call(this,x,z,lod,...args)
@@ -179,8 +189,10 @@ test('Durante la carga se prepara una sola versión de cada tesela y se puede em
   first.visible(here,0,true)
   assert.ok(first.job && first.cache.size===0 && first.pending)
   assert.deepEqual(calls,[[0,0,2]])
+  assert.equal(horizon,0)
   for(let i=0;first.pending && i<1000;i++)first.visible(here,2,true)
   assert.equal(first.pending,0)
+  assert.equal(horizon,2)
   assert.equal(first.cache.size,calls.length)
   assert.equal(first.cache.get(0).lod,2)
   first.visible(here,0)
