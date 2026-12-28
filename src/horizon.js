@@ -50,20 +50,28 @@ export class Horizon {
     this.clear()
   }
   clear(){
+    this.job=null
     for(const s of this.sectors){
       if(s.mesh)this.renderer.free(s.mesh)
       s.mesh=null
       s.ready=false
     }
   }
-  build(s){
+  *build(s){
     const m=this.mesh,land=this.city.land
     m.clear()
     const [west,north,east,south]=EXTENT
-    const step=this.simple?64:32
+    // Los cuatro vértices se comparten con las celdas vecinas. Mantener
+    // las cotas en doble precisión hasta escribir la malla, como antes.
+    const step=this.simple?64:32,width=SIZE/step+1
+    const heights=new Float64Array(width*width)
+    for(let i=0;i<width;i++){
+      if(i && i%4===0)yield
+      for(let j=0;j<width;j++)heights[i*width+j]=land.height(s.x+i*step,s.z+j*step)-.71
+    }
     for(let x=s.x;x<s.x+SIZE;x+=step)for(let z=s.z;z<s.z+SIZE;z+=step){
-      const h=(dx,dz)=>land.height(x+dx,z+dz)-.71
-      const a=h(0,0),b=h(step,0),c=h(step,step),d=h(0,step)
+      const k=((x-s.x)*width+z-s.z)/step
+      const a=heights[k],b=heights[k+width],c=heights[k+width+1],d=heights[k+1]
       if (Math.max(a,b,c,d)<-.8)continue
       const t=land.type(x+step*.5,z+step*.5)
       const hill=t===SURFACE.town && (x<-1090 || z<-2390 || x>3350 || Math.abs(a-c)>4)
@@ -74,8 +82,10 @@ export class Horizon {
       const color=mapped?0xc4a07c:hill?0xa8815e:ground[t]??ground[0]
       m.quad([x,d,z+step],[x+step,c,z+step],[x+step,b,z],[x,a,z],color,mapped?M.ortho:M.farLand,uv,n)
     }
+    let count=0
     for(const b of s.buildings) {
       if(b.height<3.6 || (this.simple && (b.height<7 || b.seed%3===0)))continue
+      if(count++%24===0)yield
       const p=b.points,base=b.datum?land.base(...b.datum):land.base(b.cx,b.cz),top=base+b.height-.3
       const tintIndex=Math.abs(b.seed)%walls.length,c=walls[tintIndex]
       const a=area(p)>0?1:-1
@@ -103,16 +113,23 @@ export class Horizon {
       const x=s.x+MID-eye[0],z=s.z+MID-eye[2]
       const d=len2(x,z)
       if(d>range+RADIUS || d<far*.71-RADIUS || outOfView(x*nx+z*nz,d,cosine,RADIUS+20))continue
-      if(!s.ready)queue.push({s,d})
+      if(!s.ready)queue.push({s,d:s===this.job?.s?-1:d})
       else if(s.mesh)items.push({mesh:s.mesh,box:s.box,far:range,horizon:true})
     }
-    if(!queue.length)return 0
+    if(!queue.length){this.job=null;return 0}
     queue.sort((a,b)=>a.d-b.d)
+    // Solo hay una malla de trabajo. Terminarla primero si sigue a la
+    // vista y descartarla al girar o cambiar de mosaico.
+    if(this.job && this.job.s!==queue[0].s)this.job=null
     const begin=performance.now()
     for(let i=0;i<queue.length;i++){
-      if(i && performance.now()-begin>budget)return queue.length-i
+      if(i && performance.now()-begin>=budget)return queue.length-i
       const {s}=queue[i]
-      this.build(s)
+      this.job??={s,work:this.build(s)}
+      while(!this.job.work.next().done){
+        if(performance.now()-begin>=budget)return queue.length-i
+      }
+      this.job=null
       if(s.mesh)items.push({mesh:s.mesh,box:s.box,far:range,horizon:true})
     }
     return 0

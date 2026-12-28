@@ -85,6 +85,15 @@ export class LandmarkMesh {
     return this
   }
   build(){
+    const work=this.parts()
+    for(;;){
+      const {done,value}=work.next()
+      if(done)return value
+    }
+  }
+  // Los edificios grandes se pueden preparar en varios turnos. Las
+  // correcciones de UV y de iluminación siempre se aplican al final.
+  *parts(){
     const out=new Mesh(Math.max(this.n,1))
     if(this.count>out.indices.length)out.indices=new Uint32Array(this.count)
     const {raw,ops:q,matrices}=this
@@ -102,7 +111,12 @@ export class LandmarkMesh {
       }
     }
     const color=[0,0,0]
+    let next=2048
     while(i<q.length){
+      if(out.n>=next){
+        next=out.n+2048
+        yield
+      }
       const shape=q[i++]
       copy(q[i++],q[i++])
       out.transform=matrices[q[i++]]

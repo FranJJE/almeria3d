@@ -38,6 +38,10 @@ export const presets=[
   {name:'Ultra',far:940,near:238,shadow:3072,pixels:5300000}
 ]
 
+const shadowFocus=(camera,forward,radius)=>camera.target.map((v,i)=>v+forward[i]*(camera.aerial || i===1?0:radius*.43))
+const sameArea=(kept,center,radius)=>kept.radius===radius &&
+  Math.hypot(center[0]-kept.center[0],center[1]-kept.center[1],center[2]-kept.center[2])<2
+
 // Al caminar, un punto fijo debe caer en la misma fracción de texel de la
 // sombra. Ajustar los dos ejes de la luz, independientemente del rumbo del sol.
 export function shadowProjection(center,dir,radius,size){
@@ -461,8 +465,13 @@ export class Renderer {
     const old=this.lastProbe
     const refresh=probe && (!old || Math.abs(old.hour-hour)>.075 || time<old.time ||
       Math.hypot(old.x-car.x,old.z-car.z)>(this.quality===1?1.09:.38) || time-old.time>.35)
-    if(!refresh&&!inside)return
+    // Se puede avanzar una calle sin volver a dibujar las seis caras del
+    // reflejo. Actualizar también al terminar, incluso con el coche parado.
+    const pending=probe && this.neighborhoodPending && !camera.studio
+    if(!refresh && !inside && !pending)return
     const nearby=camera.studio||this.neighborhood?.(car.x,car.z)||[]
+    const capture=refresh || pending && !this.neighborhoodPending
+    if(!capture && !inside)return
     const objects=nearby.concat(items.filter(o=>{
       if (!o.model || o.blend || o.hidden || o.ownCar || o.parked)return false
       const dx=o.model[12]-car.x,dz=o.model[14]-car.z
@@ -475,7 +484,7 @@ export class Renderer {
     this.environment(shader,time,light)
     shader.int('uTexture',0)
     shader.int('uDecal',2)
-    if(refresh){
+    if(capture){
       this.lastProbe={x:car.x,z:car.z,hour,time}
       const size=this.faceSize
       g.bindFramebuffer(g.FRAMEBUFFER,this.probeTarget)
@@ -522,6 +531,16 @@ export class Renderer {
       }
     }
   }
+  // En Fluido, reservar parte del tiempo de construcción para el fotograma
+  // que puede reutilizar las sombras. Un giro rápido conserva el presupuesto
+  // habitual. El dibujo sigue decidiendo si hay que actualizar la luz.
+  cityBudget(camera,ms){
+    if(this.quality!==0 || ms>5 || camera.aerial || camera.room || camera.studio)return ms
+    const kept=this.keptShadow
+    if(!kept || kept.reused)return ms*.6
+    const center=shadowFocus(camera,unit(diff(camera.target,camera.eye)),50)
+    return sameArea(kept,center,50)?ms*1.4:ms
+  }
   render(items,camera,car,time,hour) {
     const g=this.gl, w=this.width,h=this.height, light=lighting(hour,camera.room)
     this.drawCalls=this.triangles=0
@@ -536,12 +555,12 @@ export class Renderer {
     const tan=Math.tan(fov*.5)
     const dir=light.sun, size=this.profile.shadow
     const radius=camera.aerial?Math.min(149,Math.max(46,camera.radius*.61)):camera.studio?10:camera.room?Math.min(42,camera.room.d*1.1):this.quality>1?68:50
-    const center=target.map((v,i)=>v+forward[i]*(camera.aerial || i===1?0:radius*.43))
+    const center=shadowFocus(camera,forward,radius)
     // «Fluido» renders the shadow map on alternate frames. The previous
     // map and its matrix stay valid while the view has barely moved.
     const kept=this.keptShadow
     const reuse=this.quality===0 && !camera.aerial && !camera.studio && !camera.room && kept && !kept.reused &&
-      kept.radius===radius && Math.hypot(center[0]-kept.center[0],center[1]-kept.center[1],center[2]-kept.center[2])<2 &&
+      sameArea(kept,center,radius) &&
       dir[0]*kept.dir[0]+dir[1]*kept.dir[1]+dir[2]*kept.dir[2]>.999999
     const shadowMatrix=reuse?kept.matrix:shadowProjection(center,dir,radius,size)
     if(reuse)kept.reused=true

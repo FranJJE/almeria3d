@@ -1105,7 +1105,9 @@ function savePenaltyPhoto(){
 function draw(dt,budget,preview=null) {
   const camera=preview||sim.viewpoint(dt,renderer.width/renderer.height,innerHeight)
   // Al guardar con K, terminar las fachadas igual que en una foto aérea.
-  const items=world.visible(camera,takingPhoto?Infinity:budget)
+  if(takingPhoto)budget=Infinity
+  else if(renderer.cityBudget)budget=renderer.cityBudget(camera,budget)
+  const items=world.visible(camera,budget)
   if(sim.drive && camera.inside && (dirty || Math.abs(dashboardTime-sim.time)>(Math.abs(sim.car.speed)>.05?.084:.5))){
     renderer.setNavigation(atlas.dashboard(sim,software))
     dashboardTime=sim.time

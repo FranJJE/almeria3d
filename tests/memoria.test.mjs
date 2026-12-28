@@ -39,6 +39,28 @@ test('Los modelos con carga diferida conservan los mismos vértices, colores, no
   assert.equal(m.finish(0).build().floats[1],Math.fround(.733))
 })
 
+test('Un edificio a medias puede terminarse de inmediato sin repetir trabajo ni subir una malla parcial',()=>{
+  const scene=new World(),uploaded=[]
+  const renderer={upload(m){uploaded.push(m.data());return {bytes:m.n*28}}}
+  Object.assign(scene,{renderer,resident:0,frame:1,landmarks:[]})
+  const model=new LandmarkMesh()
+  for(let i=0;i<512;i++)model.box(i,2,-7,1,2,1,0xacebba)
+  const building=scene.attachLandmark(0,-95,model,38,321,.46)
+  const other=scene.attachLandmark(0,-75,example(new LandmarkMesh()),38,321,.46)
+  assert.equal(scene.loadLandmark(building,()=>true),false)
+  assert.equal(scene.resident,0)
+  assert.equal(building.mesh,null)
+  const {work}=scene.landmarkJob
+  scene.loadLandmark(other)
+  assert.equal(scene.landmarkJob.work,work)
+  assert.equal(scene.loadLandmark(building,()=>true),false)
+  assert.equal(scene.landmarkJob.work,work)
+  scene.loadLandmark(building)
+  assert.equal(scene.landmarkJob,null)
+  assert.equal(uploaded.length,2)
+  assert.deepEqual(uploaded[1],building.plan.build().data())
+})
+
 test('Al alejarse se libera la malla, se conservan las dimensiones y se puede volver al lugar',()=>{
   let uploads=0,released=0
   const scene=Object.create(World.prototype)

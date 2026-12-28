@@ -21,8 +21,8 @@ Las casillas recogen trabajo comprobable. Al cerrar una, anotar en el [registro]
 ### 1.1. Evitar tirones en movimiento
 
 - [x] Repetir trayectos sobre la cartografía incluida. Separar el coste de preparar calles, edificios, horizonte y reflejos del tiempo de dibujar el fotograma.
-- [ ] Localizar las tareas que se pasan de tiempo y repartirlas entre fotogramas. Mantener el suelo bajo el jugador y la última versión completa de cada malla mientras se construye la siguiente.
-- [ ] Comprobar giros, cambios de sentido, marcha atrás, cambios de cámara, viajes rápidos y una foto durante la carga. Verificar que la escena termina de cargar al parar.
+- [x] Localizar las tareas que se pasan de tiempo y repartirlas entre fotogramas. Mantener el suelo bajo el jugador y la última versión completa de cada malla mientras se construye la siguiente.
+- [x] Comprobar giros, cambios de sentido, marcha atrás, cambios de cámara, viajes rápidos y una foto durante la carga. Verificar que la escena termina de cargar al parar.
 - [x] Preparar una copia portátil que permita medir una partida en el dispositivo sin instalar un depurador.
 - [ ] Medir una partida en un teléfono físico y en un PC modesto. Incluir tráfico, faros, retrovisores y un giro hacia una calle que aún no se ha visto.
 
@@ -117,3 +117,38 @@ Anotar el perfil, la resolución de dibujo, la hora, el mapa y si había tráfic
 ### Punto de partida
 
 El cambio de gráficos integrado en `858dfd1` sirve de referencia. En 14 vistas fijas, el tiempo medio de dibujo bajó un 6,4 % en WebGL Fluido y un 10,1 % por software en Fluido. Se usó un PC con gráfica Intel integrada y una pantalla táctil simulada.
+
+### Primera intervención en movimiento
+
+El terreno se construye por filas, las avenidas por tramos y los edificios singulares grandes por grupos de piezas. En el horizonte se reutilizan las alturas de los vértices compartidos. Cada sector de WebGL pasa de 1.024 consultas de altura a 289 y cada sector por software de 256 a 81. Los espejos y la pintura reutilizan las calles ya preparadas. Una foto completa el encuadre en el acto.
+
+En WebGL Fluido se dedica algo más de tiempo a construir la ciudad en los fotogramas que pueden reutilizar la sombra anterior. Tras un viaje, si la cámara está quieta y el entorno de los espejos ya está listo, las calles pendientes aprovechan ese tiempo. Se conservan las resoluciones, las distancias de dibujo y los modelos.
+
+#### Preparación de la ciudad · 28 de diciembre de 2026
+
+La referencia reproducible es `623e97a`, que añade las herramientas al motor de `f06fa1c`. Se comparó con la primera intervención de la rama `fluidez-ciudad`. Se usó un Intel Core 7 240H, Node.js 22.23.2, un núcleo a baja prioridad y el mapa incluido. Cada medición reúne 14.592 posiciones en dos vueltas por los cuatro recorridos, con reflejos y sin tráfico. Los tiempos son de preparación en milisegundos.
+
+| Perfil y versión | Media | p50 | p95 | p99 | CPU p99 | Más de 33,3 ms | Más de 50 ms | Pendientes p99 | Mallas MiB |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Fluido anterior | 1,36 | 0,23 | 5,60 | 10,34 | 7,60 | 7 | 1 | 5 | 168,5 |
+| Fluido optimizado | 1,33 | 0,21 | 4,96 | 8,49 | 5,97 | 0 | 0 | 6 | 168,5 |
+| Equilibrado anterior | 1,59 | 0,26 | 6,00 | 10,27 | 7,95 | 9 | 3 | 21 | 236,6 |
+| Equilibrado optimizado | 1,53 | 0,23 | 5,19 | 8,69 | 6,52 | 0 | 0 | 29 | 233,5 |
+
+En la primera visita a la Alcazaba en Fluido, el p99 bajó de 18,04 a 11,50 ms y la mediana subió de 0,54 a 1,55 ms. Repartir el trabajo deja más tareas abiertas a la vez. La cola incluye sectores lejanos y, en la versión optimizada, los reflejos pendientes. Los máximos varían entre pasadas. En una comparación previa en Fluido el p99 pasó de 10,18 a 8,81 ms y las muestras por encima de 50 ms pasaron de una a dos. Sigue siendo necesario comprobar tirones en partidas largas.
+
+#### Dibujo y continuidad
+
+- En una prueba nocturna de WebGL 2 sobre la base gráfica `858dfd1`, se alternaron ambas versiones en 1.301 posiciones de la línea 1. Se usaron Chromium, gráfica Intel integrada, 1357 × 627, perfil Fluido, cabina, tráfico, retrovisores y faros a las 21:30. El dibujo sincronizado con la GPU pasó de 28,13 a 28,06 ms de media, de 41,4 a 40,1 ms en p95 y de 49,2 a 46,4 ms en p99. Se contaron 10 y 8 dibujos de más de 50 ms. La simulación y la presentación en pantalla quedan fuera de ese tiempo.
+- Con el mapa de `f06fa1c` las 1.522 comparaciones de vértices e índices coincidieron, incluidas 620 mallas distintas. En Equilibrado a 960 × 540 coincidieron las ocho capturas de la prueba con giros, marcha atrás, cambios de cámara, viajes rápidos y una foto durante la carga. Al parar, la cola se vació. En el regreso a la Alcazaba, completar toda la vista requirió 332 fotogramas frente a 365. Se comprobó el suelo desde el primer fotograma.
+- En una partida de 30 segundos por software en la pista del Anexo, con Fluido, 477 × 268 y el límite de 30 fps, la media pasó de 28,2 a 28,0 fps y los intervalos de más de 50 ms de 40 a 52. El p99 pasó de 70,2 a 66,7 ms. Los controles se enviaron en tiempo real, por lo que las posiciones no fueron idénticas.
+- Para aislar la carga de las calles se alternaron los motores por software en las mismas 650 posiciones de la línea 1, con vista de cabina, tráfico y las 17 h. El dibujo pasó de 42,41 a 40,86 ms de media y de 82,3 a 77,6 ms en p99. Se contaron 115 y 95 dibujos de más de 50 ms. Las cinco capturas con la vista cargada coincidieron píxel a píxel.
+- Las pruebas táctiles en Chromium usan una pantalla simulada. Queda abierta la validación en un móvil físico de gama media y en un PC de gama baja.
+
+**Próxima comprobación.** En cada dispositivo, hacer tres pasadas de 30 segundos por versión con los mismos ajustes. Alternar el orden de las versiones para que el calentamiento no favorezca siempre a la misma. Registrar también la primera aparición de una calle cercana después del viaje. Si aumentan los tirones o aparecen huecos próximos, revisar la prioridad de las teselas antes de dar por cerrado el punto 1.1.
+
+Las [pruebas de teselas](../tests/teselas.test.mjs), [suelo](../tests/suelo-vias.test.mjs) y [memoria](../tests/memoria.test.mjs) comprueban la continuidad del trabajo, el orden de las piezas y la liberación de recursos. Se pueden repetir juntas sin arrancar el navegador.
+
+```bash
+node --test --experimental-test-isolation=none tests/teselas.test.mjs tests/suelo-vias.test.mjs tests/memoria.test.mjs
+```
