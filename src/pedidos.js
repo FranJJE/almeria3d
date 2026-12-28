@@ -18,12 +18,14 @@ export class ScalePanel {
     const root=this.root
     if(root.hidden===!!s)root.hidden=!s
     if(!s)return
-    const key=[s.target,s.selected,s.grams,s.edits,s.finished].join('/')
+    const salida=s.scale?.salida?.label||'Al ruedo'
+    const key=[s.target,s.selected,s.grams,s.edits,s.finished,salida].join('/')
     if(key===this.last)return
     this.last=key
     const gap=s.target-s.grams,full=s.items.length===capacity,done=s.finished
     const locked=gap<=0 || full
     const text=(id,value)=>{root.querySelector('#'+id).textContent=value}
+    text('scaleExit',salida)
     text('orderNumber',done?'Pedidos':'Pedido '+(s.index+1)+' de '+s.targets.length)
     text('orderGrams',done?s.index+' de '+s.targets.length:s.target+' g')
     text('fruitGrams',s.grams+' g')

@@ -91,7 +91,7 @@ function enMesa(b,lugar){
   const {seat}=lugar
   // Las dos sillas de una misma mesa quedan enfrentadas.
   return b.seat===seat || cerca(b.seat,[seat.x,seat.z],1.9) &&
-    !!b.seat.cafe.churro===!!seat.cafe.churro && !!b.seat.cafe.americano===!!seat.cafe.americano
+    ['churro','americano','zumo'].every(k=>!!b.seat.cafe[k]===!!seat.cafe[k])
 }
 
 function cumplido(s,paso,evento,marca){
@@ -113,8 +113,8 @@ function cumplido(s,paso,evento,marca){
       cerca(s.car,destination(lugar,true),24)
     case 'guitarra':return evento==='pluck' && enSala(s,lugar) && s.roomState.playing
     case 'telon':return enSala(s,lugar) && s.roomState.fin===1 && s.time>=s.roomState.desde+s.roomState.duracion
-    case 'balanza':return !!s.weighing
-    case 'pedido':return s.weighing?.index>0
+    case 'balanza':return !!s.weighing && s.weighing.scale===lugar.start.scale
+    case 'pedido':return s.weighing?.index>0 && s.weighing.scale===lugar.start.scale
     case 'embarcar':return s.voyage?.from===lugar.start.harbour
     case 'navegar':return s.voyage?.from===lugar.start.harbour && s.voyage.finish
     case 'parar':return enSala(s,lugar) && !s.roomState.running

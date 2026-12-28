@@ -4,6 +4,7 @@ import { linkFootpaths } from './enlaces-pie.js'
 import { fachadasTejar } from './fachadas-tejar.js'
 import { nearest } from './math.js'
 import { M } from './mesh.js'
+import { buzon } from './mobiliario.js'
 import { connectStreet, walkingPath } from './paseos.js'
 import { arboles, plaza, solado } from './plazas.js'
 import { puestosZapillo } from './puestos-zapillo.js'
@@ -35,20 +36,6 @@ function puerta(site,borde){
     const q=p(u,.478)
     city.fixture(q,city.land.base(...q)+3.914,.758)
   }
-}
-
-function buzon({at,m,prop},x,z){
-  const amarillo=0xfcc138
-  at(x,z,0,()=>{
-    m.post(0,-.116,0,.224,.348,0xa78325,M.metal,12)
-    m.post(0,.086,0,1.175,.273,amarillo,M.metal,16)
-    m.post(0,1.236,0,.102,.318,amarillo,M.metal,16)
-    m.post(0,1.337,0,.125,.318,amarillo,M.metal,16,.174)
-    m.box(0,1.117,.252,.363,.079,.063,0x2a2a27,M.metal)
-    m.box(0,.85,.271,.217,.254,.023,0xfffcf6,M.metal)
-    for(let i=0;i<4;i++)m.box(0,.794+i*.041,.287,.179,.012,.014,0x253758,M.metal)
-  })
-  prop(x,z,.312,1.464)
 }
 
 function rincones(site,borde){

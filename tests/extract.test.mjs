@@ -71,7 +71,8 @@ verify('Las casetas sin altura no se convierten en torres y no crecen árboles b
 })
 verify('Qué hacer busca por comienzo de palabra y pone delante los nombres que coinciden',()=>{
   const sim=game(),find=text=>activityMatches(activities(sim),terms(text),'all',at(sim.player)).map(a=>a.name)
-  assert.deepEqual(find('fruta'),['Pesar fruta en la balanza'])
+  assert.deepEqual(find('fruta'),['Pesar fruta en la balanza','La balanza de Los Ángeles',
+    'Rambla · Humilladero → Balanza de Los Ángeles'])
   assert.ok(find('taxi').length>1 && /taxi/i.test(find('taxi')[0]))
   assert.ok(find('piano')[0].includes('piano'))
 })

@@ -146,7 +146,7 @@ export function* connectVega(city){
 }
 
 export function nearbyWalk(sim){
-  if(sim.weighing?.finished)return sim.city.quemadero?.links?.[0]
+  if(sim.weighing?.finished)return sim.weighing.scale.salida || sim.city.quemadero?.links?.[0]
   if(sim.goal || !canApproach(sim))return
   const p=[sim.walker.x,sim.walker.z]
   const close=link=>distance(p,link.access)<2.2

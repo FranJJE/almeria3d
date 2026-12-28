@@ -9,7 +9,7 @@ import { connectStreet } from './paseos.js'
 
 const blanco=0xfff9ee,turquesa=0x5bc5c3,azul=0x206593,amarillo=0xffbd3d,acero=0xbcbeb4
 
-function toldo({m,h,prop,soffit},u,z,w,lona){
+export function toldo({m,h,prop,soffit},u,z,w,lona){
   const y=h(u,z),limite=w/2-.186
   const p=(x,d,b=0)=>[u+x,y+2.976-.215*Math.abs(d)+b,z+d]
   for(const s of [-1,1]){
@@ -33,7 +33,7 @@ function toldo({m,h,prop,soffit},u,z,w,lona){
 
 // Cada pareja conserva las dos aproximaciones por el costado de la
 // mesa. El tablón nivelado solo afecta a la superficie entre las sillas.
-function mesa({city,p,h,y,a,m,rect},u,v,color,k){
+export function mesa({city,p,h,y,a,m,rect},u,v,color,k,order){
   const base=h(u,v)+.004
   m.at(pose(u,base,v),()=>{
     m.box(0,-.092,0,1.52,.184,2.216,0xe8dbc4,M.tile)
@@ -43,7 +43,7 @@ function mesa({city,p,h,y,a,m,rect},u,v,color,k){
   city.addStep(...p(u,v),1.52,2.216,a,y+base)
   rect(u,v,.934,2.068,k?1.54:1)
   if(k)cafePair(city,p(u,v),y+base,a,k,2.08+k*.343)
-  else return freeTable(city,p(u,v),y+base,a,{side:-1})
+  else return freeTable(city,p(u,v),y+base,a,{side:-1,order})
 }
 
 function barra({m,h,prop},eje){

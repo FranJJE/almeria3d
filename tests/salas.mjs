@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { districtRooms } from '../src/rooms.js'
 
 const paso=.35,alturas=[.75,1.2,1.55]
 
@@ -72,10 +73,11 @@ function recorrido(r){
 
 export function checkRooms(check,city){
   check('Salas · Ninguna pared dibujada alcanza el centro del jugador y todas las acciones siguen a mano',()=>{
-    assert.equal(city.rooms.size,19)
+    assert.equal(city.rooms.size,20)
     for(const room of city.rooms.values()){
       const r=copia(room),cerca=paredes(r),{puntos,topes}=recorrido(r)
-      assert.ok(puntos.length>500,r.name)
+      // En el Bonillo solo se recorre el espacio de público hasta la barra.
+      assert.ok(puntos.length>(r.id===districtRooms.bonillo?88:500),r.name)
       for(const [u,v,deck] of [...puntos,...topes]){
         const y=r.level?r.level(u,v,deck):0
         for(const h of alturas){

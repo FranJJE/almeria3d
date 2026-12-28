@@ -30,6 +30,8 @@ import { paseoHospital } from './paseo-hospital.js'
 import { puras } from './puras.js'
 import { paseoCircular } from './paseo-circular.js'
 import { paseoApolo } from './paseo-apolo.js'
+import { paseoCostaSol } from './paseo-costa-sol.js'
+import { paseoGranada } from './paseo-granada.js'
 import { centro } from './centro.js'
 import { paseoFama } from './paseo-fama.js'
 import { fotoActual } from './postales.js'
@@ -38,6 +40,9 @@ import { accesosParque } from './accesos-parque.js'
 import { parqueViejo } from './parque-viejo.js'
 import { jardinesSanMiguel } from './san-miguel.js'
 import { parqueOliveros } from './oliveros.js'
+import { paseoOliveros } from './paseo-oliveros.js'
+import { paseoMirlo } from './paseo-mirlo.js'
+import { paseoGalerias } from './paseo-galerias.js'
 import { gloriaFuertes } from './gloria-fuertes.js'
 import { jardinesGoleta } from './parque-goleta.js'
 import { callesFeria } from './real-feria.js'
@@ -48,8 +53,10 @@ import { vallaFeria } from './valla-feria.js'
 import { recintoConciertos } from './recinto-conciertos.js'
 import { encuentros } from './encuentros.js'
 import { plazaTagarete } from './plaza-tagarete.js'
+import { paseoTagarete } from './moratin.js'
 import { santaRita } from './santa-rita.js'
 import { patioAltamira } from './patio-altamira.js'
+import { llanoAmarillo } from './llano-amarillo.js'
 import { plazaZapillo } from './plaza-zapillo.js'
 import { plazaCajal } from './ramon-cajal.js'
 import { parqueVallejo } from './vallejo.js'
@@ -321,6 +328,20 @@ export class World {
       yield* plazaZapillo(this)
       yield
       yield* patioAltamira(this)
+      yield
+      yield* llanoAmarillo(this)
+      yield
+      yield* paseoTagarete(this)
+      yield
+      yield* paseoOliveros(this)
+      yield
+      yield* paseoMirlo(this)
+      yield
+      yield* paseoGalerias(this)
+      yield
+      yield* paseoGranada(city)
+      yield
+      yield* paseoCostaSol(this)
       yield
     }
     city.fountains=[...(city.plazaEspana?.fountains||[]),...(city.litoral?.fountains||[]),
@@ -810,6 +831,7 @@ export class World {
     parkedRides(this,list,camera)
     if(this.washer)drawWasher(this,list,camera)
     if(this.city.quemadero?.scale)drawScale(this,list,camera)
+    if(this.city.abastosAngeles?.scale)drawScale(this,list,camera,this.city.abastosAngeles.scale)
     if(this.boom)drawGates(this,list,camera)
     if(this.ducks)drawDucks(this.ducks,list,camera)
     if(this.bay)drawBay(this,list,camera,dx/d,dz/d,cutoff)

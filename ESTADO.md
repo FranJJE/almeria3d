@@ -1,5 +1,53 @@
 # Almería · A tu aire
 
+## El Zapillo entre Costa del Sol y la arena · 28 de diciembre de 2026
+
+El [paseo de Costa del Sol](http://127.0.0.1:4173/?real&offline&plan=PaseoCostaSol) sale del patio Miguel Naveros, pasa por Plaza Market y el toldo de Martínez y vuelve desde el Tahití hasta la pasarela de Coto de Doñana. Son 210 m entre los edificios y la arena. También se puede llegar por Antonio Atienza y seguir por el lado del mar hacia Playmar.
+
+Las mesas quedan detrás de las palmeras. En la del centro, bajo el toldo amarillo, se puede [tomar un zumo de naranja](http://127.0.0.1:4173/?real&offline&plan=ZumoMartinez). El [plano aproximado](http://127.0.0.1:4173/?local&offline&plan=PaseoCostaSol) conserva sus calles y tiene un recorrido de 205 m con rebajes donde empieza la arena. [Ver las imágenes](docs/galeria.html#capital).
+
+## Desde Puerta de Purchena hasta el Bonillo · 28 de diciembre de 2026
+
+El [paseo de Granada](http://127.0.0.1:4173/?real&offline&plan=PaseoGranada) sube 170 m desde la esquina de Orberá por la acera de los impares, con un ramal a la terraza de Barea. Frente al Hotel Sevilla se cruza hacia la farmacia y el Bonillo. Se han rehecho las balconadas de las casas bajas, los miradores, la esquina del Triunfo y los escaparates a ambos lados de la calle. El [plano aproximado](http://127.0.0.1:4173/?local&offline&plan=PaseoGranada) sigue su propio trazado en 162 m.
+
+Se puede [entrar en el Bar Bonillo](http://127.0.0.1:4173/?real&offline&plan=sala-1013) y [pedir las bravas](http://127.0.0.1:4173/?real&offline&plan=Bravas). En cada visita se empieza con la barra libre. El primer pedido trae una ración, el segundo añade las turbo y el tercero retira los platos. Al reanudar una partida guardada en el bar se vuelve a la puerta. [Imágenes del paseo y la barra](docs/galeria.html#capital).
+
+## Entre los patios de Nueva Andalucía y la barra del Roypa · 28 de diciembre de 2026
+
+El [paseo de Cubillas](http://127.0.0.1:4173/?real&offline&plan=PaseoCubillas) sale del pasaje de Blas Otero y recorre 259 m hasta Padre Méndez. Pasa por el portal del 4 y deja a un lado el [banco de los naranjos](http://127.0.0.1:4173/?real&offline&barrio=Nueva%20Andaluc%C3%ADa&vista=BancoCubillas) antes de girar por Vicente Aleixandre y cruzar Santiago. Las tres torres en cruz tienen frentes de ladrillo claro, rejas y balcones de esquina. Diez bloques completan los tramos de los patios y las calles de alrededor.
+
+En el 111 de Padre Méndez hay [churros en la terraza](http://127.0.0.1:4173/?real&offline&plan=ChurrosRoypa). Se puede seguir hasta la barra, el asador de Santiago o el quiosco de la plaza. Los dos desayunos y el Conservatorio comparten indicaciones a pie. El [plano aproximado](http://127.0.0.1:4173/?local&offline&plan=PaseoCubillas) conserva los patios, el banco y la terraza en 174 m. [Imágenes del paseo](docs/galeria.html#capital).
+
+## Desde los murales a las galerías de El Puche · 28 de diciembre de 2026
+
+El [paseo de las galerías](http://127.0.0.1:4173/?real&offline&plan=PaseoGalerias) recorre 441 m desde Ítaca hasta Santa María Madre de Dios. Cruza Mar de Alborán hacia los dúplex, entra en Malagueñas y pasa por Romances y Tangos. Siete pórticos dan a Mare Nostrum. Las lámparas quedan bajo las pasarelas. Desde los murales también se puede volver a la grada para [ver el partido](http://127.0.0.1:4173/?real&offline&plan=PartidoPuche).
+
+Hay dos desvíos cortos. La [escalera de Malagueñas](http://127.0.0.1:4173/?real&offline&barrio=El%20Puche&vista=GaleriaPuche) sube en dos tramos al descansillo. El [patio de los Tangos](http://127.0.0.1:4173/?real&offline&barrio=El%20Puche&vista=PatioTangos) tiene un banco bajo los listones frente a la ropa tendida. El [plano aproximado](http://127.0.0.1:4173/?local&offline&plan=PaseoGalerias) reúne las galerías en una calle y enlaza las dos visitas en 350 m. [Imágenes del recorrido](docs/galeria.html#capital).
+
+## Dos plazas y las calles de los pájaros en San Luis · 28 de diciembre de 2026
+
+El [paseo de Mirlo](http://127.0.0.1:4173/?real&offline&plan=PaseoMirlo) sale junto a las [damas](http://127.0.0.1:4173/?real&offline&plan=Damas). En 277 m dobla por las casas de Avión, cruza Jilguero, pasa ante las rejas y las pérgolas de Ruiseñor y busca el toldo de la Bodega Sánchez. Desde Mirlo se llega hasta las capotas y la escalera del templete. Allí se puede [tocar el metalófono](http://127.0.0.1:4173/?real&offline&plan=Metalofono).
+
+El [plano aproximado](http://127.0.0.1:4173/?local&offline&plan=PaseoMirlo) concentra las terrazas y los escaparates en dos hileras y entra por Antonio Cano en 286 m. [Vistas de las casas y los comercios](docs/galeria.html#capital). Falta enlazar el lado de Alondra con San Luis Gonzaga.
+
+## Del banco de lectura a la fuente de Oliveros · 28 de diciembre de 2026
+
+El [paseo de 247 m](http://127.0.0.1:4173/?real&offline&plan=PaseoOliveros) cruza Hermanos Machado frente a la biblioteca, pasa bajo los ficus de Nuevos Ministerios y baja por Rafael Alberti. Se puede [tomar café en el Lubrín](http://127.0.0.1:4173/?real&offline&plan=CafeLubrin), entrar en la plaza por el lado de Santa Teresa y rodear el surtidor hasta los columpios. [Fotos de las oficinas, el café y el parque](docs/galeria.html#capital).
+
+El [plano aproximado](http://127.0.0.1:4173/?local&offline&plan=PaseoOliveros) pasa por Núñez de Balboa y Juan Lirola en 297 m. El [paseo anterior desde Diputación](http://127.0.0.1:4173/?real&offline&plan=PaseoVillaespesa) conserva su escalera, la rampa y la llegada al vestíbulo. Falta continuar hacia la Rambla por Canónigo Molina Alonso.
+
+## El Tagarete, de Ferrocarril a la calle Lima · 28 de diciembre de 2026
+
+El [paseo de 162 m](http://127.0.0.1:4173/?real&offline&plan=PaseoTagarete) sale del taller del 85 y recorre la hilera de palmeras. Desde la [tertulia del Tagarete](http://127.0.0.1:4173/?real&offline&plan=Tagarete) se cruza Locomotora, se pasa junto a las plazas en batería del 13 de Moratín y se llega a los tres arcos de la bodega. [Fotos de Ferrocarril, los bloques y la bodega](docs/galeria.html#capital).
+
+En el [plano aproximado](http://127.0.0.1:4173/?local&offline&plan=PaseoTagarete) son 23 m desde el banco a la acera de enfrente. Se conservan las llegadas antiguas de Lima 57 y de la bodega. Quedan la calle Jaén y la salida hacia las Alpujarras.
+
+## En autobús al mercado de Los Ángeles · 28 de diciembre de 2026
+
+El [paseo de 221 m](http://127.0.0.1:4173/?real&offline&plan=PaseoAngeles) empieza en la parada 281 de la línea 18, Rambla · Humilladero. La senda bajo los árboles cruza Fernández Caballero, Lopán y Llano Amarillo. Desde la plaza se puede entrar por las dos puertas, recorrer los pasillos bajo los siete lucernarios y [pesar fruta en la balanza](http://127.0.0.1:4173/?real&offline&plan=BalanzaAngeles). Al completar los tres pedidos puedes volver a la parada con el GPS. [Fotos de la parada, la cubierta y el interior](docs/galeria.html#capital).
+
+El [plano aproximado](http://127.0.0.1:4173/?local&offline&plan=PaseoAngeles) concentra los puestos en una nave de una entrada a 26 m de la balanza. En El Quemadero se conservan la misión de los 210 gramos y la vuelta al ruedo. Falta continuar los bajos de Campogris y llegar hasta la calle Granada.
+
 ## Del Museo a la galería de Altamira · 28 de diciembre de 2026
 
 El [paseo de Altamira](http://127.0.0.1:4173/?real&offline&plan=PaseoAltamira) recorre 231 m desde la plaza del Museo hasta la calle Doctor Gregorio Marañón. Baja los peldaños, sigue Azorín y cruza frente a [Los Pacos](http://127.0.0.1:4173/?real&offline&plan=CafePacos). Después de la terraza, el ábaco de colores anuncia la llegada al centro comercial. El acceso desde Ronda lleva al [patio de las palmeras](http://127.0.0.1:4173/?real&offline&barrio=Altamira&vista=PatioAltamira). Hay un banco bajo el voladizo y carteles que identifican las dos salidas.

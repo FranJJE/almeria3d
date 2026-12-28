@@ -19,7 +19,7 @@ export function freeTable(city,pos,y,yaw,{order,side=1}={}){
     const cup=mul(pose(seat.x,y,seat.z,heading),pose(x,surface+plate,z-chair))
     seat.cafe={side:-s,stand,cup}
     if(order==='churros')seat.cafe.churro=mul(pose(seat.x,y,seat.z,heading),onPlate)
-    if(order==='americano')seat.cafe.americano=true
+    if(order==='americano' || order==='zumo')seat.cafe[order]=true
     seats.push(seat)
   }
   return seats.at(side<0?-2:-1)
@@ -73,7 +73,7 @@ export function cafePosture(body,p){
   }
   body.height=placeHips(body.feet,body.height,body.sway)
   const weight=1-smooth(0,stop,cafe?.brake||0)
-  const rest=sip(body,cafe?.time||0,weight,seat.cafe.americano)
+  const rest=sip(body,cafe?.time||0,weight,seat.cafe)
   if(cafe && seat.cafe.churro)bite(body,rest,cafe.time%sipPeriod,weight)
   // Mientras se entra o sale, la taza permanece sobre el tablero y se
   // dibuja con las demás. La mano toma el asa al terminar de sentarse.

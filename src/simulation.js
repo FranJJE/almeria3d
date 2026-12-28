@@ -339,8 +339,10 @@ export class Simulation {
     if(board && canApproach(this) && distance(at(this.walker),board.access)<1.65)return board
   }
   get nearbyScale(){
-    const scale=this.city.quemadero?.scale
-    if(scale && canApproach(this) && distance(at(this.walker),scale.access)<1.65)return scale
+    if(!canApproach(this))return
+    const puesto=this.city.quemadero?.scale,plaza=this.city.abastosAngeles?.scale
+    if(puesto && distance(at(this.walker),puesto.access)<1.65)return puesto
+    if(plaza && distance(at(this.walker),plaza.access)<1.65)return plaza
   }
   get nearbyDamas(){
     const mesa=this.city.mesaDamas
@@ -1659,7 +1661,7 @@ export class Simulation {
     if(this.voyage)return sailView(this,aspect)
     if(this.penalties)return penaltyView(this,aspect,height)
     if(this.rayuela)return rayuelaView(this,aspect,height)
-    if(this.weighing)return scaleView(this.city.quemadero.scale,this.weighing,this.hour,aspect)
+    if(this.weighing)return scaleView(this.weighing.scale,this.weighing,this.hour,aspect)
     if(this.damas)return vistaDamas(this.city.mesaDamas,this.damas,this.hour,aspect,height)
     if(this.cometa)return vistaCometa(this,aspect,height)
     if(this.camera.titeres && this.nearbyPuppets)return vistaTiteres(this.city.titeres,this.hour,aspect)

@@ -299,6 +299,11 @@ export function* connectNueva(city,plan){
     const exits=['Patio','Rayuela','Nave','Colegio','Adela','Justicia','Pasarelas','SanIsidro','Ocho','Juegos','Estanque','Padre','PatioArcas','Cooperativa','PistaCiudad']
     const streets=exits.map(key=>get(key)?.streetWalk).filter(Boolean)
     if(room?.streetWalk)streets.push(room.streetWalk)
+    if(plan.cubillas){
+      walks.cubillas=plan.cubillas.paseo
+      connections.push(...plan.cubillas.ramales)
+      streets.push(...plan.cubillas.llegadasAPie)
+    }
     yield* linkFootpaths(city,Object.values(walks),connections,streets,plan.onCrossing,
       [home.streetWalk,kiosk?.streetWalk])
   }

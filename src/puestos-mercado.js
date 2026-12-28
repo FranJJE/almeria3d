@@ -82,7 +82,7 @@ function cajon(m,x,k,colores,rng){
   precio(m,x+.047,1.528,1.486,(1+k%4)+','+(k%2?'95':'50'))
 }
 
-function isla(m,n,rng){
+export function islaMercado(m,n,rng){
   const olivas=n===35,panes=n===30,verde=n%3===0 || n===27
   const frutasVerduras=verde?'HORTALIZAS':'FRUTERÍA'
   const titulo=olivas?'ENCURTIDOS':panes?'PANADERÍA':n===26?'FRUTERÍA · VERDULERÍA':frutasVerduras
@@ -116,6 +116,6 @@ export function islasMercado(m,gap=5.04,fila=[-2.5,-1.5,-.5,.5,1.5,2.5].map(i=>i
   const rng=random(33)
   for(const s of [-1,1])for(const [i,z] of fila.entries()){
     const n=24+2*i+(s>0?1:0)
-    m.at(pose(s*gap,0,z,s*Math.PI/2),()=>isla(m,n,rng))
+    m.at(pose(s*gap,0,z,s*Math.PI/2),()=>islaMercado(m,n,rng))
   }
 }

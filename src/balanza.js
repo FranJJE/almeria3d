@@ -16,8 +16,9 @@ export function newOrders(batch=0){
 }
 
 export function startWeighing(sim){
-  if(!sim.nearbyScale)return false
-  sim.weighing=newOrders()
+  const scale=sim.nearbyScale
+  if(!scale)return false
+  sim.weighing={...newOrders(),scale}
   sim.neighbours.reset()
   sim.lookBack=false
   Object.assign(sim.walker,{speed:0,gait:0,vx:0,vz:0,motion:null,stance:null,gesture:0})

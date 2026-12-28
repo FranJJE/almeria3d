@@ -16,7 +16,7 @@ function buscar(city,x,z){
 function niveles(city,b){
   const m=new Mesh()
   const materiales=new Set(),h=b.height,puntos=b.points.map(p=>p.slice())
-  const nombre=b.comercio.nombre||b.cx
+  const nombre=b.comercio?.nombre||b.name||b.cx
   let previo=0
   for(const detalle of [false,true]){
     m.clear()
@@ -37,6 +37,16 @@ function niveles(city,b){
 export function checkEdificiosComerciales(check,city,world,plan){
   const edificios=city.buildings.filter(b=>b.comercio)
   const real=city.survey
+  check(plan+' · Paseo de Mirlo · Las casas y la esquina del despacho se dibujan en ambos niveles',()=>{
+    const casas=city.buildings.filter(b=>b.ruiseñor)
+    assert.equal(casas.length,real?9:5)
+    assert.deepEqual(casas.flatMap(b=>b.ruiseñor.tipos||[]).sort(),real?[10,12,14,16,18,20]:[12,14,16,18])
+    for(const b of casas){
+      const materiales=niveles(city,b)
+      if(b.ruiseñor.calle!=null)assert.ok(materiales.has(M.cloth) && materiales.has(M.grocers))
+    }
+  })
+
   check(plan+' · Los hoteles conservan las entradas, los pasos cubiertos y las fachadas propias',()=>{
     const sol=buscar(city,...(real?[1016.17,-431.31]:[1013.4,-416.03]))
     assert.ok(sol.modelo&&!sol.comercio)
@@ -66,6 +76,17 @@ export function checkEdificiosComerciales(check,city,world,plan){
     anonimo.comercio={...anonimo.comercio,tono:undefined,nombre:''}
     assert.ok(niveles(city,anonimo).has(M.window))
   })
+  check(plan+' · Paseo de Oliveros · Las tres fachadas respetan el presupuesto de ambos niveles de detalle',()=>{
+    const junta=niveles(city,buscar(city,...(real?[273.32,516.44]:[318.56,494.5])))
+    assert.ok(junta.has(M.decal) && junta.has(M.window))
+    if(real)assert.ok(junta.has(M.photovoltaic))
+    const local=buscar(city,...(real?[345.71,565.03]:[319.88,540.79]))
+    const escaparates=niveles(city,local)
+    assert.ok(escaparates.has(M.grocers) && escaparates.has(M.cloth))
+    const pisos=real?niveles(city,buscar(city,347.43,566.13)):escaparates
+    assert.ok(pisos.has(M.brick) && pisos.has(M.window))
+  })
+
   check(plan+' · El aparcamiento y los carteles siguen la huella de cada establecimiento',()=>{
     const sedes=real?[[1759.92,-3061.93],[1365.14,-3740.89],[1447.04,441.34],[5443.24,-8.87],[273.32,516.44]]:
       [[1475.54,440.7],[212.33,-1030.15],[5430.14,-36.53],[1697.88,-3005.43],[271.51,504.7]]

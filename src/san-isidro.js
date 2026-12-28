@@ -3,6 +3,7 @@ import { civicSquare } from './centro-vecinal.js'
 import { churreria } from './churreria.js'
 import { nuevaFountains } from './fuentes-nueva.js'
 import { playGardens } from './juegos-nueva.js'
+import { paseoCubillas } from './paseo-cubillas.js'
 import { connectNueva } from './paseo-nueva.js'
 import { ribbon, settleGarden, walkway } from './suelo.js'
 import { forecourt } from './forecourt.js'
@@ -20,6 +21,7 @@ export function* nuevaParks(world,plan){
   if(plan.kiosk)churreria(world,plan)
   settleGarden(city,first)
   nuevaViews(city,plan)
+  yield* paseoCubillas(world,plan)
   yield* connectNueva(city,plan)
   for(const [i,{points,width}] of (plan.trails||[]).entries()){
     const origin=along(points[0],points.at(-1),.5)

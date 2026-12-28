@@ -167,10 +167,11 @@ test('Al entrar y salir por cualquiera de los lados las rodillas pasan bajo la m
   }
 })
 
-test('El americano pasa del plato a la mano una sola vez en las dos cámaras',()=>{
+for(const [bebida,pedido] of [['americano','americano'],['zumo de naranja','zumo']])
+test('El '+bebida+' pasa del plato a la mano una sola vez en las dos cámaras',()=>{
   const people=new People({upload:m=>m},true)
   people.build().next()
-  const seat={x:0,y:0,z:0,yaw:0,cafe:{side:1,americano:true}}
+  const seat={x:0,y:0,z:0,yaw:0,cafe:{side:1,[pedido]:true}}
   const {x,surface,plate,z,chair}=cafeTable
   seat.cafe.cup=pose(x,surface+plate,z-chair)
   const bench={seat,aligned:true,elapsed:1,approach:1,startFeet:[0,0],feet:[0,0],t:0}
@@ -185,7 +186,7 @@ test('El americano pasa del plato a la mano una sola vez en las dos cámaras',()
     for(const inside of [true,false]){
       const items=[]
       people.drawPlayer(items,sim,{inside,eye:[0,1.3,1]})
-      const vasos=items.filter(t=>t.mesh===people.americano && !t.hidden)
+      const vasos=items.filter(t=>t.mesh===people[pedido] && !t.hidden)
       assert.equal(vasos.length,1)
       const {model}=vasos[0]
       if(model[13]<1)continue

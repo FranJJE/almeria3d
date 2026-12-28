@@ -59,7 +59,10 @@ export function paseoCapital(check,city,titulo,{barrio,ruta,metros,cruces,fin,vi
       s.interact()
       advance(s,2.1)
       assert.ok(s.walker.bench?.seat===v.seat,key)
-      if(v.activityInfo?.group==='cafe')assert.ok(v.seat.cafe && activityEntry(s,key),key)
+      if(v.activityInfo?.group==='cafe'){
+        assert.ok(activityEntry(s,key),key)
+        if(v.activityInfo.icon!=='bench')assert.ok(v.seat.cafe,key)
+      }
       s.interact()
       advance(s,4)
       assert.ok(!s.walker.bench && !city.collision(...at(s.walker),.328),key)

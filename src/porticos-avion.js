@@ -148,19 +148,27 @@ export function* porticosAvion(world){
   if(vistaBarrio(city,'San Luis',vista))yield* paseoSanLuis(city,p)
 }
 
+// Los paseos de Avión y de Mirlo comparten el rodeo del toldo verde.
+export const pasoCasas=[[1333.789,-1112.848],[1334.763,-1108.825],[1335.736,-1104.801]]
+export const entradaCuevas=[[1353.68,-1132.91],[1346.47,-1131.897]]
+export const haciaCasas=[[1344.673,-1126.531],[1344.524,-1123.167],[1343.372,-1118.42],
+  [1342.66,-1117.06],[1339.426,-1115.443]]
+export const jacarandas=[[1340.824,-1131.894],[1339.448,-1137.288],[1340.285,-1139.46]]
+export const alTablero=[1344.61,-1140.214]
+
 function* paseoSanLuis(city,p){
   const vistas=city.vistasBarrio.get('San Luis')
   const inicio=vistas.get('PorticosAvion'),centro=vistas.get('Almanzora'),fin=vistas.get('Damas')
   if(!inicio?.streetWalk || !centro?.streetWalk || !fin?.streetWalk)return
   const este=p(2.812,-.303),medio=p(2.812,3.8),oeste=p(2.812,8.25)
   city.net.assignCrossings([medio,centro.streetWalk.points[0]])
-  const ruta=walkingPath(inicio.access),giro=[1346.47,-1131.897]
+  const ruta=walkingPath(inicio.access),giro=entradaCuevas.at(-1)
   ruta.leg(calle,p(11.311,-.303),este)
   ruta.leg('Paso de peatones',medio,oeste)
-  ruta.leg(plaza,[1363.86,-1135.18],centro.access,[1353.68,-1132.91],giro)
+  ruta.leg(plaza,[1363.86,-1135.18],centro.access,...entradaCuevas)
   // Dejar la palmera a la derecha y el pie del toldo a la izquierda.
-  ruta.leg('Jacarandas',[1340.824,-1131.894],[1339.448,-1137.288],[1340.285,-1139.46])
-  ruta.leg('Mesa de damas',[1344.61,-1140.214],fin.access)
+  ruta.leg('Jacarandas',...jacarandas)
+  ruta.leg('Mesa de damas',alTablero,fin.access)
   const paseo=inicio.parkWalk=fin.parkWalk={points:ruta.points,edges:ruta.edges,
     activity:'PaseoSanLuis',from:'Columnas de la calle Avión',to:'Damas de San Luis',hour:15.527,
     hint:'Pasa frente a los portales, cruza por el paso de peatones y busca el tablero bajo el toldo verde',
@@ -168,7 +176,7 @@ function* paseoSanLuis(city,p){
   const casas={key:'CasasAvion',description:'Casas escalonadas de la calle Avión',hour:13.21,
     access:[1336.64,-1113.074],face:[1330.42,-1113.888],pitch:-.157,carAccess:[1334.221,-1108.692],
     continueOnFoot:true}
-  connectStreet(city,casas,[1337.24,-1109.45])
+  connectStreet(city,casas,pasoCasas[1],pasoCasas[0])
   const balaustrada={key:'BalaustradaAvion',description:'Balaustrada de Avión desde la plaza',
     access:p(3.721,8.675),face:p(6.981,-2.14),pitch:-.135,hour:15.92,carAccess:inicio.carAccess,
     continueOnFoot:true}
@@ -177,8 +185,8 @@ function* paseoSanLuis(city,p){
   if(balaustrada.streetWalk && vistaBarrio(city,'San Luis',balaustrada))calles.push(balaustrada.streetWalk)
   if(casas.streetWalk && vistaBarrio(city,'San Luis',casas)){
     calles.push(casas.streetWalk)
-    enlaces.push([calle,casas.access,[1339.426,-1115.443],[1342.66,-1117.06],[1343.372,-1118.42],
-      [1344.524,-1123.167],[1344.673,-1126.531],giro])
+    enlaces.push([calle,casas.access,...haciaCasas.toReversed(),giro])
   }
-  yield* linkFootpaths(city,[paseo],enlaces,calles,(x,z)=>nearest(x,z,este,oeste).d<1.46)
+  yield* linkFootpaths(city,[paseo],enlaces,calles,(x,z)=>nearest(x,z,este,oeste).d<1.46 ||
+    nearest(x,z,pasoCasas[0],pasoCasas[2]).d<1.239)
 }

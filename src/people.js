@@ -18,7 +18,7 @@ import { restPose } from './descanso.js'
 import { benchActor, sitPosture } from './sentarse.js'
 import { benchPosture, coffeeCup, drawBook } from './bancos.js'
 import { churroMesh } from './desayuno.js'
-import { americano } from './americano.js'
+import { americano, zumoNaranja } from './americano.js'
 import { malletMesh } from './laminas.js'
 import { drawArm, drawLeg, flexible } from './limbs.js'
 
@@ -170,6 +170,7 @@ export class People {
     return this.keeper??=buildRig(11,this.renderer,[0x27db94,0x203045,0xc9977b,0x281613,0xeafe47,11])
   }
   drink(order){
+    if(order.zumo)return this.zumo??=zumoNaranja(this.renderer)
     if(order.americano)return this.americano??=americano(this.renderer)
     return this.cup??=coffeeCup(this.renderer)
   }

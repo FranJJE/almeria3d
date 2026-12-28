@@ -91,6 +91,7 @@ const rooms=[
   ['Centro','AnfiteatroApolo','Subir al anfiteatro del Apolo','MarquesinaApolo'],
   ['Centro','Tablao','Tablao de la Peña El Taranto','AljibesJayran'],
   ['Centro','BarraPuga','Barra de Casa Puga','CasaPuga'],
+  ['Centro','Bravas','Las bravas del Bonillo','Bonillo'],
   ['Nueva Andalucía','Ensayo','Ver el ensayo del cuarteto'],
   ['Nueva Andalucía','Batuta','Dirigir el cuarteto'],
   ['Nueva Almería','Piano','Tocar el piano de cola'],

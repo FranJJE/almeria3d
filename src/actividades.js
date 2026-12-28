@@ -53,6 +53,8 @@ const rooms={
   1010:['Entrar en Casa Puga','Sigue la barra de mármol hasta el arco de ladrillo. Busca el año de apertura entre las botellas.','cafe'],
   1011:['Entrar en el Teatro Apolo','Sigue el pasillo hasta las escaleras del escenario o sube al anfiteatro desde el vestíbulo.','door'],
   1012:['Visitar la redacción de La Voz','Atraviesa la redacción y entra en el estudio de SER Almería al fondo.','news'],
+  1013:['Entrar en el Bar Bonillo','Busca el hueco entre los taburetes de madera y pide una tapa de bravas en la barra.','cafe'],
+  Bravas:['Pedir bravas en el Bonillo','Aquí tienes las bravas. Vuelve a pedir en la barra para añadir una ración de las turbo.','cafe'],
   PortadaVoz:['Elegir la portada de La Voz','Cambia de portada junto al panel y lleva el tema elegido al estudio.','news'],
   RadioAlmeria:['Dar el boletín en SER Almería','Pulsa el botón de la mesa de mezclas para escuchar el boletín. Vuelve a pulsarlo para parar.','news'],
   TelonApolo:['Abrir el telón del Apolo','Descubre el decorado de La Chanca y vuelve a cerrar el telón desde el pasillo central.','door'],
