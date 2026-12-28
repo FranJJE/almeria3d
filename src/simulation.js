@@ -273,6 +273,9 @@ export class Simulation {
   }
   get rider(){return this.bike||this.scooter}
   get player(){return this.drive?this.car:this.walker}
+  // Un mirador puede compartir ascensor y colisiones con el museo de
+  // abajo, pero se ve, se ilumina y tiene tráfico como el resto de la calle.
+  get exterior(){return !this.room || !!this.room.exterior?.(this.room.deck)}
   get toCar(){return len2(this.car.x-this.walker.x,this.car.z-this.walker.z)}
   get boarding(){
     if(this.walker.bench || this.skate || this.agility || this.weighing || this.cometa || this.damas || this.rayuela || this.penalties || this.voyage)return null
@@ -1595,7 +1598,7 @@ export class Simulation {
       if(blink!==this.car.flashing && this.car.flashing!=null)this.event('click',blink?1:0)
       this.car.flashing=blink
     }
-    if(!this.room)this.traffic?.step(dt,this.player,this.car,this.time,this.rider)
+    if(this.exterior)this.traffic?.step(dt,this.player,this.car,this.time,this.rider)
     reverseAssist(this,dt,input)
     if(this.drive && this.view===2)blindSpots(this.car,this.traffic)
     this.navigation(dt)
@@ -1631,7 +1634,7 @@ export class Simulation {
   viewpoint(dt=1/60,aspect=1.78,height=Infinity) {
     this.aspect=aspect
     const camera=this.passenger?passengerView(this,aspect):this.ride?wheelView(this):this.currentView(dt,aspect,height)
-    if(this.room){
+    if(!this.exterior){
       camera.room=this.room
       if(this.roomState)camera.roomState={...this.roomState}
     }

@@ -3,14 +3,17 @@ import { nearest } from './math.js'
 import { connectStreet, walkingPath } from './paseos.js'
 import { vistaBarrio } from './vistas-barrio.js'
 
+// Tramo compartido por los itinerarios de las Tiendas y Plaza Vieja.
+export const pasoReal=[[-188.28,-65.92],[-180.45,-40.06],[-181.74,-32.83]]
+
 // El mural está en Azara. Hay que retroceder hasta el cruce de Real
 // para verlo por encima de los tejados, con sitio para girar hacia el sur.
 export function* paseoJovellanos(city,mural,taberna){
   const barrio='Centro',vistas=city.vistasBarrio?.get(barrio),puga=vistas?.get('CasaPuga')
   if(!puga?.streetWalk || !mural || !taberna)return
-  const carAccess=[-186.12,-26.985],fuente=[-181.74,-32.83]
+  const carAccess=[-186.12,-26.985]
   const real='Calle Real',plaza='Fuente de la plazuela',calle='Calle Jovellanos'
-  const cruce=[-188.28,-65.92],bajada=[-180.45,-40.06]
+  const [cruce,bajada,fuente]=pasoReal
   const esquina=[-188.21,-31.49],acera=[-191.13,-27.77],salida=[-185.271,-29.416]
   if(!vistaBarrio(city,barrio,{...mural,key:'MuralSirena',hour:12.46,carAccess,
     aliases:'Almacenes en la medianera de Azara desde la calle de las Tiendas'}))return

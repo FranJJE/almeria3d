@@ -1,4 +1,5 @@
 import { offset } from './math.js'
+import { pasoReal } from './paseo-jovellanos.js'
 import { walkingPath } from './paseos.js'
 import { vistaBarrio } from './vistas-barrio.js'
 
@@ -15,6 +16,18 @@ function coloraos(city,vistas){
     aliases:['Pingurucho','Mártires de la Libertad','Columna de los Coloraos'],face,access,pitch:-.293,
     hour:12.45,carAccess:plaza.carAccess,streetWalk:{points,edges},continueOnFoot:true}))return
   return vistas.get('Coloraos')
+}
+
+// Los dos recorridos comparten las aceras de Mariana y los pasos de
+// Lectoral Sirvent y Jovellanos. La primera coordenada enlaza con Real.
+export function pasoMariana(mariana){
+  const p=(i,t,d)=>offset(mariana[i].a,d,-t,mariana[i].yaw)
+  return {
+    tiendas:[pasoReal[0],[-196.6,-64.62],[-217.09,-55.47]],
+    esquina:p(0,3.54,2.426),
+    acera:[p(0,9,1.764),p(0,27,1.739),p(0,30.77,1.773),p(1,4,1.692),p(1,11,1.979),p(2,1.281,2.227)],
+    escalera:[[-252.14,-22.33],[-256.66,-28.33],[-259.41,-30.29]]
+  }
 }
 
 export function paseoTiendas(city,vistas){
@@ -37,12 +50,11 @@ export function paseoTiendas(city,vistas){
     [-104.551,-92.202],[-105.091,-90.517])
   ruta.leg('Plaza de las Flores',[-106.369,-89.799],[-106.483,-86.656],[-108.359,-83.12],flores.access)
   ruta.leg('Calle Azara',[-112.41,-74.3],[-133.6,-78.85],[-155.04,-84.25],[-163.11,-90.74])
-  ruta.leg('Calle de las Tiendas',[-188.28,-65.92],[-196.6,-64.62],[-217.09,-55.47])
-  const p=(i,t,d)=>offset(mariana[i].a,d,-t,mariana[i].yaw)
-  ruta.leg('Calle Jovellanos',p(0,3.54,2.426))
-  ruta.leg('Calle Mariana',p(0,9,1.764),p(0,27,1.739),p(0,30.77,1.773),p(1,4,1.692),
-    p(1,11,1.979),p(2,1.281,2.227))
-  ruta.leg('Escalera de Mariana',[-252.14,-22.33],[-256.66,-28.33],[-259.41,-30.29])
+  const {tiendas,esquina,acera,escalera}=pasoMariana(mariana)
+  ruta.leg('Calle de las Tiendas',...tiendas)
+  ruta.leg('Calle Jovellanos',esquina)
+  ruta.leg('Calle Mariana',...acera)
+  ruta.leg('Escalera de Mariana',...escalera)
   ruta.leg('Plaza de la Constitución',...fin.streetWalk.points)
   const {points,edges}=ruta
   inicio.parkWalk=fin.parkWalk={points,edges,activity:'PaseoTiendas',from:'Kiosco Amalia',to:'Plaza Vieja',

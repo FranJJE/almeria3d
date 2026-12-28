@@ -1177,8 +1177,8 @@ function draw(dt,budget,preview=null,loadingSince=null) {
     renderer.setNavigation(atlas.dashboard(sim,software))
     dashboardTime=sim.time
   }
-  if(!sim.room && !preview)huellas.draw(items,sim.huellas)
-  if(!sim.room || preview)car.draw(items,sim.car,cabin,sim.drive&&camera.hideActor,sim.transfer)
+  if(sim.exterior && !preview)huellas.draw(items,sim.huellas)
+  if(sim.exterior || preview)car.draw(items,sim.car,cabin,sim.drive&&camera.hideActor,sim.transfer)
   const context=preview?air.context():null
   if(!preview || context.near || camera.voyage)people.drawPlayer(items,sim,camera)
   if(preview && !context.near)people.drawSports(items,context.sports,camera,sim.time)

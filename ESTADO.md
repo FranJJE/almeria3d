@@ -1,5 +1,11 @@
 # Almería · A tu aire
 
+## Bajo los arcos y sobre la Plaza Vieja · 28 de diciembre de 2026
+
+El [paseo de los soportales](http://127.0.0.1:4173/?real&offline&plan=PaseoSoportales) parte de las Claras en Jovellanos. Entra por Marín, recorre las cuatro galerías y termina en el [Centro de Interpretación Patrimonial](http://127.0.0.1:4173/?real&offline&barrio=Centro&vista=PuertaCIP). Son 288 m en el plano incluido y 193 en el [aproximado](http://127.0.0.1:4173/?local&offline&plan=PaseoSoportales). La guía a pie también conecta la plaza con la fuente de Real en el plano incluido.
+
+En la [recepción](http://127.0.0.1:4173/?real&offline&plan=sala-1015) hay una maqueta del Cable Inglés. El ascensor lleva al [mirador de la tercera planta](http://127.0.0.1:4173/?real&offline&plan=MiradorCIP). La terraza da al reloj del Ayuntamiento y a la Alcazaba. Los prismáticos admiten tres aumentos. Al recuperar una partida guardada arriba se vuelve al portal. [Ver las imágenes](docs/galeria.html#capital).
+
 ## De las dársenas al Museo de Arte · 28 de diciembre de 2026
 
 El [paseo del Preventorio](http://127.0.0.1:4173/?real&offline&plan=PaseoPreventorio) sale de la Intermodal por el vestíbulo. Atraviesa los pasos de la plaza de la Estación y rodea el museo hasta el banco del jardín. La rampa lleva bajo los arcos. Desde allí hay tres escalones hasta la [plaza Carlos Cano](http://127.0.0.1:4173/?real&offline&barrio=Oliveros&vista=CarlosCano) y la acera de Ronda que da a la fuente de la plaza de Barcelona. Son 310 m a pie.

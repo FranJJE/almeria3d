@@ -94,7 +94,7 @@ function galeria(sitio,e,m,d,b,j){
   if(tipo!=='vivienda')return
   const local=e.i===2 && sitio.real
   const mariana=local && x>26 && x<43,hotel=local && x>6 && x<17
-  const cip=sitio.real && e.i===0 && x>38
+  const cip=b.cip
   const puerta=mariana||hotel||cip
   if(puerta){
     const ancho=mariana?2.76:2.23

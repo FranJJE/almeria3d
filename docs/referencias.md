@@ -514,6 +514,12 @@ El [proyecto de rehabilitación en el IAPH](https://repositorio.iaph.es/bitstrea
 
 Los locales toman como referencias el [Centro de Interpretación Patrimonial](https://almeriaciudad.es/cultura/lugares-de-interes/centro-de-interpretacion-patrimonial), el [hotel de la plaza](https://www.turismodealmeria.org/alojamientos/plaza-vieja-hotel-lounge/) y la [apertura de Mariana 14 en 2026](https://www.lavozdealmeria.com/la-foodineta/686654/abre-nuevo-restaurante-plaza-vieja-cocina-viajera-desenfadada-asi-mariana-14.html). Se estiman los huecos, las alturas, las terrazas y el despiece del pavimento. El trazado y los peldaños de los pasajes se ajustan a las cotas del juego. En el plano local se acortan las galerías y los arcos enlazan con las calles disponibles.
 
+### El mirador del Centro de Interpretación Patrimonial
+
+Los planos y las fotografías de [Museos de Almería](https://www.museosalmeria.com/museo/centro-de-interpretacion-patrimonial/) sitúan la recepción, las escaleras, el ascensor y la terraza de la tercera planta. La [ficha de Turismo de Almería](https://www.turismodealmeria.org/congresos/sedes/centro-de-interpretacion-patrimonial/) y la ortofoto PNOA MA del IGN orientan las vistas hacia la plaza y la Alcazaba. El recorrido sigue los ejes de los arcos que ya utiliza el juego y las aceras de Mariana y Jovellanos.
+
+Se han recreado la planta baja y el mirador en L. El ascensor enlaza directamente ambas plantas. Se han adaptado las cotas y los anchos de paso a la galería del juego. La maqueta, la estampa de la muralla, los rótulos y los prismáticos son interpretaciones propias. No se incluyen fotografías ni planos de sala.
+
 ### Por las Tiendas hasta la escalera de Mariana
 
 La banda de mármol de la calle de las Tiendas se ha aproximado a partir de la [ruta gastronómica de Turismo de Almería](https://www.turismodealmeria.org/en/rutas/tour-tastings-in-almeria/) y de la [vista de Santiago en junio de 2026](https://www.lavozdealmeria.com/vivir/el-contador-cofrade/572840/intervencion-urgencia-iglesia-santiago-desplazamiento-tejado.html). Para el cruce entre la calle peatonal, Jovellanos y Mariana se ha usado la [esquina junto a las Claras](https://ovc.catastro.meh.es/OVCServWeb/OVCWcfLibres/OVCFotoFachada.svc/RecuperarFotoFachadaGet?ReferenciaCatastral=7674201WF4777S). El ancho de las aceras, los tonos y las dimensiones de las losas están estimados.
