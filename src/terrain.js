@@ -17,7 +17,7 @@ const [WEST, NORTH, EAST, SOUTH] = EXTENT
 const STEP = 3
 const W = Math.ceil((EAST-WEST)/STEP), H = Math.ceil((SOUTH-NORTH)/STEP)
 
-function coastPolygon(lines) {
+export function coastPolygon(lines) {
   // Coastline ways in OSM face east on this shore, keeping land on the left.
   const key=p=>Math.round(p[0]*10)+','+Math.round(p[1]*10)
   const starts=new Map(), ends=new Map()

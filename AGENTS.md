@@ -9,6 +9,15 @@ Juego de exploración 3D en JavaScript con módulos ES. La documentación y la i
 - `index.html` y `src/main.js` arrancan la aplicación. Edita las fuentes en `src/`. Los generadores y utilidades viven en `tools/`.
 - Conserva las atribuciones de `docs/referencias.md` y `docs/texturas.md`. El mapa comprimido y las texturas de `assets/` están versionados. Evita regenerar la cartografía o los ficheros de datos de gran tamaño al cambiar la lógica del juego. Mantén fuera de Git las fotos de referencia, cachés y credenciales.
 
+## Modelado de Almería capital
+
+- El objetivo es cubrir toda la capital por barrios, incluidas las calles que unen sus zonas características. Consulta el [plan por zonas](docs/capital.md) y [ESTADO.md](ESTADO.md) antes de elegir el siguiente tramo. Comprueba en el juego qué existe ya, también bajo el nombre de un barrio vecino.
+- Empieza por los lugares más reconocibles o con más población o afluencia. Entre ellos, da prioridad a lo que más mejore el paseo y el juego, como completar una calle muy usada, abrir un paso o unir dos visitas. Reserva también trabajo para las zonas menos céntricas.
+- En cada iteración termina un tramo reconocible y jugable. Contrasta su trazado y sus rasgos con las fuentes, anota las interpretaciones en [referencias](docs/referencias.md) y comprueba la llegada, el recorrido de ida y vuelta, las colisiones y las vistas. Revisa los dos planos sin trasladar a ciegas las coordenadas de uno al otro.
+- Actualiza el plan en la misma iteración. Marca solo lo que se pueda visitar y verificar, enlaza el punto de partida y deja anotados los huecos, la prioridad y la siguiente comprobación. Un monumento o una vista no dan por terminado todo el barrio.
+- Cuida la carga del equipo. Comprueba memoria disponible, intercambio y carga antes de los trabajos pesados. Ejecuta las compilaciones, las pruebas con la ciudad completa y las capturas por turnos, con prioridad baja y paralelismo limitado. Si hay presión de memoria, deja que se liberen recursos antes de continuar.
+- Haz un commit por iteración en `master` y publícalo con `npm run publicar` siguiendo [Compilar y entregar](#compilar-y-entregar). Verifica las dos ramas antes de iniciar la siguiente entrega.
+
 ## Convenciones del motor
 
 - Una unidad equivale a un metro. Los tiempos se expresan en segundos, las velocidades en m/s y los ángulos en radianes. X apunta al este, Y hacia arriba y Z al sur. El frente local es −Z. El giro positivo lleva del norte al este. Usa las funciones y matrices por columnas de `src/math.js`.

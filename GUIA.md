@@ -87,7 +87,7 @@ Si has fallado los cinco [penaltis del Mediterráneo](#cinco-penaltis-en-el-medi
 
 ## Paseos por los 34 barrios
 
-En **M → Lugares → Rincones de barrio** tienes una lista ordenada por distancia. Selecciona un rincón para verlo en el mapa, pedir la ruta GPS o ir directamente. En el mapa incluido hay 266 rincones y en el aproximado, 190. Los dos cubren los 34 barrios del juego.
+En **M → Lugares → Rincones de barrio** tienes una lista ordenada por distancia. Selecciona un rincón para verlo en el mapa, pedir la ruta GPS o ir directamente. Los dos planos cubren los 34 barrios del juego. El [plan por zonas](docs/capital.md) indica qué calles puedes recorrer y dónde se está trabajando.
 
 - En el **Centro**, cruza la entrada de la [Escuela de Arte](https://almeria3d.es/?real&offline&barrio=Centro&vista=EscuelaArte) para llegar al claustro. En el mapa incluido puedes salir por la otra puerta a la [plaza de Pablo Cazard](https://almeria3d.es/?real&offline&barrio=Centro&vista=PabloCazard). En los [Refugios](https://almeria3d.es/?real&offline&barrio=Centro&vista=VestibuloRefugios), baja desde la pasarela y sigue las luces bajo el Paseo. Hay una despensa, un quirófano y una salida por General Tamayo.
 - En **La Goleta**, pasa bajo la cola de la [ballena del parque](https://almeria3d.es/?real&offline&barrio=La%20Goleta&vista=Ballena). En **Nueva Andalucía**, prueba el [circuito con Nube](https://almeria3d.es/?real&offline&plan=Agility-Nube) en el parque Gloria Fuertes.

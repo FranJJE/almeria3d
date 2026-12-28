@@ -20,7 +20,8 @@ import { World } from '../src/world.js'
 import { Traffic } from '../src/traffic.js'
 import { riderGap } from '../src/bus-traffic.js'
 import { contact,person,strollerParts,twoWheels,vehicleParts } from '../src/contactos.js'
-import { places } from '../src/almeria.js'
+import { districts, places } from '../src/almeria.js'
+import { leerPlan } from '../docs/capital.js'
 import { distance,along,heading,offset } from '../src/math.js'
 import { districtEntry } from '../src/rincones.js'
 import { playGuitar } from '../src/cuerdas.js'
@@ -39,6 +40,18 @@ const regional=map && inAlmeria(map)
 const verify=(title,fn)=>test(title,{skip:regional?false:'Esta prueba requiere el extracto de Almería'},fn)
 const city=regional?new City(map):null
 const world=city && new World(city,{upload:()=>0,free(){}})
+verify('El plan de la capital cubre los barrios y enlaza cada acceso en su posición real',()=>{
+  const plan=leerPlan(readFileSync(new URL('../docs/capital.md',import.meta.url),'utf8'))
+  assert.deepEqual(new Set(plan.map(f=>f.barrio)),new Set(districts.map(([b])=>b)))
+  assert.equal(new Set(plan.map(f=>f.id)).size,plan.length)
+  for(const f of plan){
+    const key=new URLSearchParams(f.query).get('vista')
+    const lugar=city.vistasBarrio.get(f.barrio)?.get(key)
+    assert.ok(lugar,f.id+' · '+key)
+    assert.deepEqual(lugar.access.map(Math.round),[f.x,f.z],f.id+' · '+f.zona)
+    assert.equal(f.p==='0',f.trabajo==='—',f.id)
+  }
+})
 const game=()=>{
   const traffic=new Traffic(city)
   traffic.quality=1

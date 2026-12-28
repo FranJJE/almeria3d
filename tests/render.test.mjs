@@ -539,6 +539,13 @@ test('pitched roofs finish at the mapped ridge with finite geometry at both leve
   }
 })
 
+test('El mapa de trabajo local sirve el plan sin exponer directorios del proyecto',async()=>{
+  for(const ext of ['html','md','js'])
+    assert.equal((await request('/docs/capital.'+ext)).code,200)
+  for(const url of ['/docs/capital.json','/docs/../AGENTS.md','/.cache/capital.md'])
+    assert.equal((await request(url)).code,404)
+})
+
 test('La galería local sirve sus fotos y el navegador puede solicitar rangos de bytes',async()=>{
   const text=await request('/docs/galeria.html')
   assert.equal(text.code,200)

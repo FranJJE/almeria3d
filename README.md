@@ -258,7 +258,7 @@ node --test tests/animacion.test.mjs tests/render.test.mjs
 | `assets/` | Mapa comprimido y texturas |
 | `docs/` | Capturas, galería, atribuciones y ejemplos de configuración del servidor |
 
-Las convenciones del motor están en [AGENTS.md](AGENTS.md) y el estado del trabajo en [ESTADO.md](ESTADO.md).
+El [plan de modelado por barrios](docs/capital.md) distingue los tramos visitables y los que faltan. Con `npm start` puedes abrir el [mapa de trabajo](http://127.0.0.1:4173/docs/capital.html). Las convenciones del motor están en [AGENTS.md](AGENTS.md) y el historial de avances en [ESTADO.md](ESTADO.md).
 
 ### Publicarlo en tu servidor
 
