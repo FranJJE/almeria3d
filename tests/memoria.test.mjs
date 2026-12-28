@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { Mesh, M } from '../src/mesh.js'
-import { pose } from '../src/math.js'
+import { diff, pose, unit } from '../src/math.js'
 import { World } from '../src/world.js'
 import { registerRoom } from '../src/rooms.js'
 import { LandmarkMesh } from '../src/landmark-mesh.js'
@@ -61,6 +61,25 @@ function example(mesh){
   mesh.floor(0,0,0,42,18,0xab0ee4,M.tile)
   return mesh
 }
+
+test('El color entero conserva los tres canales, también con sombra en el vértice',()=>{
+  const m=new Mesh()
+  for(const ao of [1,.93,0,1.4]){
+    const add=color=>m.vertex([1,2,3],[0,1,0],color,M.granito,0,1,ao)
+    const a=add(0x27abfe),b=add([39,171,254])
+    assert.deepEqual(m.bytes.subarray(a*28,b*28),m.bytes.subarray(b*28,b*28+28))
+    assert.deepEqual([...m.bytes.subarray(a*28+16,a*28+20)],
+      [39,171,254].map(v=>Math.min(255,Math.trunc(v*ao))).concat(255))
+  }
+})
+
+test('Las normales conservan la precisión y el tipo de cada vector',()=>{
+  for(const a of [[0,0,0],[-45.63,23,1.5],[3,4],new Float32Array([1.37,3,7]),new Float64Array([2,4,0])]){
+    const d=Math.hypot(...a)||1,b=[4.3,1.7,-6.8]
+    assert.deepEqual(unit(a),a.map(x=>x/d))
+    assert.deepEqual(diff(a,b),a.map((x,i)=>x-b[i]))
+  }
+})
 
 test('Los modelos con carga diferida conservan los mismos vértices, colores, normales e índices',()=>{
   const direct=example(new Mesh()),plan=example(new LandmarkMesh()).finish(0)

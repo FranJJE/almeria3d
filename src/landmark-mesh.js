@@ -127,7 +127,6 @@ export class LandmarkMesh {
         index=t
       }
     }
-    const color=[0,0,0]
     let next=2048
     while(i<q.length){
       if(out.n>=next){
@@ -137,8 +136,7 @@ export class LandmarkMesh {
       const shape=q[i++]
       if(shape===COPY){copy(q[i++],q[i++]);continue}
       if(shape===MATRIX){out.transform=matrices[matrix++];continue}
-      const style=q[i++],mat=style>>>24
-      color[0]=(style>>>16)&255;color[1]=(style>>>8)&255;color[2]=style&255
+      const style=q[i++],mat=style>>>24,color=style&0xffffff
       if(shape===BOX){
         out.box(q[i++],q[i++],q[i++],q[i++],q[i++],q[i++],color,mat,q[i++])
       }else if(shape===TUBE){
