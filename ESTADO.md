@@ -1,5 +1,11 @@
 # Almería · A tu aire
 
+## El Tagarete, de Ferrocarril a la calle Lima · 28 de diciembre de 2026
+
+El [paseo de 162 m](http://127.0.0.1:4173/?real&offline&plan=PaseoTagarete) sale del taller del 85 y recorre la hilera de palmeras. Desde la [tertulia del Tagarete](http://127.0.0.1:4173/?real&offline&plan=Tagarete) se cruza Locomotora, se pasa junto a las plazas en batería del 13 de Moratín y se llega a los tres arcos de la bodega. [Fotos de Ferrocarril, los bloques y la bodega](docs/galeria.html#capital).
+
+En el [plano aproximado](http://127.0.0.1:4173/?local&offline&plan=PaseoTagarete) son 23 m desde el banco a la acera de enfrente. Se conservan las llegadas antiguas de Lima 57 y de la bodega. Quedan la calle Jaén y la salida hacia las Alpujarras.
+
 ## En autobús al mercado de Los Ángeles · 28 de diciembre de 2026
 
 El [paseo de 221 m](http://127.0.0.1:4173/?real&offline&plan=PaseoAngeles) empieza en la parada 281 de la línea 18, Rambla · Humilladero. La senda bajo los árboles cruza Fernández Caballero, Lopán y Llano Amarillo. Desde la plaza se puede entrar por las dos puertas, recorrer los pasillos bajo los siete lucernarios y [pesar fruta en la balanza](http://127.0.0.1:4173/?real&offline&plan=BalanzaAngeles). Al completar los tres pedidos puedes volver a la parada con el GPS. [Fotos de la parada, la cubierta y el interior](docs/galeria.html#capital).

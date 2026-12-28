@@ -48,6 +48,7 @@ import { vallaFeria } from './valla-feria.js'
 import { recintoConciertos } from './recinto-conciertos.js'
 import { encuentros } from './encuentros.js'
 import { plazaTagarete } from './plaza-tagarete.js'
+import { paseoTagarete } from './moratin.js'
 import { santaRita } from './santa-rita.js'
 import { patioAltamira } from './patio-altamira.js'
 import { llanoAmarillo } from './llano-amarillo.js'
@@ -315,6 +316,8 @@ export class World {
       yield* patioAltamira(this)
       yield
       yield* llanoAmarillo(this)
+      yield
+      yield* paseoTagarete(this)
       yield
     }
     city.fountains=[...(city.plazaEspana?.fountains||[]),...(city.litoral?.fountains||[]),
