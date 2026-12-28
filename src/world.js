@@ -129,6 +129,7 @@ import { LandmarkMesh } from './landmark-mesh.js'
 import { landscape, roadSections, terrainRows } from './ground.js'
 import { linkPortals } from './portales.js'
 import { calleFerrocarril } from './ferrocarril.js'
+import { enlazarJaen } from './calle-jaen.js'
 import { paseo27 } from './neuroeducamos.js'
 import { drawBuilding } from './buildings.js'
 import { drawProp } from './props.js'
@@ -251,6 +252,7 @@ export class World {
     yield
     yield* connectShore(city)
     yield* shoreTrails(this)
+    let ferrocarril
     if(city.survey || city.map.source==='local'){
       if(!city.survey)yield* santaIsabel(this)
       yield
@@ -325,7 +327,7 @@ export class World {
       // Añadir las nuevas puertas al final del directorio para conservar
       // los índices de los locales y sus referencias en las terrazas.
       if(city.survey){
-        yield* calleFerrocarril(city)
+        ferrocarril=yield* calleFerrocarril(city)
         yield
         paseo27(city)
         yield
@@ -372,6 +374,10 @@ export class World {
     yield* connectRestoy(city)
     yield
     yield* paseoVilches(this)
+    yield
+    // El salón tiene ficha nueva. Darla de alta después de las demás
+    // y cerrar aquí la red peatonal común de Ferrocarril y Jaén.
+    if(ferrocarril)yield* enlazarJaen(city,ferrocarril)
     yield
     yield [78,'Marcando los aparcamientos…']
     yield* addBays(city)

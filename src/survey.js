@@ -606,6 +606,11 @@ export function* surveyRoads(map){
     if(road.name==='Calle Ferrocarril' && road.oneway && road.lanes===1 &&
       distance(road.points[0],[1132.04,634.62])<.1 && distance(road.points.at(-1),[986.69,596.54])<.1)
       return {...road,width:4.28}
+    // Frente a Play, la cebra de Lima acababa contra la pared. El tramo
+    // de dos carriles empieza al otro lado de Jaén y conserva su ancho.
+    if(road.name==='Calle Lima' && road.oneway && road.lanes===1 &&
+      distance(road.points[0],[1057.49,580.12])<.1 && distance(road.points.at(-1),[1127.12,596.88])<.1)
+      return {...road,width:4.56}
     // Bajo el arco del Diezmo sólo cabe un coche. El ancho genérico de
     // seis metros mandaba a los vehículos por las dos jambas de piedra.
     if(road.name==='Calle Padio del Diezmo')return {...road,name:'Patio del Diezmo',width:3.58}
