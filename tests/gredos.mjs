@@ -150,6 +150,10 @@ export function checkGredos(check,plan,city,world){
     assert.ok(casas.length>=(city.survey?9:1))
     const m=new Mesh()
     for(const b of casas)for(const detalle of [true,false]){
+      if(b.siracusa){
+        const nivel=city.land.base(b.cx,b.cz)+b.height
+        assert.ok(!b.datum && Math.abs(nivel-city.land.base(...b.siracusa.acera)-b.siracusa.alto)<.01)
+      }
       m.clear()
       drawBuilding(m,b,city,detalle)
       assert.ok(m.n>50)

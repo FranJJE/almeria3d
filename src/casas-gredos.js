@@ -222,8 +222,9 @@ function rocio(m,b,city,detalle){
 
 // Tras la esquina de Rocío se suceden tres casas encaladas. La
 // coronación sigue la acera de Siracusa y no la cota del patio alto.
-function siracusa(m,b,city,detalle){
-  const {lado,u,n}=b.siracusa
+function siracusa(m,parcela,city,detalle){
+  const {lado,u,n,acera,alto}=parcela.siracusa
+  const b={...parcela,datum:acera,height:alto}
   const zocalo=n===30?0x876b55:0xd9b088,fondo=n===28?0xe9b688:0xfff9e9
   return volumen(m,b,city,cal,({i,w,low,base,wall})=>{
     wall()
@@ -374,11 +375,13 @@ export function* casasGredos(world){
   for(const [x,z,len,lado,u,n,desde,coche] of fila){
     const b=casa(x,z,len)
     if(!b)continue
-    const {x:cx,z:cz}=frente(contorno(b),lado)
-    b.datum=[cx,cz]
+    const {x:cx,z:cz}=frente(contorno(b),lado),acera=[cx,cz],alto=6.343
+    // datum en la parcela identifica una planta sobre otro edificio.
+    // Esta casa se apoya en el suelo. Convertir la altura al centro
+    // de la finca y usar la referencia de la acera sólo al dibujar.
     b.modelo=siracusa
-    b.height=6.343
-    b.siracusa={lado,u,n}
+    b.height=alto+city.land.base(...acera)-city.land.base(b.cx,b.cz)
+    b.siracusa={lado,u,n,acera,alto}
     acceso(city,b,lado,String(n),u,'Virgen de Siracusa',desde,coche)
     yield
   }
