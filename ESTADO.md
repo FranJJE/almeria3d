@@ -1,5 +1,11 @@
 # Almería · A tu aire
 
+## Del banco de lectura a la fuente de Oliveros · 28 de diciembre de 2026
+
+El [paseo de 247 m](http://127.0.0.1:4173/?real&offline&plan=PaseoOliveros) cruza Hermanos Machado frente a la biblioteca, pasa bajo los ficus de Nuevos Ministerios y baja por Rafael Alberti. Se puede [tomar café en el Lubrín](http://127.0.0.1:4173/?real&offline&plan=CafeLubrin), entrar en la plaza por el lado de Santa Teresa y rodear el surtidor hasta los columpios. [Fotos de las oficinas, el café y el parque](docs/galeria.html#capital).
+
+El [plano aproximado](http://127.0.0.1:4173/?local&offline&plan=PaseoOliveros) pasa por Núñez de Balboa y Juan Lirola en 297 m. El [paseo anterior desde Diputación](http://127.0.0.1:4173/?real&offline&plan=PaseoVillaespesa) conserva su escalera, la rampa y la llegada al vestíbulo. Falta continuar hacia la Rambla por Canónigo Molina Alonso.
+
 ## El Tagarete, de Ferrocarril a la calle Lima · 28 de diciembre de 2026
 
 El [paseo de 162 m](http://127.0.0.1:4173/?real&offline&plan=PaseoTagarete) sale del taller del 85 y recorre la hilera de palmeras. Desde la [tertulia del Tagarete](http://127.0.0.1:4173/?real&offline&plan=Tagarete) se cruza Locomotora, se pasa junto a las plazas en batería del 13 de Moratín y se llega a los tres arcos de la bodega. [Fotos de Ferrocarril, los bloques y la bodega](docs/galeria.html#capital).

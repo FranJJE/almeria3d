@@ -8,7 +8,9 @@ const cubiertas={
   cepa:[1366.83,-3764.76,.054,5,9,9.127,9.134],
   conforama:[1760.71,-3162.58,.059,1,3,18.212,5.047],
   cemar:[1760.44,-3067.27,.059,2,7,17.221,14.653],
-  olula:[1450.73,435.53,-.225,1,11,15.791,3.994]
+  olula:[1450.73,435.53,-.225,1,11,15.791,3.994],
+  // Una hilera sobre cada ala. El salón entre ambas queda al descubierto.
+  machado:[274.13,514.21,-.223,2,9,37.88,3.865]
 }
 
 function clima(m,x,z){
@@ -28,7 +30,7 @@ export function cubiertaComercial(m,b,p,alto,detalle){
     m.at(pose(x,alto,z,yaw),()=>m.box(0,.141,-.064,w,.326,.136,0x939c9e,M.metal,false))
   }
   const [x,z,a,n,t,dx,dz]=plano
-  const solar=recinto==='olula',lucernario=recinto==='cepa'
+  const solar=recinto==='olula' || recinto==='machado',lucernario=recinto==='cepa'
   m.at(pose(x,alto,z,a),()=>{
     for(let i=0;i<n;i++)for(let j=0;j<t;j++){
       const u=(i-(n-1)/2)*dx,v=(j-(t-1)/2)*dz
@@ -44,7 +46,9 @@ export function cubiertaComercial(m,b,p,alto,detalle){
         m.floor(u,.346,v,w-.114,d-.113,lucernario?0xd4e1df:0x647882,M.window)
       }
     }
-    if(solar){
+    if(recinto==='machado'){
+      for(const u of [-5.064,0,5.064])clima(m,u,15.214)
+    }else if(solar){
       for(const v of [-10.138,-4.225,7.043])clima(m,-12.664,v)
     }else if(!lucernario){
       for(const v of [-6.19,-1.23,7.426,12.618])clima(m,-16.381,v)
