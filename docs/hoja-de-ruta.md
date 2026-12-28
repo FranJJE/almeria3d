@@ -18,6 +18,14 @@ Las casillas recogen trabajo comprobable. Al cerrar una, anotar en el [registro]
 
 ## 1. Rendimiento
 
+### Estado al 28 de diciembre de 2026
+
+| Comprobación | Resultado | Qué falta |
+| --- | --- | --- |
+| [Memoria al volver al mismo sitio](#santa-rita-la-plaza-del-zapillo-y-el-patio-de-altamira) | En WebGL, 40,85 MiB menos de búferes de JavaScript y 8,02 MiB menos de mallas. Ambas cifras se estabilizaron tras dos vueltas. | Contrastar el consumo total en un teléfono físico. |
+| [Entrada en la partida](#primera-imagen-del-html-por-software) | La pausa más larga durante la primera llegada al Anexo por software bajó de 355 a 96 ms. | Reducir la espera total y las pausas de más de 50 ms, también [en la web con caché](#entrada-con-los-cambios-de-texturas-y-modelos). |
+| [Partidas de 30 segundos](#dibujo-por-software-en-la-pista-del-anexo) | En el Anexo por software, la mediana subió de 26,7 a 28,9 fps. En el Paseo Marítimo, WebGL sostuvo 30 fps de media con pantalla táctil emulada. | Probar el mismo recorrido en el móvil y revisar [la calidad automática](#14-ajustar-la-calidad-automática) en escenas exigentes. |
+
 ### 1.1. Evitar tirones en movimiento
 
 - [x] Repetir trayectos sobre la cartografía incluida. Separar el coste de preparar calles, edificios, horizonte y reflejos del tiempo de dibujar el fotograma.
@@ -92,8 +100,11 @@ En **Almeria-fluidez.html**, abrir la pausa al regresar de cada vuelta y anotar 
 ### 1.3. Entrar antes en la partida
 
 - [x] Medir el tiempo hasta que se puede mover el personaje en la primera apertura y al repetir con caché. Separar descarga, lectura del mapa, texturas, construcción de la ciudad y primera vista.
-- [ ] Dividir las etapas de arranque que bloqueen el hilo más de 50 ms. Dar prioridad a lo visible desde la posición inicial o recuperada.
+- [x] Repartir la construcción de calles, pendientes, manzanas y recintos. Dar prioridad al suelo y a lo visible desde la posición inicial o recuperada.
+- [x] Aislar el primer paso de simulación y dibujo por software en [la pista del Anexo](#dibujo-por-software-en-la-pista-del-anexo) y comprobar el resultado al abrir el HTML.
 - [x] Validar el HTML portátil y la versión web, el mapa incluido y el plano aproximado. Comprobar que se puede actuar en cuanto desaparece la pantalla de carga.
+- [ ] Seguir reduciendo los bloqueos de más de 50 ms. Medir por separado la lectura del mapa, el trabajo de los generadores y la primera vista, con el navegador en frío y con caché.
+- [ ] Probar la preparación de la ortofoto por partes y medir el primer dibujo tras retirar la pantalla de carga. Descartar cambios que retrasen la respuesta al primer movimiento.
 
 Para medir la entrada, usar un perfil nuevo del navegador y abrir dos veces la misma dirección con `?real&offline&inicio`. Mantener pulsada **W** en cuanto desaparezca la pantalla de carga. Apuntar cuándo desaparece y cuándo el contador llega al primer metro. En coche, anotar cuándo el velocímetro deja el cero. Alternar el orden de las versiones entre pasadas. Repetir con `?local&offline&inicio` y comprobar aparte la recuperación de una partida.
 
@@ -290,3 +301,76 @@ Se repitieron tres parejas con `7188974` antes de incorporar más barrios. Se co
 El portátil tardó unos 0,9 s menos en la primera apertura. La web tardó 0,23 s más en la primera y 0,15 s más al repetir, aunque las pausas de la primera vista se redujeron casi a la mitad. Una pareja adicional de control al terminar dio 13,33 y 12,22 s para la web anterior. La variación entre pasadas supera la diferencia entre versiones. Sigue abierto el objetivo de reducir la espera en la web y los bloqueos de más de 50 ms.
 
 Al repetir las [dos vueltas en Chromium](#dos-vueltas-sin-reiniciar) con `7188974`, las 23 capturas coincidieron píxel a píxel con `7b72636`. En ambos regresos se midieron 177,56 MiB de búferes de JavaScript y 232,08 MiB de mallas, con un pico de 245,19 MiB de mallas. Son **40,76 MiB menos de búferes y 8,02 MiB menos de mallas** que al principio de esta fase. Los objetos de JavaScript ocuparon 187,60 MiB al terminar la segunda vuelta. Tras pasar al plano aproximado, ninguna de las referencias débiles vigiladas seguía apuntando al escenario anterior.
+
+#### Santa Rita, la plaza del Zapillo y el patio de Altamira
+
+Se compararon `a4b25de` y `468fc48` con los mismos barrios. Las 10.192 vías preparadas conservaron sus 71.207 puntos. En Chromium se repitieron las dos vueltas y después se visitaron nueve rincones de los tres barrios. Al final se cambió al plano aproximado, se entró en la sala del piano y se volvió a la calle. Las **34 capturas de cada motor** coincidieron píxel a píxel con su referencia.
+
+| Memoria en Chromium al regresar de la segunda vuelta | Publicada (MiB) | Optimizada (MiB) |
+| --- | ---: | ---: |
+| Búferes de JavaScript en WebGL 2 | 218,74 | 177,89 |
+| Mallas en WebGL 2 | 240,30 | 232,28 |
+| Pico de mallas en WebGL 2 durante las dos vueltas | 253,41 | 245,39 |
+| Búferes de JavaScript en el modo por software | 506,30 | 462,60 |
+
+En la versión optimizada, los búferes y las mallas ocuparon lo mismo en ambos regresos. Al cambiar de plano se liberaron las nueve referencias al escenario anterior que se vigilaban en cada motor. En Node, preparar el mapa incluido aún dejó tres pasos de más de 50 ms en el escenario, con un máximo de 65 ms. En el plano aproximado ninguno de los tres generadores superó 50 ms.
+
+En el Paseo Marítimo se midieron 30 segundos de juego por versión con `?real&offline&lugar=4&vista=PatineteMar`, a las 17:10, con tráfico y límite de 30 fps. Se usó Chromium con pantalla táctil emulada de 812 × 375, densidad doble y gráfica Intel integrada. En las tres partidas Automático terminó en Fluido a 1357 × 627. Sigue pendiente la prueba en un teléfono físico.
+
+| WebGL 2 | fps | p95 (ms) | Máximo (ms) | Intervalos de más de 50 ms |
+| --- | ---: | ---: | ---: | ---: |
+| `468fc48` | 30,0 | 36,8 | 54,7 | 9 de 900 |
+| `8ff87cf` | 30,0 | 35,4 | 55,7 | 12 de 900 |
+| `0296c77` | 30,0 | 36,4 | 55,4 | 11 de 900 |
+
+**Recuperación sin conexión.** En algunas aperturas del archivo local, Chromium devolvió vacío el almacenamiento persistente. El fallo también apareció en una página de prueba sin el juego. Desde `312eff8`, el HTML portátil conserva un respaldo de la posición en la pestaña. Se probó la recuperación tras andar un metro y forzar ese fallo de lectura. El guardado permanente tiene prioridad si existe y es necesario para recuperar la partida tras cerrar la pestaña. La web sigue usando solo el guardado permanente.
+
+#### Dibujo por software en la pista del Anexo
+
+En `58841cb`, cada cámara lee una vez por objeto la matriz que transforma sus vértices. Se alternaron ambas formas de dibujar cada escena en Chromium a 477 × 268. En diez vistas de la L1, la media de dibujo pasó de 35,0 a 31,8 ms. En doce vistas del Anexo pasó de 45,7 a 40,2 ms. La resolución, el detalle y los píxeles se mantuvieron.
+
+Para comprobar la partida en movimiento se compararon la versión publicada (`a4b25de`), los cambios de matrices y retrovisores (`8ff87cf`), el ajuste del reloj del dibujo (`96332f6`) y la primera imagen por etapas (`0296c77`) en la pista de los 100 metros a las 18:30, con tráfico. Se fijó Chromium a un solo núcleo porque al alternar entre núcleos de rendimiento y eficiencia cambiaba mucho el número de intervalos largos.
+
+**Recorrido de 900 pasos.** Se detuvo el bucle del navegador, se reinició el tráfico y se cambió una vez la cámara. Tras dos dibujos con el escenario completo, se avanzó la simulación en pasos de 1/30 s con 3 ms de presupuesto para preparar la ciudad. Después de 24 pasos en reposo, se repitió esta secuencia hasta completar 900 pasos. Se avanzó durante 81 pasos, se cambió de cámara, se esperaron dos pasos, se fue a la izquierda durante 33 y a la derecha durante 42 y se descansó durante 91. Se midió el tiempo de simular, preparar y dibujar cada paso. Quedan fuera las esperas del navegador y la actualización de la interfaz.
+
+| Versión | Media (ms) | Mediana (ms) | p95 (ms) | p99 (ms) | Máximo (ms) | Más de 33,3 ms | Más de 50 ms |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `a4b25de` | 34,07 | 32,5 | 43,5 | 55,2 | 208,3 | 305 | 11 |
+| `8ff87cf` | 31,59 | 30,1 | 41,0 | 51,6 | 145,5 | 175 | 12 |
+| `96332f6` | 31,78 | 30,4 | 41,5 | 49,1 | 66,7 | 188 | 9 |
+| `0296c77` | 31,76 | 30,4 | 41,9 | 49,2 | 66,7 | 185 | 8 |
+
+Las 900 posiciones y las seis capturas coincidieron en las cuatro versiones. Frente a la publicada, el número de triángulos varió en cinco pasos con `8ff87cf` y en tres con cada una de las dos últimas versiones mientras se completaba el escenario. La cola quedó vacía al final. Se descartó la primera serie de mediciones porque sustituir las funciones de dibujo justo antes de cronometrarlas hacía que Chromium volviera a optimizarlas. En la tabla se usaron puntos de medida instalados desde el arranque.
+
+**Primera persona a pie.** Durante 70 pasos a pie se actualizaban 18 veces los espejos del coche aparcado, aunque la carrocería exterior no los utilizaba. Desde `8ff87cf` se actualizan solo cuando se dibuja la cabina. El primer cambio de cámara pasó de 208,3 ms en la referencia a 49,0 ms en `0296c77`. Se comprobaron también siete vistas en cada motor, a pie, al volante, en marcha atrás, desde el exterior y en el garaje. Todas las capturas coincidieron con las de la versión publicada. Se mantuvieron los reflejos de la pintura, los retrovisores y la cámara trasera al conducir.
+
+**Primer paso de la simulación.** En la imagen inicial el tiempo vale cero. Al pasar a una fracción de segundo, V8 cambiaba la representación del reloj y volvía a optimizar el dibujo. En `96332f6` se prepara ese campo para números de coma flotante desde el principio. En tres aperturas por variante, el primer paso tardó 145,5, 139,0 y 135,2 ms antes del ajuste y 52,8, 53,6 y 55,8 ms después. La mediana bajó de 139,0 a 53,6 ms. La simulación y las animaciones conservan el mismo reloj.
+
+**Partidas de 30 segundos.** Se abrió el HTML de diagnóstico con `?real&offline&cpu&lugar=36&vista=Cien`, Fluido y Ahorro a 30 fps en una ventana de 640 × 360. La resolución interna fue de 477 × 268. Tras cambiar de cámara y hacer una foto, se activó el medidor. En cada partida se repitió tres veces la secuencia de avanzar 2,7 s, cambiar de vista, ir a la izquierda 1,1 s y a la derecha 1,4 s y descansar 2 s. El tiempo restante se pasó en la pista. Los controles se enviaron en tiempo real, así que las posiciones variaron un poco.
+
+Medianas de tres partidas por versión en el mismo núcleo. Se alternaron las dos primeras versiones y se repitió la prueba al ajustar los retrovisores y al terminar los cambios de carga. Se excluyeron dos ejecuciones cuyos procesos se solaparon.
+
+| Versión | fps | p95 (ms) | p99 (ms) | Máximo (ms) | Intervalos de más de 50 ms |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `a4b25de` | 26,7 | 44,9 | 55,6 | 209,1 | 15 |
+| `58841cb` | 27,8 | 42,8 | 60,2 | 157,9 | 14 |
+| `8ff87cf` | 28,8 | 41,0 | 55,9 | 75,2 | 10 |
+| `0296c77` | 28,9 | 40,9 | 53,9 | 74,5 | 12 |
+
+El cambio de matrices mejoró los fps y el p95, pero empeoró el p99. Al evitar dibujar los retrovisores a pie se redujeron las pausas largas. La mediana de intervalos de más de 50 ms pasó de 15 a 10 y terminó en 12. Las tres partidas de `0296c77` dieron 28,9, 29,0 y 28,9 fps. El medidor se activa desde la pausa una vez iniciada la partida y no recoge el primer paso de simulación. Por software aún no se alcanzan los 30 fps en esta escena. Al revisar [la calidad automática](#14-ajustar-la-calidad-automática), comprobar también el ritmo de presentación de las imágenes cuando el dibujo tarda cerca de 33 ms.
+
+#### Primera imagen del HTML por software
+
+Se compararon `96332f6` y `0296c77` en la copia portátil sin conexión, con el mismo núcleo, mapa, calidad y resolución. Se abrió `?real&offline&inicio&cpu&lugar=36&vista=Cien` dos veces y `?real&offline&inicio&cpu&lugar=30&coche&vista=Conductor` una vez por versión. Se mantuvo **W** desde que desapareció la pantalla de carga. La pausa máxima recoge la tarea más larga del navegador desde el aviso de llegada hasta que se pudo jugar. El primer dibujo jugable se mide a partir de ese momento, igual que el primer metro o el cambio del velocímetro.
+
+| Apertura | Hasta poder jugar (s) | Pausa máxima durante la llegada (ms) | Primer dibujo jugable (ms) | Primer metro o aceleración (ms) |
+| --- | ---: | ---: | ---: | ---: |
+| Anexo, primera | 13,49 → 13,44 | 355 → 96 | 133,5 → 122,8 | 404 → 410 |
+| Anexo, repetida | 12,16 → 12,53 | 387 → 66 | 134,6 → 139,2 | 448 → 398 |
+| Carrefour, al volante | 13,47 → 13,71 | 343 → 89 | 117,7 → 114,2 | 190 → 190 |
+
+En `0296c77` el motor cede el hilo entre objetos antes de mostrar la primera imagen. Dibuja las transparencias al final y conserva la resolución elegida. Al cambiar la pantalla de 477 × 268 a 268 × 477 en mitad de la carga, se descartó la imagen parcial y se presentó la vertical completa antes de jugar. Las pausas se acortaron en las tres aperturas. La espera total varió en ambos sentidos y el primer dibujo jugable aún superó 100 ms. La mejora del reloj medida en la pista con dos dibujos previos fue mucho menor al abrir el archivo.
+
+**Ortofoto del horizonte.** El motor por software lee el lienzo del mosaico directamente. Así evita un segundo lienzo de 2048 × 2048, equivalente a 16 MiB de píxeles RGBA. Los 4.194.304 píxeles coincidieron en tres comparaciones. Se descartó mantener los cuatro JPEG como `ImageBitmap` porque en las pruebas la composición del fondo llegó a retrasarse hasta después de empezar a jugar. La lectura del lienzo todavía puede superar 50 ms.
+
+**Comprobación de `0296c77`.** Se generaron la web, el HTML portátil y la copia con medidor. Con Node.js 22.23.2, `npm test` superó las 1.787 pruebas sin omisiones, incluidas las que necesitan la cartografía comprimida.
