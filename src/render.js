@@ -196,14 +196,49 @@ function allocateAtlas(gl,size,count){
 function putLayer(gl,i,size,data){
   gl.texSubImage3D(gl.TEXTURE_2D_ARRAY,0,0,0,i,size,size,1,gl.RGBA,gl.UNSIGNED_BYTE,data)
 }
-// Decoding from the file's bytes runs off the main thread. The picture is
-// still copied through the canvas below, which clears the colour of fully
-// transparent pixels. Leaf edges depend on that when they are filtered.
+// WebP simple contiene una imagen VP8 sin canal alfa. Los contenedores
+// extendidos y sin pérdida pueden llevar transparencias.
+export function opaqueWebP(bytes){
+  return String.fromCharCode(...bytes.subarray(0,4))==='RIFF' &&
+    String.fromCharCode(...bytes.subarray(8,16))==='WEBPVP8 '
+}
 const embeddedImage='data:image/webp;base64,'
 async function decoded(url,retrying){
   const bytes=typeof url==='string' && url.startsWith(embeddedImage)?
-    bytesFromBase64(url.slice(embeddedImage.length)):await download(url,{retrying})
-  return createImageBitmap(new Blob([bytes]))
+    bytesFromBase64(url.slice(embeddedImage.length)):new Uint8Array(await download(url,{retrying}))
+  return {image:await createImageBitmap(new Blob([bytes])),opaque:opaqueWebP(bytes)}
+}
+
+// Probar una sola vez cada tipo de fuente. Algunos controladores aceptan
+// los bytes de una capa, pero rechazan el lienzo o el ImageBitmap.
+export function layerWriter(gl,g,size){
+  const supports={}
+  const direct=(i,source,kind)=>{
+    if(!gl || supports[kind]===false)return false
+    try{putLayer(gl,i,size,source)}
+    catch(error){
+      if(!(error instanceof TypeError))throw error
+      supports[kind]=false
+      return false
+    }
+    if(supports[kind]===undefined){
+      const error=gl.getError()
+      if(error===gl.OUT_OF_MEMORY || error===gl.CONTEXT_LOST_WEBGL)throw new Error('No hay memoria gráfica para las texturas.')
+      supports[kind]=error===gl.NO_ERROR
+    }
+    return supports[kind]
+  }
+  return (i,img,opaque)=>{
+    if(opaque && img.width===size && img.height===size && direct(i,img,'bitmap'))return
+    // El lienzo ajusta el tamaño y elimina el color de los píxeles
+    // transparentes. El filtrado de los bordes de las hojas lo necesita.
+    g.clearRect(0,0,size,size)
+    g.drawImage(img,0,0,size,size)
+    if(direct(i,g.canvas,'canvas'))return
+    const data=g.getImageData(0,0,size,size).data
+    if(gl)putLayer(gl,i,size,data)
+    else return data
+  }
 }
 export async function loadSurfaces(asset,size=1024,progress=()=>{},gl=null,retrying) {
   async function load(name,reload=false) {
@@ -232,6 +267,7 @@ export async function loadSurfaces(asset,size=1024,progress=()=>{},gl=null,retry
   // complete RGBA atlas never needs to live in JavaScript memory.
   const atlas=gl?allocateAtlas(gl,size,textures.length):null
   const layers=gl?null:new Array(textures.length)
+  const write=layerWriter(gl,g,size)
   let next=0,done=0,failed=false
   async function fill(){
     while(!failed && next<textures.length){
@@ -240,14 +276,12 @@ export async function loadSurfaces(asset,size=1024,progress=()=>{},gl=null,retry
         if(err instanceof DownloadError && globalThis.ALMERIA_MAP_URL)throw err
         return null
       }):null
-      const img=picture||await load(textures[i])
-      if(failed){picture?.close();return}
-      g.clearRect(0,0,size,size)
-      g.drawImage(img,0,0,size,size)
-      picture?.close()
-      const data=g.getImageData(0,0,size,size).data
-      if(gl)putLayer(gl,i,size,data)
-      else layers[i]=data
+      const img=picture?.image||await load(textures[i])
+      try{
+        if(failed)return
+        const data=write(i,img,picture?.opaque)
+        if(layers)layers[i]=data
+      }finally{picture?.image.close()}
       progress(++done,textures.length)
     }
   }
