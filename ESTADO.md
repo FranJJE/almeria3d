@@ -1,5 +1,21 @@
 # Almería · A tu aire
 
+## Del Museo a la galería de Altamira · 28 de diciembre de 2026
+
+El [paseo de Altamira](http://127.0.0.1:4173/?real&offline&plan=PaseoAltamira) recorre 231 m desde la plaza del Museo hasta la calle Doctor Gregorio Marañón. Baja los peldaños, sigue Azorín y cruza frente a [Los Pacos](http://127.0.0.1:4173/?real&offline&plan=CafePacos). Después de la terraza, el ábaco de colores anuncia la llegada al centro comercial. El acceso desde Ronda lleva al [patio de las palmeras](http://127.0.0.1:4173/?real&offline&barrio=Altamira&vista=PatioAltamira). Hay un banco bajo el voladizo y carteles que identifican las dos salidas.
+
+El [plano aproximado](http://127.0.0.1:4173/?local&offline&plan=PaseoAltamira) permite cruzar el patio en 19 m desde el luminoso hasta Juan de la Cosa. Queda por detallar el resto de la manzana hacia Hermanos Pinzón. [Fotos del juego](docs/galeria.html#capital).
+
+## De San Pío X a la plaza del Zapillo · 28 de diciembre de 2026
+
+El [paseo de Tejar](http://127.0.0.1:4173/?real&offline&plan=PaseoTejar) lleva en 89 m del atrio al banco de la plaza por los pasos de Manuel Sánchez y Villaricos. La cubierta de San Pío X se abre en abanico desde el lucernario. En la plaza se puede [desayunar churros](http://127.0.0.1:4173/?real&offline&plan=ChurrosZapillo), rodear el recinto infantil y salir por el buzón junto a la parada. La [galería](docs/galeria.html#capital) permite ver el recorrido antes de jugar.
+
+El [plano aproximado](http://127.0.0.1:4173/?local&offline&plan=PaseoTejar) condensa el paseo en 28 m, con un único cruce y un puesto. En la cartografía incluida se han ajustado los dos cruces de Tejar y el acceso a la refresquería. El punto de partida de la misión de aparcamiento se conserva en ambos planos. Falta conectar la parada con la playa por Isla Cristina.
+
+## Santa Rita y Santos Zárate · 28 de diciembre de 2026
+
+El [paseo de Santa Rita](http://127.0.0.1:4173/?real&offline&plan=PaseoSantaRita) recorre 53 m entre el quiosco y el banco de la plaza triangular. La [confitería del número 1](http://127.0.0.1:4173/?real&offline&buscar=Confiter%C3%ADa%20Santa%20Rita) conserva el destino de las partidas antiguas, ahora frente al acceso bajo el toldo curvo. Se puede [tomar un café](http://127.0.0.1:4173/?real&offline&plan=CafeRita) y volver por el paso de Santos Zárate. En el [plano aproximado](http://127.0.0.1:4173/?local&offline&plan=PaseoSantaRita) se accede por un pasaje sin tráfico. Las [capturas de la plaza](docs/galeria.html#capital) muestran la esquina, el escaparate de noche y la terraza. En C01 quedan los portales de Alcalde Muñoz entre las dos plazas.
+
 ## Plan de modelado de la capital · 28 de diciembre de 2026
 
 El [plan por zonas](docs/capital.md) parte de 76 recorridos de trabajo repartidos entre los 34 barrios del menú. Cada fila separa lo visitable de la siguiente intervención. El [mapa de trabajo](http://127.0.0.1:4173/docs/capital.html) lee esa misma tabla con `npm start`, admite búsquedas, filtra por prioridad y abre el acceso en el juego. La prueba de `tests/extract.test.mjs` comprueba las claves de barrio y vista y la posición de cada llegada.

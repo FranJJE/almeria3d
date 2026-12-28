@@ -532,6 +532,29 @@ function calzadaReal(roads){
     {...r,...calzada,width:3.397,points:p.slice(35)})
 }
 
+// En Tejar, el eje del extracto deja apenas 1,6 m hasta los pares y
+// casi 8 m al otro lado. Desplazar cada cruce en las dos vías que lo
+// comparten. Los tres tramos son de un carril y conservan sus sentidos.
+function acerasTejar(roads){
+  const una=r=>r.oneway && r.lanes===1 && r.width===6
+  const sur=[1364.64,1507.11],norte=[1378.85,1462.33]
+  const t=roads.find(r=>r.name==='Calle Tejar' && una(r) && r.points.length===11 &&
+    distance(r.points[0],sur)<.08 && distance(r.points[1],norte)<.08)
+  const m=roads.find(r=>r.name==='Calle Manuel Sánchez' && una(r) && r.points.length===2 &&
+    distance(r.points[0],norte)<.08)
+  const v=roads.find(r=>r.name==='Calle Villaricos' && una(r) && r.points.length===10 &&
+    distance(r.points[7],sur)<.08)
+  if(!t || !m || !v)return
+  const a=[1362.255,1504.94],b=[1375.826,1460.755]
+  const paso=(r,points,width)=>({...r,points,width,tejar:true,kerbs:[-1,-1]})
+  roads[roads.indexOf(m)]=paso(m,[b,m.points[1]],3.342)
+  // Los tramos consecutivos siguen en el mismo orden para mantener
+  // los identificadores de los arcos que usa la partida.
+  roads.splice(roads.indexOf(v),1,{...v,points:v.points.slice(0,7)},
+    paso(v,[v.points[6],a,v.points[8]],3.338),{...v,points:v.points.slice(8)})
+  roads.splice(roads.indexOf(t),1,paso(t,[a,b,t.points[2]],3.322),{...t,points:t.points.slice(2)})
+}
+
 // Preserve the original point IDs at both ends of each section. The two
 // cycle tracks turn around the Trivium plinths, clear of the façades.
 export function* surveyRoads(map){
@@ -737,7 +760,7 @@ export function* surveyRoads(map){
   }
   // Algunos ajustes dividen una vía en varias. El siguiente necesita
   // ver el resultado del anterior, también al reanudar la carga.
-  for(const apply of [bocacallesPaseo,acerasLachambre,salidaPorLachambre,salidaDiputacion,
+  for(const apply of [bocacallesPaseo,acerasLachambre,acerasTejar,salidaPorLachambre,salidaDiputacion,
     salidaRueda,pasoPavia,callesChanca,callesJardin,plataformaLeonardo,salidasPurchena,
     acerasSantiago,juntoAlConvento,calleValente,calzadaReal,callesSebastian,calleManuelLuque,callesAlmanzor]){
     yield

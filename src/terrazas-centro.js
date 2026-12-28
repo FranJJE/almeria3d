@@ -1,7 +1,21 @@
+import { breakfast } from './churreria.js'
 import { M } from './mesh.js'
 import { offset, pose } from './math.js'
 import { cafePair, parasol, table } from './merenderos.js'
 import { freeTable } from './terraza.js'
+
+// La mesa se nivela a la altura de sus patas, dejando el lado de salida
+// en la franja peatonal. El plato y los bocados se comparten con Santiago.
+export function desayuno({m,p,y,a,h,city,rect},u,v,ang,caliza=0xd4c4ae){
+  const nivel=h(u,v)+.073
+  m.at(pose(u,nivel,v,ang),()=>{
+    m.box(0,-.148,0,1.51,.296,2.24,caliza,M.paving)
+    breakfast(m,false)
+  })
+  city.addStep(...p(u,v),1.51,2.24,a+ang,y+nivel)
+  rect(u,v,.943,2.041,1.05,ang)
+  return freeTable(city,p(u,v),y+nivel,a+ang,{order:'churros'})
+}
 
 export function barril(m,x,z,roble,laton){
   m.loft([[-.177,.262,.262,x,z],[.547,.351,.351,x,z],

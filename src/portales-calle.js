@@ -31,6 +31,8 @@ const posiciones=[
   [1257.68,536.49,'7',1250.1,537.44],[1218.09,931.92,'28',1240.87,926.91],
   [2061.45,889.01,'20',2059.99,879.81],[2092.88,885.62,'22',2091.29,875.68],
   [2273.28,979.92,'115',2290,964.58],[1889.72,-417.35,'135',1886.85,-404.89],
+  // El 6 de Tejar tiene acceso por Abrucena. Conservar su portal al centrar el carril.
+  [1382.945,1489.365,'6',1391.59,1497.06,'Calle Tejar'],
   // Norte y naves industriales
   [1706.95,-1594.23,'54',1698.4,-1596.1],[2248.97,-1389.43,'20',2241.13,-1388.78],
   [2253.37,-1216,'1-4',2244.16,-1202.37],
@@ -44,6 +46,7 @@ export function referenciaCalle(item){
   if(row && Math.abs(row[1]-item.z)<.01 && row[2]===(item.number||item.title)){
     item.x=row[3]
     item.z=row[4]
+    if(row[5])item.street=row[5]
   }
 }
 

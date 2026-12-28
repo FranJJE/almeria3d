@@ -16,6 +16,9 @@ import { Simulation, at } from '../src/simulation.js'
 import { Traffic } from '../src/traffic.js'
 import { SURFACE } from '../src/terrain.js'
 import { checkNorte } from './barrios-norte.mjs'
+import { checkSantaRita } from './santa-rita.mjs'
+import { checkPlazaZapillo } from './plaza-zapillo.mjs'
+import { checkPatioAltamira } from './patio-altamira.mjs'
 import { checkInteriorNorte } from './interior-norte.mjs'
 import { checkAlcampo } from './alcampo.mjs'
 import { checkMolinosBarrio } from './molinos-barrio.mjs'
@@ -79,6 +82,9 @@ const tick=(sim,s,keys={},hz=30)=>{
 const close=(a,b,tol=.001)=>assert.ok(Math.abs(a-b)<tol,a+' frente a '+b)
 
 export function checkDistricts(check,city,world,plan){
+  checkSantaRita(check,city,plan)
+  checkPlazaZapillo(check,city,plan)
+  checkPatioAltamira(check,city,plan)
   checkDepositos(check,city,plan)
   checkBiblioteca(check,city,plan)
   checkCarAccess(check,city,plan)

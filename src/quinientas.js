@@ -131,28 +131,83 @@ function torre(m,x,y,z,r,detalle){
   cruz(m,x,base+13.138,z,3.813,0xddd4bd)
 }
 
+// Desde Tejar se ve el lucernario al fondo. Los nervios salen de la
+// torre y abren un abanico sobre la nave, dejando libre la casa contigua.
+function cubiertaPio(m,b,city,detalle){
+  const p=contorno(b),y=city.land.base(b.cx,b.cz)+b.height
+  const foco=city.survey?[1361.82,1423.46]:[b.cx+.69,b.cz-3.046]
+  const techo=([x,z],h)=>[x,y+h,z],centro=techo(foco,1.531)
+  const borde=city.survey?[p[12],p[11],p[10],p[9],p[8],p[7],p[6],p[5],p[4],p[3],p[2],p[1],p[14]]:[...p,p[0]].reverse()
+  for(let i=1;i<borde.length;i++){
+    const a=borde[i-1],c=borde[i],d=distance(a,c),n=Math.ceil(d/4.29)
+    for(let k=0;k<n;k++){
+      const u=techo(along(a,c,k/n),.118),v=techo(along(a,c,(k+1)/n),.118)
+      m.tri(u,centro,v,(i+k)%2?0xf9eedc:0xe9e0d1,M.plaster)
+      if(detalle)m.tube(u,centro,.096,.141,blanco,M.plaster,5,false)
+    }
+  }
+  torre(m,foco[0],y+1.079,foco[1],city.survey?2.45:2.021,detalle)
+}
+
+function celosia(m,x,z,w,lo,hi,detalle){
+  const n=Math.max(2,Math.round(w/.684)),alto=hi-lo,d=w/n
+  paño(m,x,(hi+lo)/2,z,w,alto,0x645951,M.glass)
+  const filas=Math.max(1,Math.round(alto/.76)),h=alto/filas
+  for(let i=0;i<filas;i++){
+    const y=lo+h*(i+.5)
+    m.box(x,y-h/2,z+.045,w,.092,.13,blanco,M.plaster)
+    if(detalle)for(let k=0;k<n;k++){
+      const u=x+(k+.5-n/2)*d
+      const s=(i+k)%2===0?1:-1
+      m.tube([u-s*d*.484,y-h*.47,z+.067],[u+s*d*.484,y+h*.47,z+.067],.055,.055,blanco,M.plaster,4,false)
+    }
+  }
+  for(let i=0;i<=n;i++)m.box(x+(i-n/2)*d,(hi+lo)/2,z+.053,.084,alto,.152,blanco,M.plaster)
+}
+
 function pio(m,b,city,detalle,puerta){
-  const h=b.height
+  const h=b.height,platino=0x9a9287,reja=0x3f3c38
+  cubiertaPio(m,b,city,detalle)
   return volumen(m,b,city,blanco,({i,w,low,base,wall})=>{
     wall()
-    paño(m,0,low+.676,.012,w,1.352-low*.09,0xbfb59d,M.ashlar)
+    paño(m,0,base+.285,.012,w,1.52,0xbfb59d,M.ashlar)
     m.box(0,h-.108,.057,w,.218,.323,blanco,M.marble)
-    if(i===puerta){
-      const r=city.survey?2.45:2.021
-      torre(m,city.survey?-.277:2.976,h,-5.151,r,detalle)
-      cuarterones(m,0,base-.105,.055,4.611,3.706,0x445556,detalle)
-      letters(m,'SAN PÍO X',[0,4.116,.061],[1,0],4.874,.572,0x63433a)
-      if(detalle)for(let k=-13;k<=13;k++)m.box(k*.18,base+1.856,.207,.04,3.859,.07,0x9ca39e,M.metal)
-    }else if(w>2.91){
-      const n=Math.floor(w/1.683)
-      for(let k=0;k<n;k++){
-        const u=(k+.5-n/2)*w/n
-        ventana(m,u,2.481,.065,1.144,2.329,0xa58d6f,azul,detalle,1,true)
-        if(detalle)for(const d of [-1,1]){
-          m.box(u+d*.361,2.481,.176,.176,2.39,.222,blanco,M.plaster)
-          m.box(u,2.481+d*.518,.177,1.136,.186,.166,blanco,M.plaster)
-        }
+    const entrada=i===puerta
+    const ala=city.survey && (i===puerta-1 || i===puerta+1)
+    if(entrada || ala){
+      const vano=entrada?4.108:2.923
+      if(entrada){
+        celosia(m,0,.063,Math.min(w-.117,8.125),base+.676,h-.263,detalle)
+        paño(m,0,base+1.543,.165,vano+.296,3.027,0x44332e,M.iroko)
+        cuarterones(m,0,base+.084,.198,vano,2.788,0x5c4235,detalle)
+        m.box(0,base+.026,.142,vano+.384,.159,.776,0xcbc1aa,M.marble)
+      }else{
+        paño(m,0,base+1.648,.053,vano,3.033,0x483e38,M.iroko)
+        paño(m,0,base+2.019,.073,vano-.306,1.845,0x566064,M.glass)
+        m.box(0,3.241,.167,vano+.367,.14,.338,platino,M.metal)
       }
+      if(detalle){
+        const n=Math.floor(vano/.147)
+        for(let k=0;k<=n;k++){
+          const x=(k/n-.5)*vano,alto=2.57+(entrada?.477*(1-(x/vano*2)**2):.035)
+          m.box(x,base+.093+alto/2,.345,.034,alto,.061,reja,M.metal)
+        }
+        for(const y of [.292,1.134,2.541])m.box(0,base+y,.335,vano+.114,.047,.058,reja,M.metal)
+      }
+      return
+    }
+    const fachada=city.survey?i>=2 && i<=10:true
+    if(fachada){
+      celosia(m,0,.024,w-.122,h-1.071,h-.217,detalle)
+      if((city.survey?i===3:i===0)){
+        const x=city.survey?-.319:w*.205
+        paño(m,x,2.299,.054,1.969,.926,0xe6d2ac,M.marble)
+        letters(m,'PARROQUIA',[x,2.508,.079],[1,0],1.321,.209,0x674234)
+        letters(m,'SAN PÍO X',[x,2.116,.079],[1,0],1.71,.401,0x674234)
+      }
+    }else if(w>6.1){
+      for(let j=0,n=Math.floor(w/3.168);j<n;j++)
+        ventana(m,(j+.5-n/2)*w/n,2.338,.065,1.244,1.956,0xa58d6f,azul,detalle,1,true)
     }
   })
 }

@@ -1,10 +1,11 @@
 import { M } from './mesh.js'
 import { letters } from './lettering.js'
-import { offset } from './math.js'
+import { area, offset, pose } from './math.js'
 import { elevationUV } from './balcones.js'
 import { edificio } from './fincas.js'
 import { contorno, frente, paño, volumen } from './levante-arquitectura.js'
 import { volumenConPaso } from './porticos.js'
+import { aros, bajosPatio, juegosRonda, patioLocal, pisoPatio } from './galeria-altamira.js'
 import { postal } from './postales.js'
 import { vistaBarrio } from './vistas-barrio.js'
 
@@ -74,7 +75,7 @@ function escaparates(m,l,r,top,base,detalle,i){
 
 function galeria(m,b,city,detalle,puerta){
   const real=city.survey
-  return volumenConPaso(m,b,city,detalle,hueso,({i,w,low,wall})=>{
+  const listo=volumenConPaso(m,b,city,detalle,hueso,({i,w,low,wall})=>{
     const techo=5.7
     wall(-w/2,w/2,low,techo,hueso,M.ashlar)
     if(!real){
@@ -86,7 +87,8 @@ function galeria(m,b,city,detalle,puerta){
     m.box(0,cornisa,.361,w+.027,.338,.917,piedra,M.marble)
     m.box(0,cornisa-.147,.792,w,.087,.081,ocre,M.metal)
     m.box(0,techo-.147,.061,w+.085,.324,.471,hueso,M.marble)
-    if(w>1.421){
+    if(real && i===11)aros(m,w,detalle)
+    else if(w>1.421){
       const n=Math.max(1,Math.round(w/2.789))
       paño(m,0,4.783,.041,w-.544,1.019,0x426576,M.window)
       for(let j=1;j<n;j++)m.box((j/n-.5)*w,4.776,.064,.13,1.16,.24,hueso,M.plaster)
@@ -97,7 +99,9 @@ function galeria(m,b,city,detalle,puerta){
       m.box(x,3.349,.861,3.938,.667,.124,0x244652,M.metal)
       letters(m,'Pasaje Altamira',[x,3.349,.939],[1,0],3.575,.392,0xffe6b9,null,M.backlit)
     }
-  },({i,l,r,top,w,patio,x,z,yaw})=>{
+  },({i,l,r,top,w,patio,x,z,yaw,base})=>{
+    if(patio)return bajosPatio(m,l,r,i,base,top,detalle)
+    if(real && i===6)return juegosRonda(m,l,r,base,detalle)
     // Los locales cartografiados mantienen su acceso, dirección y rótulo.
     // Los demás se apoyan a la cota de su propia parte de la acera.
     let inicio=l
@@ -110,13 +114,22 @@ function galeria(m,b,city,detalle,puerta){
         escaparates(m,q,t,top,base,detalle,i+j)
       }
     }
-    if(!patio)for(const row of b.facades?.get(i)||[]){
+    for(const row of b.facades?.get(i)||[]){
       if(row.l-w/2>=r)break
       completar(inicio,row.l-w/2)
       inicio=Math.max(inicio,row.r-w/2)
     }
     completar(inicio,r)
   },piedra)
+  const y=city.land.base(b.cx,b.cz)
+  for(const ring of b.holes||[]){
+    const q=area(ring)<0?ring.slice().reverse():ring
+    for(let i=0;i<q.length;i++){
+      const {x,z,w,yaw}=frente(q,i)
+      if(w>1.24)m.at(pose(x,y,z,yaw),()=>pisoPatio(m,w,b.height,detalle,!real))
+    }
+  }
+  return listo
 }
 
 export function centroAltamira(city){
@@ -133,6 +146,11 @@ export function centroAltamira(city){
     const codo=p(accesoLocal,-6.609)
     b.passages=[{a:p(accesoLocal,1.018),b:codo,width:1.334},{a:codo,b:p(10.21,-6.609),width:1.334}]
     b.clearance=3.1
+    b.holes=[patioLocal()]
+  }else{
+    // Dejar sitio para cruzarse en la galería sin invadir el local
+    // de la farmacia, que comparte la jamba de Gregorio Marañón.
+    for(const tramo of b.passages)tramo.width=1.521
   }
   b.pasajeComercial=true
   const u=real?-9.445:accesoLocal
