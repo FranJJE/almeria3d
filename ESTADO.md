@@ -1,5 +1,11 @@
 # Almería · A tu aire
 
+## Las 500 Viviendas por dentro · 28 de diciembre de 2026
+
+El [paseo de la plaza de la Infancia](http://127.0.0.1:4173/?real&offline&plan=PaseoInfancia) rodea los bloques de Darrícal, pasa por Mercado frente a las balconadas azules y acaba en un banco de Albox, entre Adra y Cantoria. Se puede llegar a pie desde [la parada de taxis](http://127.0.0.1:4173/?real&offline&plan=PaseoDarrical) por Matías y la farmacia. El nuevo tramo tiene 180 m. Las ocho puertas de la plaza, Adra, Cantoria y Sorbas se pueden buscar por calle y número.
+
+En la [mesa de la plaza](http://127.0.0.1:4173/?real&offline&plan=Peonza), lanza la peonza y párala cuando la punta de acero cruce el aro dorado. El aviso también indica el color. En el [plano aproximado](http://127.0.0.1:4173/?local&offline&plan=PaseoInfancia), el patio, el antiguo autoservicio, la mesa y el banco se conectan por un paseo de 27 m al lado de la farmacia. [Imágenes del paseo](docs/galeria.html#capital).
+
 ## De las barracas de Pavía al patio del Socorro · 28 de diciembre de 2026
 
 El [paseo del Socorro](http://127.0.0.1:4173/?real&offline&plan=PaseoSocorro) sale del mercado de Pavía, pasa por los balcones del Ancla, dobla junto a las casas bajas y cruza frente a las macetas de El Tintero. Dentro del antiguo colegio, el vestíbulo comunica la puerta del 23 con el [banco del patio](http://127.0.0.1:4173/?real&offline&barrio=La%20Chanca&vista=PatioSocorro). Desde el centro también puedes volver entre las barracas al [quiosco de churros](http://127.0.0.1:4173/?real&offline&plan=DesayunoPavia).

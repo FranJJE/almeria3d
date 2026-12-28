@@ -3,6 +3,7 @@ import { penaltyStep, startPenalties } from './penaltis.js'
 import { penaltyView } from './camara-penaltis.js'
 import { hop, rayuelaStep, rayuelaView, startRayuela } from './rayuela.js'
 import { scaleView, startWeighing, weighStep } from './balanza.js'
+import { jugarPeonza, vistaPeonza } from './peonza.js'
 import { girarManivela, vistaChicles } from './chicles.js'
 import { campanilla, juntoAlTeatro, pasoTiteres, vistaTiteres } from './titeres.js'
 import { accionarRiego, llaveCercana, vistaRiego } from './riego.js'
@@ -312,6 +313,11 @@ export class Simulation {
   }
   get nearbyValve(){
     if(this.city.riegos && canApproach(this))return llaveCercana(this)
+  }
+  get nearbyTop(){
+    const m=this.city.peonza
+    if(!m || !canApproach(this))return false
+    return (this.walker.x-m.x)**2+(this.walker.z-m.z)**2<1.787**2
   }
   get nearbyGumballs(){
     const m=this.city.chicles
@@ -683,7 +689,7 @@ export class Simulation {
     }
     releaseSeat(this)
     this.taxiRank=this.chosenBus=this.ride=this.bike=this.parkedBike=this.scooter=this.parkedRide=this.room=this.roomState=this.outside=null
-    this.dockTarget=this.bikeTarget=this.planHere=this.reading=this.chicle=this.riego=null
+    this.dockTarget=this.bikeTarget=this.planHere=this.reading=this.chicle=this.peonza=this.riego=null
     this.drive=drive
     if (!drive) {
       const options=[[x,z],[dest.x,dest.z]]
@@ -1112,6 +1118,7 @@ export class Simulation {
     else if(startSkate(this,this.nearbyRink))return true
     else if(startCourse(this,this.nearbyCourse))return true
     else if(observe(this,this.nearbyScope || this.nearbyStar))return true
+    else if(this.nearbyTop)return jugarPeonza(this)
     else if(this.nearbyGumballs)return girarManivela(this)
     else if(accionarRiego(this,this.nearbyValve))return true
     else if(sitDown(this,this.nearbyBench))return true
@@ -1171,7 +1178,7 @@ export class Simulation {
     if(this.voyage)return sailLook(this.voyage,dx,dy)
     if(this.weighing || this.cometa || this.damas || this.roomState?.playing || this.music || this.agility)return
     if(this.camera.scope)return aim(this,dx,dy)
-    this.camera.chicles=this.camera.riego=false
+    this.camera.chicles=this.camera.peonza=this.camera.riego=false
     this.camera.titeres=null
     if(this.neighbours.contact && (Math.abs(dx)+Math.abs(dy))>.001)this.neighbours.override=true
     this.camera.framed=null
@@ -1516,6 +1523,8 @@ export class Simulation {
     const input={...noInput,...keys}
     this.time+=dt
     if(this.camera.titeres)pasoTiteres(this,input)
+    if(this.camera.peonza && (input.forward || input.right ||
+      this.time-this.peonza.inicio>this.peonza.parada+1.23))this.camera.peonza=false
     if(this.camera.chicles && (input.forward || input.right || this.time-this.chicle.inicio>2.65))this.camera.chicles=false
     if(this.camera.riego && (input.forward || input.right || this.time-this.riego.inicio>4.5))this.camera.riego=false
     if(this.riego && this.time-this.riego.fin>41)this.riego=null
@@ -1649,6 +1658,7 @@ export class Simulation {
     view.swing=this.swing
     view.exercise=this.exercise
     view.music=this.musicFrame
+    view.peonza=this.peonza
     view.chicle=this.chicle
     view.riego=this.riego
     view.titeres=this.camera.titeres
@@ -1668,6 +1678,7 @@ export class Simulation {
     if(this.damas)return vistaDamas(this.city.mesaDamas,this.damas,this.hour,aspect,height)
     if(this.cometa)return vistaCometa(this,aspect,height)
     if(this.camera.titeres && this.nearbyPuppets)return vistaTiteres(this.city.titeres,this.hour,aspect)
+    if(this.camera.peonza && this.nearbyTop)return vistaPeonza(this.city.peonza,this.hour,aspect)
     if(this.camera.chicles && this.nearbyGumballs)return vistaChicles(this.city.chicles,this.hour,aspect)
     if(this.camera.riego && this.nearbyValve)return vistaRiego(this.riego.toma,this.hour,aspect)
     if(this.agility)return courseView(this,aspect)

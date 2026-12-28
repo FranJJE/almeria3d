@@ -8,6 +8,7 @@ import { destination } from './almeria.js'
 import { touchNotice, padNotice } from './choices.js'
 import { labelKeys } from './pad-menu.js'
 import { scopeReading } from './prismaticos.js'
+import { señalPeonza } from './peonza.js'
 import { señalTiteres } from './titeres.js'
 import { BatonPanel } from './compas.js'
 import { PianoPanel } from './ensayo.js'
@@ -459,18 +460,20 @@ export class Hud {
       const seat=activity?.seat||(free && sim.nearbyBench?.seat)
       const seatIcon=seat?.exercise?'exercise':seat?.swing?'swing':seat?.cafe?'cafe':seat?.bars?'music':'bench'
       const bench=seatAction(seat,activity)
+      const peonza=free && sim.nearbyTop
       const chicles=free && sim.nearbyGumballs
       const titeres=free && sim.nearbyPuppets
       const llave=free && sim.nearbyValve
       const abierta=llave && sim.riego?.toma===llave && sim.time<sim.riego.fin
-      const lever=titeres?señalTiteres(sim):chicles?'Girar la manivela':llave?abierta?'Cerrar el riego':'Regar '+llave.cultivo:sim.roomAction
+      const lever=titeres?señalTiteres(sim):peonza?señalPeonza(sim):chicles?'Girar la manivela':
+        llave?abierta?'Cerrar el riego':'Regar '+llave.cultivo:sim.roomAction
       const rayuela=sim.nearbyRayuela,penalty=sim.nearbyPenalty
       const scale=sim.nearbyScale
       const damas=sim.nearbyDamas,cometa=sim.nearbyKite
       const school=sim.nearbySchool
       const rink=free && sim.nearbyRink
       const course=free && sim.nearbyCourse
-      const walk=free && !scope && !bench && !llave && !titeres && sim.nearbyWalk
+      const walk=free && !scope && !bench && !llave && !titeres && !peonza && sim.nearbyWalk
       const harbour=sim.nearbyHarbour
       const plan=sim.nearbyPlan
       const portrait=plan?.start.person?plan.start:!plan && free && !scope && !bench && !walk && sim.nearbyEncounter

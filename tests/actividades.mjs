@@ -166,7 +166,7 @@ export function checkActivities(check,city,plan){
   })
   check(title+'Llegar en coche deja el GPS hasta la actividad, incluso con el tren en la parada',()=>{
     const keys=['TrenTuristico','TrenRegente','TrenAlcazaba','TrenEstacion','PaseoGaleno',
-      'PaseoMediterraneo','PaseoTorrecardenas','PaseoDarrical','PaseoGredos','Damas','Cometa','PaseoDiezmo','Titeres',
+      'PaseoMediterraneo','PaseoTorrecardenas','PaseoDarrical','PaseoInfancia','Peonza','PaseoGredos','Damas','Cometa','PaseoDiezmo','Titeres',
       'PartidoPuche','sala-1012','PortadaVoz','RadioAlmeria','Hipermercado','Frescos','Cajas',
       'RiegoVillamaria','RiegoEsmeralda','RiegoAntoniaMerce']
     if(city.survey)keys.push('PaseoAzara','PaseoMendez','PaseoSanLuis','PaseoCostacabana',
@@ -189,6 +189,7 @@ export function checkActivities(check,city,plan){
       s.interact()
       advance(s,.79)
       if(item.start.trainStop)assert.equal(s.passenger?.stop?.i,item.start.i,key)
+      else if(key==='Peonza')assert.ok(s.peonza,key)
       else if(key==='Chicles')assert.ok(s.chicle,key)
       else if(key.startsWith('Riego'))assert.ok(s.riego,key)
       else assert.ok(active(s,item),key)
