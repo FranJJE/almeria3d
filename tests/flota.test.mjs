@@ -132,3 +132,38 @@ test('El tráfico comparte turno con los aparcamientos y solo anticipa coches qu
   draw({...car,yaw:0,style:9,modelId:13},{...player,yaw:Math.PI,travel:0,speed:10})
   assert.equal(bank.next,13)
 })
+
+test('Dos coches cruzan juntos el límite de detalle aunque solo se haya adelantado una pieza',()=>{
+  const r=renderer(),bank=fleet(r)
+  const people={draw(items,p,style,time){items.push({pedestrian:p,time})}}
+  const view=new TrafficView(r,people),player={x:0,z:0,speed:0,yaw:0}
+  const camera={eye:[0,1,0],yaw:0}
+  const a={x:0,y:0,z:-24,yaw:Math.PI,speed:9,style:4}
+  const b={...a,x:3,style:7}
+  const ped={x:0,z:-84.01,style:2}
+  const traffic={enabled:true,city:{vendors:[]},cars:[b,a],riders:{list:[]},strollers:{list:[]},peds:[ped]}
+  function draw(time){
+    const items=[]
+    view.draw(items,traffic,player,time,camera)
+    return items
+  }
+  const far=draw(0)
+  assert.equal(bank.next,a.style)
+  assert.ok(!far.some(item=>item.pedestrian))
+  for(const v of traffic.cars)assert.equal(far.find(item=>item.vehicle===v).mesh,view.bodies[v.style])
+  bank.prime(true)
+  assert.ok(bank.draft.work)
+  // Los dos entran en los 24 m en el mismo paso de 1/30 s.
+  a.z=b.z=-23.7
+  ped.z=-83.97
+  const near=draw(1/30)
+  assert.equal(bank.draft,null)
+  for(const v of traffic.cars){
+    const model=bank.models[v.style]
+    assert.equal(near.find(item=>item.vehicle===v).mesh,model.body)
+    assert.equal(near.filter(item=>item.vehicle===v && item.mesh===model.wheels).length,4)
+  }
+  assert.equal(near.find(item=>item.pedestrian===ped).time,1/30)
+  traffic.enabled=false
+  assert.deepEqual(draw(2/30),[])
+})
