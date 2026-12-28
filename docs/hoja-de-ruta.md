@@ -93,7 +93,7 @@ En **Almeria-fluidez.html**, abrir la pausa al regresar de cada vuelta y anotar 
 
 - [x] Medir el tiempo hasta que se puede mover el personaje en la primera apertura y al repetir con caché. Separar descarga, lectura del mapa, texturas, construcción de la ciudad y primera vista.
 - [ ] Dividir las etapas de arranque que bloqueen el hilo más de 50 ms. Dar prioridad a lo visible desde la posición inicial o recuperada.
-- [ ] Validar el HTML portátil y la versión web, el mapa incluido y el plano aproximado. Comprobar que se puede actuar en cuanto desaparece la pantalla de carga.
+- [x] Validar el HTML portátil y la versión web, el mapa incluido y el plano aproximado. Comprobar que se puede actuar en cuanto desaparece la pantalla de carga.
 
 Para medir la entrada, usar un perfil nuevo del navegador y abrir dos veces la misma dirección con `?real&offline&inicio`. Mantener pulsada **W** en cuanto desaparezca la pantalla de carga. Apuntar cuándo desaparece y cuándo el contador llega al primer metro. En coche, anotar cuándo el velocímetro deja el cero. Alternar el orden de las versiones entre pasadas. Repetir con `?local&offline&inicio` y comprobar aparte la recuperación de una partida.
 
@@ -110,6 +110,7 @@ La tabla de preparación de `npm run memoria` permite localizar el coste de cada
 ### 1.5. Tráfico, peatones y edificios lejanos
 
 - [ ] Medir por separado la simulación, la animación y el dibujo en un cruce concurrido y en una calle vacía.
+- [ ] Revisar el primer coche aparcado de cada modelo que pasa a detalle cercano. En el recorrido del centro de la L1, investigar la muestra 132, junto a X = 509 y Z = 623. Comparar el primer paso y la vuelta con y sin tráfico, incluyendo la preparación de matrículas, carrocerías y ruedas.
 - [ ] Reutilizar poses o reducir la frecuencia de actualización de detalles lejanos solo si se conserva el movimiento cercano, las colisiones, los semáforos y los horarios.
 - [ ] Repetir recorridos en autobús y taxi, con y sin tráfico. Comprobar que los vehículos y peatones que se acercan siguen apareciendo a tiempo.
 
@@ -218,3 +219,74 @@ Con el mapa incluido se repartieron entre pasos los cruces, las pendientes, las 
 | Escenario | 7.715 | 7.442 | 130,50 → 74,40 | 13 → 2 |
 
 Estas cifras corresponden a una pasada por versión. En el plano aproximado, el reparto de los árboles, las señales y las paradas redujo el tramo más largo de esa tarea de 58 a 37 ms en la traza de preparación.
+
+#### Pavimentos y primera vista
+
+En `0da656c` las baldosas contiguas de los recintos comparten las esquinas. Los 1.299 modelos singulares del mapa incluido usan 90.808 vértices menos. Al recorrer los índices en orden, los 8.111.645 triángulos coincidieron con los de `7b72636`, incluidas posiciones, normales, colores, materiales y coordenadas de textura.
+
+Al llegar se completa primero el suelo cercano. Si el juego aún está abriendo la ortofoto del HTML, se aprovecha ese tiempo para preparar el barrio. Se evita construir el horizonte dos veces. Si la imagen tarda o falla, el juego puede dibujar el horizonte sin ella.
+
+| Prueba de Node, segunda vuelta | Búferes de JS (MiB) | Mallas (MiB) | Pico de mallas (MiB) |
+| --- | ---: | ---: | ---: |
+| Antes de trabajar en la memoria, `7b72636` | 224,37 | 245,33 | 285,88 |
+| Sin compartir las esquinas, `d38c728` | 175,92 | 240,11 | 280,67 |
+| Con el pavimento compartido y las misiones diarias, `0da656c` | 175,77 | 237,39 | 277,95 |
+
+En la última prueba se conservaron los mismos 175,77 MiB de búferes y 237,39 MiB de mallas al terminar cada vuelta. Los objetos de JavaScript ocuparon 323,55 y 325,78 MiB. La visita más lenta al repetir un interior duró 0,48 ms. Ocho primeras visitas superaron 50 ms.
+
+#### Comprobación con Hoy en Almería
+
+Se usó como referencia `62bdc2f`, que ya incluye las misiones diarias, y como versión de trabajo `0da656c`. Cada pareja de aperturas de Chromium empezó con un perfil nuevo. La primera cargó los recursos desde el disco o desde el servidor local de `dist/`. La segunda mantuvo la caché del navegador. Se pulsó **W** en cuanto desapareció la pantalla de carga. El tiempo hasta el primer metro incluye el movimiento del personaje y el refresco del contador.
+
+Medianas de tres parejas por versión, con el mapa incluido, WebGL 2 en Fluido a 960 × 540, las 15:48 y tráfico. Se alternó el orden de las versiones. Se desactivó el seguimiento de JavaScript del depurador porque añadía unos 400 ms a la primera petición del mapa. La pausa máxima recoge la tarea más larga detectada por el navegador antes de entrar.
+
+| Apertura | Hasta poder jugar (s) | Hasta marcar 1 m (s) | Tareas largas | Pausa máxima (ms) |
+| --- | ---: | ---: | ---: | ---: |
+| Portátil, primera | 14,54 → 13,44 | 15,06 → 13,96 | 67 → 49 | 585 → 352 |
+| Portátil, repetida | 13,09 → 13,34 | 13,63 → 13,86 | 54 → 54 | 451 → 269 |
+| Web, primera | 12,65 → 12,68 | 13,17 → 13,08 | 51 → 47 | 166 → 119 |
+| Web, repetida | 11,74 → 12,11 | 12,25 → 12,61 | 45 → 38 | 253 → 251 |
+
+| Trabajo durante la primera apertura (ms) | Portátil | Web local |
+| --- | ---: | ---: |
+| Lectura del JSON | 164 → 172 | 67 → 73 |
+| Calles y edificios | 3.112 → 2.793 | 2.907 → 2.823 |
+| Escenario y preparación de la partida | 6.744 → 6.308 | 6.635 → 6.314 |
+| Primera vista hasta retirar la pantalla de carga | 1.306 → 1.221 | 830 → 1.060 |
+
+Las transferencias del plano y del relieve en la web ocuparon 229 → 163 ms y las de imágenes, 993 → 1.071 ms. Se solapan con otros trabajos. Las medianas de cada etapa se calculan por separado. El portátil gana 1,10 s en la primera apertura. En la web la espera inicial fue parecida, y en ambas copias aumentó al repetir. Conviene seguir midiendo la carga con caché.
+
+La copia portátil se abrió con el navegador desconectado. Se comprobó también una apertura sin `inicio` después de caminar y cerrar la página. El juego recuperó la posición y la distancia recorrida. Desde la pausa se pudieron abrir «Hoy en Almería» y el álbum.
+
+La versión web solicitó 43 archivos del servidor local en la primera apertura y solo la página HTML al repetir. La caché mantuvo el resto. Ninguna de las dos versiones necesitó conexiones externas. Estas pruebas no miden la espera en una red móvil.
+
+Con el plano aproximado se probó también `?local&offline&inicio&lugar=30&coche&cpu` a 640 × 360. En una pareja por versión, de `62bdc2f` a `0c11a31`, el arranque del portátil pasó de 8,42 a 7,52 s y el de la web de 7,70 a 6,97 s. Al repetir, los tiempos pasaron de 7,94 a 7,69 s y de 7,22 a 6,39 s respectivamente. El velocímetro respondió a la primera orden de acelerar en las ocho aperturas.
+
+#### Texturas
+
+En `02d8ab8` las imágenes opacas que ya tienen el tamaño adecuado pasan directamente a WebGL. El lienzo sigue corrigiendo las transparencias y reduciendo las imágenes grandes. La gráfica puede leer el lienzo directamente. Si rechaza una de esas dos fuentes, se usa la alternativa compatible. Por software se conservan los datos de cada capa.
+
+Se comprobó cada píxel de las 37 capas a 512 y 1024, también al reducir la copia portátil. En una prueba aislada con las imágenes de la web ya descargadas, el tiempo medio de dos pasadas de decodificación y subida pasó de 201 a 162 ms a 512 y de 732 a 615 ms a 1024. En la copia portátil reducida a 512, la media pasó de 635 a 621 ms. Cuando se aceptan las fuentes directas se evitan las copias a JavaScript de 37 o 148 MiB en total a lo largo de la carga. El atlas mantiene la misma resolución y el mismo tamaño en la gráfica.
+
+#### Preparación de los modelos
+
+En `7188974` los bloques reutilizan sus ocho posiciones al construir las seis caras. Cada cara conserva sus normales, colores y textura. Al reconstruir los 1.090 modelos de carga diferida dos veces con el motor ya caliente, el tiempo de CPU bajó de 911 y 858 ms a 641 y 671 ms. El resultado volvió a coincidir triángulo por triángulo en ambos planos. En el aproximado se comprobaron 722 modelos, 4.249.700 triángulos y 384 sectores del horizonte.
+
+En dos vueltas de `npm run fluidez` con reflejos, el pico de mallas pasó de 168,5 a 161,5 MiB en Fluido y de 233,5 a 225,9 MiB en Equilibrado respecto a la primera intervención. En 14.592 muestras por perfil, el p99 de preparación fue de 8,58 y 8,94 ms. Hubo un intervalo de más de 50 ms en cada perfil, de 138 y 64 ms respectivamente.
+
+En otra pasada de Fluido con registro de recogidas de memoria, el máximo fue de 48 ms. No se repitió el pico de 138 ms en el Zapillo. En el centro sí se repitió una pausa próxima a 30 ms en el mismo punto. Al instrumentar cada tarea, se localizaron 28 ms en el dibujo de coches aparcados. Queda por aislar el coste dentro de esa operación.
+
+#### Entrada con los cambios de texturas y modelos
+
+Se repitieron tres parejas con `7188974` antes de incorporar más barrios. Se conservó la misma referencia `62bdc2f`. Los tiempos son medianas. La última columna se limita a las tareas largas que empezaron entre el aviso «Llegando a Carrefour» y la entrada en la partida.
+
+| Apertura | Hasta poder jugar (s) | Pausa máxima en toda la carga (ms) | Pausa máxima durante la primera vista (ms) |
+| --- | ---: | ---: | ---: |
+| Portátil, primera | 14,54 → 13,64 | 585 → 306 | 216 → 116 |
+| Portátil, repetida | 13,09 → 13,14 | 451 → 351 | 172 → 122 |
+| Web, primera | 12,65 → 12,89 | 166 → 176 | 149 → 76 |
+| Web, repetida | 11,74 → 11,89 | 253 → 256 | 163 → 80 |
+
+El portátil tardó unos 0,9 s menos en la primera apertura. La web tardó 0,23 s más en la primera y 0,15 s más al repetir, aunque las pausas de la primera vista se redujeron casi a la mitad. Una pareja adicional de control al terminar dio 13,33 y 12,22 s para la web anterior. La variación entre pasadas supera la diferencia entre versiones. Sigue abierto el objetivo de reducir la espera en la web y los bloqueos de más de 50 ms.
+
+Al repetir las [dos vueltas en Chromium](#dos-vueltas-sin-reiniciar) con `7188974`, las 23 capturas coincidieron píxel a píxel con `7b72636`. En ambos regresos se midieron 177,56 MiB de búferes de JavaScript y 232,08 MiB de mallas, con un pico de 245,19 MiB de mallas. Son **40,76 MiB menos de búferes y 8,02 MiB menos de mallas** que al principio de esta fase. Los objetos de JavaScript ocuparon 187,60 MiB al terminar la segunda vuelta. Tras pasar al plano aproximado, ninguna de las referencias débiles vigiladas seguía apuntando al escenario anterior.
