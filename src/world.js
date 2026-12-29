@@ -131,6 +131,7 @@ import { linkPortals } from './portales.js'
 import { calleFerrocarril } from './ferrocarril.js'
 import { enlazarJaen } from './calle-jaen.js'
 import { paseoRegiones } from './paseo-regiones.js'
+import { paseoEstadio } from './paseo-estadio.js'
 import { paseo27 } from './neuroeducamos.js'
 import { drawBuilding } from './buildings.js'
 import { drawProp } from './props.js'
@@ -380,6 +381,7 @@ export class World {
     // y cerrar aquí la red peatonal común de Ferrocarril y Jaén.
     if(ferrocarril)yield* enlazarJaen(city,ferrocarril)
     yield* paseoRegiones(this)
+    yield* paseoEstadio(this)
     yield
     yield [78,'Marcando los aparcamientos…']
     yield* addBays(city)

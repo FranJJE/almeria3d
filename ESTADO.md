@@ -1,5 +1,11 @@
 # Almería · A tu aire
 
+## Día de partido en La Goleta · 29 de diciembre de 2026
+
+El [paseo de la parada 385 a Fondo Sur](http://127.0.0.1:4173/?real&offline&plan=PaseoEstadio) sigue la entrada del aparcamiento y bordea el estadio por Preferencia. En los 482 m del plano real pasa por la terraza, las puertas 5, 7, 8 y 6 y la boca del túnel. Se puede dejar la ruta para entrar a ver el césped y volver a la explanada.
+
+En el mapa incluido se puede bajar del autobús de la línea 19 y seguir el GPS hasta la [mesa de los zumos](http://127.0.0.1:4173/?real&offline&plan=ZumoNorte). En el aproximado se sale a pie junto al poste. Cada puesto, mesa y valla tiene su propia colisión. El desvío de Preferencia queda libre en los dos mapas.
+
 ## Del patio del mercado a la pista de tráfico · 29 de diciembre de 2026
 
 El [paseo de Regiones](http://127.0.0.1:4173/?real&offline&plan=PaseoRegiones) sale por el arco del mercado y sigue por San Francisco Javier hasta la plaza del Padre Burló. Desde las dos casas rojas se puede cruzar al atrio de San Isidro Labrador o descansar en el banco. Al final de la plaza, la cruz verde de la farmacia marca el giro por Santiago hacia la pista.

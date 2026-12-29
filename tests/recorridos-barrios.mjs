@@ -29,6 +29,7 @@ import { checkCostaSol } from './paseo-costa-sol.mjs'
 import { checkPreventorio } from './paseo-preventorio.mjs'
 import { checkVilches } from './paseo-vilches.mjs'
 import { checkRegiones } from './paseo-regiones.mjs'
+import { checkEstadioBus } from './paseo-estadio.mjs'
 import { checkCisterna } from './paseo-cisterna.mjs'
 import { checkInfancia } from './paseo-infancia.mjs'
 import { checkSocorro } from './paseo-socorro.mjs'
@@ -118,6 +119,7 @@ export function checkDistricts(check,city,world,plan){
   checkCisterna(check,city,plan)
   checkVilches(check,city,plan)
   checkRegiones(check,city,plan)
+  checkEstadioBus(check,city,plan)
   checkDepositos(check,city,plan)
   checkBiblioteca(check,city,plan)
   checkCarAccess(check,city,plan)
