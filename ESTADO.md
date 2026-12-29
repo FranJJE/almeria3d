@@ -1,5 +1,11 @@
 # Almería · A tu aire
 
+## El patio de armas y las torres del tercer recinto · 29 de diciembre de 2026
+
+El [paseo del castillo cristiano](http://127.0.0.1:4173/?real&offline&plan=PaseoCastillo) entra por la puerta entre los cubos de levante. Frente a la [Torre del Homenaje](http://127.0.0.1:4173/?real&offline&barrio=Casco%20hist%C3%B3rico&vista=Homenaje) se abre el patio de armas. El recorrido de 144 m pasa junto al brocal octogonal que sobresale de las losas. La [reja del silo](http://127.0.0.1:4173/?real&offline&barrio=Casco%20hist%C3%B3rico&vista=SiloCastillo) se cruza a ras de suelo.
+
+Se puede pasar bajo los [arcos de la Pólvora](http://127.0.0.1:4173/?real&offline&barrio=Casco%20hist%C3%B3rico&vista=ArcosPolvora), asomarse al patio y volver hacia la [escalera de la Noria](http://127.0.0.1:4173/?real&offline&barrio=Casco%20hist%C3%B3rico&vista=NoriaCastillo). Los 28 peldaños suben hasta el [adarve](http://127.0.0.1:4173/?real&offline&barrio=Casco%20hist%C3%B3rico&vista=AdarveNoria). El desnivel del cerro se absorbe bajo el pavimento para que la altura de los pies siga los escalones y las losas.
+
 ## San Ildefonso, entre las Mercedes y Enrique Granados · 29 de diciembre de 2026
 
 El [paseo de Vilches a San Ildefonso](http://127.0.0.1:4173/?real&offline&plan=PaseoIldefonso) sale del andén frente a la heladería. Cruza Beata Soledad Torres Acosta y sigue la calle peatonal hasta el [portón de la Macarena](http://127.0.0.1:4173/?real&offline&barrio=Plaza%20de%20Toros&vista=PortonMercedes). En la esquina, la celosía deja ver las tres cruces y el chaflán. La [entrada de la parroquia](http://127.0.0.1:4173/?real&offline&barrio=Plaza%20de%20Toros&vista=SanIldefonso) está en Enrique Granados, bajo el campanario.
