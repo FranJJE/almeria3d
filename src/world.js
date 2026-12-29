@@ -137,6 +137,7 @@ import { paseoEstadio } from './paseo-estadio.js'
 import { paseoConsultas } from './paseo-consultas.js'
 import { instincion } from './instincion.js'
 import { paseoMeson } from './paseo-meson.js'
+import { paseoBares } from './paseo-bares.js'
 import { paseo27 } from './neuroeducamos.js'
 import { drawBuilding } from './buildings.js'
 import { drawProp } from './props.js'
@@ -390,6 +391,7 @@ export class World {
     yield* paseoConsultas(this)
     yield* instincion(this)
     yield* paseoMeson(this)
+    yield* paseoBares(this)
     yield
     yield [78,'Marcando los aparcamientos…']
     yield* addBays(city)

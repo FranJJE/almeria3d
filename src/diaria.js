@@ -3,6 +3,7 @@ import { Agenda, diaAlmeria } from './agenda.js'
 import { dentroHospital } from './aparcar-hospital.js'
 import { destination } from './almeria.js'
 import { alongBeach, beachU } from './carmen-plan.js'
+import { tieneBocado } from './desayuno.js'
 import { heading } from './math.js'
 import { revisarFoto, tiranArroz } from './foto-boda.js'
 import { puntoBano } from './paseo-mar.js'
@@ -97,7 +98,7 @@ function enMesa(b,lugar){
   const {seat}=lugar
   // Las dos sillas de una misma mesa quedan enfrentadas.
   return b.seat===seat || cerca(b.seat,[seat.x,seat.z],1.9) &&
-    ['churro','americano','zumo'].every(k=>!!b.seat.cafe[k]===!!seat.cafe[k])
+    ['churro','cherigan','americano','zumo'].every(k=>!!b.seat.cafe[k]===!!seat.cafe[k])
 }
 
 function cumplido(s,paso,evento,marca){
@@ -110,7 +111,7 @@ function cumplido(s,paso,evento,marca){
     case 'entrar':return enSala(s,lugar)
     case 'ficha':return evento==='ficha' && s.reading===lugar.start
     case 'banco':return b?.seat===lugar.seat && !b.rising && b.t>=1
-    case 'cafe':return enMesa(b,lugar) && b.cafe?.time>=(b.seat.cafe.churro?9:4.5)
+    case 'cafe':return enMesa(b,lugar) && b.cafe?.time>=(tieneBocado(b.seat.cafe)?9:4.5)
     case 'noria':return s.ride && s.walker.y>=s.city.wheel.y
     case 'penaltis':return !!s.penalties
     case 'gol':return s.penalties && (s.penalties.points>0 || s.penalties.phase==='finished')
@@ -318,7 +319,7 @@ export class Diaria {
     const accion=accionCercana(sim,paso,this.marca)
     const espera=paso.toma==='arroz' && !accion && aPie(sim) && cerca(sim.walker,paso.lugar.p,3)?
       'Espera al arroz…':paso.tipo==='cafe' && enMesa(sim.walker.bench,paso.lugar)?
-      paso.lugar.seat.cafe.churro?'Espera al primer bocado':'Espera al primer sorbo':progresoReto(sim,paso.tipo,this.marca)
+      tieneBocado(paso.lugar.seat.cafe)?'Espera al primer bocado':'Espera al primer sorbo':progresoReto(sim,paso.tipo,this.marca)
     if(this.accion!==accion || this.espera!==espera){
       this.accion=accion
       this.espera=espera

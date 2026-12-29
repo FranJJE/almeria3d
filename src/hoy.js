@@ -1,5 +1,6 @@
 import { categories } from './actividades.js'
 import { rotuloDia } from './agenda.js'
+import { tieneBocado } from './desayuno.js'
 import { columnas, distintivos, laminas, misiones, porLamina, turnos } from './misiones.js'
 import { focusNav } from './pad-menu.js'
 import { icon } from './map.js'
@@ -49,7 +50,7 @@ function pista(d){
   if(activa && paso.toma==='arroz')return 'Busca las dos caras. Cuando lancen el arroz, pulsa Guardar foto o K. Puedes repetir.'
   if(!activa)return 'Empieza allí o sigue el GPS desde donde estás. Tienes hasta medianoche, hora de Almería.'
   if(d.accion)return paso.tipo==='foto'?'Encuadra la vista y guarda la foto. También puedes usar K.':paso.texto
-  if(paso.tipo==='cafe')return 'Busca la silla marcada. Quédate hasta '+(paso.lugar.seat.cafe.churro?'dar el primer bocado.':'dar el primer sorbo.')
+  if(paso.tipo==='cafe')return 'Busca la silla marcada. Quédate hasta '+(tieneBocado(paso.lugar.seat.cafe)?'dar el primer bocado.':'dar el primer sorbo.')
   if(paso.tipo==='aparcar')return 'Sigue el GPS y baja de tu coche a menos de 24 m del destino.'
   if(paso.tipo==='orilla')return 'Sigue recto hacia el mar desde el toldo de El Palmeral.'
   if(paso.tipo==='despensa')return 'Sigue de frente. Pasada la escalera, busca el segundo ramal, a la izquierda.'

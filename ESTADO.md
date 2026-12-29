@@ -1,5 +1,11 @@
 # Almería · A tu aire
 
+## De Bar Barro a Angelo por el Zapillo · 29 de diciembre de 2026
+
+El [paseo entre los dos bares](http://127.0.0.1:4173/?real&offline&plan=PaseoBares) bordea el Estadio de la Juventud y llega por Bilbao al 95. Son 453 m y seis cruces en la cartografía incluida. En el plano aproximado se llega por Úbeda y Abrucena, con 408 m y cinco cruces. En la avenida de Madrid el bajo de Bar Barro conserva su portal junto a la papelería. En la calle Bilbao se añade el bloque de viviendas de Angelo con dos toldos, la terraza de baldosa verde y dos peldaños.
+
+En la mesa de Bar Barro el personaje alterna el café con una tosta de alioli. Si te levantas a mitad del bocado, primero la deja en el plato. Las dos mesas se pueden buscar en **Qué hacer → Café y descanso**.
+
 ## Doble fila en la carretera de Granada · 29 de diciembre de 2026
 
 [La bajada sin un roce](http://127.0.0.1:4173/?real&offline&hoy=granada) parte del acceso norte. Recorre 5,44 km en la cartografía incluida o 4,56 km en el plano aproximado. Termina en la plaza de San Sebastián. Cuenta cualquier contacto al conducir, incluso a paso de persona. Al abandonar el recorrido o recuperar el coche se puede reintentar desde la cabecera.
