@@ -95,6 +95,7 @@ import { checkBiblioteca } from './biblioteca.mjs'
 import { checkFamilias } from './familias.mjs'
 import { checkArgentinita } from './paseo-argentinita.mjs'
 import { checkPizza } from './pizza-lopez.mjs'
+import { checkRiberaUAL } from './paseo-ribera-ual.mjs'
 import { checkVega } from './vega.mjs'
 import { checkPedro } from './san-pedro.mjs'
 
@@ -147,6 +148,7 @@ export function checkDistricts(check,city,world,plan){
   checkFamilias(check,city,plan)
   checkArgentinita(check,city,plan)
   checkPizza(check,city,plan)
+  checkRiberaUAL(check,city,plan)
   checkShore(check,city,world,plan)
   checkRestoy(check,city,plan)
   checkNorte(check,plan,city,world)

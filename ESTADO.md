@@ -1,5 +1,11 @@
 # Almería · A tu aire
 
+## Del campus al paseo de Ribera · 29 de diciembre de 2026
+
+El [paseo de la Universidad al mar](http://127.0.0.1:4173/?real&offline&plan=PaseoRiberaUAL) parte de la parada 144. Pasa por las velas y la fuente, recorre el patio del Edificio Central y se acerca al [Café entre naranjos](http://127.0.0.1:4173/?real&offline&barrio=Universidad&vista=CafeNaranjos). Al otro lado de la carretera sigue la escollera hasta un banco frente al mar. El recorrido mide 494 m.
+
+La mesa y el banco se pueden usar. Desde ambos se puede volver al [patio de la Biblioteca](http://127.0.0.1:4173/?real&offline&barrio=Universidad&vista=PatioBiblioteca). El [plano aproximado](http://127.0.0.1:4173/?local&offline&plan=PaseoRiberaUAL) tiene dos velas junto al poste, un patio más pequeño y una bajada arbolada hasta el paseo. El recorrido mide 319 m.
+
 ## Pizza López en Argentinita, 82 · 29 de diciembre de 2026
 
 El [portal frente al parque](http://127.0.0.1:4173/?real&offline&barrio=Cortijo%20Grande&vista=PizzaLopez) abre al [comedor](http://127.0.0.1:4173/?real&offline&plan=sala-1017) en los dos planos. En la cocina se ven el horno doble y la mesa de preparación. Hay paso por el centro entre los bancos corridos, las mesas y el mostrador.
