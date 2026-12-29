@@ -1,5 +1,17 @@
 # Almería · A tu aire
 
+## Del Mesón a la balanza de Naranjito · 29 de diciembre de 2026
+
+El [paseo hasta la frutería](http://127.0.0.1:4173/?real&offline&plan=PaseoNaranjito) cruza Altamira junto al Mesón, pasa por el 20 de Canga Argüelles y lleva hasta el toldo de Naranjito. Desde allí se puede bordear el edificio Gemelo hasta el [portal 40](http://127.0.0.1:4173/?real&offline&barrio=Altamira&vista=Altamira40). Los portales del cruce siguen siendo los mismos al recuperar una partida guardada antes del ajuste.
+
+En [la balanza del puesto](http://127.0.0.1:4173/?real&offline&plan=BalanzaAltamira) hay tres pedidos. Cuando el último está listo aparece «Al Mesón» para desandar el camino. Los puestos del Quemadero y Los Ángeles conservan sus salidas. En el [plano aproximado](http://127.0.0.1:4173/?local&offline&plan=PaseoNaranjito), el cruce de la frutería es el de Tirso de Molina.
+
+## El Mesón y el 35 de Altamira · 29 de diciembre de 2026
+
+El [paseo hasta Medrano](http://127.0.0.1:4173/?real&offline&plan=PaseoMeson) empieza en la acera de enfrente. Cruza Doctor Giménez Canga Argüelles, pasa por el portal 18 y dobla la esquina entre la ventana de El Mesón y la terraza de [El Brasero de Juan](http://127.0.0.1:4173/?real&offline&barrio=Altamira&vista=ElBrasero). Se puede tomar un [café en la calle](http://127.0.0.1:4173/?real&offline&plan=CafeBrasero), levantarse y continuar hacia el escaparate de la peluquería.
+
+La búsqueda de Medrano abre la puerta del 35 de Altamira. Una partida que tenía guardado el local en la manzana de al lado recupera la dirección corregida. El [plano aproximado](http://127.0.0.1:4173/?local&offline&plan=PaseoMeson) lleva a la terraza por el cruce de Tirso de Molina.
+
 ## Plaza 3 de Abril y La Churrería · 29 de diciembre de 2026
 
 El [paseo hasta La Churrería](http://127.0.0.1:4173/?real&offline&plan=PaseoAbril) sale de la avenida de la Estación y sigue el espacio de las antiguas dársenas hasta los tres escalones de la terraza. También se puede llegar por el [lado de Ronda](http://127.0.0.1:4173/?real&offline&barrio=Altamira&vista=RondaAbril) o por el paseo de árboles desde Hermanos Pinzón. Estos ramales enlazan con las dos aceras de Gregorio Marañón.

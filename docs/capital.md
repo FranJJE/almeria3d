@@ -4,7 +4,7 @@
 
 ## Por dónde continuar
 
-En **Altamira (C06 y C07)** las dos aceras de Gregorio Marañón enlazan con la plaza 3 de Abril. La siguiente vuelta une Canga Argüelles con la calle Altamira, La Salle y la Rambla. En **Centro (C03)** queda continuar desde el 41 de Granada hacia Vilches y abrir la conexión con Murcia por Relámpago. Después vienen los accesos del **Mercado Central (C04)** y el camino entre el autobús y el mar en **El Zapillo (S02)**.
+En **Altamira (C06 y C07)** se puede recorrer Gregorio Marañón, entrar a la plaza 3 de Abril y pasar del Mesón al puesto de fruta de Naranjito. Queda prolongar las dos aceras de Canga Argüelles. El siguiente recorrido de **Plaza de Toros (N03)** sale de Vilches hacia San Ildefonso. También están abiertas las [peticiones de patrimonio y Oliveros](#peticiones-del-29-de-diciembre) y los enlaces de **Centro (C03)** con Vilches y la calle Murcia.
 
 ### Peticiones del 29 de diciembre
 
@@ -40,7 +40,7 @@ Arranca `npm start` y abre el mapa de trabajo o los enlaces de las tablas. Para 
 | C04 | 1 | Centro, Mercado y Orberá | [Compañía de María, nave del Mercado, Apolo, EMMA y Diputación](http://127.0.0.1:4173/?real&offline&barrio=Centro&vista=CompaniaMaria) | Completar San Leonardo y los laterales del mercado hacia las paradas | Salir por la otra puerta y volver desde la marquesina | 262, 16 |
 | C05 | 2 | Centro, Reyes Católicos y la Rambla | [Méndez Núñez, San Nicolás y Casa Sindical con el paso por Javier Sanz hasta el Celia Viñas](http://127.0.0.1:4173/?real&offline&barrio=Centro&vista=CasaSindical) | Completar los bajos y accesos de Rueda López hacia la Rambla y revisar la conexión desde Reyes Católicos | Subir la escalinata del 14, bajar por la acera hasta el Celia y volver sin entrar en la calzada | 248, 158 |
 | C06 | 1 | Altamira y carretera de Ronda | [Museo, Los Pacos, pasaje comercial, parada 32, las dos aceras de Gregorio Marañón y La Churrería en la plaza 3 de Abril](http://127.0.0.1:4173/?real&offline&barrio=Altamira&vista=PlazaAbril) | Revisar el frente de Ronda junto al museo y completar los bajos de la plaza hacia el sur y Hermanos Pinzón | Bajar del autobús y volver desde las dársenas por el lado del arbolado hasta la cancela del 35 | 665, 312 |
-| C07 | 1 | Altamira y Belén | [Concordia, La Salle y fuentes de Belén](http://127.0.0.1:4173/?real&offline&barrio=Altamira&vista=Concordia) | Completar las dos aceras de Canga Argüelles, el cruce con Altamira y los enlaces con Padre Juan Aguilar, Doctor Ferrán y Hermanos Pinzón | Probar el cambio de pendiente y la vuelta a la Rambla por la otra acera | 462, -164 |
+| C07 | 1 | Altamira y Belén | [Concordia, La Salle, fuentes de Belén, El Brasero de Juan, Medrano, Naranjito con balanza y el cruce de Canga Argüelles](http://127.0.0.1:4173/?real&offline&barrio=Altamira&vista=Naranjito) | Continuar por Canga Argüelles hacia Padre Juan Aguilar y la Rambla. Revisar la acera del edificio Alazán y los enlaces con Doctor Ferrán y Hermanos Pinzón | Salir del 35, pasar junto al portal 20 de Canga Argüelles, pesar los tres pedidos en Naranjito y volver desde el 40 de Altamira | 609, 3 |
 | C08 | 1 | Oliveros y Villaespesa | [Biblioteca, Nuevos Ministerios, Lubrín, Santa Teresa, fuente y juegos](http://127.0.0.1:4173/?real&offline&barrio=Oliveros&vista=BancoVillaespesa) | Completar José Artés de Arcos entre la Rambla y Oliveros. Continuar por la acera de Canónigo Molina Alonso hacia la Rambla y revisar los cruces de Doctor Aráez Pacheco junto a Jesús Durbán Remón | Llegar desde la Rambla, rodear los juegos y salir por el paseo de las jacarandas | 315, 467 |
 | C09 | 2 | Oliveros y estaciones | [Estación histórica, dársenas, Espacio 2, porche del Preventorio, plaza Carlos Cano y llegada a Barcelona](http://127.0.0.1:4173/?real&offline&barrio=Oliveros&vista=Darsenas) | Seguir desde la entrada del museo por Jardín de Medina y el paso de la calle interior hasta Montserrat | Entrar desde la parada de Ronda y volver desde las salas por la rampa hasta el banco del jardín | 784, 507 |
 | C10 | 2 | Rambla baja y plaza Circular | [Doña Pakyta, Telamones y plaza Circular](http://127.0.0.1:4173/?real&offline&barrio=Oliveros&vista=Pakyta) | Revisar pasos, bancos y sombra entre General Tamayo y la plaza | Pasar ante el porche y llegar al mirador sin pisar la rotonda | 70, 516 |
@@ -152,6 +152,10 @@ El [mapa de trabajo](http://127.0.0.1:4173/docs/capital.html) permite filtrar es
 - [C06 · Las dos aceras de Gregorio Marañón desde la parada 32](http://127.0.0.1:4173/?real&offline&plan=PaseoMaranon)
 - [C06 · Desde la antigua estación de autobuses hasta La Churrería](http://127.0.0.1:4173/?real&offline&plan=PaseoAbril)
 - [C06 · Churros en la terraza de la plaza 3 de Abril](http://127.0.0.1:4173/?real&offline&plan=ChurrosAbril)
+- [C07 · Desde Canga Argüelles hasta Medrano por la esquina del Mesón](http://127.0.0.1:4173/?real&offline&plan=PaseoMeson)
+- [C07 · Un café en la terraza de El Brasero de Juan](http://127.0.0.1:4173/?real&offline&plan=CafeBrasero)
+- [C07 · Cruzar desde el Mesón hasta la esquina de Naranjito](http://127.0.0.1:4173/?real&offline&plan=PaseoNaranjito)
+- [C07 · Pesar tres pedidos de fruta en Naranjito](http://127.0.0.1:4173/?real&offline&plan=BalanzaAltamira)
 - [C08 · De Villaespesa a los jardines de Oliveros](http://127.0.0.1:4173/?real&offline&plan=PaseoOliveros)
 - [C09 · De las dársenas a Carlos Cano por el Preventorio](http://127.0.0.1:4173/?real&offline&plan=PaseoPreventorio)
 - [C11 · De Poeta Villaespesa al quiosco de la plaza de los Burros](http://127.0.0.1:4173/?real&offline&plan=PaseoBurros)

@@ -134,6 +134,7 @@ import { paseoRegiones } from './paseo-regiones.js'
 import { paseoEstadio } from './paseo-estadio.js'
 import { paseoConsultas } from './paseo-consultas.js'
 import { instincion } from './instincion.js'
+import { paseoMeson } from './paseo-meson.js'
 import { paseo27 } from './neuroeducamos.js'
 import { drawBuilding } from './buildings.js'
 import { drawProp } from './props.js'
@@ -386,6 +387,7 @@ export class World {
     yield* paseoEstadio(this)
     yield* paseoConsultas(this)
     yield* instincion(this)
+    yield* paseoMeson(this)
     yield
     yield [78,'Marcando los aparcamientos…']
     yield* addBays(city)
@@ -876,8 +878,7 @@ export class World {
     this.fair.draw(list,camera,dx,dz,cutoff)
     parkedRides(this,list,camera)
     if(this.washer)drawWasher(this,list,camera)
-    if(this.city.quemadero?.scale)drawScale(this,list,camera)
-    if(this.city.abastosAngeles?.scale)drawScale(this,list,camera,this.city.abastosAngeles.scale)
+    if(this.city.scales)for(const scale of this.city.scales)drawScale(this,list,camera,scale)
     if(this.boom)drawGates(this,list,camera)
     if(this.ducks)drawDucks(this.ducks,list,camera)
     if(this.bay)drawBay(this,list,camera,dx,dz,cutoff)

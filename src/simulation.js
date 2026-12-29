@@ -356,9 +356,8 @@ export class Simulation {
   }
   get nearbyScale(){
     if(!canApproach(this))return
-    const puesto=this.city.quemadero?.scale,plaza=this.city.abastosAngeles?.scale
-    if(puesto && distance(at(this.walker),puesto.access)<1.65)return puesto
-    if(plaza && distance(at(this.walker),plaza.access)<1.65)return plaza
+    const p=at(this.walker)
+    return this.city.scales?.find(t=>distance(p,t.access)<1.65)
   }
   get nearbyDamas(){
     const mesa=this.city.mesaDamas

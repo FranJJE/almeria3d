@@ -36,6 +36,8 @@ import { checkMerced } from './paseo-merced.mjs'
 import { checkEstadioBus } from './paseo-estadio.mjs'
 import { checkConsultas } from './paseo-consultas.mjs'
 import { checkAbadia } from './instincion.mjs'
+import { checkMeson } from './paseo-meson.mjs'
+import { checkNaranjito } from './paseo-naranjito.mjs'
 import { checkGoletaParque } from './paseo-goleta.mjs'
 import { checkCisterna } from './paseo-cisterna.mjs'
 import { checkInfancia } from './paseo-infancia.mjs'
@@ -144,6 +146,8 @@ export function checkDistricts(check,city,world,plan){
   checkEstadioBus(check,city,plan)
   checkConsultas(check,city,plan)
   checkAbadia(check,city,plan)
+  checkMeson(check,city,plan)
+  checkNaranjito(check,city,plan)
   checkGoletaParque(check,city,plan)
   checkDepositos(check,city,plan)
   checkBiblioteca(check,city,plan)
