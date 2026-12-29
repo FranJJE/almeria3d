@@ -55,6 +55,9 @@ verify('El plan de la capital cubre los barrios y enlaza cada acceso en su posic
         else if(ruta.seat?.cafe){
           const {seat}=city.vistasBarrio.get(f.barrio).get(ruta.start.corner)
           assert.ok(seat.cafe && s.walker.bench?.seat===seat,f.id)
+        }else if(ruta.seat && ruta.icon==='bench'){
+          const {seat}=city.vistasBarrio.get(f.barrio).get(ruta.start.corner)
+          assert.ok(seat && s.walker.bench?.seat===seat,f.id)
         }else if(key.startsWith('sala-')){
           assert.ok(s.room && s.room.id===ruta.start.roomId && key==='sala-'+s.room.id,f.id)
         }else if(key==='BalanzaAltamira'){

@@ -55,6 +55,7 @@ import { portalesPlaza } from './sebastian-portales.js'
 import { santiago } from './templos-centro.js'
 import { sanPedro, porticoPedro } from './san-pedro.js'
 import { plazaSanPedro } from './plaza-san-pedro.js'
+import { paseoEsclavas } from './paseo-esclavas.js'
 import { lasTiendas } from './las-tiendas.js'
 import { plazaFlores } from './plaza-flores.js'
 import { tenorIribarne } from './tenor-iribarne.js'
@@ -156,6 +157,7 @@ export function* centro(world){
     yield* portalesPlaza(city,finca)
   }
   if(city.survey && pedro)yield* plazaSanPedro(world,fincasCentro(city))
+  yield* paseoEsclavas(world)
   yield* frentesCentro(city)
   paseosCentro(city)
   if(city.survey)yield* paseoMercado(city)

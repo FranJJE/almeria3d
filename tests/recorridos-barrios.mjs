@@ -46,6 +46,8 @@ import { checkCisterna } from './paseo-cisterna.mjs'
 import { checkInfancia } from './paseo-infancia.mjs'
 import { checkSocorro } from './paseo-socorro.mjs'
 import { checkAlmanzor } from './paseo-almanzor.mjs'
+import { checkBancoFlores } from './banco-flores.mjs'
+import { checkEsclavas } from './paseo-esclavas.mjs'
 import { checkNaranjos } from './patio-naranjos.mjs'
 import { checkSoportales } from './paseo-soportales.mjs'
 import { checkGranada } from './paseo-granada.mjs'
@@ -140,6 +142,8 @@ export function checkDistricts(check,city,world,plan){
   checkPreventorio(check,city,plan)
   checkSoportales(check,city,plan)
   checkAlmanzor(check,city,plan)
+  checkEsclavas(check,city,plan)
+  if(city.survey)checkBancoFlores(check,city,plan)
   checkNaranjos(check,city,plan)
   checkSocorro(check,city,plan)
   checkInfancia(check,city,world,plan)

@@ -1,5 +1,15 @@
 # Almería · A tu aire
 
+## El banco de la plaza de las Flores y las Esclavas · 29 de diciembre de 2026
+
+En el plano real, el [monumento a John Lennon](http://127.0.0.1:4173/?real&offline&barrio=Centro&vista=Lennon) está delante de los macetones de la taberna del Nuevo Torreluz. Al lado de la guitarra hay [un sitio en el banco](http://127.0.0.1:4173/?real&offline&plan=BancoLennon). Se puede llegar desde Siloy, sentarse y salir hacia la calle Azara. El plano aproximado carece de esta terraza.
+
+## De la plaza de San Pedro al Sagrado Corazón de Jesús · 29 de diciembre de 2026
+
+El [paseo de las Esclavas](http://127.0.0.1:4173/?real&offline&plan=PaseoEsclavas) sale de la plaza de San Pedro y cruza Ricardos. Al salir de la Unión sigue por Gabriel Callejón hasta Padre Luque. En la calle San Pedro se ve el [frontón de la iglesia](http://127.0.0.1:4173/?real&offline&barrio=Centro&vista=Esclavas) y se puede llegar a la [puerta entre las jardineras](http://127.0.0.1:4173/?real&offline&barrio=Centro&vista=PuertaEsclavas).
+
+El buscador distingue la iglesia de las Esclavas, también llamada San Pedro Viejo, de la parroquia de la plaza y del monumento de San Cristóbal. En el plano aproximado el paseo une los dos templos por Trajano.
+
 ## Patio de los Naranjos · 29 de diciembre de 2026
 
 El paseo [de San Antón a la Misericordia](http://127.0.0.1:4173/?real&offline&plan=PaseoMisericordia) une dos patios en 240 m. Sal por la cancela de la ermita, cruza la placeta y baja por la acera de San Juan hasta la plaza de la iglesia. El último tramo sigue General Luque hasta el portón. En el plano aproximado se cruza por la Estación y la Rambla hasta la calle de la Unión.
