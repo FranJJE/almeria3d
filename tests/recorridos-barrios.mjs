@@ -74,6 +74,7 @@ import { checkNorteEquipamientos } from './norte-equipamientos.mjs'
 import { checkCaridad } from './popular-caridad.mjs'
 import { checkCentroActual } from './centro-actual.mjs'
 import { checkCompania } from './lugar-compania.mjs'
+import { checkSindicatos } from './casa-sindical.mjs'
 import { checkPaseosCentro } from './paseos-centro.mjs'
 import { checkEstrellas } from './estrellas.mjs'
 import { checkAmalia } from './amalia.mjs'
@@ -192,6 +193,7 @@ export function checkDistricts(check,city,world,plan){
   checkComerciosNorte(check,city,world,plan)
   checkCentroActual(check,city,world,plan)
   checkCompania(check,city,plan)
+  checkSindicatos(check,city,plan)
   checkPaseosCentro(check,city,plan)
   checkEstrellas(check,city,plan)
   checkAmalia(check,city,plan)

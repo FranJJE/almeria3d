@@ -1,5 +1,11 @@
 # Almería · A tu aire
 
+## La Casa Sindical y el Celia Viñas · 29 de diciembre de 2026
+
+La [fachada de Javier Sanz](http://127.0.0.1:4173/?real&offline&barrio=Centro&vista=CasaSindical) tiene once ejes de ventanas, un balcón de doble altura con dos pilares y las placas de los sindicatos hacia la esquina de Méndez Núñez. La reja del 14 queda bajo el balcón. La vista «Casa Sindical» enseña el frente desde la otra acera. La de la [escalinata](http://127.0.0.1:4173/?real&offline&barrio=Centro&vista=EscalinataSindical) llega hasta la puerta.
+
+Desde los cuatro escalones del 14 hay unos 55 m hasta el Celia Viñas por la acera de Javier Sanz. Si partes de la panorámica, el GPS te guía por el paso de peatones. En el [plano aproximado](http://127.0.0.1:4173/?local&offline&barrio=Centro&vista=CasaSindical) la Casa Sindical reúne las dos parcelas de la esquina y el instituto queda a unos 33 m de la escalinata.
+
 ## Calistenia en las Almadrabillas · 29 de diciembre de 2026
 
 [Desde la parada 94, Terraza Almadrabillas](http://127.0.0.1:4173/?real&offline&plan=PaseoBarras), hay 120 m hasta las barras. Baja de la línea 7, cruza el vial del aparcamiento y sigue entre los árboles. La zona de césped queda a la derecha al llegar al paseo Carmen de Burgos. En el [plano aproximado](http://127.0.0.1:4173/?local&offline&plan=PaseoBarras) la salida es la parada del Club Náutico y el camino mide 111 m.
