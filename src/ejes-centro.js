@@ -68,6 +68,18 @@ export function aceraCentro(e,real){
     e.luzEnFachada=true
     return
   }
+  if(real && e.road.name==='Calle General Luque' && e.road.lanes===1){
+    e.margenSenal=1.412
+    return
+  }
+  if(real && e.road.name==='Calle San Juan' && e.a[1]>=52 && e.a[1]<123){
+    // Entre la plaza de San Antón y la iglesia los postes cortarían
+    // el paso por la acera del lado de la muralla.
+    e.luzEnFachada=true
+    e.pavement=[1.619,1.975]
+    e.margenSenal=1.387
+    return
+  }
   if(real && e.road.ildefonso){
     // En Acosta y Granados el paso queda entre las paredes del templo
     // y la calzada. Los apliques de la fachada sustituyen al poste.

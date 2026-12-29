@@ -59,6 +59,7 @@ const rooms={
   1016:['Entrar en Almedina Baraka','Pasa entre las galerías del patio y busca el samovar de la barra.','cafe'],
   1017:['Entrar en Pizza López','Busca el mostrador entre las dos hileras de mesas de Argentinita.','cafe'],
   1018:['Entrar en La Cúpula','Pasa junto al piano. A la derecha de la vitrina está la cafetera.','cafe'],
+  1019:['Visitar el patio de los Naranjos','Cruza el portón de Defensa y recorre las cuatro galerías entre naranjos.','door'],
   TeMoruno:['Servir un té en la Almedina','Abre el grifo y ciérralo cuando el té llegue a la cenefa dorada del vaso.','cafe'],
   MiradorCIP:['Mirar la Alcazaba desde la Plaza Vieja','Acércate a los prismáticos del mirador. Al otro lado de la terraza está el ascensor.','door'],
   TresVientos:['Girar las velas de Tres vientos','La escultura se mueve. Acércate a la peana para frenarla y volver a darle impulso.','door'],

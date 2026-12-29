@@ -1,5 +1,19 @@
 # Almería · A tu aire
 
+## Patio de los Naranjos · 29 de diciembre de 2026
+
+El paseo [de San Antón a la Misericordia](http://127.0.0.1:4173/?real&offline&plan=PaseoMisericordia) une dos patios en 240 m. Sal por la cancela de la ermita, cruza la placeta y baja por la acera de San Juan hasta la plaza de la iglesia. El último tramo sigue General Luque hasta el portón. En el plano aproximado se cruza por la Estación y la Rambla hasta la calle de la Unión.
+
+El [portal de Defensa](http://127.0.0.1:4173/?real&offline&barrio=Casco%20hist%C3%B3rico&vista=PortalDefensa) queda bajo el balcón de la antigua Misericordia en General Luque. Ya se puede entrar al [patio de los Naranjos](http://127.0.0.1:4173/?real&offline&plan=sala-1019) y recorrer las cuatro galerías. Las columnas, los bancos, los árboles y la palmera central dejan libres los pasos entre arcos. El cerro y los tejados asoman por encima de la galería.
+
+El cielo se ilumina con la hora de la partida. Se sale por el portón con el rótulo azul. Si la partida se guarda dentro, se recupera en el umbral. El carril de General Luque deja sitio al paso por la acera.
+
+## Del arco de San Antón a la puerta de la ermita · 29 de diciembre de 2026
+
+El [paseo de San Antón](http://127.0.0.1:4173/?real&offline&plan=PaseoSanAnton) arranca en la placeta. Bajo la cruz se lee el nombre de la ermita en la curva del arco. Tras las hojas abiertas de la verja, la nave queda al fondo del [patio](http://127.0.0.1:4173/?real&offline&barrio=La%20Hoya&vista=SanAnton). A un lado están la escalera y la pequeña pizarra. Enfrente, una [hornacina entre geranios](http://127.0.0.1:4173/?real&offline&barrio=La%20Hoya&vista=GeraniosAnton).
+
+Los 28 m del recorrido terminan ante la puerta de madera. La partida se puede recuperar en el patio. En el plano aproximado se cruza la calle de las Conchas y el atrio queda recogido en el solar de la esquina.
+
 ## El patio de armas y las torres del tercer recinto · 29 de diciembre de 2026
 
 El [paseo del castillo cristiano](http://127.0.0.1:4173/?real&offline&plan=PaseoCastillo) entra por la puerta entre los cubos de levante. Frente a la [Torre del Homenaje](http://127.0.0.1:4173/?real&offline&barrio=Casco%20hist%C3%B3rico&vista=Homenaje) se abre el patio de armas. El recorrido de 144 m pasa junto al brocal octogonal que sobresale de las losas. La [reja del silo](http://127.0.0.1:4173/?real&offline&barrio=Casco%20hist%C3%B3rico&vista=SiloCastillo) se cruza a ras de suelo.

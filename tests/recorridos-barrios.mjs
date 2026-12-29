@@ -30,6 +30,7 @@ import { checkCubillas } from './paseo-cubillas.mjs'
 import { checkCostaSol } from './paseo-costa-sol.mjs'
 import { checkPreventorio } from './paseo-preventorio.mjs'
 import { checkVilches } from './paseo-vilches.mjs'
+import { checkSanAnton } from './paseo-san-anton.mjs'
 import { checkCastillo } from './paseo-castillo.mjs'
 import { checkIldefonso } from './paseo-ildefonso.mjs'
 import { checkRegiones } from './paseo-regiones.mjs'
@@ -45,6 +46,7 @@ import { checkCisterna } from './paseo-cisterna.mjs'
 import { checkInfancia } from './paseo-infancia.mjs'
 import { checkSocorro } from './paseo-socorro.mjs'
 import { checkAlmanzor } from './paseo-almanzor.mjs'
+import { checkNaranjos } from './patio-naranjos.mjs'
 import { checkSoportales } from './paseo-soportales.mjs'
 import { checkGranada } from './paseo-granada.mjs'
 import { checkCruz } from './paseo-cruz.mjs'
@@ -138,10 +140,12 @@ export function checkDistricts(check,city,world,plan){
   checkPreventorio(check,city,plan)
   checkSoportales(check,city,plan)
   checkAlmanzor(check,city,plan)
+  checkNaranjos(check,city,plan)
   checkSocorro(check,city,plan)
   checkInfancia(check,city,world,plan)
   checkCisterna(check,city,plan)
   checkVilches(check,city,plan)
+  checkSanAnton(check,city,plan)
   checkCastillo(check,city,plan)
   checkIldefonso(check,city,plan)
   checkRegiones(check,city,plan)
