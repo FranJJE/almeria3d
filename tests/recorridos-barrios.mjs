@@ -51,6 +51,7 @@ import { checkAlmanzor } from './paseo-almanzor.mjs'
 import { checkBancoFlores } from './banco-flores.mjs'
 import { checkJulio } from './paseo-julio.mjs'
 import { checkBares } from './paseo-bares.mjs'
+import { checkClasica } from './paseo-clasica.mjs'
 import { checkEsclavas } from './paseo-esclavas.mjs'
 import { checkNaranjos } from './patio-naranjos.mjs'
 import { checkSoportales } from './paseo-soportales.mjs'
@@ -149,6 +150,7 @@ export function checkDistricts(check,city,world,plan){
   checkSoportales(check,city,plan)
   checkAlmanzor(check,city,plan)
   checkEsclavas(check,city,plan)
+  checkClasica(check,city,plan)
   if(city.survey)checkBancoFlores(check,city,plan)
   if(city.survey)checkJulio(check,city,plan)
   checkBares(check,city,plan)

@@ -1,5 +1,11 @@
 # Almería · A tu aire
 
+## Del quiosco a La Clásica por las terrazas · 29 de diciembre de 2026
+
+El [paseo de noche](http://127.0.0.1:4173/?real&offline&plan=PaseoClasica) empieza en la esquina de Trajano con Conde Ofalia. Entre la heladería y la antigua entrada a los Refugios se sale al quiosco. Esta vez se pasa junto al Colón para seguir [entre las terrazas](http://127.0.0.1:4173/?real&offline&barrio=Centro&vista=TerrazasBurros) del lado de poniente. Al llegar a Villaespesa se dobla por las estrellas hacia [La Clásica](http://127.0.0.1:4173/?real&offline&barrio=Centro&vista=LaClasica).
+
+Los 112 m se pueden completar de vuelta tras recuperar la partida. La puerta del pub se distingue entre las dos mesas altas y los toldos, enfrente del Cervantes. En el plano aproximado hay una variante de 28 m que arranca al lado del quiosco y llega al mismo rótulo. El paseo de día por la hilera de árboles sigue disponible.
+
 ## Del 18 de Julio al quiosco de la Concordia · 29 de diciembre de 2026
 
 El [paseo de Santa Rita](http://127.0.0.1:4173/?real&offline&plan=PaseoJulio) cruza San Leonardo, pasa junto a la [Policía Nacional](http://127.0.0.1:4173/?real&offline&barrio=Centro&vista=PoliciaJulio) y baja por la Rambla hasta la plaza de la Concordia. Son 340 m en la cartografía incluida. En la fachada de Alcalde Muñoz se distinguen el zócalo de piedra, la puerta de medio punto con montante de reja y escudo, las ventanas recercadas y las jardineras.
