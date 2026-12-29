@@ -1,5 +1,11 @@
 # Almería · A tu aire
 
+## Del 18 de Julio al quiosco de la Concordia · 29 de diciembre de 2026
+
+El [paseo de Santa Rita](http://127.0.0.1:4173/?real&offline&plan=PaseoJulio) cruza San Leonardo, pasa junto a la [Policía Nacional](http://127.0.0.1:4173/?real&offline&barrio=Centro&vista=PoliciaJulio) y baja por la Rambla hasta la plaza de la Concordia. Son 340 m en la cartografía incluida. En la fachada de Alcalde Muñoz se distinguen el zócalo de piedra, la puerta de medio punto con montante de reja y escudo, las ventanas recercadas y las jardineras.
+
+En el buscador funcionan «Comisaría del 18 de Julio» y «Policía Nacional de Alcalde Muñoz». La sede de la avenida del Mediterráneo conserva su propia entrada. Frente al quiosco de la plaza se puede [tomar un café](http://127.0.0.1:4173/?real&offline&plan=CafeJulio).
+
 ## De Bar Barro a Angelo por el Zapillo · 29 de diciembre de 2026
 
 El [paseo entre los dos bares](http://127.0.0.1:4173/?real&offline&plan=PaseoBares) bordea el Estadio de la Juventud y llega por Bilbao al 95. Son 453 m y seis cruces en la cartografía incluida. En el plano aproximado se llega por Úbeda y Abrucena, con 408 m y cinco cruces. En la avenida de Madrid el bajo de Bar Barro conserva su portal junto a la papelería. En la calle Bilbao se añade el bloque de viviendas de Angelo con dos toldos, la terraza de baldosa verde y dos peldaños.

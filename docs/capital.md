@@ -4,12 +4,12 @@
 
 ## Por dónde continuar
 
-En **El Zapillo (S02)** se puede ir desde Bar Barro hasta Angelo por Bilbao. Continuar por la **comisaría del 18 de Julio (C01)** y su conexión con el quiosco de la plaza de la Concordia. Después, La Clásica (C11), las dos aceras de José Artés de Arcos (C08) y los quioscos históricos (C03 y C05).
+El paso de **Alcalde Muñoz (C01)** ya llega hasta la Concordia. Seguir por la plaza de los Burros y La Clásica (C11), las dos aceras de José Artés de Arcos (C08) y los quioscos históricos del Paseo y Javier Sanz (C03 y C05).
 
 ### Peticiones del 29 de diciembre
 
 - [x] **S02 y S04 · Café Bar Angelo y Bar Barro.** [De la avenida de Madrid a Bilbao](http://127.0.0.1:4173/?real&offline&plan=PaseoBares) por Estadio. Puedes probar un [chérigan en Bar Barro](http://127.0.0.1:4173/?real&offline&plan=CheriganBarro) y subir los dos escalones para [desayunar en Angelo](http://127.0.0.1:4173/?real&offline&plan=CafeAngelo).
-- [ ] **C01 · Policía Nacional del 18 de Julio.** Modelar la fachada de Alcalde Muñoz con la portada en arco, el zócalo de piedra y los árboles de la acera. Distinguir esta sede de la provincial de la avenida del Mediterráneo. Enlazar la visita con el quiosco del 18 de Julio, ya presente en la plaza de la Concordia.
+- [x] **C01 · Policía Nacional del 18 de Julio.** La [portada en arco de Alcalde Muñoz](http://127.0.0.1:4173/?real&offline&barrio=Centro&vista=PoliciaJulio) se encuentra en el camino de Santa Rita a la Rambla. El [paseo](http://127.0.0.1:4173/?real&offline&plan=PaseoJulio) termina en la terraza del [quiosco](http://127.0.0.1:4173/?real&offline&plan=CafeJulio) de la plaza de la Concordia.
 - [x] **C03 · Neuroeducamos.** Desde el [directorio del 27 del Paseo](http://127.0.0.1:4173/?real&offline&buscar=Neuroeducamos) se entra a la [sala de espera](http://127.0.0.1:4173/?real&offline&plan=sala-1020). En el gabinete hay un diván y una mesa para [montar la Alcazaba con bloques](http://127.0.0.1:4173/?real&offline&plan=CastilloMesa).
 - [x] **E03 · Torre de San Isidro Labrador.** La [torre de la esquina de Alta de la Iglesia y San Francisco Javier](http://127.0.0.1:4173/?real&offline&barrio=Regiones%20Devastadas&vista=TorreBurlo) se ve a la izquierda desde la plaza. Se conserva la espadaña sobre el portal.
 - [x] **E03 · Boda en Regiones.** Los invitados lanzan arroz a los novios a la [puerta de la parroquia](http://127.0.0.1:4173/?real&offline&barrio=Regiones%20Devastadas&vista=BodaBurlo). Se puede pasar entre ellos para entrar al atrio.
@@ -43,7 +43,7 @@ Arranca `npm start` y abre el mapa de trabajo o los enlaces de las tablas. Para 
 
 | ID | P | Zona | ✓ Visitable | □ Siguiente tramo | Comprobación | X, Z |
 | --- | --- | --- | --- | --- | --- | --- |
-| C01 | 1 | Santa Rita y Alcalde Muñoz | [San Sebastián, plaza de Santa Rita, quiosco, confitería y terraza](http://127.0.0.1:4173/?real&offline&barrio=Centro&vista=SantaRita) | Completar el frente de la Policía Nacional, el camino al quiosco del 18 de Julio y la salida a la Rambla | Desde San Sebastián llegar a la confitería y continuar hasta el obelisco | 331, -258 |
+| C01 | 2 | Santa Rita y Alcalde Muñoz | [San Sebastián, Santa Rita, confitería, Policía Nacional y paseo al quiosco del 18 de Julio](http://127.0.0.1:4173/?real&offline&barrio=Centro&vista=PoliciaJulio) | Completar los bajos entre San Leonardo y la calle Amapola. Repasar los portales hasta San Sebastián | Ir de la confitería al quiosco del 18 de Julio con una parada en la comisaría | 471, -285 |
 | C02 | 2 | Santa Rita y Carreros | [Biblioteca José María Artero](http://127.0.0.1:4173/?real&offline&barrio=Altamira&vista=Artero) | Dar continuidad a las placetas de Amistad y Carreros y a las bocacalles | Volver a la biblioteca desde Carreros sin cruzar un portal | 433, -180 |
 | C03 | 1 | Centro Paseo y Purchena | [Paseo, gabinete de Neuroeducamos, Refugios, Purchena y calle Granada por el Bonillo, Hotel Sevilla y La Cúpula](http://127.0.0.1:4173/?real&offline&barrio=Centro&vista=CruzGranada) | Recuperar los quioscos históricos del Paseo y continuar las dos aceras del 41 hacia Vilches | Subir desde Purchena y volver por la acera de los pares hasta Barea | 121, -297 |
 | C04 | 1 | Centro, Mercado y Orberá | [Compañía de María, nave del Mercado, Apolo, EMMA y Diputación](http://127.0.0.1:4173/?real&offline&barrio=Centro&vista=CompaniaMaria) | Completar San Leonardo y los laterales del mercado hacia las paradas | Salir por la otra puerta y volver desde la marquesina | 262, 16 |
@@ -152,6 +152,7 @@ En **C04** también se puede elegir la [Compañía de María](http://127.0.0.1:4
 El [mapa de trabajo](http://127.0.0.1:4173/docs/capital.html) permite filtrar estos avances y abrir tanto el punto de la tabla como los recorridos de una misma zona. Aquí se reúnen los paseos guiados, las actividades de los locales y la ficha de la Compañía de María. Las filas de arriba conservan el trabajo pendiente de cada zona.
 
 - [C01 · Del quiosco de Santa Rita a la confitería y el banco](http://127.0.0.1:4173/?real&offline&plan=PaseoSantaRita)
+- [C01 · De Santa Rita a la Concordia por la comisaría del 18 de Julio](http://127.0.0.1:4173/?real&offline&plan=PaseoJulio)
 - [C03 · Por San Sebastián y la calle Granada hasta el Bonillo](http://127.0.0.1:4173/?real&offline&plan=PaseoGranada)
 - [C03 · Calle Granada desde Cruz al 41 y regreso por los pares](http://127.0.0.1:4173/?real&offline&plan=PaseoCruz)
 - [C03 · Servir un café en La Cúpula, en la calle Granada](http://127.0.0.1:4173/?real&offline&plan=CafeAguja)
