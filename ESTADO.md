@@ -1,5 +1,11 @@
 # Almería · A tu aire
 
+## Calistenia en las Almadrabillas · 29 de diciembre de 2026
+
+[Desde la parada 94, Terraza Almadrabillas](http://127.0.0.1:4173/?real&offline&plan=PaseoBarras), hay 120 m hasta las barras. Baja de la línea 7, cruza el vial del aparcamiento y sigue entre los árboles. La zona de césped queda a la derecha al llegar al paseo Carmen de Burgos. En el [plano aproximado](http://127.0.0.1:4173/?local&offline&plan=PaseoBarras) la salida es la parada del Club Náutico y el camino mide 111 m.
+
+[Sube a la barra central](http://127.0.0.1:4173/?real&offline&plan=BarrasMar) por el lado del mar. Avanza para aumentar el ritmo de las dominadas y pulsa de nuevo para bajar. A los lados hay anillas, una espaldera, barras bajas y paralelas. El GPS también llega desde la [piscina exterior](http://127.0.0.1:4173/?real&offline&barrio=Las%20Almadrabillas&vista=Piscina).
+
 ## La calle de la Merced y el antiguo INEM · 29 de diciembre de 2026
 
 Desde el [Parque Infantil de Tráfico](http://127.0.0.1:4173/?real&offline&plan=PaseoMerced), cruza Cárcel Vieja y baja por la acera de los balcones. Las dos manzanas se abren a la calle Antonio Gaudí. En la segunda, gira al final del bloque para llegar a la [entrada de la oficina de empleo](http://127.0.0.1:4173/?real&offline&barrio=Regiones%20Devastadas&vista=OficinaMerced). La entrada queda entre las barandillas, junto a la jardinera. La persiana del garaje está retranqueada para dejar libre la vía de servicio. Es una visita de exterior.

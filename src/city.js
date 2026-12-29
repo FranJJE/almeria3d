@@ -1,4 +1,5 @@
 import { asfaltada } from './isletas.js'
+import { pistaBarras } from './barras-plan.js'
 import { senalesTren } from './ruta-tren.js'
 import { azanaKerbs } from './azana-via.js'
 import { roofPaint } from './cubiertas.js'
@@ -560,6 +561,7 @@ export class City {
       this.quemadero?.onCrossing(x,z) || this.quemadero?.onPavement(x,z)
     const trees=new Grid(12)
     const plant=(x,z,palm,h)=>{
+      if((this.survey || this.map.source==='local') && pistaBarras(this.survey,x,z))return
       // Llevar los alcorques que caían en los accesos del Katiuska y de
       // San Pedro al extremo del paño antes de reservar las tres rejillas.
       if(this.survey){
