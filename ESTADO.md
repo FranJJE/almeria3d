@@ -1,5 +1,9 @@
 # Almería · A tu aire
 
+## Tres encargos en Cortijo Grande y Regiones · 29 de diciembre de 2026
+
+[Hoy en Almería](http://127.0.0.1:4173/?hoy) estrena una tercera lámina del álbum. Las sesenta postales anteriores mantienen sus números. En Pizza López se comprueba la combinación de sabores y hay que llevar el pedido a La Marquesina. En la boda de San Isidro cuentan las caras de los novios y el arroz que llega a la foto. En el parque de tráfico hay tres figuras en el asfalto que recordar para corregir el parte después de la vuelta en kart. Los tres encargos se pueden completar en los dos planos.
+
 ## El banco de la plaza de las Flores y las Esclavas · 29 de diciembre de 2026
 
 En el plano real, el [monumento a John Lennon](http://127.0.0.1:4173/?real&offline&barrio=Centro&vista=Lennon) está delante de los macetones de la taberna del Nuevo Torreluz. Al lado de la guitarra hay [un sitio en el banco](http://127.0.0.1:4173/?real&offline&plan=BancoLennon). Se puede llegar desde Siloy, sentarse y salir hacia la calle Azara. El plano aproximado carece de esta terraza.

@@ -55,13 +55,17 @@ En la [galería de El Puche, Alcampo, plaza Galeno y La Voz](docs/galeria.html#v
 
 Lleva a **dos pasajeros en taxi** hasta sus destinos o conduce la **L11** y atiende tres paradas. En **El Ocho** aterriza un salto puntuable. En el **Maestro Padilla** toca tres teclas distintas del piano. En el jardín del Cortijo Romero prueba tres láminas del xilófono. También puedes tocar la guitarra, hacer la compra en Alcampo, dirigir un cuarteto, escalar o subir al tren turístico.
 
+Los enlaces a misiones colocan la propuesta en primer lugar para que la elijas. Si ya la has superado, abren su postal.
+
+En [**La mitad de cada cual**](https://almeria3d.es/?offline&hoy=reparto), lee la nota, elige los dos sabores en Pizza López y entrega el pedido en La Marquesina. En [**¡Que salen los novios!**](https://almeria3d.es/?offline&hoy=arroz), haz una foto del campanario y otra de los dos novios al caer el arroz. Espera al aviso de la cámara y pulsa la acción o **K**. La foto se guarda aunque quieras repetirla. En [**El despiste del monitor**](https://almeria3d.es/?offline&hoy=monitor), completa la vuelta con la guía del kart y corrige el orden de las tres figuras pintadas en el suelo.
+
 Cada misión te da una **postal** con una curiosidad del lugar. Al terminar puedes seguir jugando o abrir la postal y ver la siguiente propuesta. **Ocultar sugerencias** desactiva tanto el aviso de bienvenida como las recomendaciones. Puedes volver a activarlos con **Mostrar sugerencias** o elegir una misión por tu cuenta en cualquier momento.
 
 En **Hoy en Almería → Postales** puedes releer las que hayas ganado. Los distintivos se consiguen al completar **7, 15, 30 y 50 misiones**. Puedes hacer varias en un día. El álbum también indica cuántos días has jugado y conserva los distintivos que ya tenías.
 
-La destacada cambia a medianoche en Almería, aunque cambies la hora del juego. Las misiones completadas desaparecen de las propuestas, también en días posteriores. Al conseguir las **60 postales** se cierra la colección. Puedes volver a las actividades desde **Qué hacer**. El progreso funciona sin conexión y se guarda en el navegador de este dispositivo.
+La destacada cambia a medianoche en Almería, aunque cambies la hora del juego. Las misiones completadas desaparecen de las propuestas, también en días posteriores. Al conseguir las **63 postales** se cierra la colección. Puedes volver a las actividades desde **Qué hacer**. El progreso funciona sin conexión y se guarda en el navegador de este dispositivo.
 
-El juego incluye el callejero de OpenStreetMap. Si usas el **plano aproximado**, una versión más ligera y con menos calles, cinco misiones adaptan su recorrido y hay 56 disponibles. Para la L11, el túnel de lavado, el Molino de la Torre y los Aljibes de Jayrán elige el mapa incluido en **Cartografía**. Puedes cambiar de plano sin perder las postales.
+El juego incluye el callejero de OpenStreetMap. Si usas el **plano aproximado**, una versión más ligera y con menos calles, cinco misiones adaptan su recorrido y hay 59 disponibles. Para la L11, el túnel de lavado, el Molino de la Torre y los Aljibes de Jayrán elige el mapa incluido en **Cartografía**. Puedes cambiar de plano sin perder las postales.
 
 ### Gente de Almería
 

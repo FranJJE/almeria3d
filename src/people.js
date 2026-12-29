@@ -19,6 +19,7 @@ import { restPose } from './descanso.js'
 import { benchActor, sitPosture } from './sentarse.js'
 import { benchPosture, coffeeCup, drawBook } from './bancos.js'
 import { churroMesh } from './desayuno.js'
+import { cajaParaLlevar, manosPizza } from './pizza-mitades.js'
 import { americano, zumoNaranja } from './americano.js'
 import { malletMesh } from './laminas.js'
 import { drawArm, drawLeg, flexible } from './limbs.js'
@@ -176,7 +177,7 @@ export class People {
     if(order.americano)return this.americano??=americano(this.renderer)
     return this.cup??=coffeeCup(this.renderer)
   }
-  drawPlayer(items,sim,camera){
+  drawPlayer(items,sim,camera,reparto=false){
     this.eye=camera.eye
     if(camera.room?.juego?.actores(items,this,camera))return
     if(camera.voyage)return drawHelm(items,this.rigs[0],camera)
@@ -232,9 +233,11 @@ export class People {
     else if(sim.ride)this.draw(items,sim.walker,0,sim.time,camera.inside,true)
     else if((sim.transfer||sim.drive) && !camera.inside && !camera.hideActor)drawTransfer(items,sim,this.rigs[0],this.shadow)
     else if(!sim.drive){
-      const hands=camera.inside && !!(activity?.seat.exercise || activity?.seat.cafe || activity?.seat.bars)
       const deporte=sim.training?'pista':camera.room?.juego?.modo
-      this.draw(items,benchActor(sim.walker),0,sim.time,camera.inside||camera.hideActor,false,sim.walker.onDeck?null:ground,hands,
+      const pizza=reparto && !sim.transfer && !sim.walker.golpe && !activity && !deporte
+      const hands=camera.inside && !!(pizza || activity?.seat.exercise || activity?.seat.cafe || activity?.seat.bars)
+      const actor=pizza?{...sim.walker,pizza}:benchActor(sim.walker)
+      this.draw(items,actor,0,sim.time,camera.inside||camera.hideActor,false,sim.walker.onDeck?null:ground,hands,
         deporte && deportista(this,0,deporte))
     }
   }
@@ -259,12 +262,14 @@ export class People {
       body.look+=rest.glance
       body.hands=rest.hands
     }
+    if(p.pizza)body.hands=manosPizza
     const chest=pose(body.sway,body.height,0,
       body.twist+twist,body.pitch+lean,body.roll+tilt*.186)
     const torso=mul(root,chest)
     const draw=(mesh,model)=>items.push({mesh,model,cast:true,hidden})
     const arm=showArms?(mesh,model)=>items.push({mesh,model,cast:true}):draw
     draw(rig.chest,torso)
+    if(p.pizza)arm(this.cajaPizza??=cajaParaLlevar(this.renderer),mul(torso,pose(0,.239,-.628)))
     if(rest?.book)drawBook(this,draw,torso,rest)
     if(rest?.cup)arm(this.drink(rest),mul(root,rest.cup))
     if(rest?.churro)arm(this.churro??=churroMesh(this.renderer),mul(root,rest.churro))

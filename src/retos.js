@@ -46,6 +46,8 @@ export function reto(s,{tipo,lugar},evento,marca){
     case 'laminas':return sentado && s.music?.tocadas.size>=3
     case 'eco':return sentado && s.music && s.music.mode!=='free'
     case 'respuesta':return sentado && s.music && (s.music.round>0 || s.music.mode==='won')
+    case 'mitades':return r?.recogida>=0 && r.primera!==r.segunda && r.segunda!=null
+    case 'dibujos':return s.kart?.lane?.end && s.kart.lane.practica.pasos===2
     case 'cesta':return r?.cesta.length===3
     case 'caja':return !!r?.caja
     case 'carrera':return carrera(s,lugar) && s.training.started
@@ -89,6 +91,20 @@ export function reto(s,{tipo,lugar},evento,marca){
 
 export function progresoReto(s,tipo,marca){
   switch(tipo){
+    case 'mitades':{
+      const e=s.roomState
+      if(e?.segunda==null)break
+      if(e.primera===e.segunda)return 'Son iguales. Recoge la caja y pide otra.'
+      return 'Recoge la caja con las dos mitades'
+    }
+    case 'dibujos':{
+      if(!s.kart)break
+      if(!s.kart.lane)return 'Vuelve a activar la guía para empezar'
+      for(const {p,nombre} of s.city.parqueTrafico.figuras){
+        if(Math.hypot(p[0]-s.walker.x,p[1]-s.walker.z)<2.188)return 'Pista · '+nombre
+      }
+      break
+    }
     case 'pedalear':return Math.max(0,Math.floor((s.distanceCycled-marca.bici)/10)*10)+' / 100 m en bici'
     case 'teclas':if(s.roomState?.piano)return s.roomState.tocadas.size+' / 3 teclas distintas';break
     case 'laminas':if(s.music?.tone==='wood')return s.music.tocadas.size+' / 3 láminas distintas';break

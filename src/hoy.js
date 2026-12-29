@@ -15,6 +15,8 @@ function foto(nodo,id){
 }
 
 const pistas={
+  mitades:'Elige a un lado del mostrador y al otro. Espera la caja y recógela. Si repites sabor, puedes volver a pedir.',
+  dibujos:'Acelera sin girar y mantén el freno en los dos stop. Recuerda el orden de las figuras de colores.',
   taxi:'Sigue el GPS. Detén el taxi junto a la acera, deja al pasajero y recoge al siguiente con el botón de servicio.',
   parada:'Acelera con la guía conectada. Al pararte, abre las puertas y espera a que suban y bajen los viajeros.',
   teclas:'Pulsa tres teclas diferentes. Solo cuentan las que toques tú.',
@@ -39,6 +41,7 @@ const pistas={
 
 function pista(d){
   const {activa,paso,sim}=d
+  if(activa && paso.toma==='arroz')return 'Busca las dos caras. Cuando lancen el arroz, pulsa Guardar foto o K. Puedes repetir.'
   if(!activa)return 'Empieza allí o sigue el GPS desde donde estás. Tienes hasta medianoche, hora de Almería.'
   if(d.accion)return paso.tipo==='foto'?'Encuadra la vista y guarda la foto. También puedes usar K.':paso.texto
   if(paso.tipo==='cafe')return 'Busca la silla marcada. Quédate hasta '+(paso.lugar.seat.cafe.churro?'dar el primer bocado.':'dar el primer sorbo.')
@@ -132,6 +135,16 @@ export class Hoy {
     this.origen=origen
     this.aviso()
     this.ficha()
+  }
+  // Un enlace permite encontrar un encargo concreto sin elegirlo por
+  // el jugador ni alterar los pasos que haya dejado para luego.
+  enlace(id){
+    const d=this.d,m=misiones.find(m=>m.id===id)
+    if(!m || d.mision.id===id)return
+    if(d.agenda.postales.has(id))return this.ficha(m)
+    if(!d.disponible(m))return this.avisoError('Para jugar a «'+m.titulo+'» elige el mapa incluido en Cartografía.')
+    if(d.hoy.activa)return this.avisoError('Tienes una misión en curso. Puedes dejarla para luego y buscar «'+m.titulo+'» en Más misiones.')
+    this.pendientes(id)
   }
   volver(){
     if(this.postal)this.album(this.postal)
@@ -227,7 +240,7 @@ export class Hoy {
     const avisos=el('Suggestions')
     avisos.textContent=agenda.sugerencias?'Ocultar sugerencias':'Mostrar sugerencias'
   }
-  pendientes(){
+  pendientes(primera){
     const d=this.d,{agenda}=d,filtro=el('Filter'),lista=el('List')
     el('Card').hidden=el('Album').hidden=el('Here').hidden=true
     el('Pending').hidden=false
@@ -235,7 +248,7 @@ export class Hoy {
     el('Main').textContent='Volver a hoy'
     el('Main').onclick=()=>this.ficha()
     const pendientes=turnos.filter(m=>d.disponible(m) && !agenda.postales.has(m.id))
-    const orden=m=>m.id===agenda.destacada?0:agenda.pausadas.has(m.id)?1:2
+    const orden=m=>m.id===primera?-1:m.id===agenda.destacada?0:agenda.pausadas.has(m.id)?1:2
     pendientes.sort((a,b)=>orden(a)-orden(b))
     const tipo=m=>d.catalogo.get(m.pasos[0].plan)?.category
     const grupos=new Set(pendientes.map(tipo))
@@ -246,7 +259,7 @@ export class Hoy {
       el('Left').textContent=(visibles.length===1?'Una pendiente':visibles.length+' pendientes')+' · Elige una para ver los pasos.'
       lista.replaceChildren(...visibles.map(m=>{
         const boton=document.createElement('button')
-        const estado=orden(m)===0?'Destacada · ':orden(m)===1?'Retomar · ':''
+        const estado=orden(m)===-1?'Del enlace · ':orden(m)===0?'Destacada · ':orden(m)===1?'Retomar · ':''
         boton.innerHTML='<small></small><b></b><span></span>'
         boton.firstElementChild.textContent=estado+m.min+' min · '+m.barrio
         boton.querySelector('b').textContent=m.titulo
@@ -257,6 +270,7 @@ export class Hoy {
       }))
     }
     filtro.onchange()
+    lista.scrollTop=0
     this.enfocar(filtro,el('Choose'))
   }
   pregunta(paso){

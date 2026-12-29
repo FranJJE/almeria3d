@@ -370,6 +370,12 @@ export function beginActivity(sim,item,drive=false){
     sim.target(item)
     return true
   }
+  // En vertical la cámara se acerca al eje del personaje. La corrección
+  // de hombro de la vista de barrio dejaría a la novia fuera del plano.
+  if(item.activity==='BodaBurlo' && (sim.aspect<1 || sim.view===2)){
+    const {x,z}=sim.walker
+    sim.walker.yaw=sim.camera.yaw=heading([x,z],sim.city.bodaBurlo.centro)
+  }
   // La vista de barrio lleva al costado del kart en la cochera.
   // Al iniciar el plan sí se sale en el coche sobre la línea de cuadros.
   if(item.start.kart)return sim.startPlanHere(item)
