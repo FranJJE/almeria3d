@@ -57,7 +57,8 @@ export function pasosDelDia(sim,mision,planes){
   }
   for(const paso of pasos){
     const {lugar,tipo}=paso
-    if(tipo==='orilla')paso.destino=orilla(sim.city,lugar.goal)
+    if(tipo==='descenso')paso.destino=sim.city.bajadaGranada.meta
+    else if(tipo==='orilla')paso.destino=orilla(sim.city,lugar.goal)
     else if(tipo==='plantar')paso.destino={...lugar,goal:null,name:'Playa de las Tres Torres'}
     else if(!paso.plan && lugar.goal)paso.destino=lugar.goal
     else paso.destino=lugar
@@ -133,8 +134,9 @@ function cumplido(s,paso,evento,marca){
   }
 }
 
-function accionCercana(sim,paso){
+function accionCercana(sim,paso,marca){
   const {tipo,lugar}=paso
+  if(tipo==='descenso' && marca?.bajada?.fallo && sim.drive && !sim.car.work)return 'Reintentar bajada'
   // Salida y meta comparten la línea. Si ya completó la práctica,
   // retomarla en ese punto permite corregir el parte sin dar otra vuelta.
   if(paso.parte && sim.kart && (sim.kart.lane?.end ||
@@ -281,7 +283,7 @@ export class Diaria {
   guiar(mirar=false){
     if(!this.activa)return
     const {sim:s,paso}=this
-    this.accion=accionCercana(s,paso)
+    this.accion=accionCercana(s,paso,this.marca)
     // Marcar un destino durante una partida de penaltis, por ejemplo,
     // cerraría el minijuego. Esperar a que el jugador salga por su cuenta.
     this.pendiente=this.esperarGPS()
@@ -312,7 +314,8 @@ export class Diaria {
       this.avisar('salida')
     }
     if((paso.tipo!=='paseo' || this.hoy.salida) && cumplido(sim,paso,evento,this.marca))return this.avanzar()
-    const accion=accionCercana(sim,paso)
+    if(paso.tipo==='descenso' && this.marca.bajada?.fallo && sim.destinoDiario)this.soltarGPS()
+    const accion=accionCercana(sim,paso,this.marca)
     const espera=paso.toma==='arroz' && !accion && aPie(sim) && cerca(sim.walker,paso.lugar.p,3)?
       'Espera al arroz…':paso.tipo==='cafe' && enMesa(sim.walker.bench,paso.lugar)?
       paso.lugar.seat.cafe.churro?'Espera al primer bocado':'Espera al primer sorbo':progresoReto(sim,paso.tipo,this.marca)
@@ -343,8 +346,9 @@ export class Diaria {
   // Volver a comprobar el lugar al pulsar. Abrir la ficha de otra
   // persona en el álbum o hacer una foto en otra calle no cuenta.
   resolver(opcion){
-    if(!this.activa || !accionCercana(this.sim,this.paso))return false
+    if(!this.activa || !accionCercana(this.sim,this.paso,this.marca))return false
     const {tipo,opciones,respuesta,lugar}=this.paso
+    if(tipo==='descenso' && opcion===tipo)return this.iniciar(true)
     if(tipo==='elegir'){
       if(!Number.isInteger(opcion) || !opciones[opcion] || respuesta!=null && opcion!==respuesta)return false
       this.avanzar(respuesta==null?{color:opcion}:{})

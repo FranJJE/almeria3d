@@ -214,6 +214,12 @@ function neighbourhoods(city,add){
 // mismos datos que en Lugares. No ofrecer viajes sin vehículo disponible.
 function trips(sim,add,here){
   const {city,traffic}=sim
+  if(city.bajadaGranada){
+    const {p,salidaCoche}=city.bajadaGranada
+    add('BajadaGranada','travel','Bajar la carretera de Granada','Carretera de Granada · Acceso norte','car',
+      'Sigue la carretera hacia San Sebastián. Hay coches en doble fila con los cuatro intermitentes puestos.',
+      {p,quickDrive:true,salidaCoche},{aliases:'ctra granada calle Granada doble fila bajada Los Ángeles'})
+  }
   if(city.parkingHospital){
     const {entrada:p,salidaCoche}=city.parkingHospital
     add('ParkingHospital','travel','Buscar aparcamiento en el hospital','Hospital Universitario Torrecárdenas','car',

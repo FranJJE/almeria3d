@@ -42,6 +42,10 @@ const pistas={
 
 function pista(d){
   const {activa,paso,sim}=d
+  if(activa && paso.tipo==='descenso'){
+    const fallo=d.marca.bajada?.fallo
+    return fallo?fallo+' Vuelve a salir desde el norte.':'Sigue el GPS. Puedes frenar y esperar. Si rozas algo, podrás volver a empezar.'
+  }
   if(activa && paso.toma==='arroz')return 'Busca las dos caras. Cuando lancen el arroz, pulsa Guardar foto o K. Puedes repetir.'
   if(!activa)return 'Empieza allí o sigue el GPS desde donde estás. Tienes hasta medianoche, hora de Almería.'
   if(d.accion)return paso.tipo==='foto'?'Encuadra la vista y guarda la foto. También puedes usar K.':paso.texto

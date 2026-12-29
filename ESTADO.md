@@ -1,5 +1,11 @@
 # Almería · A tu aire
 
+## Doble fila en la carretera de Granada · 29 de diciembre de 2026
+
+[La bajada sin un roce](http://127.0.0.1:4173/?real&offline&hoy=granada) parte del acceso norte. Recorre 5,44 km en la cartografía incluida o 4,56 km en el plano aproximado. Termina en la plaza de San Sebastián. Cuenta cualquier contacto al conducir, incluso a paso de persona. Al abandonar el recorrido o recuperar el coche se puede reintentar desde la cabecera.
+
+En ambos planos los coches detenidos en doble fila aparecen también al [conducir por libre](http://127.0.0.1:4173/?real&offline&plan=BajadaGranada). Se colocan junto a coches aparcados en los tramos anchos, con las luces de emergencia puestas. Se mantiene el paso de los autobuses y el acceso a las paradas.
+
 ## Días de consultas en Torrecárdenas · 29 de diciembre de 2026
 
 En el [aparcamiento del hospital](http://127.0.0.1:4173/?real&offline&plan=ParkingHospital) se sortean uno o dos huecos al crear la ciudad. Hay 128 plazas en el mapa incluido y 89 en el plano aproximado. Los coches y las letras se ven también al explorar sin misión. Volver a empezar el reto mantiene los mismos huecos.

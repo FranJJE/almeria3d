@@ -42,5 +42,14 @@ export const encargos=[
     ],
     imagen:'ParkingHospital',postal:'¡Aquí cabe!',
     dato:'Las letras te ayudan a encontrar tu coche a la vuelta. Al cargar otro mapa se sortean de nuevo los huecos.'
+  },{
+    id:'granada',titulo:'La bajada sin un roce',barrio:'Los Ángeles',min:7,hora:16.08,directa:true,
+    historia:'Desde la entrada norte hasta la plaza de San Sebastián. Pasarás por Los Ángeles y por la calle Granada. Ojo a los coches en doble fila. No hay reloj.',
+    pasos:[
+      {plan:'BajadaGranada',tipo:'cabecera',texto:'Colócate en la entrada norte mirando hacia la ciudad'},
+      {plan:null,tipo:'descenso',texto:'Baja hasta San Sebastián sin chocar ni salirte del recorrido'}
+    ],
+    imagen:'BajadaGranada',postal:'La carretera de Granada',
+    dato:'En el tramo urbano la carretera da paso a la calle Granada. En el juego los coches en doble fila siguen ahí cuando vuelves a pasar por libre.'
   }
 ]

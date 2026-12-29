@@ -249,6 +249,7 @@ export class Simulation {
     this.cycle=false
     this.distanceWalked=this.distanceScooted=this.distanceCycled=0
     this.distanceDriven=0
+    this.roces=this.traslados=0
     this.found=new Set()
     // Set when the system asks for less motion: no camera shake or head bob.
     this.calm=false
@@ -683,6 +684,7 @@ export class Simulation {
     const dest=libre?salida:drive?carSpot(c,x,z,body,preferred):c.safeSpawn(x,z,false,preferred)
     if (!dest) {this.announce('No hay una calle libre cerca de ese punto.');return false}
     const park=(u,v)=>parkNear(c,u,v,body)
+    this.traslados++
     let car=drive?dest:park(...(parking||[x,z]))
     if(!drive && car && (len2(car.x-x,car.z-z)<9 || deckAt(car.x,car.z).d<6)){
       // Park nearby, clear of the pedestrian's arrival camera and the viaduct.

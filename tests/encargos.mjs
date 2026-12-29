@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { advance, follow } from './a-pie.mjs'
 import { aparcarEnConsultas } from './parking-hospital.mjs'
+import { bajarGranada } from './bajada-granada.mjs'
 
 function repartir(s,d){
   const r=s.room
@@ -91,6 +92,7 @@ function monitor(s,d){
 
 export function jugarEncargo(sim,d){
   switch(d.mision.id){
+    case 'granada':bajarGranada(sim,d);break
     case 'hospital':aparcarEnConsultas(sim,d);break
     case 'reparto':repartir(sim,d);break
     case 'arroz':fotos(sim,d);break

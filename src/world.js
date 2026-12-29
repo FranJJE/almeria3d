@@ -114,6 +114,7 @@ import { addCycleParking, parkedRides } from './aparcabicis.js'
 import { centreEntrances, stopEntrances } from './arrivals.js'
 import { addBays, addTaxiRanks, ParkedCars } from './parking.js'
 import { parkingHospital } from './parking-hospital.js'
+import { bajadaGranada } from './bajada-granada.js'
 import { Fairground } from './feria.js'
 import { paseoFeria } from './paseo-feria.js'
 import { drawWasher } from './tunnel.js'
@@ -393,6 +394,7 @@ export class World {
     yield [78,'Marcando los aparcamientos…']
     yield* addBays(city)
     yield* parkingHospital(this)
+    yield* bajadaGranada(city)
     yield
     yield* addCycleParking(city)
     yield

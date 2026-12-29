@@ -726,7 +726,7 @@ function action(name,direct=false){
         if(diaria.activa && diaria.accion){
           if(diaria.paso.tipo==='elegir')show('today')
           else if(diaria.paso.tipo==='foto')action('photo')
-          else diaria.resolver('plantar')
+          else diaria.resolver(diaria.paso.tipo)
           break
         }
         if(offerChoices('',direct))break
