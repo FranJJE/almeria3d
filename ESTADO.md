@@ -1,5 +1,13 @@
 # Almería · A tu aire
 
+## Un kebab en El Zapillo o en la Vega de Acá · 30 de diciembre de 2026
+
+El [paseo de 126 m por El Zapillo](http://127.0.0.1:4173/?real&offline&plan=PaseoRachid) sale de la parada 165, cruza Villaricos y sigue por Abrucena hasta el 47 de Paterna del Río. Busca el toldo de rayas, la máquina de bolas y el balcón de la casa ocre. En la [Vega de Acá](http://127.0.0.1:4173/?real&offline&plan=PaseoRachidVega) se recorren 119 m desde la parada 367 por los pasos de Árbol de la Seda y Galán de Noche. El segundo local tiene una R con corona bajo los balcones del 155.
+
+Puedes entrar por la calle, elegir un local en el buscador o ir directamente a la barra de [Paterna del Río](http://127.0.0.1:4173/?real&offline&plan=KebabRachid) o de [Árbol de la Seda](http://127.0.0.1:4173/?real&offline&plan=KebabVega). Muévete a izquierda o derecha por el mostrador y pulsa la acción para confirmar cada elección. Los espetones giran y la bandeja pasa bajo la salsa elegida. Al oír el timbre, recoge el pedido. Si te apartas puedes volver a buscarlo. Salir cancela el pedido.
+
+Ambos locales están disponibles en los dos planos. Los paseos desde las paradas corresponden a la cartografía incluida. El plano aproximado utiliza un bajo distinto en cada barrio. Los interiores se preparan al entrar.
+
 ## Los puestos de prensa del Paseo y del Celia Viñas · 29 de diciembre de 2026
 
 El [Plaza](http://127.0.0.1:4173/?real&offline&barrio=Centro&vista=QuioscoPlaza), frente a Concepción Arenal, y [Toñi](http://127.0.0.1:4173/?real&offline&barrio=Centro&vista=QuioscoToni), junto al ficus, recuperan las revistas y los fascículos de antes de los traspasos. En Javier Sanz se puede [bajar del Águila a Fernández](http://127.0.0.1:4173/?real&offline&plan=PaseoPrensa) por la puerta del instituto. Son 74 m en la cartografía incluida y 87 m en el plano aproximado.

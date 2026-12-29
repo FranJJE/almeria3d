@@ -4,9 +4,12 @@
 
 ## Por dónde continuar
 
-Desde los [quioscos del centro](#peticiones-del-29-de-diciembre) se puede continuar por los locales de Rueda López, la conexión con Reyes Católicos y las calles que enlazan José Artés de Arcos con la Rambla (C08).
+Revisar el vallado entre el **Paseo y San Francisco de Asís (C03)** desde ambas aceras. Continuar por los comercios de Rueda López y la conexión peatonal con Reyes Católicos. En el **Zapillo (S02)** falta enlazar la plaza con la playa.
 
 ### Peticiones del 29 de diciembre
+
+- [x] **S02 y E10 · El Gran Kebab Rachid.** Entra por el [47 de Paterna del Río](http://127.0.0.1:4173/?real&offline&plan=sala-1022) o el [155 de Árbol de la Seda](http://127.0.0.1:4173/?real&offline&plan=sala-1023). En la barra puedes elegir la carne y la salsa, ver cómo llega el pedido y recogerlo al oír el timbre.
+- [ ] **C03 · Homenajes del Paseo.** Revisar los dos lados del vallado de obra entre el Paseo y San Francisco de Asís. Buscar dos paños libres para «Eloy=campeón» y «Ǝli Preciosa» sin cubrir rótulos ni escaparates.
 
 - [x] **E05 · Indalpizza de Los Molinos.** [Desde la parada de Los Díaz al 278](http://127.0.0.1:4173/?real&offline&plan=PaseoIndalpizza). La pizzería hace esquina con Olivo. Puedes seguir hasta el [portal de las viviendas](http://127.0.0.1:4173/?real&offline&barrio=Los%20Molinos&vista=PortalNijar).
 - [x] **L03 · Indalpizza de La Cañada.** [Del Heraldo a la puerta del comedor](http://127.0.0.1:4173/?real&offline&plan=PaseoIndalpizzaCanada), donde faltaban los bajos de la carretera. Las dos numeraciones publicadas llegan al mismo rótulo.
@@ -85,7 +88,7 @@ En **C04** también se puede elegir la [Compañía de María](http://127.0.0.1:4
 | ID | P | Zona | ✓ Visitable | □ Siguiente tramo | Comprobación | X, Z |
 | --- | --- | --- | --- | --- | --- | --- |
 | S01 | 2 | El Zapillo y Carmen de Burgos | [Del Tahití a Playmar y las Tres Torres por las terrazas y pasarelas de Carmen de Burgos](http://127.0.0.1:4173/?real&offline&barrio=El%20Zapillo&vista=PatioNaveros) | Seguir desde Antonio Atienza hasta Sorrento y las entradas de la playa de San Miguel | Probar los pasos entre las mesas, la fila de palmeras y el carril bici con la luz de la tarde | 1230, 1486 |
-| S02 | 1 | El Zapillo interior | [Angelo, calle Bilbao, paseo desde Bar Barro, San Pío X, calle Tejar y plaza del Zapillo](http://127.0.0.1:4173/?real&offline&barrio=El%20Zapillo&vista=Angelo) | Llevar el recorrido desde la parada del Zapillo hasta Isla Cristina, con acceso a la playa | Enlazar el buzón y la pasarela por los pasos de la avenida y regresar por Costa del Sol | 1485, 1272 |
+| S02 | 1 | El Zapillo interior | [El Gran Kebab Rachid desde la plaza, calle Tejar, San Pío X y el paseo de Bar Barro a Angelo por Bilbao](http://127.0.0.1:4173/?real&offline&barrio=El%20Zapillo&vista=Rachid) | Llevar el recorrido desde la parada del Zapillo hasta Isla Cristina, con acceso a la playa | Enlazar el buzón y la pasarela por los pasos de la avenida y regresar por Costa del Sol | 1439, 1464 |
 | S03 | 2 | El Zapillo y El Palmeral | [Mercadillo, pasarela de baño y paseo](http://127.0.0.1:4173/?real&offline&barrio=El%20Zapillo&vista=Mercadillo) | Continuar los corredores del mercadillo al Palmeral por la sombra | Ir desde la última fila de puestos hasta la pasarela con la playa a la vista | 1691, 1458 |
 | S04 | 2 | Ciudad Jardín y plaza de España | [Bar Barro en la avenida de Madrid, casas bajas, San Antonio y tres fuentes](http://127.0.0.1:4173/?real&offline&barrio=Ciudad%20Jard%C3%ADn&vista=CasasJardin) | Extender los jardines domésticos y tapias al camino del centro de salud | Salir desde la pérgola y volver entre las casas por una calle lateral | 895, 899 |
 | S05 | 1 | Tagarete y calle Jaén | [Estanco Ciudad Jardín, Travesuras, El Patrón del Sur, Play, taller, tertulia, Moratín, Vagón y bodega de Lima](http://127.0.0.1:4173/?real&offline&barrio=Ciudad%20Jard%C3%ADn&vista=EstancoJaen) | Completar Ferrocarril entre el 65 y el taller del 85 y la parte baja de la avenida de Madrid hasta las Alpujarras | Volver del salón a Travesuras por los pasos de Lima y Jaén y seguir por los impares hacia el taller | 1135, 627 |
@@ -134,7 +137,7 @@ En **C04** también se puede elegir la [Compañía de María](http://127.0.0.1:4
 | E07 | 3 | El Ingenio y carretera de Níjar | [Talleres y jardines de la Puerta del Ingenio](http://127.0.0.1:4173/?real&offline&barrio=Los%20Molinos&vista=Beltraneja) | Detallar las fachadas de ladrillo, accesos de las naves y franja arbolada | Pasar del jardín a los talleres por el lado peatonal | 2547, -533 |
 | E08 | 1 | El Puche | [Ítaca, pista, pórticos de siete calles, escalera de Malagueñas, patio de Tangos y parroquia](http://127.0.0.1:4173/?real&offline&barrio=El%20Puche&vista=GaleriaPuche) | Prolongar el paseo desde Tonás hacia las casas patio y el parque de los Niños Cantores | Subir al descansillo desde la grada y volver por las placetas hasta el parque | 2895, -454 |
 | E09 | 2 | El Puche Norte y Alhadra | [Antonio de Mairena, parque y dúplex](http://127.0.0.1:4173/?real&offline&barrio=El%20Puche&vista=Mairena) | Unir las plazas con el parque de Niños Cantores y revisar las calles que suben a Alhadra | Volver de las pistas a casa por los pasos peatonales | 2868, -1040 |
-| E10 | 2 | La Goleta y Juegos Mediterráneos | [Parada 385, terraza de Fondo Norte, puertas 5 a 8, túnel de Preferencia, Acebo, bloques de la Seda, Galán de Noche y juegos de la ballena](http://127.0.0.1:4173/?real&offline&barrio=La%20Goleta&vista=AceboGoleta) | Enlazar las pistas y la portada de la feria desde Árbol del Paraíso | Volver desde la entrada de la feria al paseo del parque sin atajar por los patios | 2559, 159 |
+| E10 | 2 | La Goleta y Juegos Mediterráneos | [Estadio desde la 385, puertas 5 a 8, Preferencia, Acebo, Rachid desde la 367, Galán de Noche y juegos de la ballena](http://127.0.0.1:4173/?real&offline&barrio=La%20Goleta&vista=AceboGoleta) | Enlazar las pistas y la portada de la feria desde Árbol del Paraíso | Volver desde la entrada de la feria al paseo del parque sin atajar por los patios | 2559, 159 |
 | E11 | 2 | La Goleta y recinto ferial | [Portada, casetas, noria y escenario](http://127.0.0.1:4173/?real&offline&barrio=La%20Goleta&vista=PortadaFeria) | Revisar los caminos de regreso al barrio tras la Feria y las salidas del recinto | Ir de noche desde la última atracción al aparcamiento y la parada | 2870, 236 |
 | E12 | 2 | Cortijo Grande y parque de las Familias | [Escaparates de Adolfo Marsillach, portales de Argentinita, Pizza López, Concha Mar, columpios y terraza de La Marquesina](http://127.0.0.1:4173/?real&offline&barrio=Cortijo%20Grande&vista=AdolfoMarsillach) | Completar los bajos desde el cruce de Argentinita hasta la rotonda de Antonio Muñoz Zamora y el acceso norte | Regresar desde la zona de cine por los pasos de la rotonda y las aceras de los bloques | 1860, 1123 |
 | E13 | 2 | Cortijo Grande y avenida del Mediterráneo | [La Voz, plaza de Ramón y Cajal, gimnasios y talleres](http://127.0.0.1:4173/?real&offline&barrio=Cortijo%20Grande&vista=LaVoz) | Completar los pasos y los bajos entre el edificio Laura y la plaza | Pasar del estudio de radio al café y rodear los miradores | 1504, 532 |
@@ -194,6 +197,8 @@ El [mapa de trabajo](http://127.0.0.1:4173/docs/capital.html) permite filtrar es
 - [S01 · Del patio de Naveros al mar por Costa del Sol](http://127.0.0.1:4173/?real&offline&plan=PaseoCostaSol)
 - [S02 · De San Pío X a la plaza del Zapillo por Tejar](http://127.0.0.1:4173/?real&offline&plan=PaseoTejar)
 - [S02 · De Bar Barro en la avenida de Madrid al Café Bar Angelo por Bilbao](http://127.0.0.1:4173/?real&offline&plan=PaseoBares)
+- [S02 · De la plaza del Zapillo a El Gran Kebab Rachid por Abrucena](http://127.0.0.1:4173/?real&offline&plan=PaseoRachid)
+- [S02 · Pedir un kebab en Paterna del Río, 47](http://127.0.0.1:4173/?real&offline&plan=KebabRachid)
 - [S05 · Del taller del Tagarete a la bodega de Lima](http://127.0.0.1:4173/?real&offline&plan=PaseoTagarete)
 - [S06 · Entre los patios de las 500 Viviendas y la plaza de la Infancia](http://127.0.0.1:4173/?real&offline&plan=PaseoInfancia)
 - [S08 · Del vagón cisterna a la entrada del Cable Inglés](http://127.0.0.1:4173/?real&offline&plan=PaseoCisterna)
@@ -219,6 +224,8 @@ El [mapa de trabajo](http://127.0.0.1:4173/docs/capital.html) permite filtrar es
 - [E08 · Las galerías y los patios de El Puche](http://127.0.0.1:4173/?real&offline&plan=PaseoGalerias)
 - [E10 · De la parada 385 a Fondo Sur por la terraza y Preferencia](http://127.0.0.1:4173/?real&offline&plan=PaseoEstadio)
 - [E10 · De Fondo Sur al parque de la ballena por Acebo y Galán de Noche](http://127.0.0.1:4173/?real&offline&plan=PaseoGoleta)
+- [E10 · De la parada 367 hasta la R de la Vega de Acá](http://127.0.0.1:4173/?real&offline&plan=PaseoRachidVega)
+- [E10 · Elegir carne y salsa en Árbol de la Seda, 155](http://127.0.0.1:4173/?real&offline&plan=KebabVega)
 - [E12 · De Adolfo Marsillach a La Marquesina por las puertas de Argentinita](http://127.0.0.1:4173/?real&offline&plan=PaseoArgentinita)
 - [E12 · Una pizza por mitades en Argentinita, 82](http://127.0.0.1:4173/?real&offline&plan=PizzaMitades)
 - [L03 · Del Heraldo hasta el comedor de Indalpizza en La Cañada](http://127.0.0.1:4173/?real&offline&plan=PaseoIndalpizzaCanada)

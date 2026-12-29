@@ -54,6 +54,7 @@ import { checkPrensa } from './paseo-prensa.mjs'
 import { checkCromos } from './cromos.mjs'
 import { checkArtes } from './paseo-artes.mjs'
 import { checkJulio } from './paseo-julio.mjs'
+import { checkRachid } from './rachid.mjs'
 import { checkMarbe } from './paseo-marbe.mjs'
 import { checkBares } from './paseo-bares.mjs'
 import { checkClasica } from './paseo-clasica.mjs'
@@ -160,6 +161,7 @@ export function checkDistricts(check,city,world,plan){
   if(city.survey)checkArtes(check,city,plan)
   if(city.survey)checkJulio(check,city,plan)
   if(city.survey)checkMarbe(check,city,plan)
+  checkRachid(check,city,plan)
   checkBares(check,city,plan)
   checkNaranjos(check,city,plan)
   checkSocorro(check,city,plan)

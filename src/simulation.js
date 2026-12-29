@@ -1722,7 +1722,7 @@ export class Simulation {
     if(this.agility)return courseView(this,aspect)
     if(this.roomState?.practica)return this.room.juego.camara(this.roomState.practica,this.room,this.hour,aspect)
     if(this.roomState?.detalle && this.room?.detailView && this.roomAction)
-      return this.room.detailView(this.hour,aspect)
+      return this.room.detailView(this.hour,aspect,this.roomState)
     if(this.roomState?.playing)return this.room.playView(this.hour,aspect,this.roomState)
     if(this.music)return musicView(this.walker.bench.seat,this.music.close,this.hour,aspect)
     if(this.camera.scope)return scopeView(this)
