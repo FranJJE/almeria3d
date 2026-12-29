@@ -4,7 +4,7 @@
 
 ## Por dónde continuar
 
-Ya se pueden recorrer las ocho zonas de alta densidad señaladas abajo, las estaciones, los soportales de la Plaza Vieja, Almanzor, el tramo de Pavía al Socorro, los patios de las 500 Viviendas, el parque de la Estación, el paseo de Vilches, el camino del mercado de Regiones al Parque Infantil de Tráfico, la salida del estadio hacia el parque de La Goleta y el camino a las consultas de Torrecárdenas. Sigue por las calles del **parque de las Familias (E12)** y el eje del mar en la **Universidad (L04)**. Quedan frentes y conexiones por terminar en los barrios ya visitados.
+Sigue por el eje del mar en la **Universidad (L04)**. En el **parque de las Familias (E12)** ya se puede volver por Argentinita. Falta abrir la pizzería a la que se llega desde la terraza. Los paseos terminados se pueden filtrar en el mapa y se detallan al final de las tablas. En los barrios ya visitados quedan calles y conexiones por terminar.
 
 El objetivo es poder reconocer la capital también entre destinos. El punto de partida del inventario es la versión `62bdc2f`, con 34 entradas de barrio, 487 rincones en el mapa incluido y 315 en el aproximado. Hay muchos otros edificios, interiores y puntos del menú Lugares. Los barrios del menú agrupan varios barrios históricos. Por ejemplo, el Tagarete y las 500 Viviendas se encuentran en Ciudad Jardín. El inventario los separa sin cambiar las claves de la partida.
 
@@ -107,7 +107,7 @@ En **C04** también se puede elegir la [Compañía de María](http://127.0.0.1:4
 | E09 | 2 | El Puche Norte y Alhadra | [Antonio de Mairena, parque y dúplex](http://127.0.0.1:4173/?real&offline&barrio=El%20Puche&vista=Mairena) | Unir las plazas con el parque de Niños Cantores y revisar las calles que suben a Alhadra | Volver de las pistas a casa por los pasos peatonales | 2868, -1040 |
 | E10 | 2 | La Goleta y Juegos Mediterráneos | [Parada 385, terraza de Fondo Norte, puertas 5 a 8, túnel de Preferencia, Acebo, bloques de la Seda, Galán de Noche y juegos de la ballena](http://127.0.0.1:4173/?real&offline&barrio=La%20Goleta&vista=AceboGoleta) | Enlazar las pistas y la portada de la feria desde Árbol del Paraíso | Volver desde la entrada de la feria al paseo del parque sin atajar por los patios | 2559, 159 |
 | E11 | 2 | La Goleta y recinto ferial | [Portada, casetas, noria y escenario](http://127.0.0.1:4173/?real&offline&barrio=La%20Goleta&vista=PortadaFeria) | Revisar los caminos de regreso al barrio tras la Feria y las salidas del recinto | Ir de noche desde la última atracción al aparcamiento y la parada | 2870, 236 |
-| E12 | 1 | Cortijo Grande y parque de las Familias | [Accesos, Alcazaba infantil y rocódromo](http://127.0.0.1:4173/?real&offline&barrio=Cortijo%20Grande&vista=PuertaFamilias) | Cerrar el tramo desde la puerta del parque a los bloques y terrazas de alrededor | Pasar de los columpios a la acera y regresar por otra puerta | 1629, 1126 |
+| E12 | 2 | Cortijo Grande y parque de las Familias | [Escaparates de Adolfo Marsillach, portales de Argentinita, Concha Mar, columpios y terraza de La Marquesina](http://127.0.0.1:4173/?real&offline&barrio=Cortijo%20Grande&vista=AdolfoMarsillach) | Completar los bajos desde el cruce de Argentinita hasta la rotonda de Antonio Muñoz Zamora y el acceso norte | Regresar desde la zona de cine por los pasos de la rotonda y las aceras de los bloques | 1860, 1123 |
 | E13 | 2 | Cortijo Grande y avenida del Mediterráneo | [La Voz, plaza de Ramón y Cajal, gimnasios y talleres](http://127.0.0.1:4173/?real&offline&barrio=Cortijo%20Grande&vista=LaVoz) | Completar los pasos y los bajos entre el edificio Laura y la plaza | Pasar del estudio de radio al café y rodear los miradores | 1504, 532 |
 | E14 | 2 | Vega de Acá y Manuel Azaña | [Parques de Adolfo Suárez y José Vallejo Osorno](http://127.0.0.1:4173/?real&offline&barrio=Vega%20de%20Ac%C3%A1&vista=Adolfo) | Ampliar los portales, comercios y cruces entre los parques y el Generalife | Ir a pie desde un parque al otro y volver por los soportales | 2367, 1226 |
 | E15 | 2 | Vega de Acá y parque del Andarax | [Lago, puente, templete y merendero](http://127.0.0.1:4173/?real&offline&barrio=Vega%20de%20Ac%C3%A1&vista=PuenteAndarax) | Conectar las puertas del parque con las últimas aceras del barrio | Llegar desde las viviendas al puente y salir por el ecomuseo | 3020, 1480 |
@@ -151,6 +151,7 @@ El [mapa de trabajo](http://127.0.0.1:4173/docs/capital.html) permite filtrar es
 - [E08 · Las galerías y los patios de El Puche](http://127.0.0.1:4173/?real&offline&plan=PaseoGalerias)
 - [E10 · De la parada 385 a Fondo Sur por la terraza y Preferencia](http://127.0.0.1:4173/?real&offline&plan=PaseoEstadio)
 - [E10 · De Fondo Sur al parque de la ballena por Acebo y Galán de Noche](http://127.0.0.1:4173/?real&offline&plan=PaseoGoleta)
+- [E12 · De Adolfo Marsillach a La Marquesina por las puertas de Argentinita](http://127.0.0.1:4173/?real&offline&plan=PaseoArgentinita)
 
 ## Cómo cerrar cada tramo
 

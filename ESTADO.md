@@ -1,5 +1,11 @@
 # Almería · A tu aire
 
+## Los portales de Argentinita · 29 de diciembre de 2026
+
+El [paseo de Adolfo Marsillach a La Marquesina](http://127.0.0.1:4173/?real&offline&plan=PaseoArgentinita) enlaza los escaparates con el Parque de las Familias. Desde el número 82 se sigue la acera hasta Concha Mar y se cruza hacia los columpios. El paseo vuelve por el interior del parque hasta las mesas de la terraza, a 371 m de la salida.
+
+El camino corto entre la terraza y Pizza López pasa por la otra puerta. Son 89 m por el paso de peatones frente a la pizzería. En el plano aproximado las casas y la terraza se comunican por el paseo peatonal que viene desde la avenida de la Vega de Acá. Aquí la ruta mide 85 m.
+
 ## Consultas de Torrecárdenas · 29 de diciembre de 2026
 
 El [camino al edificio Bahía de Almería](http://127.0.0.1:4173/?real&offline&plan=PaseoConsultas) sale de la parada 22, pasa junto a los taxis y atraviesa la zona de sombra hasta el porche de consultas. Mide 172 m en el plano real y 99 m en el aproximado. Se puede pasar entre los pilares y sentarse frente al cristal.
