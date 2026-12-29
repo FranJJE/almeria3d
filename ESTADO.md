@@ -1,5 +1,11 @@
 # Almería · A tu aire
 
+## La tercera planta del Paseo, 27 · 29 de diciembre de 2026
+
+El [portal de Neuroeducamos](http://127.0.0.1:4173/?real&offline&buscar=Neuroeducamos) da acceso a la tercera planta. El sofá queda frente al ascensor. Pasa por el hueco de la izquierda y encontrarás el gabinete con el diván verde, los lápices y [seis piezas de madera](http://127.0.0.1:4173/?real&offline&plan=CastilloMesa). Coloca una a una hasta levantar la torre del Homenaje. Puedes desmontar el castillo y empezar otra vez.
+
+El paseo y la oficina están en el plano incluido. El coche se queda en Navarro Rodrigo. La consulta tiene una distribución propia y el juego de la mesa se ha creado para esta visita.
+
 ## Tres encargos en Cortijo Grande y Regiones · 29 de diciembre de 2026
 
 [Hoy en Almería](http://127.0.0.1:4173/?hoy) estrena una tercera lámina del álbum. Las sesenta postales anteriores mantienen sus números. En Pizza López se comprueba la combinación de sabores y hay que llevar el pedido a La Marquesina. En la boda de San Isidro cuentan las caras de los novios y el arroz que llega a la foto. En el parque de tráfico hay tres figuras en el asfalto que recordar para corregir el parte después de la vuelta en kart. Los tres encargos se pueden completar en los dos planos.

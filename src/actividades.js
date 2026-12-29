@@ -65,6 +65,8 @@ const rooms={
   TresVientos:['Girar las velas de Tres vientos','La escultura se mueve. Acércate a la peana para frenarla y volver a darle impulso.','door'],
   Bravas:['Pedir bravas en el Bonillo','Aquí tienes las bravas. Vuelve a pedir en la barra para añadir una ración de las turbo.','cafe'],
   PizzaMitades:['Pedir una pizza por mitades','A la izquierda, huerta. A la derecha, pepperoni. Elige dos veces y recoge la pizza en el mostrador.','cafe'],
+  1020:['Entrar en Neuroeducamos','Sube al tercer piso del Paseo, 27. Busca el gabinete a la izquierda del sofá.','door'],
+  CastilloMesa:['Montar la Alcazaba de madera','En la mesa de la consulta, coloca una pieza cada vez. Al terminar puedes desmontarla.','fort'],
   CafeAguja:['Servir un café en La Cúpula','Pon en marcha la cafetera y para la aguja en el verde. Da un paso atrás para volver al salón.','cafe'],
   PortadaVoz:['Elegir la portada de La Voz','Cambia de portada junto al panel y lleva el tema elegido al estudio.','news'],
   RadioAlmeria:['Dar el boletín en SER Almería','Pulsa el botón de la mesa de mezclas para escuchar el boletín. Vuelve a pulsarlo para parar.','news'],
