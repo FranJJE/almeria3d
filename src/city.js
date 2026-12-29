@@ -565,6 +565,8 @@ export class City {
       // Llevar los alcorques que caían en los accesos del Katiuska y de
       // San Pedro al extremo del paño antes de reservar las tres rejillas.
       if(this.survey){
+        // La copa del extracto coincide con el cuerpo del campanario.
+        if(Math.abs(x-1164.58)<.02 && Math.abs(z+482.745)<.02)return
         if(Math.abs(x+986.6693)<.01 && Math.abs(z-210.0802)<.01){
           x=-989.73
           z=210.73

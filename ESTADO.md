@@ -1,5 +1,11 @@
 # Almería · A tu aire
 
+## Una boda en la plaza del Padre Burló · 29 de diciembre de 2026
+
+Desde las casas bajas se ve la [torre de San Isidro Labrador](http://127.0.0.1:4173/?real&offline&barrio=Regiones%20Devastadas&vista=TorreBurlo) en la esquina de San Francisco Javier. Sobre la cornisa asoma la campana entre los cuatro arcos. La iglesia conserva también la espadaña de la entrada.
+
+Al cruzar hacia el [atrio](http://127.0.0.1:4173/?real&offline&barrio=Regiones%20Devastadas&vista=BodaBurlo), cuatro invitados alzan los brazos por turnos y lanzan arroz. La novia lleva el ramo y el novio saluda. Queda un paso entre los dos para entrar y regresar a la plaza. Se puede buscar «Boda en Regiones» o «Campanario de Regiones» en ambos planos.
+
 ## Las dos aceras de Gregorio Marañón · 29 de diciembre de 2026
 
 El [paseo de Gregorio Marañón](http://127.0.0.1:4173/?real&offline&plan=PaseoMaranon) arranca en la parada 32, junto a la salida del Centro Comercial Altamira. Se puede llegar desde el pasaje o bajar del autobús, seguir los escaparates de la farmacia y de Gayva y entrar en el [patio del 35](http://127.0.0.1:4173/?real&offline&barrio=Altamira&vista=PortalMaranon). En el cruce con Hermanos Pinzón se cambia de acera. La vuelta sigue los pares hacia Ronda y enlaza con la [salida del pasaje](http://127.0.0.1:4173/?real&offline&barrio=Altamira&vista=SalidaAltamira).
