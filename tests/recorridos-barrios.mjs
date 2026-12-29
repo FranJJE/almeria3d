@@ -30,6 +30,7 @@ import { checkPreventorio } from './paseo-preventorio.mjs'
 import { checkVilches } from './paseo-vilches.mjs'
 import { checkRegiones } from './paseo-regiones.mjs'
 import { checkEstadioBus } from './paseo-estadio.mjs'
+import { checkConsultas } from './paseo-consultas.mjs'
 import { checkGoletaParque } from './paseo-goleta.mjs'
 import { checkCisterna } from './paseo-cisterna.mjs'
 import { checkInfancia } from './paseo-infancia.mjs'
@@ -121,6 +122,7 @@ export function checkDistricts(check,city,world,plan){
   checkVilches(check,city,plan)
   checkRegiones(check,city,plan)
   checkEstadioBus(check,city,plan)
+  checkConsultas(check,city,plan)
   checkGoletaParque(check,city,plan)
   checkDepositos(check,city,plan)
   checkBiblioteca(check,city,plan)

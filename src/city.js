@@ -621,7 +621,8 @@ export class City {
         obj.stopName=name||e.road.name
         if(e.orbera || e.rambla)obj.centro=true
         const shelter=offset([u,v],.92,1.96,yaw)
-        if(e.road.major && this.site(...shelter,1.45,3.8,yaw,0)){
+        const hospital=+ref===22 && (this.survey || this.map.source==='local')
+        if((e.road.major || hospital) && this.site(...shelter,1.45,3.8,yaw,0)){
           obj.shelter=true
           for(const d of [1,3.12]){
             const pos=offset([u,v],1.28,d,yaw)

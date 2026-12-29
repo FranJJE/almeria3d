@@ -4,7 +4,7 @@
 
 ## Por dónde continuar
 
-Ya se pueden recorrer las ocho zonas de alta densidad señaladas abajo, las estaciones, los soportales de la Plaza Vieja, Almanzor, el tramo de Pavía al Socorro, los patios de las 500 Viviendas, el parque de la Estación, el paseo de Vilches, el camino del mercado de Regiones al Parque Infantil de Tráfico y la salida del estadio hacia el parque de La Goleta. Sigue por las consultas de **Torrecárdenas (N16)**, las calles del **parque de las Familias (E12)** y el eje del mar en la **Universidad (L04)**. Quedan frentes y conexiones por terminar en los barrios ya visitados.
+Ya se pueden recorrer las ocho zonas de alta densidad señaladas abajo, las estaciones, los soportales de la Plaza Vieja, Almanzor, el tramo de Pavía al Socorro, los patios de las 500 Viviendas, el parque de la Estación, el paseo de Vilches, el camino del mercado de Regiones al Parque Infantil de Tráfico, la salida del estadio hacia el parque de La Goleta y el camino a las consultas de Torrecárdenas. Sigue por las calles del **parque de las Familias (E12)** y el eje del mar en la **Universidad (L04)**. Quedan frentes y conexiones por terminar en los barrios ya visitados.
 
 El objetivo es poder reconocer la capital también entre destinos. El punto de partida del inventario es la versión `62bdc2f`, con 34 entradas de barrio, 487 rincones en el mapa incluido y 315 en el aproximado. Hay muchos otros edificios, interiores y puntos del menú Lugares. Los barrios del menú agrupan varios barrios históricos. Por ejemplo, el Tagarete y las 500 Viviendas se encuentran en Ciudad Jardín. El inventario los separa sin cambiar las claves de la partida.
 
@@ -88,7 +88,7 @@ En **C04** también se puede elegir la [Compañía de María](http://127.0.0.1:4
 | N13 | 3 | Araceli y la chimenea | [Chimenea y restos del cortijo](http://127.0.0.1:4173/?real&offline&barrio=Araceli&vista=Chimenea) | Perfilar accesos y la transición entre vestigios y manzanas nuevas | Seguir la base de la chimenea y orientarse hacia la avenida | 1349, -1604 |
 | N14 | 2 | Piedras Redondas y Los Almendros | [Antonia Mercé, pista y plaza de Santa Fe](http://127.0.0.1:4173/?real&offline&barrio=Piedras%20Redondas&vista=RiegoAntoniaMerce) | Dar continuidad a las viviendas y a los pasos entre la pista y el huerto | Salir del riego, bordear la pista y volver por las casas bajas | 1171, -2126 |
 | N15 | 2 | Torrecárdenas y Juan Rojas | [Bernardino Delgado, campo y colegio Europa](http://127.0.0.1:4173/?real&offline&barrio=Torrec%C3%A1rdenas&vista=Bernardino) | Completar los accesos del campo y la salida al parque infantil | Rodear la grada hasta el tren de madera sin atravesar el colegio | 1757, -2335 |
-| N16 | 1 | Torrecárdenas, hospital y centro comercial | [Torre de Cárdenas, hospital y galerías comerciales](http://127.0.0.1:4173/?real&offline&barrio=Torrec%C3%A1rdenas&vista=Atalaya) | Revisar las llegadas a consultas, marquesinas y rutas hasta los taxis | Entrar desde la parada y volver desde la fachada de consultas | 1595, -2867 |
+| N16 | 2 | Torrecárdenas, hospital y centro comercial | [Desde el bus y la fila de taxis a Bahía de Almería, con desvíos al Hospital General y al aparcamiento. Torre de Cárdenas y galerías comerciales](http://127.0.0.1:4173/?real&offline&barrio=Torrec%C3%A1rdenas&vista=BusHospital) | Unir el acceso sur de Materno con las consultas y completar el paseo hacia la atalaya | Ir desde la parada 21 al porche de Bahía sin entrar en el vial de ambulancias | 2071, -2594 |
 | N17 | 2 | Villablanca y avenida del Mediterráneo | [Parque, Felipe II y centro comercial Mediterráneo](http://127.0.0.1:4173/?real&offline&barrio=La%20Loma&vista=Villablanca) | Completar las conexiones a pie entre calles residenciales y entradas comerciales | Atravesar la avenida por el paso y volver tras los escaparates | 2033, -1685 |
 | N18 | 2 | La Loma y el Cortijo Romero | [Casa del Cine, cortijo, parque de Grecia y jardín de lectura](http://127.0.0.1:4173/?real&offline&barrio=La%20Loma&vista=JardinCine) | Unir los jardines de la Casa del Cine con las aceras de la avenida y con el paseo de los pájaros | Salir desde la pérgola y volver desde el parque sin cruzar jardines vallados | 2054, -1280 |
 
@@ -145,6 +145,7 @@ El [mapa de trabajo](http://127.0.0.1:4173/docs/capital.html) permite filtrar es
 - [N03 · De la calle Granada a la plaza de toros por Vilches](http://127.0.0.1:4173/?real&offline&plan=PaseoVilches)
 - [N06 · De Cuevas de Almanzora al templete por Mirlo](http://127.0.0.1:4173/?real&offline&plan=PaseoMirlo)
 - [N09 · De la parada del Humilladero al mercado de Los Ángeles](http://127.0.0.1:4173/?real&offline&plan=PaseoAngeles)
+- [N16 · De la parada del hospital al porche de Bahía de Almería](http://127.0.0.1:4173/?real&offline&plan=PaseoConsultas)
 - [E01 · De Cubillas a la terraza del Roypa por Santiago](http://127.0.0.1:4173/?real&offline&plan=PaseoCubillas)
 - [E03 · Del mercado de Regiones a la pista de tráfico por la plaza del Padre Burló](http://127.0.0.1:4173/?real&offline&plan=PaseoRegiones)
 - [E08 · Las galerías y los patios de El Puche](http://127.0.0.1:4173/?real&offline&plan=PaseoGalerias)

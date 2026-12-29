@@ -1,5 +1,11 @@
 # Almería · A tu aire
 
+## Consultas de Torrecárdenas · 29 de diciembre de 2026
+
+El [camino al edificio Bahía de Almería](http://127.0.0.1:4173/?real&offline&plan=PaseoConsultas) sale de la parada 22, pasa junto a los taxis y atraviesa la zona de sombra hasta el porche de consultas. Mide 172 m en el plano real y 99 m en el aproximado. Se puede pasar entre los pilares y sentarse frente al cristal.
+
+En la cartografía incluida también se llega desde la [parada 426 del aparcamiento](http://127.0.0.1:4173/?real&offline&barrio=Torrec%C3%A1rdenas&vista=BusAparcamiento). El acceso de la calle Astrofísica y la antigua entrada del Hospital General se comunican a pie con el mismo porche. La entrada principal y la parada 21 siguen al sur.
+
 ## Los patios de La Goleta · 29 de diciembre de 2026
 
 El [camino de Acebo a la ballena](http://127.0.0.1:4173/?real&offline&plan=PaseoGoleta) sale de Fondo Sur hacia la calle Árbol de la Seda, cruza entre los cuatro bloques de Galán de Noche y llega por Árbol del Amor al acceso oeste del parque. Son 621 m en la cartografía incluida y 654 m en el plano aproximado.
