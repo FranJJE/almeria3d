@@ -1,5 +1,11 @@
 # Almería · A tu aire
 
+## Coche de prácticas en la Merced · 29 de diciembre de 2026
+
+[Conduce el coche del parque](http://127.0.0.1:4173/?real&offline&plan=KartTrafico). Si vas andando desde el antiguo INEM, busca el letrero Coche junto a la salida. El patinete se sigue cogiendo sobre la línea de cuadros. El coche se limita a la pista, alcanza 10 km/h y tiene cámara a bordo.
+
+La vuelta guiada recorre 172 m en el mapa incluido y 88 m en el [plano aproximado](http://127.0.0.1:4173/?local&offline&plan=KartTrafico). Mantén el freno en las dos paradas. Si giras, pasas a la dirección manual y puedes tomar los ramales o dar marcha atrás. Pulsa U para cambiar de modo. Al bajar, el kart vuelve a la cochera y tu coche sigue donde lo dejaste. Al recuperar una partida guardada durante la vuelta, sigues a pie en la pista.
+
 ## La Casa Sindical y el Celia Viñas · 29 de diciembre de 2026
 
 La [fachada de Javier Sanz](http://127.0.0.1:4173/?real&offline&barrio=Centro&vista=CasaSindical) tiene once ejes de ventanas, un balcón de doble altura con dos pilares y las placas de los sindicatos hacia la esquina de Méndez Núñez. La reja del 14 queda bajo el balcón. La vista «Casa Sindical» enseña el frente desde la otra acera. La de la [escalinata](http://127.0.0.1:4173/?real&offline&barrio=Centro&vista=EscalinataSindical) llega hasta la puerta.

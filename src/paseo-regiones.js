@@ -111,6 +111,12 @@ export function* paseoRegiones(world){
   const ramal=['Atrio de San Isidro',casas.access,...atrio,puerta]
   zona.vista('AtrioBurlo','La plaza desde San Isidro Labrador',puerta,jardin.p(.532,2.4),-.021,atrio.slice(1))
   const ramales=[ramal]
+  const coche=city.vistasBarrio.get(barrio).get('KartTrafico')
+  if(coche && fin.streetWalk){
+    const pista=city.parqueTrafico
+    zona.llegar(coche,[...fin.streetWalk.points,...pista.hastaKart])
+    ramales.push(['Pista de tráfico',fin.access,...pista.hastaKart,coche.access])
+  }
   const merced=yield* paseoMerced(world,zona,hour,fin,cruces,ramales)
   yield* zona.enlazar(merced?[ruta,merced]:ruta,[...cruces,atrio],ramales)
 }

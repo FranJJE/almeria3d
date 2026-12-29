@@ -15,7 +15,7 @@ import { terms } from './search.js'
 export const categories={
   all:'Todos los planes',near:'Por cercanía',music:'Música y teatro',games:'Juegos y deporte',people:'Gente de Almería',
   cafe:'Café y descanso',sea:'Mar y playa',culture:'Cultura y miradores',walk:'Paseos con GPS',
-  ride:'Bici y patinete',travel:'Coche y transporte'
+  ride:'Bici, patinete y kart',travel:'Coche y transporte'
 }
 
 const highlights=['noria','Penaltis','Piano','Ensayo','Churros','TrenTuristico','Escalada','CrossFit','Americano','Cantante','Batuta','bici','Monopatin','Tocar','El Zapillo-Travesia',
@@ -369,6 +369,9 @@ export function beginActivity(sim,item,drive=false){
     sim.target(item)
     return true
   }
+  // La vista de barrio lleva al costado del kart en la cochera.
+  // Al iniciar el plan sí se sale en el coche sobre la línea de cuadros.
+  if(item.start.kart)return sim.startPlanHere(item)
   if(item.action==='tren' || item.activity==='Damas' || item.activity==='Cometa' || item.activity==='Titeres')return sim.interact()
   if(item.action==='bike')return takeBike(sim)
   if(item.action==='scooter')return sim.toggleScooter()
