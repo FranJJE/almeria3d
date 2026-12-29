@@ -76,6 +76,7 @@ const rooms=[
   ['Cortijo Grande','Redaccion','Visitar la redacción de La Voz','PortalLaura'],
   ['Cortijo Grande','PortadaVoz','Elegir la portada de La Voz','PortalLaura'],
   ['Cortijo Grande','RadioAlmeria','Estudio de SER Almería','PortalLaura'],
+  ['Cortijo Grande','PizzaMitades','Pedir una pizza por mitades','PizzaLopez'],
   ['Centro','Palco','Ver desde el palco'],
   ['Altamira','LosMillares','Primera planta · Los Millares'],
   ['Altamira','ElArgar','Segunda planta · El Argar'],

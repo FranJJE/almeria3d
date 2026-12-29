@@ -20,3 +20,10 @@ test('Un paseo repetido o sin zona queda fuera del mapa',()=>{
   assert.throws(()=>leerPlan([zona,norte,norte.replace('autobús','bus')].join('\n')),/repetido en E10/)
   assert.throws(()=>leerPlan(sur),/Falta la zona E10/)
 })
+
+test('El mapa distingue una parada para jugar de un paseo y de una ficha',()=>{
+  const juego='- [E10 · Pedido]('+origen+'plan=PizzaMitades)'
+  const ficha='- [E10 · Edificio]('+origen+'lugar=79)'
+  const [f]=leerPlan([zona,norte,juego,ficha].join('\n'))
+  assert.deepEqual(f.destacados.map(t=>t.tipo),['paseo','actividad','ficha'])
+})

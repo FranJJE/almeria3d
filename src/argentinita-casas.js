@@ -150,5 +150,5 @@ export function* casasArgentinita(city){
   bloque(b,real?[0,5,14,i]:[0,1,i],lado=>{
     if(lado.i===i)pizzeria(lado,u)
   })
-  return {pared:offset([x,z],u,0,yaw),yaw}
+  return {pared:offset([x,z],u,0,yaw),yaw,local:t}
 }

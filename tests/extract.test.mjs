@@ -46,11 +46,16 @@ verify('El plan de la capital cubre los barrios y enlaza cada acceso en su posic
   assert.equal(new Set(plan.map(f=>f.id)).size,plan.length)
   const s=new Simulation(city)
   for(const f of plan){
-    for(const {url,titulo} of f.destacados){
+    for(const {url,titulo,tipo} of f.destacados){
       const params=new URLSearchParams(url)
       if(params.has('plan')){
-        const ruta=activityEntry(s,params.get('plan'))
-        assert.ok(ruta && beginActivity(s,ruta) && s.route?.guidedWalk,f.id)
+        const key=params.get('plan'),ruta=activityEntry(s,key)
+        assert.ok(ruta && beginActivity(s,ruta),f.id)
+        if(tipo==='paseo')assert.ok(s.route?.guidedWalk,f.id)
+        else{
+          assert.equal(ruta.start.insideAt,key,f.id)
+          assert.ok(s.room?.arrivals?.[key] && s.roomAction,f.id)
+        }
       }else{
         const sitio=galleryEntry(params)
         assert.ok(sitio && s.visit(sitio,false),f.id)

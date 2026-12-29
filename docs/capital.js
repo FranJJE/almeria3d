@@ -9,7 +9,9 @@ export function leerPlan(markdown){
       const [,id,titulo,url]=enlace
       const visitas=destacados.get(id)||[]
       if(visitas.some(t=>t.url===url))throw Error('Enlace repetido en '+id)
-      visitas.push({titulo,url})
+      const plan=new URLSearchParams(url).get('plan')
+      const tipo=!plan?'ficha':plan.startsWith('Paseo')?'paseo':'actividad'
+      visitas.push({titulo,url,tipo})
       destacados.set(id,visitas)
       continue
     }
@@ -154,12 +156,13 @@ export async function mostrarPlan(){
     el('visita').href='../'+f.query
     const recorridos=el('recorridos')
     recorridos.hidden=!f.destacados.length
-    recorridos.replaceChildren(...f.destacados.map(({titulo,url},i)=>{
+    recorridos.replaceChildren(...f.destacados.map(({titulo,url,tipo},i)=>{
       const acceso=document.createElement('a')
       if(i===0)acceso.id='destacado'
       acceso.target='_blank'
       acceso.rel='noopener'
-      acceso.textContent=(url.includes('&plan=')?'Iniciar paseo':'Abrir ficha')+' · '+titulo+'\u00a0↗'
+      const accion=tipo==='paseo'?'Iniciar paseo':tipo==='actividad'?'Jugar':'Abrir ficha'
+      acceso.textContent=accion+' · '+titulo+'\u00a0↗'
       acceso.href='../'+url
       return acceso
     }))

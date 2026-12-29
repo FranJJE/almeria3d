@@ -54,7 +54,8 @@ function paredes(r){
 // Avanza como el jugador y anota también dónde lo detiene cada pared.
 function recorrido(r){
   // La fuente y el mobiliario del patio dejan pasos entre pilares.
-  const paso=r.id===districtRooms.baraka?.24:.35
+  // En el pasillo de la pizzería muestrear también los huecos entre sillas.
+  const paso=r.id===districtRooms.pizza?.151:r.id===districtRooms.baraka?.24:.35
   const seen=new Map(),cola=[],topes=[]
   const add=p=>{
     const k=[Math.round(p[0]/paso),Math.round(p[1]/paso),Math.round(p[2]/1.5)].join()

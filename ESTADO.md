@@ -1,5 +1,11 @@
 # Almería · A tu aire
 
+## Pizza López en Argentinita, 82 · 29 de diciembre de 2026
+
+El [portal frente al parque](http://127.0.0.1:4173/?real&offline&barrio=Cortijo%20Grande&vista=PizzaLopez) abre al [comedor](http://127.0.0.1:4173/?real&offline&plan=sala-1017) en los dos planos. En la cocina se ven el horno doble y la mesa de preparación. Hay paso por el centro entre los bancos corridos, las mesas y el mostrador.
+
+En el [pedido por mitades](http://127.0.0.1:4173/?real&offline&plan=PizzaMitades) puedes combinar huerta y pepperoni en cualquier orden o elegir dos veces el mismo lado. Al recogerla se cierra la caja. Puedes repetir el pedido o salir por la misma puerta. Si recuperas la partida, el juego te deja en la acera, con el pedido pendiente descartado.
+
 ## Los portales de Argentinita · 29 de diciembre de 2026
 
 El [paseo de Adolfo Marsillach a La Marquesina](http://127.0.0.1:4173/?real&offline&plan=PaseoArgentinita) enlaza los escaparates con el Parque de las Familias. Desde el número 82 se sigue la acera hasta Concha Mar y se cruza hacia los columpios. El paseo vuelve por el interior del parque hasta las mesas de la terraza, a 371 m de la salida.

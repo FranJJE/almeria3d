@@ -6,6 +6,7 @@ import { distance, offset } from './math.js'
 import { M } from './mesh.js'
 import { paseoBarrio } from './paseo-barrio.js'
 import { walkingPath } from './paseos.js'
+import { pizzaLopez } from './pizza-lopez.js'
 import { mesaCalle } from './terrazas-centro.js'
 import { panel } from './viviendas.js'
 
@@ -124,6 +125,8 @@ export function* paseoArgentinita(world,parque,ramales,calles,este){
     return
   }
   const {r,inicio,fin,cruces,enlaces}=t
+  const pizza=city.vistasBarrio.get(barrio).get('PizzaLopez')
+  if(pizza)pizzaLopez(city,p,pizza)
   const ruta=inicio.parkWalk=fin.parkWalk={points:r.points,edges:r.edges,activity:'PaseoArgentinita',hour,
     from:'Adolfo Marsillach',to:'La Marquesina en el Parque de las Familias',
     aliases:'Vega de Acá calle Argentinita Adolfo Marsillac Concha Mar terraza pizzería',

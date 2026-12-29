@@ -553,6 +553,29 @@ test('All destinations generate complete near and distant scenery with valid ver
       assert.ok(sim.interact())
       assert.equal(piezas().length,1)
       sim.placeWalker(...room.point(...room.entry),room.yaw)
+    }else if(id===districtRooms.pizza){
+      assert.equal(moving.length,0)
+      const [x,z]=room.arrivals.PizzaMitades
+      sim.placeWalker(...room.point(x,z),room.yaw)
+      assert.ok(sim.interact() && sim.interact())
+      const cajas=()=>world.visible(sim.viewpoint(.01),Infinity).filter(o=>o.model)
+      const pedido=cajas()
+      // La caja, la tapa y dos copias de la misma media pizza.
+      assert.equal(pedido.length,4)
+      assert.equal(new Set(pedido.map(p=>p.mesh)).size,3)
+      assert.ok(pedido.every(o=>o.mesh.count>0 && o.model.every(Number.isFinite)))
+      for(let i=0;i<60;i++)sim.update(1/30,{})
+      const lista=cajas()
+      assert.notDeepEqual(lista[0].model,pedido[0].model)
+      assert.ok(sim.interact())
+      for(let i=0;i<12;i++)sim.update(1/30,{})
+      const cerrando=cajas()
+      assert.deepEqual(cerrando[0].model,lista[0].model)
+      assert.notDeepEqual(cerrando[1].model,lista[1].model)
+      assert.deepEqual(cajas(),cerrando)
+      for(let i=0;i<45;i++)sim.update(1/30,{})
+      assert.equal(cajas().length,0)
+      sim.placeWalker(...room.point(...room.entry),room.yaw)
     }else if(id===districtRooms.baraka){
       assert.equal(moving.length,1)
       const [x,z]=room.arrivals.TeMoruno

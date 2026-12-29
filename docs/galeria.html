@@ -726,6 +726,8 @@ const capital=[
   ['Cortijo Grande','Terrazas del 82 de Argentinita','PortalArgentinita'],
   ['Cortijo Grande','Los balcones de Concha Mar','ConchaMar'],
   ['Cortijo Grande','Pizza López frente al parque','PizzaLopez'],
+  ['sala-1017','El luminoso de Pizza López sobre los bancos del comedor','ComedorLopez'],
+  ['PizzaMitades','Mitad de huerta y mitad de pepperoni','PizzaMitades'],
   ['Torrecárdenas','La parada del Hospital Torrecárdenas','BusHospital'],
   ['Torrecárdenas','El paso cubierto frente a la fila de taxis','MarquesinasHospital'],
   ['Torrecárdenas','La entrada de consultas de Bahía de Almería','PuertaBahia'],
@@ -1182,10 +1184,9 @@ const planes=new Map(tren.map(([key,,foto])=>[foto,key]))
 for(const [id,,foto] of list)if(typeof id==='string' &&
   (id==='Cometa' || id==='Titeres' || id==='CafeLagarto' || id==='CafeAmigos' || id===foto && (id.startsWith('Paseo') || id==='Damas')))
   planes.set(foto,id)
-for(const [id,,foto] of capital)if(id===foto)planes.set(foto,id)
+for(const [id,,foto] of capital)if(id===foto || /^sala-/.test(id))planes.set(foto,id)
 for(const key of ['Hipermercado','Frescos','Cajas','PortadaVoz','RadioAlmeria','Chicles','CafeMendez',
   'RiegoVillamaria','RiegoEsmeralda','RiegoAntoniaMerce'])planes.set(key,key)
-planes.set('PatioBaraka','sala-1016')
 planes.set('Redaccion','sala-1012')
 planes.set('PistaPuche','PartidoPuche')
 function href(id,image=id){
