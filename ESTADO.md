@@ -1,5 +1,11 @@
 # Almería · A tu aire
 
+## Dos pintadas de homenaje en el Paseo · 30 de diciembre de 2026
+
+En el plano real, busca [Eloy=campeón](http://127.0.0.1:4173/?real&offline&barrio=Centro&vista=Eloy) en la valla del Paseo de Almería. El [recorrido de 96 m](http://127.0.0.1:4173/?real&offline&plan=PaseoPintadas) rodea la manzana por Castelar y lleva a [Ǝli Preciosa](http://127.0.0.1:4173/?real&offline&barrio=Centro&vista=Eli) en San Francisco de Asís. También se puede recorrer en sentido inverso. En el buscador vale «Eli» con la E normal.
+
+Las dos frases son homenajes y su ubicación es aproximada. El trazo a mano se dibuja de cerca sobre los paños libres de la obra, sin tapar la señalización ni los escaparates. El plano aproximado carece de ese vallado.
+
 ## Un kebab en El Zapillo o en la Vega de Acá · 30 de diciembre de 2026
 
 El [paseo de 126 m por El Zapillo](http://127.0.0.1:4173/?real&offline&plan=PaseoRachid) sale de la parada 165, cruza Villaricos y sigue por Abrucena hasta el 47 de Paterna del Río. Busca el toldo de rayas, la máquina de bolas y el balcón de la casa ocre. En la [Vega de Acá](http://127.0.0.1:4173/?real&offline&plan=PaseoRachidVega) se recorren 119 m desde la parada 367 por los pasos de Árbol de la Seda y Galán de Noche. El segundo local tiene una R con corona bajo los balcones del 155.

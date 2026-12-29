@@ -4,12 +4,12 @@
 
 ## Por dónde continuar
 
-Revisar el vallado entre el **Paseo y San Francisco de Asís (C03)** desde ambas aceras. Continuar por los comercios de Rueda López y la conexión peatonal con Reyes Católicos. En el **Zapillo (S02)** falta enlazar la plaza con la playa.
+Cruzar la avenida del Cabo de Gata por el paso de La Guinda y enlazar la plaza del **Zapillo (S02)** con Isla Cristina y la pasarela de la playa. Continuar por los comercios de Rueda López hacia Reyes Católicos en el **Centro (C05)** y los laterales del **Mercado (C04)**.
 
 ### Peticiones del 29 de diciembre
 
 - [x] **S02 y E10 · El Gran Kebab Rachid.** Entra por el [47 de Paterna del Río](http://127.0.0.1:4173/?real&offline&plan=sala-1022) o el [155 de Árbol de la Seda](http://127.0.0.1:4173/?real&offline&plan=sala-1023). En la barra puedes elegir la carne y la salsa, ver cómo llega el pedido y recogerlo al oír el timbre.
-- [ ] **C03 · Homenajes del Paseo.** Revisar los dos lados del vallado de obra entre el Paseo y San Francisco de Asís. Buscar dos paños libres para «Eloy=campeón» y «Ǝli Preciosa» sin cubrir rótulos ni escaparates.
+- [x] **C03 · Homenajes del Paseo.** Desde [Eloy=campeón](http://127.0.0.1:4173/?real&offline&barrio=Centro&vista=Eloy) se puede [rodear la obra por Castelar](http://127.0.0.1:4173/?real&offline&plan=PaseoPintadas) hasta [Ǝli Preciosa](http://127.0.0.1:4173/?real&offline&barrio=Centro&vista=Eli) en San Francisco de Asís. Ubicaciones aproximadas en dos paños libres del vallado.
 
 - [x] **E05 · Indalpizza de Los Molinos.** [Desde la parada de Los Díaz al 278](http://127.0.0.1:4173/?real&offline&plan=PaseoIndalpizza). La pizzería hace esquina con Olivo. Puedes seguir hasta el [portal de las viviendas](http://127.0.0.1:4173/?real&offline&barrio=Los%20Molinos&vista=PortalNijar).
 - [x] **L03 · Indalpizza de La Cañada.** [Del Heraldo a la puerta del comedor](http://127.0.0.1:4173/?real&offline&plan=PaseoIndalpizzaCanada), donde faltaban los bajos de la carretera. Las dos numeraciones publicadas llegan al mismo rótulo.
@@ -54,7 +54,7 @@ Arranca `npm start` y abre el mapa de trabajo o los enlaces de las tablas. Para 
 | --- | --- | --- | --- | --- | --- | --- |
 | C01 | 2 | Santa Rita y Alcalde Muñoz | [San Sebastián, Santa Rita, confitería, Policía Nacional y paseo al quiosco del 18 de Julio](http://127.0.0.1:4173/?real&offline&barrio=Centro&vista=PoliciaJulio) | Completar los bajos entre San Leonardo y la calle Amapola. Repasar los portales hasta San Sebastián | Ir de la confitería al quiosco del 18 de Julio con una parada en la comisaría | 471, -285 |
 | C02 | 2 | Santa Rita y Carreros | [Biblioteca José María Artero](http://127.0.0.1:4173/?real&offline&barrio=Altamira&vista=Artero) | Dar continuidad a las placetas de Amistad y Carreros y a las bocacalles | Volver a la biblioteca desde Carreros sin cruzar un portal | 433, -180 |
-| C03 | 1 | Centro Paseo y Purchena | [Paseo con los quioscos Plaza y de Toñi, gabinete de Neuroeducamos, Refugios, Purchena y calle Granada por el Bonillo, Hotel Sevilla y La Cúpula](http://127.0.0.1:4173/?real&offline&barrio=Centro&vista=CruzGranada) | Continuar las dos aceras del 41 hacia Vilches | Subir desde Purchena y volver por la acera de los pares hasta Barea | 121, -297 |
+| C03 | 1 | Centro Paseo y Purchena | [Dos homenajes en el Paseo, quioscos Plaza y de Toñi, Neuroeducamos, Refugios, Purchena y calle Granada por el Bonillo, Hotel Sevilla y La Cúpula](http://127.0.0.1:4173/?real&offline&barrio=Centro&vista=Eloy) | Continuar las dos aceras del 41 de Granada hacia Vilches | Subir desde Purchena y volver por la acera de los pares hasta Barea | 24, 9 |
 | C04 | 1 | Centro, Mercado y Orberá | [Compañía de María, nave del Mercado, Apolo, EMMA y Diputación](http://127.0.0.1:4173/?real&offline&barrio=Centro&vista=CompaniaMaria) | Completar San Leonardo y los laterales del mercado hacia las paradas | Salir por la otra puerta y volver desde la marquesina | 262, 16 |
 | C05 | 2 | Centro, Reyes Católicos y la Rambla | [Méndez Núñez, San Nicolás, Casa Sindical y quioscos Del Águila y Fernández en la acera del Celia Viñas](http://127.0.0.1:4173/?real&offline&barrio=Centro&vista=CasaSindical) | Completar los bajos de Rueda López, desde el Indalo hacia Reyes Católicos | Desde la puerta del instituto volver al puesto de prensa sin entrar en el carril de Javier Sanz | 248, 158 |
 | C06 | 1 | Altamira y carretera de Ronda | [Museo, Los Pacos, pasaje comercial, parada 32, las dos aceras de Gregorio Marañón y La Churrería en la plaza 3 de Abril](http://127.0.0.1:4173/?real&offline&barrio=Altamira&vista=PlazaAbril) | Revisar el frente de Ronda junto al museo y completar los bajos de la plaza hacia el sur y Hermanos Pinzón | Bajar del autobús y volver desde las dársenas por el lado del arbolado hasta la cancela del 35 | 665, 312 |
@@ -167,6 +167,7 @@ El [mapa de trabajo](http://127.0.0.1:4173/docs/capital.html) permite filtrar es
 - [C03 · Servir un café en La Cúpula, en la calle Granada](http://127.0.0.1:4173/?real&offline&plan=CafeAguja)
 - [C03 · El castillo de madera de Neuroeducamos en el 27 del Paseo](http://127.0.0.1:4173/?real&offline&plan=CastilloMesa)
 - [C03 · Un sobre de cromos en el mostrador del quiosco Plaza](http://127.0.0.1:4173/?real&offline&plan=CromosPlaza)
+- [C03 · Dos pintadas de homenaje, del Paseo a San Francisco de Asís por Castelar](http://127.0.0.1:4173/?real&offline&plan=PaseoPintadas)
 - [C04 · Compañía de María en Lugares de interés](http://127.0.0.1:4173/?real&offline&lugar=79)
 - [C05 · Por Méndez Núñez hasta la escalinata de la Casa Sindical](http://127.0.0.1:4173/?real&offline&plan=PaseoMendez)
 - [C05 · Del quiosco del Águila a Fernández por la acera del Celia Viñas](http://127.0.0.1:4173/?real&offline&plan=PaseoPrensa)
