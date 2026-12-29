@@ -1,5 +1,13 @@
 # Almería · A tu aire
 
+## Las dos Indalpizza de la carretera de Níjar · 29 de diciembre de 2026
+
+En [Los Molinos](http://127.0.0.1:4173/?real&offline&plan=PaseoIndalpizza) el paseo de 80 m parte de Los Díaz. En la esquina del 278, junto a Olivo, el letrero azul y rojo gira con la fachada. En el escaparate se ven el horno y las cajas para llevar. El portal del bloque queda después de la puerta lateral. El destino guardado antes de ajustar el bajo mantiene el acceso a la pizzería.
+
+En [La Cañada](http://127.0.0.1:4173/?real&offline&plan=PaseoIndalpizzaCanada) el recorrido de 33 m termina en la puerta de cristales de colores del comedor. La franja de locales delante de las viviendas completa el hueco hacia Miramar. Las baldosas continúan desde el bordillo hasta los escaparates a lo largo de toda la manzana. El buscador distingue «Indalpizza Los Molinos» de «Indalpizza La Cañada», incluso si el otro local está más cerca.
+
+En el plano aproximado el primer paseo empieza en la rotonda de Instinción y el segundo en un bloque bajo de la carretera de la Cañada. Hay dos pasos de peatones para llegar a la acera de Los Molinos al salir del coche. Las vistas son exteriores.
+
 ## Artés de Arcos, por los soportales del Vicario a los Picos y la estación · 29 de diciembre de 2026
 
 Desde la [parada 293](http://127.0.0.1:4173/?real&offline&barrio=Oliveros&vista=AndenArtes), el [paseo de Artés de Arcos](http://127.0.0.1:4173/?real&offline&plan=PaseoArtes) recorre 257 m. Sigue la galería del Vicario. Al otro lado de Isla de Mallorca quedan Diló, Discos Fanzine, el portal del 1 y Labra bajo los arcos. La vuelta pasa por la acera de los pares y regresa al Vicario por la plaza del Doctor Antonio Villaespesa.

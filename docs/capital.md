@@ -4,11 +4,12 @@
 
 ## Por dónde continuar
 
-En **Oliveros (C08)** ya se recorren las dos aceras de Artés de Arcos entre los Picos y la carretera de Ronda. Siguiente paso, los quioscos de prensa del Paseo y Javier Sanz (C03 y C05). Enlazar los bares de Oliveros con la Rambla por Canónigo Molina Alonso.
+En **Los Molinos y La Cañada (E05 y L03)** se puede distinguir cada Indalpizza por su fachada. Continúa por los quioscos históricos del Paseo y Javier Sanz (C03 y C05) y los comercios de Rueda López.
 
 ### Peticiones del 29 de diciembre
 
-- [ ] **E05 · Indalpizza en la carretera de Níjar.** Revisar el bajo del [278 en Los Molinos](https://indalpizza.es/pedir-comida-a-recoger/almeria/3), la entrada de viviendas y la llegada desde la parada del 280.
+- [x] **E05 · Indalpizza de Los Molinos.** [Desde la parada de Los Díaz al 278](http://127.0.0.1:4173/?real&offline&plan=PaseoIndalpizza). La pizzería hace esquina con Olivo. Puedes seguir hasta el [portal de las viviendas](http://127.0.0.1:4173/?real&offline&barrio=Los%20Molinos&vista=PortalNijar).
+- [x] **L03 · Indalpizza de La Cañada.** [Del Heraldo a la puerta del comedor](http://127.0.0.1:4173/?real&offline&plan=PaseoIndalpizzaCanada), donde faltaban los bajos de la carretera. Las dos numeraciones publicadas llegan al mismo rótulo.
 
 - [x] **N17 · Academia de Inglés Marbe.** [Acércate al 92 de Costa de la Luz](http://127.0.0.1:4173/?real&offline&barrio=La%20Loma&vista=Marbe). El escaparate y la puerta del 94 tienen destinos distintos. El [paseo de Villablanca](http://127.0.0.1:4173/?real&offline&plan=PaseoMarbe) llega desde el parque de las Tormentas.
 
@@ -128,7 +129,7 @@ En **C04** también se puede elegir la [Compañía de María](http://127.0.0.1:4
 | E02 | 2 | Nueva Andalucía y San Isidro | [Parque Gloria Fuertes, jardines, juzgados y circuito canino](http://127.0.0.1:4173/?real&offline&barrio=Nueva%20Andaluc%C3%ADa&vista=GloriaFuertes) | Continuar las fachadas hasta la avenida de la Estación y los pasos de la parte baja | Ir de los juegos a la escalinata y volver desde las pasarelas | 1243, 353 |
 | E03 | 1 | Regiones Devastadas | [Mercado, Padre Burló, campanario y boda en San Isidro Labrador, Santiago, antiguo INEM y coche de prácticas en el Parque Infantil de Tráfico](http://127.0.0.1:4173/?real&offline&barrio=Regiones%20Devastadas&vista=BodaBurlo) | Revisar la acera de enfrente de la Merced, el encuentro con la Carrera del Perú, Alta y Baja de la Iglesia, San Isidro y la salida hacia Ronda | Pasar de la torre al atrio y volver al banco. Desde el INEM, ir a la pista y completar los dos stop sin perder el coche aparcado | 1184, -485 |
 | E04 | 2 | El Diezmo | [Arco, patio de títeres y plaza de los Niños](http://127.0.0.1:4173/?real&offline&barrio=El%20Diezmo&vista=ArcoDiezmo) | Continuar la calle del patio hasta su conexión con San Gabriel y las tiendas | Pasar bajo el arco, salir de la función y alcanzar la plaza | 1684, -518 |
-| E05 | 2 | Los Molinos y Cauce Cantareros | [Santa María Magdalena, frutería, bodega, molino y pub La Abadía con terraza en Instinción, 28](http://127.0.0.1:4173/?real&offline&barrio=Los%20Molinos&vista=LaAbadia) | Completar el camino de la parroquia a la carretera del Mamí y el antiguo cauce. Conectar por la acera de Instinción hasta el pub | Localizar La Abadía desde la rotonda, rodear las mesas, tomar un café y salir por Instinción | 1999, -374 |
+| E05 | 2 | Los Molinos y Cauce Cantareros | [Indalpizza y la esquina de Olivo, Santa María Magdalena, frutería, bodega, molino y La Abadía en Instinción](http://127.0.0.1:4173/?real&offline&barrio=Los%20Molinos&vista=Indalpizza) | Unir la carretera de Níjar con el molino por Olivo. Seguir desde el pub por Instinción hasta el antiguo cauce y la carretera del Mamí | Llegar desde Los Díaz, girar delante del escaparate y volver sin entrar en el carril de Olivo | 1913, -654 |
 | E06 | 2 | Los Molinos y Chocillas | [La Salle Chocillas, Víctor Hugo y Muñoz Serrano](http://127.0.0.1:4173/?real&offline&barrio=Los%20Molinos&vista=Chocillas) | Enlazar las pistas con la zona de casas y el borde de Huerta Blanco | Seguir el muro exterior y volver por la entrada de la casa | 2154, -1280 |
 | E07 | 3 | El Ingenio y carretera de Níjar | [Talleres y jardines de la Puerta del Ingenio](http://127.0.0.1:4173/?real&offline&barrio=Los%20Molinos&vista=Beltraneja) | Detallar las fachadas de ladrillo, accesos de las naves y franja arbolada | Pasar del jardín a los talleres por el lado peatonal | 2547, -533 |
 | E08 | 1 | El Puche | [Ítaca, pista, pórticos de siete calles, escalera de Malagueñas, patio de Tangos y parroquia](http://127.0.0.1:4173/?real&offline&barrio=El%20Puche&vista=GaleriaPuche) | Prolongar el paseo desde Tonás hacia las casas patio y el parque de los Niños Cantores | Subir al descansillo desde la grada y volver por las placetas hasta el parque | 2895, -454 |
@@ -146,7 +147,7 @@ En **C04** también se puede elegir la [Compañía de María](http://127.0.0.1:4
 | --- | --- | --- | --- | --- | --- | --- |
 | L01 | 3 | Ribera del Andarax y El Bobar | [Desembocadura, paseo y playa canina](http://127.0.0.1:4173/?real&offline&barrio=La%20Ca%C3%B1ada&vista=Desembocadura) | Comprobar los cambios de suelo y caminos hacia el puente y la huerta | Seguir la orilla dentro del mapa y regresar a la playa | 3373, 3028 |
 | L02 | 3 | La Cañada y Los Partidores | [Capilla, CASI y huertas](http://127.0.0.1:4173/?real&offline&barrio=La%20Ca%C3%B1ada&vista=Partidores) | Unir los frentes agrícolas con la llegada a La Cañada por la carretera | Caminar por la margen segura hasta la parada | 3439, -164 |
-| L03 | 2 | La Cañada de San Urbano | [Iglesia y casa taller de Antonio de Torres](http://127.0.0.1:4173/?real&offline&barrio=La%20Ca%C3%B1ada&vista=CasaTorres) | Completar el eje de tiendas y las conexiones desde la plaza al camino del campus | Rodear la iglesia y volver por el taller | 5175, 14 |
+| L03 | 2 | La Cañada de San Urbano | [Iglesia, casa taller de Antonio de Torres e Indalpizza junto a los locales de Miramar](http://127.0.0.1:4173/?real&offline&barrio=La%20Ca%C3%B1ada&vista=CasaTorres) | Continuar los locales por el lado de los pares y conectar la plaza con el camino del campus | Seguir la acera desde el cruce del Heraldo, rodear la iglesia y volver por el taller | 5175, 14 |
 | L04 | 2 | Universidad | [Parada 144, velas, patio, Café entre naranjos y banco frente al mar, con acceso a la Biblioteca](http://127.0.0.1:4173/?real&offline&barrio=Universidad&vista=BusCampus) | Enlazar el paseo de Ribera con los accesos a Deportes, el Paraninfo y la salida este | Seguir desde el carril bici por el lado del mar y regresar a la parada desde Deportes | 5363, 1348 |
 | L05 | 2 | Costacabana | [Casa Luxor, calle Milton, cometa y pasarela](http://127.0.0.1:4173/?real&offline&barrio=Costacabana&vista=CasaLuxor) | Extender los frentes del paseo de la Marinera y el enlace con las casas de Garona | Recorrer la primera línea y volver desde la playa al barrio | 7485, 149 |
 | L06 | 3 | El Mamí y Cortijillos | [El Mamí, colegio e invernaderos](http://127.0.0.1:4173/?real&offline&barrio=La%20Ca%C3%B1ada&vista=Mami) | Resolver accesos al cortijo y encuentros de caminos de servicio en el límite del recorte | Distinguir las entradas de vehículos del itinerario a pie | 4142, -1744 |
@@ -210,11 +211,13 @@ El [mapa de trabajo](http://127.0.0.1:4173/docs/capital.html) permite filtrar es
 - [E03 · Desde el Parque Infantil de Tráfico hasta el antiguo INEM](http://127.0.0.1:4173/?real&offline&plan=PaseoMerced)
 - [E03 · Conducir el coche del Parque Infantil de Tráfico y practicar las dos paradas](http://127.0.0.1:4173/?real&offline&plan=KartTrafico)
 - [E05 · Un café bajo el toldo de La Abadía en la calle Instinción](http://127.0.0.1:4173/?real&offline&plan=CafeAbadia)
+- [E05 · Los Molinos, de Los Díaz al rótulo de Indalpizza en el 278](http://127.0.0.1:4173/?real&offline&plan=PaseoIndalpizza)
 - [E08 · Las galerías y los patios de El Puche](http://127.0.0.1:4173/?real&offline&plan=PaseoGalerias)
 - [E10 · De la parada 385 a Fondo Sur por la terraza y Preferencia](http://127.0.0.1:4173/?real&offline&plan=PaseoEstadio)
 - [E10 · De Fondo Sur al parque de la ballena por Acebo y Galán de Noche](http://127.0.0.1:4173/?real&offline&plan=PaseoGoleta)
 - [E12 · De Adolfo Marsillach a La Marquesina por las puertas de Argentinita](http://127.0.0.1:4173/?real&offline&plan=PaseoArgentinita)
 - [E12 · Una pizza por mitades en Argentinita, 82](http://127.0.0.1:4173/?real&offline&plan=PizzaMitades)
+- [L03 · Del Heraldo hasta el comedor de Indalpizza en La Cañada](http://127.0.0.1:4173/?real&offline&plan=PaseoIndalpizzaCanada)
 - [L04 · De la parada 144 a la escollera por el Patio de los Naranjos](http://127.0.0.1:4173/?real&offline&plan=PaseoRiberaUAL)
 - [L04 · Del Aulario III al patio de la Biblioteca Nicolás Salmerón](http://127.0.0.1:4173/?real&offline&plan=PaseoCampus)
 

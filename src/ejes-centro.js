@@ -54,6 +54,13 @@ export function sueloRambla(x,z,margen=0){
 // calzadas son de sentido único y las casas quedan a la derecha de ambas.
 // La acera interior termina antes del carril bici y de los jardines.
 export function aceraCentro(e,real){
+  // La calzada norte de Níjar discurre separada de los bajos del
+  // Heraldo e Indalpizza. Incluir la explanada en la malla y la pisada.
+  if(real && e.road.name==='Carretera de Níjar' && e.dx<0 && e.a[0]>4398 &&
+    e.a[0]<4463 && e.a[1]<-33 && e.b[1]>-34 && e.road.oneway){
+    e.pavement=[0,10.717]
+    return
+  }
   // Los apliques de las pasarelas iluminan las dos aceras estrechas
   // de los dúplex. Un poste a pie de escalera cortaría la salida.
   if(real && e.a[0]>2820 && e.a[0]<2843 && e.a[1]<-450 && e.a[1]>-675 &&

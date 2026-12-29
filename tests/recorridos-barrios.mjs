@@ -41,6 +41,7 @@ import { checkConsultas } from './paseo-consultas.mjs'
 import { checkParkingHospital } from './parking-hospital.mjs'
 import { checkBajadaGranada } from './bajada-granada.mjs'
 import { checkAbadia } from './instincion.mjs'
+import { checkIndalpizza } from './paseo-indalpizza.mjs'
 import { checkMeson } from './paseo-meson.mjs'
 import { checkNaranjito } from './paseo-naranjito.mjs'
 import { checkGoletaParque } from './paseo-goleta.mjs'
@@ -174,6 +175,7 @@ export function checkDistricts(check,city,world,plan){
   checkParkingHospital(check,city,plan)
   checkBajadaGranada(check,city,plan)
   checkAbadia(check,city,plan)
+  checkIndalpizza(check,city,plan)
   checkMeson(check,city,plan)
   checkNaranjito(check,city,plan)
   checkGoletaParque(check,city,plan)
