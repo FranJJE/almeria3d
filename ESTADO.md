@@ -1,5 +1,11 @@
 # Almería · A tu aire
 
+## Plaza 3 de Abril y La Churrería · 29 de diciembre de 2026
+
+El [paseo hasta La Churrería](http://127.0.0.1:4173/?real&offline&plan=PaseoAbril) sale de la avenida de la Estación y sigue el espacio de las antiguas dársenas hasta los tres escalones de la terraza. También se puede llegar por el [lado de Ronda](http://127.0.0.1:4173/?real&offline&barrio=Altamira&vista=RondaAbril) o por el paseo de árboles desde Hermanos Pinzón. Estos ramales enlazan con las dos aceras de Gregorio Marañón.
+
+En el número 2, [Churros en la plaza 3 de Abril](http://127.0.0.1:4173/?real&offline&plan=ChurrosAbril) deja al personaje desayunando bajo un parasol. El [plano aproximado](http://127.0.0.1:4173/?local&offline&plan=PaseoAbril) usa una terraza más corta, en el hueco disponible junto al paso de Artés de Arcos.
+
 ## Una boda en la plaza del Padre Burló · 29 de diciembre de 2026
 
 Desde las casas bajas se ve la [torre de San Isidro Labrador](http://127.0.0.1:4173/?real&offline&barrio=Regiones%20Devastadas&vista=TorreBurlo) en la esquina de San Francisco Javier. Sobre la cornisa asoma la campana entre los cuatro arcos. La iglesia conserva también la espadaña de la entrada.

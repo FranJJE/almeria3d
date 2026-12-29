@@ -20,6 +20,7 @@ import { checkSantaRita } from './santa-rita.mjs'
 import { checkPlazaZapillo } from './plaza-zapillo.mjs'
 import { checkPatioAltamira } from './patio-altamira.mjs'
 import { checkMaranon } from './paseo-maranon.mjs'
+import { checkAbril } from './paseo-abril.mjs'
 import { checkLlano } from './llano-amarillo.mjs'
 import { checkTagarete } from './tagarete.mjs'
 import { checkPaseoOliveros } from './paseo-oliveros.mjs'
@@ -118,6 +119,7 @@ export function checkDistricts(check,city,world,plan){
   checkPlazaZapillo(check,city,plan)
   checkPatioAltamira(check,city,plan)
   checkMaranon(check,city,plan)
+  checkAbril(check,city,plan)
   checkLlano(check,city,plan)
   checkTagarete(check,city,plan)
   checkPaseoOliveros(check,city,plan)
