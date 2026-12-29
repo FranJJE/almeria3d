@@ -1,5 +1,11 @@
 # Almería · A tu aire
 
+## La calle de la Merced y el antiguo INEM · 29 de diciembre de 2026
+
+Desde el [Parque Infantil de Tráfico](http://127.0.0.1:4173/?real&offline&plan=PaseoMerced), cruza Cárcel Vieja y baja por la acera de los balcones. Las dos manzanas se abren a la calle Antonio Gaudí. En la segunda, gira al final del bloque para llegar a la [entrada de la oficina de empleo](http://127.0.0.1:4173/?real&offline&barrio=Regiones%20Devastadas&vista=OficinaMerced). La entrada queda entre las barandillas, junto a la jardinera. La persiana del garaje está retranqueada para dejar libre la vía de servicio. Es una visita de exterior.
+
+El tramo mide 153 m desde el parque. Para volver al mercado, marca el patio de Regiones. En el [plano aproximado](http://127.0.0.1:4173/?local&offline&plan=PaseoMerced), la pista queda al otro lado de la manzana y el camino recorre 208 m. La búsqueda admite «INEM», «SAE», «SEPE» y «La Merced 1».
+
 ## La Cúpula en la calle Granada · 29 de diciembre de 2026
 
 El [salón de La Cúpula](http://127.0.0.1:4173/?real&offline&plan=sala-1018) abre al paseo que sube desde el Hotel Sevilla. Junto al piano hay tres mesas. La vitrina de pasteles queda a la izquierda y la de tartas llega casi a la altura de los retratos del aparador.
