@@ -4,7 +4,7 @@
 
 ## Por dónde continuar
 
-Ya se pueden recorrer las ocho zonas de alta densidad señaladas abajo, las estaciones, los soportales de la Plaza Vieja, Almanzor, el tramo de Pavía al Socorro, los patios de las 500 Viviendas, el parque de la Estación, el paseo de Vilches y el camino del mercado de Regiones al Parque Infantil de Tráfico. Sigue por la salida de Fondo Sur hacia el parque de **La Goleta (E10)**, las consultas de **Torrecárdenas (N16)**, las calles del **parque de las Familias (E12)** y el eje del mar en la **Universidad (L04)**. Quedan frentes y conexiones por terminar en los barrios ya visitados.
+Ya se pueden recorrer las ocho zonas de alta densidad señaladas abajo, las estaciones, los soportales de la Plaza Vieja, Almanzor, el tramo de Pavía al Socorro, los patios de las 500 Viviendas, el parque de la Estación, el paseo de Vilches, el camino del mercado de Regiones al Parque Infantil de Tráfico y la salida del estadio hacia el parque de La Goleta. Sigue por las consultas de **Torrecárdenas (N16)**, las calles del **parque de las Familias (E12)** y el eje del mar en la **Universidad (L04)**. Quedan frentes y conexiones por terminar en los barrios ya visitados.
 
 El objetivo es poder reconocer la capital también entre destinos. El punto de partida del inventario es la versión `62bdc2f`, con 34 entradas de barrio, 487 rincones en el mapa incluido y 315 en el aproximado. Hay muchos otros edificios, interiores y puntos del menú Lugares. Los barrios del menú agrupan varios barrios históricos. Por ejemplo, el Tagarete y las 500 Viviendas se encuentran en Ciudad Jardín. El inventario los separa sin cambiar las claves de la partida.
 
@@ -105,7 +105,7 @@ En **C04** también se puede elegir la [Compañía de María](http://127.0.0.1:4
 | E07 | 3 | El Ingenio y carretera de Níjar | [Talleres y jardines de la Puerta del Ingenio](http://127.0.0.1:4173/?real&offline&barrio=Los%20Molinos&vista=Beltraneja) | Detallar las fachadas de ladrillo, accesos de las naves y franja arbolada | Pasar del jardín a los talleres por el lado peatonal | 2547, -533 |
 | E08 | 2 | El Puche | [Ítaca, pista, pórticos de siete calles, escalera de Malagueñas, patio de Tangos y parroquia](http://127.0.0.1:4173/?real&offline&barrio=El%20Puche&vista=GaleriaPuche) | Prolongar el paseo desde Tonás hacia las casas patio y el parque de los Niños Cantores | Subir al descansillo desde la grada y volver por las placetas hasta el parque | 2895, -454 |
 | E09 | 2 | El Puche Norte y Alhadra | [Antonio de Mairena, parque y dúplex](http://127.0.0.1:4173/?real&offline&barrio=El%20Puche&vista=Mairena) | Unir las plazas con el parque de Niños Cantores y revisar las calles que suben a Alhadra | Volver de las pistas a casa por los pasos peatonales | 2868, -1040 |
-| E10 | 1 | La Goleta y Juegos Mediterráneos | [Parada 385, terraza de Fondo Norte, puertas 5 a 8, túnel de Preferencia, pistas y juegos de la ballena](http://127.0.0.1:4173/?real&offline&barrio=La%20Goleta&vista=BusEstadio) | Continuar desde Fondo Sur por Acebo y los bloques de La Goleta hasta el parque | Salir del estadio, cruzar Acebo y volver desde la ballena hasta Fondo Sur | 2720, -126 |
+| E10 | 2 | La Goleta y Juegos Mediterráneos | [Parada 385, terraza de Fondo Norte, puertas 5 a 8, túnel de Preferencia, Acebo, bloques de la Seda, Galán de Noche y juegos de la ballena](http://127.0.0.1:4173/?real&offline&barrio=La%20Goleta&vista=AceboGoleta) | Enlazar las pistas y la portada de la feria desde Árbol del Paraíso | Volver desde la entrada de la feria al paseo del parque sin atajar por los patios | 2559, 159 |
 | E11 | 2 | La Goleta y recinto ferial | [Portada, casetas, noria y escenario](http://127.0.0.1:4173/?real&offline&barrio=La%20Goleta&vista=PortadaFeria) | Revisar los caminos de regreso al barrio tras la Feria y las salidas del recinto | Ir de noche desde la última atracción al aparcamiento y la parada | 2870, 236 |
 | E12 | 1 | Cortijo Grande y parque de las Familias | [Accesos, Alcazaba infantil y rocódromo](http://127.0.0.1:4173/?real&offline&barrio=Cortijo%20Grande&vista=PuertaFamilias) | Cerrar el tramo desde la puerta del parque a los bloques y terrazas de alrededor | Pasar de los columpios a la acera y regresar por otra puerta | 1629, 1126 |
 | E13 | 2 | Cortijo Grande y avenida del Mediterráneo | [La Voz, plaza de Ramón y Cajal, gimnasios y talleres](http://127.0.0.1:4173/?real&offline&barrio=Cortijo%20Grande&vista=LaVoz) | Completar los pasos y los bajos entre el edificio Laura y la plaza | Pasar del estudio de radio al café y rodear los miradores | 1504, 532 |
@@ -126,7 +126,7 @@ En **C04** también se puede elegir la [Compañía de María](http://127.0.0.1:4
 
 ## Paseos y fichas destacados
 
-El [mapa de trabajo](http://127.0.0.1:4173/docs/capital.html) permite filtrar estos avances y abrir tanto el punto de la tabla como su recorrido. Aquí se reúnen los paseos guiados y la ficha de la Compañía de María. Las filas de arriba conservan el trabajo pendiente de cada zona.
+El [mapa de trabajo](http://127.0.0.1:4173/docs/capital.html) permite filtrar estos avances y abrir tanto el punto de la tabla como los recorridos de una misma zona. Aquí se reúnen los paseos guiados y la ficha de la Compañía de María. Las filas de arriba conservan el trabajo pendiente de cada zona.
 
 - [C01 · Del quiosco de Santa Rita a la confitería y el banco](http://127.0.0.1:4173/?real&offline&plan=PaseoSantaRita)
 - [C03 · Por San Sebastián y la calle Granada hasta el Bonillo](http://127.0.0.1:4173/?real&offline&plan=PaseoGranada)
@@ -149,6 +149,7 @@ El [mapa de trabajo](http://127.0.0.1:4173/docs/capital.html) permite filtrar es
 - [E03 · Del mercado de Regiones a la pista de tráfico por la plaza del Padre Burló](http://127.0.0.1:4173/?real&offline&plan=PaseoRegiones)
 - [E08 · Las galerías y los patios de El Puche](http://127.0.0.1:4173/?real&offline&plan=PaseoGalerias)
 - [E10 · De la parada 385 a Fondo Sur por la terraza y Preferencia](http://127.0.0.1:4173/?real&offline&plan=PaseoEstadio)
+- [E10 · De Fondo Sur al parque de la ballena por Acebo y Galán de Noche](http://127.0.0.1:4173/?real&offline&plan=PaseoGoleta)
 
 ## Cómo cerrar cada tramo
 

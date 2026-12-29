@@ -3,6 +3,7 @@ import { along, offset } from './math.js'
 import { paseoBarrio } from './paseo-barrio.js'
 import { walkingPath } from './paseos.js'
 import { previaEstadio } from './previa-estadio.js'
+import { paseoGoleta } from './paseo-goleta.js'
 
 const hora=17.374,barrio='La Goleta'
 const paso=(a,b)=>[a,along(a,b,.5),b]
@@ -81,5 +82,10 @@ export function* paseoEstadio(world){
     from:'Parada del Estadio Mediterráneo',to:'Fondo Sur',aliases:'Surbus 385 La Goleta Preferencia fan zone',
     hint:'Pasa bajo las banderas de Fondo Norte y rodea el estadio por Preferencia. Entre las puertas 7 y 8 se ve el césped.'}
   const aparcamiento=[along(lateral[0],lateral[1],-1),...lateral.slice(0,2)]
-  yield* zona.enlazar(paseo,[cruce,aparcamiento])
+  const surGoleta=yield* paseoGoleta(world,zona,fin)
+  const cruces=[cruce,aparcamiento]
+  if(surGoleta){
+    const {ruta,cruces:pasos,enlaces}=surGoleta
+    yield* zona.enlazar([paseo,ruta],[...cruces,...pasos],enlaces)
+  }else yield* zona.enlazar(paseo,cruces)
 }

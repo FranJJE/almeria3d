@@ -1,5 +1,11 @@
 # Almería · A tu aire
 
+## Los patios de La Goleta · 29 de diciembre de 2026
+
+El [camino de Acebo a la ballena](http://127.0.0.1:4173/?real&offline&plan=PaseoGoleta) sale de Fondo Sur hacia la calle Árbol de la Seda, cruza entre los cuatro bloques de Galán de Noche y llega por Árbol del Amor al acceso oeste del parque. Son 621 m en la cartografía incluida y 654 m en el plano aproximado.
+
+El GPS enlaza los dos paseos. Al salir del túnel de Preferencia puedes marcar la ballena, visitar la cúpula o subir al columpio y volver a Fondo Norte. El [mapa de trabajo](http://127.0.0.1:4173/docs/capital.html) ofrece los dos puntos de partida al elegir E10 y permite buscar cualquiera de los dos recorridos.
+
 ## Día de partido en La Goleta · 29 de diciembre de 2026
 
 El [paseo de la parada 385 a Fondo Sur](http://127.0.0.1:4173/?real&offline&plan=PaseoEstadio) sigue la entrada del aparcamiento y bordea el estadio por Preferencia. En los 482 m del plano real pasa por la terraza, las puertas 5, 7, 8 y 6 y la boca del túnel. Se puede dejar la ruta para entrar a ver el césped y volver a la explanada.
