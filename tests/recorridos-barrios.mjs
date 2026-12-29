@@ -38,6 +38,7 @@ import { checkBoda } from './boda-burlo.mjs'
 import { checkMerced } from './paseo-merced.mjs'
 import { checkEstadioBus } from './paseo-estadio.mjs'
 import { checkConsultas } from './paseo-consultas.mjs'
+import { checkParkingHospital } from './parking-hospital.mjs'
 import { checkAbadia } from './instincion.mjs'
 import { checkMeson } from './paseo-meson.mjs'
 import { checkNaranjito } from './paseo-naranjito.mjs'
@@ -159,6 +160,7 @@ export function checkDistricts(check,city,world,plan){
   checkMerced(check,city,plan)
   checkEstadioBus(check,city,plan)
   checkConsultas(check,city,plan)
+  checkParkingHospital(check,city,plan)
   checkAbadia(check,city,plan)
   checkMeson(check,city,plan)
   checkNaranjito(check,city,plan)

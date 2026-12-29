@@ -1,3 +1,5 @@
+import { dentroHospital, estacionado, pistaHospital } from './aparcar-hospital.js'
+
 // Los juegos mantienen el marcador y deciden si la acción ha sido válida.
 // Consultarlos no mueve al personaje ni adelanta la simulación.
 export const enSala=(s,plan)=>!!s.room && s.room.id===plan.start.roomId
@@ -37,6 +39,8 @@ export function reto(s,{tipo,lugar},evento,marca){
   const b=s.walker.bench
   const sentado=b && !b.rising && b.seat===lugar.seat
   switch(tipo){
+    case 'explanada':return dentroHospital(s)
+    case 'encajar':return estacionado(s,marca)
     case 'taxi':case 'parada':return servicio(s,tipo,marca)
     case 'pianista':return r?.piano && r.playing
     case 'teclas':return r?.piano && r.playing && r.tocadas.size>=3
@@ -91,6 +95,7 @@ export function reto(s,{tipo,lugar},evento,marca){
 
 export function progresoReto(s,tipo,marca){
   switch(tipo){
+    case 'encajar':return pistaHospital(s,marca)
     case 'mitades':{
       const e=s.roomState
       if(e?.segunda==null)break

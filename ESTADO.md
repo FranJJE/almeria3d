@@ -1,5 +1,11 @@
 # Almería · A tu aire
 
+## Días de consultas en Torrecárdenas · 29 de diciembre de 2026
+
+En el [aparcamiento del hospital](http://127.0.0.1:4173/?real&offline&plan=ParkingHospital) se sortean uno o dos huecos al crear la ciudad. Hay 128 plazas en el mapa incluido y 89 en el plano aproximado. Los coches y las letras se ven también al explorar sin misión. Volver a empezar el reto mantiene los mismos huecos.
+
+En [Aparca en Torrecárdenas](http://127.0.0.1:4173/?real&offline&hoy=hospital) se comprueban las cuatro esquinas del modelo que has elegido, su orientación y que se quede parado dentro de las rayas. El GPS indica la entrada. Si tardas en dar con un hueco, aparece primero la letra de la fila y después la posición desde el cartel. Se puede entrar de frente o marcha atrás.
+
 ## La tercera planta del Paseo, 27 · 29 de diciembre de 2026
 
 El [portal de Neuroeducamos](http://127.0.0.1:4173/?real&offline&buscar=Neuroeducamos) da acceso a la tercera planta. El sofá queda frente al ascensor. Pasa por el hueco de la izquierda y encontrarás el gabinete con el diván verde, los lápices y [seis piezas de madera](http://127.0.0.1:4173/?real&offline&plan=CastilloMesa). Coloca una a una hasta levantar la torre del Homenaje. Puedes desmontar el castillo y empezar otra vez.

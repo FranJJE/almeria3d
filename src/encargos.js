@@ -33,5 +33,14 @@ export const encargos=[
     ],
     imagen:'KartTrafico',postal:'Una vuelta de reconocimiento',
     dato:'Las tres marcas de colores se leen en el sentido de la vuelta. Los dos stop siguen en los cruces de la pista.'
+  },{
+    id:'hospital',titulo:'Aparca en Torrecárdenas',barrio:'Torrecárdenas',min:4,hora:11.2,directa:true,
+    historia:'Día de consultas y ni un sitio a la vista. Dicen que acaba de irse un coche. Quizá dos. Fíjate en las letras de cada fila.',
+    pasos:[
+      {plan:'ParkingHospital',tipo:'explanada',texto:'Entra con tu coche al aparcamiento del hospital'},
+      {plan:null,tipo:'encajar',texto:'Busca un hueco, aparca dentro de las rayas y frena'}
+    ],
+    imagen:'ParkingHospital',postal:'¡Aquí cabe!',
+    dato:'Las letras te ayudan a encontrar tu coche a la vuelta. Al cargar otro mapa se sortean de nuevo los huecos.'
   }
 ]

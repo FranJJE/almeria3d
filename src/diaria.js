@@ -1,5 +1,6 @@
 import { activities, beginActivity } from './actividades.js'
 import { Agenda, diaAlmeria } from './agenda.js'
+import { dentroHospital } from './aparcar-hospital.js'
 import { destination } from './almeria.js'
 import { alongBeach, beachU } from './carmen-plan.js'
 import { heading } from './math.js'
@@ -271,6 +272,7 @@ export class Diaria {
     const {sim:s,mision:m}=this
     if(ocupado(s))return true
     if(!m.directa)return false
+    if(m.id==='hospital')return dentroHospital(s)
     if(this.paso.recogida && s.room)return true
     if(s.walker.bench || enSala(s,this.paso.lugar) || s.bike && m.id==='bici')return true
     const t=s.city.tunnel

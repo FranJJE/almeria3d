@@ -66,6 +66,11 @@ verify('El plan de la capital cubre los barrios y enlaza cada acceso en su posic
         }else if(key==='BarrasMar'){
           const seat=city.vistasBarrio.get(f.barrio).get(key).seat
           assert.ok(seat.exercise && s.walker.bench?.seat===seat,f.id)
+        }else if(ruta.start.salidaCoche){
+          const {x,z,yaw}=ruta.start.salidaCoche
+          assert.ok(ruta.start.quickDrive && s.drive && !s.room,f.id)
+          assert.ok(Math.hypot(s.car.x-x,s.car.z-z)<.01,f.id)
+          assert.ok(Math.cos(s.car.yaw-yaw)>.999,f.id)
         }else if(key==='KartTrafico'){
           assert.ok(ruta.start.kart && s.kart?.lane?.practica,f.id)
           assert.deepEqual(s.kart.lane.points[0],city.parqueTrafico.vuelta.points[0])

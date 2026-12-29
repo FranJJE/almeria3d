@@ -15,6 +15,7 @@ function foto(nodo,id){
 }
 
 const pistas={
+  encajar:'Acércate despacio, centra el coche y para por completo. Si tardas en encontrar sitio, te daremos una pista.',
   mitades:'Elige a un lado del mostrador y al otro. Espera la caja y recógela. Si repites sabor, puedes volver a pedir.',
   dibujos:'Acelera sin girar y mantén el freno en los dos stop. Recuerda el orden de las figuras de colores.',
   taxi:'Sigue el GPS. Detén el taxi junto a la acera, deja al pasajero y recoge al siguiente con el botón de servicio.',

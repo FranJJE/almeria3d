@@ -214,6 +214,12 @@ function neighbourhoods(city,add){
 // mismos datos que en Lugares. No ofrecer viajes sin vehículo disponible.
 function trips(sim,add,here){
   const {city,traffic}=sim
+  if(city.parkingHospital){
+    const {entrada:p,salidaCoche}=city.parkingHospital
+    add('ParkingHospital','travel','Buscar aparcamiento en el hospital','Hospital Universitario Torrecárdenas','car',
+      'Entra despacio y busca sitio entre los coches. Quedan una o dos plazas libres. Puedes aparcar de frente o marcha atrás.',
+      {p,quickDrive:true,salidaCoche},{aliases:'parking aparcar hospital Torrecárdenas Astrofísica huecos'})
+  }
   const tren=rutaTren(city)
   if(tren){
     const aliases='trenecito tren turístico locomotora vagones paseo en tren'

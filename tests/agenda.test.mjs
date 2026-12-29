@@ -26,7 +26,7 @@ test('Hoy en Almería cambia a medianoche peninsular incluso al adelantar y atra
 
 test('La selección diaria recorre todas las postales, también antes del estreno',()=>{
   const ids=new Set(misiones.map(m=>m.id))
-  assert.equal(misiones.length,63)
+  assert.equal(misiones.length,64)
   assert.equal(ids.size,misiones.length)
   assert.equal(Math.ceil(misiones.length/porLamina),laminas.length)
   assert.equal(new Set(misiones.map(m=>m.imagen)).size,misiones.length)
