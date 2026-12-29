@@ -133,6 +133,7 @@ import { enlazarJaen } from './calle-jaen.js'
 import { paseoRegiones } from './paseo-regiones.js'
 import { paseoEstadio } from './paseo-estadio.js'
 import { paseoConsultas } from './paseo-consultas.js'
+import { instincion } from './instincion.js'
 import { paseo27 } from './neuroeducamos.js'
 import { drawBuilding } from './buildings.js'
 import { drawProp } from './props.js'
@@ -384,6 +385,7 @@ export class World {
     yield* paseoRegiones(this)
     yield* paseoEstadio(this)
     yield* paseoConsultas(this)
+    yield* instincion(this)
     yield
     yield [78,'Marcando los aparcamientos…']
     yield* addBays(city)

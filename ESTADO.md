@@ -1,5 +1,11 @@
 # Almería · A tu aire
 
+## La Abadía en Los Molinos · 29 de diciembre de 2026
+
+Desde la [rotonda de Manuel Azaña](http://127.0.0.1:4173/?real&offline&barrio=Los%20Molinos&vista=LaAbadia) se distinguen los dos toldos de La Abadía. Al pasar entre ellos, las letras doradas quedan a la izquierda, bajo las vidrieras de color azul. Busca «Pub La Abadía» o «Cafetería La Abadía» para ir a la [puerta del local](http://127.0.0.1:4173/?real&offline&barrio=Los%20Molinos&vista=PubAbadia). Las partidas guardadas conservan el destino. En la acera de [Instinción](http://127.0.0.1:4173/?real&offline&barrio=Los%20Molinos&vista=Instincion), «Instinción 28» e «Instinción 30» llevan a los dos portales de las viviendas.
+
+Para sentarte, elige [Un café en La Abadía](http://127.0.0.1:4173/?real&offline&plan=CafeAbadia). Se puede volver a la calle Instinción entre los respaldos y la fachada. En el [plano aproximado](http://127.0.0.1:4173/?local&offline&plan=CafeAbadia) el lateral con el nombre mira a la rotonda. Desde el coche se cruza por el paso de peatones antes de rodear las mesas.
+
 ## Coche de prácticas en la Merced · 29 de diciembre de 2026
 
 [Conduce el coche del parque](http://127.0.0.1:4173/?real&offline&plan=KartTrafico). Si vas andando desde el antiguo INEM, busca el letrero Coche junto a la salida. El patinete se sigue cogiendo sobre la línea de cuadros. El coche se limita a la pista, alcanza 10 km/h y tiene cámara a bordo.
