@@ -1,5 +1,11 @@
 # Almería · A tu aire
 
+## San Ildefonso, entre las Mercedes y Enrique Granados · 29 de diciembre de 2026
+
+El [paseo de Vilches a San Ildefonso](http://127.0.0.1:4173/?real&offline&plan=PaseoIldefonso) sale del andén frente a la heladería. Cruza Beata Soledad Torres Acosta y sigue la calle peatonal hasta el [portón de la Macarena](http://127.0.0.1:4173/?real&offline&barrio=Plaza%20de%20Toros&vista=PortonMercedes). En la esquina, la celosía deja ver las tres cruces y el chaflán. La [entrada de la parroquia](http://127.0.0.1:4173/?real&offline&barrio=Plaza%20de%20Toros&vista=SanIldefonso) está en Enrique Granados, bajo el campanario.
+
+En el plano real son 180 m. Para regresar por otra calle se puede elegir [Acosta con Silencio](http://127.0.0.1:4173/?real&offline&barrio=Plaza%20de%20Toros&vista=AcostaSilencio) y seguir hasta las casas bajas de Vilches. En el plano aproximado hay una manzana más corta con la torre, el portón y la puerta principal en dos frentes.
+
 ## Del Mesón a la balanza de Naranjito · 29 de diciembre de 2026
 
 El [paseo hasta la frutería](http://127.0.0.1:4173/?real&offline&plan=PaseoNaranjito) cruza Altamira junto al Mesón, pasa por el 20 de Canga Argüelles y lleva hasta el toldo de Naranjito. Desde allí se puede bordear el edificio Gemelo hasta el [portal 40](http://127.0.0.1:4173/?real&offline&barrio=Altamira&vista=Altamira40). Los portales del cruce siguen siendo los mismos al recuperar una partida guardada antes del ajuste.

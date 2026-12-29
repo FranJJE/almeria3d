@@ -30,6 +30,7 @@ import { checkCubillas } from './paseo-cubillas.mjs'
 import { checkCostaSol } from './paseo-costa-sol.mjs'
 import { checkPreventorio } from './paseo-preventorio.mjs'
 import { checkVilches } from './paseo-vilches.mjs'
+import { checkIldefonso } from './paseo-ildefonso.mjs'
 import { checkRegiones } from './paseo-regiones.mjs'
 import { checkBoda } from './boda-burlo.mjs'
 import { checkMerced } from './paseo-merced.mjs'
@@ -140,6 +141,7 @@ export function checkDistricts(check,city,world,plan){
   checkInfancia(check,city,world,plan)
   checkCisterna(check,city,plan)
   checkVilches(check,city,plan)
+  checkIldefonso(check,city,plan)
   checkRegiones(check,city,plan)
   checkBoda(check,city,plan)
   checkMerced(check,city,plan)

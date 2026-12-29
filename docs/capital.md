@@ -4,13 +4,13 @@
 
 ## Por dónde continuar
 
-En **Altamira (C06 y C07)** se puede recorrer Gregorio Marañón, entrar a la plaza 3 de Abril y pasar del Mesón al puesto de fruta de Naranjito. Queda prolongar las dos aceras de Canga Argüelles. El siguiente recorrido de **Plaza de Toros (N03)** sale de Vilches hacia San Ildefonso. También están abiertas las [peticiones de patrimonio y Oliveros](#peticiones-del-29-de-diciembre) y los enlaces de **Centro (C03)** con Vilches y la calle Murcia.
+Desde **Plaza de Toros (N03)** ya se llega a San Ildefonso. En el **casco histórico** queda revisar el tercer recinto de la Alcazaba (H02), la ermita de La Hoya (H07), Defensa (H06) y la iglesia de las Esclavas (H04). En **Oliveros (C08)** toca recorrer Artés de Arcos, en el **Centro (C11)** los pasos de la plaza de los Burros y en **Altamira (C07)** completar las dos aceras de Canga Argüelles. Véanse las [peticiones del 29 de diciembre](#peticiones-del-29-de-diciembre).
 
 ### Peticiones del 29 de diciembre
 
 - [x] **E03 · Torre de San Isidro Labrador.** La [torre de la esquina de Alta de la Iglesia y San Francisco Javier](http://127.0.0.1:4173/?real&offline&barrio=Regiones%20Devastadas&vista=TorreBurlo) se ve a la izquierda desde la plaza. Se conserva la espadaña sobre el portal.
 - [x] **E03 · Boda en Regiones.** Los invitados lanzan arroz a los novios a la [puerta de la parroquia](http://127.0.0.1:4173/?real&offline&barrio=Regiones%20Devastadas&vista=BodaBurlo). Se puede pasar entre ellos para entrar al atrio.
-- [ ] **N03 · San Ildefonso.** Desde Vilches, llegar a San Ildefonso de Toledo por Acosta. Distinguir la entrada de Enrique Granados del portón de Nuestra Señora de las Mercedes y comprobar la vuelta por la calle del Silencio.
+- [x] **N03 · San Ildefonso.** El [paseo de Vilches a la iglesia](http://127.0.0.1:4173/?real&offline&plan=PaseoIldefonso) pasa por el portón de las Mercedes, la celosía y la fachada de Enrique Granados. La vuelta en el plano real sigue Acosta hasta la [esquina con Silencio](http://127.0.0.1:4173/?real&offline&barrio=Plaza%20de%20Toros&vista=AcostaSilencio).
 - [ ] **H02 · Tercer recinto de la Alcazaba.** Revisar la entrada al castillo cristiano, el patio de armas y las torres a partir de la [Torre del Homenaje](http://127.0.0.1:4173/?real&offline&barrio=Casco%20hist%C3%B3rico&vista=Homenaje). Comprobar la subida y la bajada desde el recinto anterior.
 - [ ] **H07 · Ermita de San Antón.** Contrastar la [ermita de La Hoya](http://127.0.0.1:4173/?real&offline&barrio=La%20Hoya&vista=SanAnton) con la fachada, el entorno de la placeta y las pendientes de acceso.
 - [ ] **H06 · Defensa.** Desde la [fachada de General Luque](http://127.0.0.1:4173/?real&offline&barrio=Casco%20hist%C3%B3rico&vista=Defensa), completar la entrada y el patio de los Naranjos del cuartel de la Misericordia.
@@ -89,7 +89,7 @@ En **C04** también se puede elegir la [Compañía de María](http://127.0.0.1:4
 | --- | --- | --- | --- | --- | --- | --- |
 | N01 | 2 | El Quemadero y La Fuentecica | [Mercado, Restoy, Ave María y torreón](http://127.0.0.1:4173/?real&offline&barrio=El%20Quemadero&vista=AveMaria) | Resolver la subida desde Largo Caballero a las calles tras el mercado | Volver del mural por la frutería y llegar hasta la balanza | -287, -596 |
 | N02 | 3 | La Esperanza y La Molineta | [Clara Campoamor y Juana Inés de la Cruz](http://127.0.0.1:4173/?real&offline&barrio=El%20Quemadero&vista=LaEsperanza) | Completar la transición de los bloques a los senderos y los muretes | Comprobar el cambio de firme y el regreso al barrio | -403, -869 |
-| N03 | 1 | Plaza de Toros y Vilches | [Paseo de Vilches, esquina de Quintana, casas bajas, heladería, puertas y ruedo](http://127.0.0.1:4173/?real&offline&barrio=Plaza%20de%20Toros&vista=GranadaVilches) | Modelar San Ildefonso en la manzana de Acosta, Enrique Granados y Nuestra Señora de las Mercedes. Detallar las fachadas de Emilio Berruezo y el paso por Acosta hasta la calle del Silencio | Desde el banco ir a las dos esquinas y volver por las casas bajas | 282, -527 |
+| N03 | 1 | Plaza de Toros y Vilches | [Vilches, Quintana, casas bajas, heladería, puertas y ruedo. Nuestra Señora de las Mercedes, San Ildefonso y regreso por Acosta](http://127.0.0.1:4173/?real&offline&barrio=Plaza%20de%20Toros&vista=TorreIldefonso) | Detallar las fachadas de Emilio Berruezo, el primer tramo de Silencio y las casas frente a la puerta de la Macarena | Volver del campanario a las casas bajas por Acosta y cruzar al banco de Vilches | 327, -712 |
 | N04 | 2 | Plaza de Toros y Caridad | [Paseo de la Caridad y Villa Cecilia](http://127.0.0.1:4173/?real&offline&barrio=Plaza%20de%20Toros&vista=Caridad) | Cerrar bordes de la antigua finca y doble frente de las calles hacia las Cruces | Pasar de la avenida al patio sin perder la cota de acera | -45, -903 |
 | N05 | 2 | Barrio Alto y San Félix | [San José, anfiteatro y depósitos de Santa Isabel](http://127.0.0.1:4173/?real&offline&barrio=Barrio%20Alto&vista=SanJose) | Modelar el itinerario de barrio desde Sor Policarpa hasta el borde de la Rambla | Unir el atrio y la cascada pasando por los cruces | 612, -505 |
 | N06 | 1 | San Luis | [Avión, damas en Cuevas de Almanzora, casas de Ruiseñor, esquina de Mirlo y templete de la Libertad](http://127.0.0.1:4173/?real&offline&barrio=San%20Luis&vista=Ruisenor) | Continuar por Alondra y Profesor Mulián hacia San Luis Gonzaga y resolver los frentes de Zurgena | Salir del quiosco por la escalera y llegar a la iglesia por la acera de Haza de Acosta | 1352, -1051 |
@@ -171,6 +171,7 @@ El [mapa de trabajo](http://127.0.0.1:4173/docs/capital.html) permite filtrar es
 - [S08 · Desde la parada de Terraza Almadrabillas al parque de calistenia](http://127.0.0.1:4173/?real&offline&plan=PaseoBarras)
 - [S08 · Dominadas junto al mar en las Almadrabillas](http://127.0.0.1:4173/?real&offline&plan=BarrasMar)
 - [N03 · De la calle Granada a la plaza de toros por Vilches](http://127.0.0.1:4173/?real&offline&plan=PaseoVilches)
+- [N03 · De Vilches a San Ildefonso por el portón de la Macarena](http://127.0.0.1:4173/?real&offline&plan=PaseoIldefonso)
 - [N06 · De Cuevas de Almanzora al templete por Mirlo](http://127.0.0.1:4173/?real&offline&plan=PaseoMirlo)
 - [N09 · De la parada del Humilladero al mercado de Los Ángeles](http://127.0.0.1:4173/?real&offline&plan=PaseoAngeles)
 - [N16 · De la parada del hospital al porche de Bahía de Almería](http://127.0.0.1:4173/?real&offline&plan=PaseoConsultas)
