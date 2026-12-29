@@ -105,6 +105,7 @@ import { zapilloSquares } from './zapillo.js'
 import { vegaGardens } from './jardines-vega.js'
 import { drawDogs } from './perro.js'
 import { dibujarDamas } from './mesa-damas.js'
+import { dibujarCromos } from './album-cromos.js'
 import { dibujarRiego } from './riego.js'
 import { dibujarTiteres } from './titeres-modelo.js'
 import { pintarCometa } from './cometa-modelo.js'
@@ -141,6 +142,7 @@ import { paseoBares } from './paseo-bares.js'
 import { paseoJulio } from './paseo-julio.js'
 import { paseoMarbe } from './paseo-marbe.js'
 import { paseoIndalpizza } from './paseo-indalpizza.js'
+import { paseoPrensa } from './paseo-prensa.js'
 import { paseo27 } from './neuroeducamos.js'
 import { drawBuilding } from './buildings.js'
 import { drawProp } from './props.js'
@@ -398,6 +400,7 @@ export class World {
     yield* paseoJulio(this)
     yield* paseoMarbe(this)
     yield* paseoIndalpizza(this)
+    yield* paseoPrensa(city)
     yield
     yield [78,'Marcando los aparcamientos…']
     yield* addBays(city)
@@ -634,6 +637,7 @@ export class World {
     if(this.washer)for(const mesh of Object.values(this.washer))this.renderer.free(mesh)
     if(this.scaleMeshes)for(const mesh of this.scaleMeshes)this.renderer.free(mesh)
     if(this.damasMeshes)for(const mesh of this.damasMeshes)this.renderer.free(mesh)
+    if(this.mallasCromos)for(const mesh of this.mallasCromos)this.renderer.free(mesh)
     if(this.mallasRiego)for(const mesh of this.mallasRiego)this.renderer.free(mesh)
     if(this.mallasTiteres)for(const mesh of Object.values(this.mallasTiteres))this.renderer.free(mesh)
     if(this.mallasCometa)for(const mesh of this.mallasCometa)this.renderer.free(mesh)
@@ -902,6 +906,7 @@ export class World {
     if(this.city.flocks)drawBirds(this,list,camera)
     if(this.city.courses)drawDogs(this,list,camera)
     if(this.damasMeshes)dibujarDamas(this,list,camera)
+    if(camera.cromos)dibujarCromos(this,list,camera)
     if(this.mallasRiego)dibujarRiego(this,list,camera)
     if(this.mallasTiteres)dibujarTiteres(this,list,camera)
     if(this.mallasCometa)pintarCometa(this,list,camera)

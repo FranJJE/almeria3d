@@ -9,6 +9,7 @@ import { touchNotice, padNotice } from './choices.js'
 import { labelKeys } from './pad-menu.js'
 import { scopeReading } from './prismaticos.js'
 import { señalPeonza } from './peonza.js'
+import { señalCromos } from './cromos.js'
 import { señalTiteres } from './titeres.js'
 import { BatonPanel } from './compas.js'
 import { PianoPanel } from './ensayo.js'
@@ -469,11 +470,12 @@ export class Hud {
       const seatIcon=seat?.exercise?'exercise':seat?.swing?'swing':seat?.cafe?'cafe':seat?.bars?'music':'bench'
       const bench=seatAction(seat,activity)
       const peonza=free && sim.nearbyTop
+      const cromos=free && sim.nearbyStickers
       const chicles=free && sim.nearbyGumballs
       const titeres=free && sim.nearbyPuppets
       const llave=free && sim.nearbyValve
       const abierta=llave && sim.riego?.toma===llave && sim.time<sim.riego.fin
-      const lever=titeres?señalTiteres(sim):peonza?señalPeonza(sim):chicles?'Girar la manivela':
+      const lever=titeres?señalTiteres(sim):peonza?señalPeonza(sim):cromos?señalCromos(sim):chicles?'Girar la manivela':
         llave?abierta?'Cerrar el riego':'Regar '+llave.cultivo:sim.roomAction
       const rayuela=sim.nearbyRayuela,penalty=sim.nearbyPenalty
       const scale=sim.nearbyScale
@@ -481,7 +483,7 @@ export class Hud {
       const school=sim.nearbySchool,kart=sim.nearbyKart
       const rink=free && sim.nearbyRink
       const course=free && sim.nearbyCourse
-      const walk=free && !scope && !bench && !llave && !titeres && !peonza && sim.nearbyWalk
+      const walk=free && !scope && !bench && !llave && !titeres && !peonza && !cromos && sim.nearbyWalk
       const harbour=sim.nearbyHarbour
       const plan=sim.nearbyPlan
       const portrait=plan?.start.person?plan.start:!plan && free && !scope && !bench && !walk && sim.nearbyEncounter
@@ -534,7 +536,7 @@ export class Hud {
       else if(cycle && sim.nearCar)write(door.lastElementChild,'Subir al vehículo')
       else if(exit)write(door.lastElementChild,exit)
       else if(pickup)write(door.lastElementChild,pickName)
-      if(walking)htmlIcon(byId('enterTouch'),this.accionDiaria?'today':portrait?'album':plan?plan.icon:kart?'car':school?'scooter':penalty?'football':rayuela?'rayuela':damas?'damas':cometa?'kite':scale?'scale':rink?'skate':harbour?'sail':course?'paw':walk?'nav':star?'star':scope?'scope':bench?seatIcon:titeres?sim.camera.titeres?.saltos.length===3?'back':'bell':lever?sim.room?.actionIcon||'valve':passenger?.train||offer?.train?'train':passenger?.bus||offer?.stop?'bus':cycle?'bike':pickup?'scooter':sim.room||doorway||ride?'door':'car')
+      if(walking)htmlIcon(byId('enterTouch'),this.accionDiaria?'today':portrait?'album':plan?plan.icon:kart?'car':school?'scooter':penalty?'football':rayuela?'rayuela':damas?'damas':cometa?'kite':scale?'scale':rink?'skate':harbour?'sail':course?'paw':walk?'nav':star?'star':scope?'scope':bench?seatIcon:cromos?'album':titeres?sim.camera.titeres?.saltos.length===3?'back':'bell':lever?sim.room?.actionIcon||'valve':passenger?.train||offer?.train?'train':passenger?.bus||offer?.stop?'bus':cycle?'bike':pickup?'scooter':sim.room||doorway||ride?'door':'car')
       if(walking)htmlIcon(byId('footStatus').firstElementChild,passenger?passenger.train?'train':passenger.bus?'bus':'car':reading?'star':looking?'scope':activity?seatIcon:'walk')
       byId('enterTouch').setAttribute('aria-label',use||(pickup?pickName:'Subir o bajar'))
       const main=rider?(rider.exit?'Cancelar':'Bajar'):ride?sim.ride?'Bajar':'Subir a la noria':walking?sim.room?'Salir':doorway?'Entrar':sim.canBoard?'Subir al mirador':sim.canLeaveDeck?'Bajar del mirador':pickup?pickName:sim.nearCar?'Subir':'Recuperar coche':sim.exitRequested?'Cancelar':'Bajar'

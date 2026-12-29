@@ -66,6 +66,8 @@ const rooms={
   Bravas:['Pedir bravas en el Bonillo','Aquí tienes las bravas. Vuelve a pedir en la barra para añadir una ración de las turbo.','cafe'],
   PizzaMitades:['Pedir una pizza por mitades','A la izquierda, huerta. A la derecha, pepperoni. Elige dos veces y recoge la pizza en el mostrador.','cafe'],
   1020:['Entrar en Neuroeducamos','Sube al tercer piso del Paseo, 27. Busca el gabinete a la izquierda del sofá.','door'],
+  1021:['Entrar en Marbe','Pasa por la recepción de Costa de la Luz y busca el aula a la izquierda del mural.','door'],
+  AulaMarbe:['La clase de inglés de Marbe','Pasa entre las mesas y compara la hora del reloj con la pizarra.','door'],
   CastilloMesa:['Montar la Alcazaba de madera','En la mesa de la consulta, coloca una pieza cada vez. Al terminar puedes desmontarla.','fort'],
   CafeAguja:['Servir un café en La Cúpula','Pon en marcha la cafetera y para la aguja en el verde. Da un paso atrás para volver al salón.','cafe'],
   PortadaVoz:['Elegir la portada de La Voz','Cambia de portada junto al panel y lleva el tema elegido al estudio.','news'],
@@ -393,7 +395,8 @@ export function beginActivity(sim,item,drive=false){
   // La vista de barrio lleva al costado del kart en la cochera.
   // Al iniciar el plan sí se sale en el coche sobre la línea de cuadros.
   if(item.start.kart)return sim.startPlanHere(item)
-  if(item.action==='tren' || item.activity==='Damas' || item.activity==='Cometa' || item.activity==='Titeres')return sim.interact()
+  if(item.action==='tren' || item.activity==='Damas' || item.activity==='Cometa' || item.activity==='Titeres' ||
+     item.activity==='CromosPlaza')return sim.interact()
   if(item.action==='bike')return takeBike(sim)
   if(item.action==='scooter')return sim.toggleScooter()
   else if(item.action==='scope')observe(sim,sim.nearbyScope)

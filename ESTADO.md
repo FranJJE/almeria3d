@@ -1,5 +1,13 @@
 # Almería · A tu aire
 
+## Los puestos de prensa del Paseo y del Celia Viñas · 29 de diciembre de 2026
+
+El [Plaza](http://127.0.0.1:4173/?real&offline&barrio=Centro&vista=QuioscoPlaza), frente a Concepción Arenal, y [Toñi](http://127.0.0.1:4173/?real&offline&barrio=Centro&vista=QuioscoToni), junto al ficus, recuperan las revistas y los fascículos de antes de los traspasos. En Javier Sanz se puede [bajar del Águila a Fernández](http://127.0.0.1:4173/?real&offline&plan=PaseoPrensa) por la puerta del instituto. Son 74 m en la cartografía incluida y 87 m en el plano aproximado.
+
+En el mostrador del [Plaza](http://127.0.0.1:4173/?real&offline&plan=CromosPlaza) se abre un sobre. Mira los dos cromos pegados arriba y el hueco libre. Cuando el marco ilumine el que te falta, pulsa de nuevo. Hay tres ilustraciones, la Alcazaba, el faro y la guitarra. Tras un acierto o una repetición puedes abrir otro sobre. Si te mueves, vuelves al Paseo.
+
+Las cuatro casetas admiten búsqueda por nombre y llegada desde el coche. Cada una tiene su rótulo, remate y expositor. En el plano aproximado, Toñi y Fernández se adaptan al espacio libre junto a las bocacalles.
+
 ## Las dos Indalpizza de la carretera de Níjar · 29 de diciembre de 2026
 
 En [Los Molinos](http://127.0.0.1:4173/?real&offline&plan=PaseoIndalpizza) el paseo de 80 m parte de Los Díaz. En la esquina del 278, junto a Olivo, el letrero azul y rojo gira con la fachada. En el escaparate se ven el horno y las cajas para llevar. El portal del bloque queda después de la puerta lateral. El destino guardado antes de ajustar el bajo mantiene el acceso a la pizzería.
@@ -18,9 +26,11 @@ Hacia el sur, [otro paseo](http://127.0.0.1:4173/?real&offline&plan=PaseoArtesRo
 
 ## Del parque de las Tormentas a la academia Marbe · 29 de diciembre de 2026
 
-El [paseo de Villablanca](http://127.0.0.1:4173/?real&offline&plan=PaseoMarbe) une el parque, en 222 metros, con la [Academia de Inglés Marbe](http://127.0.0.1:4173/?real&offline&barrio=La%20Loma&vista=Marbe). En Costa de la Luz, el bloque de ladrillo gira con la acera. Busca el rótulo dorado y los cristales de color verde en el 92. El [portal del 94](http://127.0.0.1:4173/?real&offline&barrio=La%20Loma&vista=PortalLuz) queda a unos pasos.
+El [paseo de Villablanca](http://127.0.0.1:4173/?real&offline&plan=PaseoMarbe) une el parque, en 222 metros, con la [Academia de Inglés Marbe](http://127.0.0.1:4173/?real&offline&barrio=La%20Loma&vista=Marbe). En Costa de la Luz, el bloque de ladrillo gira con la acera. Busca las letras claras, los vinilos de Londres y la placa junto al 92. El [portal del 94](http://127.0.0.1:4173/?real&offline&barrio=La%20Loma&vista=PortalLuz) queda a unos pasos.
 
-En la cartografía incluida se puede llegar a pie o en coche. «Marbe», «Marbe Villablanca» y «Costa de la Luz 92» llevan al mismo escaparate. El nombre con el barrio permite distinguirlo de la otra academia del plano. La visita es exterior.
+En la cartografía incluida se puede llegar a pie o en coche. «Marbe», «Marbe Villablanca» y «Costa de la Luz 92» llevan al mismo escaparate. El nombre con el barrio permite distinguirlo de la otra academia del plano.
+
+El escaparate y la [recepción](http://127.0.0.1:4173/?real&offline&plan=sala-1021) siguen las fotos aportadas. Tras la puerta estrecha, el mostrador blanco y la silla azul quedan a la derecha del paso al [aula](http://127.0.0.1:4173/?real&offline&plan=AulaMarbe). En el mural se reconocen la cabina roja y el reloj de Westminster. En clase se puede llegar hasta la pizarra por el pasillo entre los pupitres y volver a la calle por la misma puerta. El aula es una interpretación.
 
 ## Del quiosco a La Clásica por las terrazas · 29 de diciembre de 2026
 
