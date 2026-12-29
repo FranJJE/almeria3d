@@ -39,6 +39,7 @@ import { checkAlmanzor } from './paseo-almanzor.mjs'
 import { checkSoportales } from './paseo-soportales.mjs'
 import { checkGranada } from './paseo-granada.mjs'
 import { checkCruz } from './paseo-cruz.mjs'
+import { checkCupula } from './la-cupula.mjs'
 import { checkInteriorNorte } from './interior-norte.mjs'
 import { checkAlcampo } from './alcampo.mjs'
 import { checkMolinosBarrio } from './molinos-barrio.mjs'
@@ -117,6 +118,7 @@ export function checkDistricts(check,city,world,plan){
   checkCubillas(check,city,plan)
   checkGranada(check,city,plan)
   checkCruz(check,city,plan)
+  checkCupula(check,city,plan)
   checkCostaSol(check,city,plan)
   checkPreventorio(check,city,plan)
   checkSoportales(check,city,plan)

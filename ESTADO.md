@@ -1,5 +1,11 @@
 # Almería · A tu aire
 
+## La Cúpula en la calle Granada · 29 de diciembre de 2026
+
+El [salón de La Cúpula](http://127.0.0.1:4173/?real&offline&plan=sala-1018) abre al paseo que sube desde el Hotel Sevilla. Junto al piano hay tres mesas. La vitrina de pasteles queda a la izquierda y la de tartas llega casi a la altura de los retratos del aparador.
+
+En el lado derecho de la barra se puede [servir un café](http://127.0.0.1:4173/?real&offline&plan=CafeAguja). Pulsa una vez para arrancar y otra cuando la aguja llegue al verde. Si la dejas girar hasta el final, la máquina se detiene sola. Puedes volver a intentarlo o dar un paso atrás. La partida guarda la vuelta al portal.
+
 ## Las dos aceras de Granada, del Hotel Sevilla al 41 · 29 de diciembre de 2026
 
 Desde el [Hotel Sevilla](http://127.0.0.1:4173/?real&offline&plan=PaseoCruz) se cruza la calle Cruz para ver el escaparate de D. Ventura, los balcones del 29 y los bajos de Capitol. El paseo recorre 75 m por la acera de los impares hasta [La Cúpula](http://127.0.0.1:4173/?real&offline&barrio=Centro&vista=LaCupula). Para volver por la otra acera, cruza Granada y baja hacia la calle Carmelo. El GPS comparte este tramo con el del Bonillo.

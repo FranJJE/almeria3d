@@ -1,4 +1,5 @@
 import { casasCruz } from './granada-cruz.js'
+import { laCupula } from './la-cupula.js'
 import { offset } from './math.js'
 import { walkingPath } from './paseos.js'
 
@@ -42,6 +43,7 @@ export function* paseoCruz(city,zona,hora,hotel,cruces,ramales){
   if(!inicio || !fin)return
   const {access,face,pitch,carAccess,streetWalk,continueOnFoot}=fin
   t.arrival={access,face,pitch,carAccess,streetWalk,continueOnFoot}
+  laCupula(city,casa,fin)
   const r=walkingPath(q.hotel)
   if(city.survey){
     r.leg('Calle Cruz',...q.izquierda)
