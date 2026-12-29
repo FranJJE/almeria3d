@@ -52,7 +52,10 @@ verify('El plan de la capital cubre los barrios y enlaza cada acceso en su posic
         const key=params.get('plan'),ruta=activityEntry(s,key)
         assert.ok(ruta && beginActivity(s,ruta),f.id)
         if(tipo==='paseo')assert.ok(s.route?.guidedWalk,f.id)
-        else{
+        else if(key==='Autoescuela'){
+          assert.ok(ruta.start.practica && s.scooter?.lane?.practica,f.id)
+          assert.deepEqual(s.scooter.lane.points[0],city.parqueTrafico.vuelta.points[0])
+        }else{
           assert.equal(ruta.start.insideAt,key,f.id)
           assert.ok(s.room?.arrivals?.[key] && s.roomAction,f.id)
         }

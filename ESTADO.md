@@ -1,5 +1,11 @@
 # Almería · A tu aire
 
+## Las dos aceras de Granada, del Hotel Sevilla al 41 · 29 de diciembre de 2026
+
+Desde el [Hotel Sevilla](http://127.0.0.1:4173/?real&offline&plan=PaseoCruz) se cruza la calle Cruz para ver el escaparate de D. Ventura, los balcones del 29 y los bajos de Capitol. El paseo recorre 75 m por la acera de los impares hasta [La Cúpula](http://127.0.0.1:4173/?real&offline&barrio=Centro&vista=LaCupula). Para volver por la otra acera, cruza Granada y baja hacia la calle Carmelo. El GPS comparte este tramo con el del Bonillo.
+
+El [plano aproximado](http://127.0.0.1:4173/?local&offline&plan=PaseoCruz) reúne los escaparates y los balcones en cinco edificios. El paseo mide 61 m. En el mapa incluido se conserva el destino de las partidas que señalaban la antigua tienda del 41.
+
 ## Del campus al paseo de Ribera · 29 de diciembre de 2026
 
 El [paseo de la Universidad al mar](http://127.0.0.1:4173/?real&offline&plan=PaseoRiberaUAL) parte de la parada 144. Pasa por las velas y la fuente, recorre el patio del Edificio Central y se acerca al [Café entre naranjos](http://127.0.0.1:4173/?real&offline&barrio=Universidad&vista=CafeNaranjos). Al otro lado de la carretera sigue la escollera hasta un banco frente al mar. El recorrido mide 494 m.
