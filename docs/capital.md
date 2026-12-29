@@ -4,11 +4,11 @@
 
 ## Por dónde continuar
 
-En el **Centro sur (C11)** se puede ir desde Trajano hasta La Clásica por la plaza de los Burros. Las siguientes [peticiones de la capital](#peticiones-del-29-de-diciembre) son Costa de la Luz y la academia Marbe en Villablanca (N17), las dos aceras de José Artés de Arcos (C08) y los quioscos históricos del Paseo y Javier Sanz (C03 y C05). Revisar también Canga Argüelles al bajar hacia la Rambla.
+Desde **Villablanca (N17)** ya se llega al 92 de Costa de la Luz. Continuar por ambas aceras de José Artés de Arcos (C08) y los quioscos de prensa del Paseo y Javier Sanz (C03 y C05). Revisar los pasos de Canga Argüelles al bajar hacia la Rambla.
 
 ### Peticiones del 29 de diciembre
 
-- [ ] **N17 · Academia de Inglés Marbe.** Hacer reconocible el bajo del [92 de Costa de la Luz](https://www.academiadeinglesmarbe.es/index.php/contacto), junto al portal del bloque de ladrillo. Comprobar la llegada desde el parque de las Tormentas y el acceso al [local de Villablanca](https://ovc.catastro.meh.es/OVCServWeb/OVCWcfLibres/OVCFotoFachada.svc/RecuperarFotoFachadaGet?ReferenciaCatastral=9491019WF4799S).
+- [x] **N17 · Academia de Inglés Marbe.** [Acércate al 92 de Costa de la Luz](http://127.0.0.1:4173/?real&offline&barrio=La%20Loma&vista=Marbe). El escaparate y la puerta del 94 tienen destinos distintos. El [paseo de Villablanca](http://127.0.0.1:4173/?real&offline&plan=PaseoMarbe) llega desde el parque de las Tormentas.
 
 - [x] **S02 y S04 · Café Bar Angelo y Bar Barro.** [De la avenida de Madrid a Bilbao](http://127.0.0.1:4173/?real&offline&plan=PaseoBares) por Estadio. Puedes probar un [chérigan en Bar Barro](http://127.0.0.1:4173/?real&offline&plan=CheriganBarro) y subir los dos escalones para [desayunar en Angelo](http://127.0.0.1:4173/?real&offline&plan=CafeAngelo).
 - [x] **C01 · Policía Nacional del 18 de Julio.** La [portada en arco de Alcalde Muñoz](http://127.0.0.1:4173/?real&offline&barrio=Centro&vista=PoliciaJulio) se encuentra en el camino de Santa Rita a la Rambla. El [paseo](http://127.0.0.1:4173/?real&offline&plan=PaseoJulio) termina en la terraza del [quiosco](http://127.0.0.1:4173/?real&offline&plan=CafeJulio) de la plaza de la Concordia.
@@ -114,7 +114,7 @@ En **C04** también se puede elegir la [Compañía de María](http://127.0.0.1:4
 | N14 | 2 | Piedras Redondas y Los Almendros | [Antonia Mercé, pista y plaza de Santa Fe](http://127.0.0.1:4173/?real&offline&barrio=Piedras%20Redondas&vista=RiegoAntoniaMerce) | Dar continuidad a las viviendas y a los pasos entre la pista y el huerto | Salir del riego, bordear la pista y volver por las casas bajas | 1171, -2126 |
 | N15 | 2 | Torrecárdenas y Juan Rojas | [Bernardino Delgado, campo y colegio Europa](http://127.0.0.1:4173/?real&offline&barrio=Torrec%C3%A1rdenas&vista=Bernardino) | Completar los accesos del campo y la salida al parque infantil | Rodear la grada hasta el tren de madera sin atravesar el colegio | 1757, -2335 |
 | N16 | 2 | Torrecárdenas, hospital y centro comercial | [Desde el bus y la fila de taxis a Bahía de Almería, con desvíos al Hospital General y a las cinco filas del aparcamiento. Torre de Cárdenas y galerías comerciales](http://127.0.0.1:4173/?real&offline&barrio=Torrec%C3%A1rdenas&vista=BusHospital) | Unir el acceso sur de Materno con las consultas y completar el paseo hacia la atalaya | Ir desde la parada 21 al porche de Bahía sin entrar en el vial de ambulancias | 2071, -2594 |
-| N17 | 1 | Villablanca y avenida del Mediterráneo | [Parque, Felipe II y centro comercial Mediterráneo](http://127.0.0.1:4173/?real&offline&barrio=La%20Loma&vista=Villablanca) | Seguir Costa de la Luz hasta Marbe y comprobar las conexiones entre portales y entradas comerciales | Atravesar la avenida por el paso y volver tras los escaparates | 2033, -1685 |
+| N17 | 2 | Villablanca y avenida del Mediterráneo | [Marbe en Costa de la Luz, parque de las Tormentas, Felipe II y centro comercial Mediterráneo](http://127.0.0.1:4173/?real&offline&barrio=La%20Loma&vista=Marbe) | Continuar por el lado de los adosados de Costa de Almería y bordear las pistas. Unir Felipe II con las entradas comerciales | Caminar desde el parque hasta Marbe y volver al 94 después de aparcar en Costa de la Luz | 1900, -1602 |
 | N18 | 2 | La Loma y el Cortijo Romero | [Casa del Cine, cortijo, parque de Grecia y jardín de lectura](http://127.0.0.1:4173/?real&offline&barrio=La%20Loma&vista=JardinCine) | Unir los jardines de la Casa del Cine con las aceras de la avenida y con el paseo de los pájaros | Salir desde la pérgola y volver desde el parque sin cruzar jardines vallados | 2054, -1280 |
 
 ## Ensanche, barrios del este y vega urbana
@@ -198,6 +198,7 @@ El [mapa de trabajo](http://127.0.0.1:4173/docs/capital.html) permite filtrar es
 - [N09 · Del acceso norte a San Sebastián por la carretera de Granada](http://127.0.0.1:4173/?real&offline&plan=BajadaGranada)
 - [N16 · De la parada del hospital al porche de Bahía de Almería](http://127.0.0.1:4173/?real&offline&plan=PaseoConsultas)
 - [N16 · Plazas del hospital junto a la calle Astrofísica](http://127.0.0.1:4173/?real&offline&plan=ParkingHospital)
+- [N17 · Del parque de las Tormentas a Marbe por Costa de la Luz](http://127.0.0.1:4173/?real&offline&plan=PaseoMarbe)
 - [E01 · De Cubillas a la terraza del Roypa por Santiago](http://127.0.0.1:4173/?real&offline&plan=PaseoCubillas)
 - [E03 · Del mercado de Regiones a la pista de tráfico por la plaza del Padre Burló](http://127.0.0.1:4173/?real&offline&plan=PaseoRegiones)
 - [E03 · Dar una vuelta en patinete por el Parque Infantil de Tráfico](http://127.0.0.1:4173/?real&offline&plan=Autoescuela)

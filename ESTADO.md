@@ -1,5 +1,11 @@
 # Almería · A tu aire
 
+## Del parque de las Tormentas a la academia Marbe · 29 de diciembre de 2026
+
+El [paseo de Villablanca](http://127.0.0.1:4173/?real&offline&plan=PaseoMarbe) une el parque, en 222 metros, con la [Academia de Inglés Marbe](http://127.0.0.1:4173/?real&offline&barrio=La%20Loma&vista=Marbe). En Costa de la Luz, el bloque de ladrillo gira con la acera. Busca el rótulo dorado y los cristales de color verde en el 92. El [portal del 94](http://127.0.0.1:4173/?real&offline&barrio=La%20Loma&vista=PortalLuz) queda a unos pasos.
+
+En la cartografía incluida se puede llegar a pie o en coche. «Marbe», «Marbe Villablanca» y «Costa de la Luz 92» llevan al mismo escaparate. El nombre con el barrio permite distinguirlo de la otra academia del plano. La visita es exterior.
+
 ## Del quiosco a La Clásica por las terrazas · 29 de diciembre de 2026
 
 El [paseo de noche](http://127.0.0.1:4173/?real&offline&plan=PaseoClasica) empieza en la esquina de Trajano con Conde Ofalia. Entre la heladería y la antigua entrada a los Refugios se sale al quiosco. Esta vez se pasa junto al Colón para seguir [entre las terrazas](http://127.0.0.1:4173/?real&offline&barrio=Centro&vista=TerrazasBurros) del lado de poniente. Al llegar a Villaespesa se dobla por las estrellas hacia [La Clásica](http://127.0.0.1:4173/?real&offline&barrio=Centro&vista=LaClasica).
