@@ -1,5 +1,13 @@
 # Almería · A tu aire
 
+## Artés de Arcos, por los soportales del Vicario a los Picos y la estación · 29 de diciembre de 2026
+
+Desde la [parada 293](http://127.0.0.1:4173/?real&offline&barrio=Oliveros&vista=AndenArtes), el [paseo de Artés de Arcos](http://127.0.0.1:4173/?real&offline&plan=PaseoArtes) recorre 257 m. Sigue la galería del Vicario. Al otro lado de Isla de Mallorca quedan Diló, Discos Fanzine, el portal del 1 y Labra bajo los arcos. La vuelta pasa por la acera de los pares y regresa al Vicario por la plaza del Doctor Antonio Villaespesa.
+
+El tramo está en la cartografía incluida. Se puede llegar a pie y en coche a la [tienda de discos](http://127.0.0.1:4173/?real&offline&barrio=Oliveros&vista=Fanzine) y al [soportal del 8](http://127.0.0.1:4173/?real&offline&barrio=Oliveros&vista=ArtesOcho). Las visitas a las tiendas son exteriores.
+
+Hacia el sur, [otro paseo](http://127.0.0.1:4173/?real&offline&plan=PaseoArtesRonda) recorre 362 m por el número 11, el Bar Don Paco y la ferretería JAMA. Cruza junto a la estación y pasa por la Torre Quevedo y los soportales del [Bar Iceberg](http://127.0.0.1:4173/?real&offline&barrio=Oliveros&vista=Iceberg). En la puerta del 30, gira la manivela de la [máquina de bolas](http://127.0.0.1:4173/?real&offline&plan=ChiclesArtes). Su bandeja funciona por separado de la de Méndez Núñez.
+
 ## Del parque de las Tormentas a la academia Marbe · 29 de diciembre de 2026
 
 El [paseo de Villablanca](http://127.0.0.1:4173/?real&offline&plan=PaseoMarbe) une el parque, en 222 metros, con la [Academia de Inglés Marbe](http://127.0.0.1:4173/?real&offline&barrio=La%20Loma&vista=Marbe). En Costa de la Luz, el bloque de ladrillo gira con la acera. Busca el rótulo dorado y los cristales de color verde en el 92. El [portal del 94](http://127.0.0.1:4173/?real&offline&barrio=La%20Loma&vista=PortalLuz) queda a unos pasos.
