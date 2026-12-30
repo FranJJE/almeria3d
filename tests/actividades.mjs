@@ -167,7 +167,7 @@ export function checkActivities(check,city,plan){
   })
   check(title+'Llegar en coche deja el GPS hasta la actividad, incluso con el tren en la parada',()=>{
     const keys=['TrenTuristico','TrenRegente','TrenAlcazaba','TrenEstacion','PaseoGaleno',
-      'PaseoMediterraneo','PaseoTorrecardenas','PaseoDarrical','PaseoInfancia','Peonza','Canicas',
+      'PaseoMediterraneo','PaseoTorrecardenas','PaseoDarrical','PaseoInfancia','Peonza','Canicas','Torculo',
       'PaseoCisterna','RayuelaEstacion','ColumpioEstacion','PaseoGredos','Damas','Cometa','PaseoDiezmo','Titeres',
       'PartidoPuche','sala-1012','PortadaVoz','RadioAlmeria','Hipermercado','Frescos','Cajas',
       'RiegoVillamaria','RiegoEsmeralda','RiegoAntoniaMerce']
@@ -191,6 +191,7 @@ export function checkActivities(check,city,plan){
       s.interact()
       advance(s,.79)
       if(item.start.trainStop)assert.equal(s.passenger?.stop?.i,item.start.i,key)
+      else if(key==='Torculo')assert.ok(s.camera.torculo,key)
       else if(key==='Canicas')assert.ok(s.camera.canicas,key)
       else if(key==='Peonza')assert.ok(s.peonza,key)
       else if(key==='Chicles')assert.ok(s.chicle,key)

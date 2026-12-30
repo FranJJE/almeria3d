@@ -1,5 +1,11 @@
 # Almería · A tu aire
 
+## Una lámina del claustro · 30 de diciembre de 2026
+
+El [tórculo de la Escuela de Arte](http://127.0.0.1:4173/?real&offline&plan=Torculo) está dentro del claustro. En el plano real se llega desde la plaza de la Virgen del Mar o por la cancela de Pablo Cazard. En el [plano aproximado](http://127.0.0.1:4173/?local&offline&plan=Torculo), entra por el zaguán principal.
+
+Pulsa **F**, **A** o el botón de acción táctil. Espera al dibujo de la Alcazaba, el Cable Inglés o La Ballena y pulsa de nuevo. La última pulsación elige la tinta del sol y pone en marcha la prensa. El papel sale de debajo del rodillo y se levanta para ver la lámina. Se puede imprimir otra o salir andando.
+
 ## Del Círculo Mercantil a Pablo Cazard · 30 de diciembre de 2026
 
 En el plano real, el [paseo de 130 m](http://127.0.0.1:4173/?real&offline&plan=PaseoCazard) sale del Círculo Mercantil, dobla por la puerta del Cervantes y sigue la fila de estrellas junto al teatro hasta la [cartelera de Pablo Cazard](http://127.0.0.1:4173/?real&offline&barrio=Centro&vista=CartelesCervantes). Frente al teatro se puede continuar por el [claustro de Santo Domingo](http://127.0.0.1:4173/?real&offline&plan=PaseoClaustro).

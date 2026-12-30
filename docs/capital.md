@@ -4,7 +4,7 @@
 
 ## Por dónde continuar
 
-Probar una actividad en el claustro de **Virgen del Mar (H05)** y continuar en **Altamira (C06 y C07)** por el lado sur de la plaza 3 de Abril, Hermanos Pinzón y Canga Argüelles. Seguir los laterales de Real en **Santiago (H04)**.
+Continuar en **Altamira (C06 y C07)** por el lado sur de la plaza 3 de Abril, Hermanos Pinzón y Canga Argüelles. Revisar la sede del Club de Mar en **Las Almadrabillas (S08)** y los laterales de Real en **Santiago (H04)**.
 
 ### Peticiones del 30 de diciembre
 
@@ -80,7 +80,7 @@ En **C04** también se puede elegir la [Compañía de María](http://127.0.0.1:4
 | H02 | 1 | Almedina y Alcazaba | [Baraka, escalinata hasta la Culebra, puertas, jardines y tercer recinto con el patio de armas y las torres del castillo](http://127.0.0.1:4173/?real&offline&barrio=Casco%20hist%C3%B3rico&vista=PuertaCastillo) | Enlazar San Juan con Clarín y la salida hacia el Mesón Gitano. Afinar el encuentro de las murallas con la ladera del barranco de la Hoya | Salir del adarve por la escalera y desandar el patio hasta la Vela. Después bajar a las cuevas | -795, -142 |
 | H03 | 2 | Catedral, Puras y Guitarra | [Plaza de la Catedral, reloj de Nochevieja, claustro y Puras](http://127.0.0.1:4173/?real&offline&barrio=Casco%20hist%C3%B3rico&vista=Episcopal) | Revisar estrechamientos de Eduardo Pérez y enlace con el museo | Rodear la Catedral por ambas fachadas con la cámara a ras de calle | -289, 159 |
 | H04 | 1 | Santiago, Aljibes y las Tiendas | [Jovellanos, estatua de Lennon junto al Torreluz, Azara, Casa Puga, San Pedro y Sagrado Corazón de Jesús](http://127.0.0.1:4173/?real&offline&barrio=Centro&vista=Esclavas) | Completar los accesos desde Trajano y los laterales de Real. Revisar los locales de la Unión y la continuidad de Padre Luque | Salir de la plaza de San Pedro y llegar al portal de las Esclavas entre jardineras. Volver por Gabriel Callejón | -66, 147 |
-| H05 | 2 | Virgen del Mar y la Almedina baja | [Santuario, Escuela de Arte, CAF y Bendicho](http://127.0.0.1:4173/?real&offline&barrio=Centro&vista=VirgenMar) | Resolver las esquinas de Gravina hasta el eje de la Catedral | Enlazar los dos patios por calles distintas | -78, 326 |
+| H05 | 2 | Virgen del Mar y la Almedina baja | [Santuario, Escuela de Arte y claustro con tórculo de estampación, CAF y Bendicho](http://127.0.0.1:4173/?real&offline&barrio=Centro&vista=Torculo) | Resolver las esquinas de Gravina hasta el eje de la Catedral y los accesos del CAF desde Pintor Díaz Molina | Estampar una lámina desde Pablo Cazard, salir por la Virgen del Mar y recorrer los dos patios por calles distintas | -48, 321 |
 | H06 | 1 | Hospital Provincial y La Almedina | [MUREC, hospicio, salazones, plaza Galeno y patio de los Naranjos de Defensa](http://127.0.0.1:4173/?real&offline&barrio=Casco%20hist%C3%B3rico&vista=PortalDefensa) | Perfilar el encuentro entre Pedro Jover y el frente del parque. Continuar el paseo desde el cuartel de la Misericordia hasta el Hospital Provincial | Volver entre naranjos al portón y salir a la acera de General Luque. Llegar a la Puerta de Almería por la acera alta | -740, 168 |
 | H07 | 1 | La Hoya y San Cristóbal | [Jardines, albercas, adarve de Jayrán y placeta de San Antón con paso al patio de la ermita](http://127.0.0.1:4173/?real&offline&barrio=La%20Hoya&vista=ArcoAnton) | Enlazar el Pósito con el mirador y el borde de la muralla. Revisar la subida desde Poeta Jiménez Aquino a Cruces Bajas | Salir del patio y volver a mirar el arco desde el extremo de la placeta, luego subir hacia la cara posterior del templo | -742, 43 |
 | H08 | 2 | La Chanca y Pavía | [Barracas de Pavía, balcones de Ancla, El Tintero y paso hasta el patio del Socorro](http://127.0.0.1:4173/?real&offline&barrio=La%20Chanca&vista=SalidaPavia) | Continuar por Juan Goytisolo y unir el centro del Socorro con El Patio de La Chanca | Cruzar la avenida del Mar a pie, llegar a El Patio y volver por las casas de Bergantín | -924, 125 |
@@ -203,6 +203,7 @@ El [mapa de trabajo](http://127.0.0.1:4173/docs/capital.html) permite filtrar es
 - [H02 · Del arco del castillo cristiano a la Pólvora y el adarve de la Noria](http://127.0.0.1:4173/?real&offline&plan=PaseoCastillo)
 - [H04 · Sentarse en el banco de Lennon en la plaza de las Flores](http://127.0.0.1:4173/?real&offline&plan=BancoLennon)
 - [H04 · De la plaza de San Pedro al Sagrado Corazón de Jesús](http://127.0.0.1:4173/?real&offline&plan=PaseoEsclavas)
+- [H05 · Estampar una lámina de Almería en el claustro de la Escuela de Arte](http://127.0.0.1:4173/?real&offline&plan=Torculo)
 - [H06 · De la ermita de San Antón al portal de Defensa](http://127.0.0.1:4173/?real&offline&plan=PaseoMisericordia)
 - [H06 · Entrar al patio de los Naranjos por General Luque](http://127.0.0.1:4173/?real&offline&plan=sala-1019)
 - [H07 · De la placeta de San Antón al patio de la ermita](http://127.0.0.1:4173/?real&offline&plan=PaseoSanAnton)

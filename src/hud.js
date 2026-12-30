@@ -8,6 +8,7 @@ import { destination } from './almeria.js'
 import { touchNotice, padNotice } from './choices.js'
 import { labelKeys } from './pad-menu.js'
 import { scopeReading } from './prismaticos.js'
+import { señalTaller } from './torculo.js'
 import { señalCanicas } from './canicas.js'
 import { señalPeonza } from './peonza.js'
 import { señalCromos } from './cromos.js'
@@ -353,6 +354,7 @@ export class Hud {
     if(reading && !hud.classList.contains('placa'))byId('toast').hidden=true
     hud.classList.toggle('placa',reading)
     hud.classList.toggle('teatro',!!sim.camera.titeres)
+    hud.classList.toggle('estampando',!!sim.camera.torculo)
     if(optic.hidden===binoculars)optic.hidden=!binoculars
     if(binoculars)write(optic.lastElementChild,scopeReading(sim.camera))
     const training=sim.training,panel=byId('runPanel')
@@ -477,6 +479,7 @@ export class Hud {
       const seatIcon=seat?.exercise?'exercise':seat?.swing?'swing':seat?.cafe?'cafe':seat?.bars?'music':'bench'
       const bench=seatAction(seat,activity)
       const uvas=sim.juntoReloj,pesca=sim.juntoPesca
+      const taller=free && sim.nearbyPress
       const canicas=free && sim.nearbyMarbles
       const peonza=free && sim.nearbyTop
       const cromos=free && sim.nearbyStickers
@@ -484,7 +487,7 @@ export class Hud {
       const titeres=free && sim.nearbyPuppets
       const llave=free && sim.nearbyValve
       const abierta=llave && sim.riego?.toma===llave && sim.time<sim.riego.fin
-      const lever=titeres?señalTiteres(sim):canicas?señalCanicas(sim):
+      const lever=titeres?señalTiteres(sim):taller?señalTaller(sim):canicas?señalCanicas(sim):
         peonza?señalPeonza(sim):cromos?señalCromos(sim):chicles?'Girar la manivela':
         llave?abierta?'Cerrar el riego':'Regar '+llave.cultivo:sim.roomAction
       const rayuela=sim.nearbyRayuela,penalty=sim.nearbyPenalty
@@ -493,7 +496,7 @@ export class Hud {
       const school=sim.nearbySchool,kart=sim.nearbyKart
       const rink=free && sim.nearbyRink
       const course=free && sim.nearbyCourse
-      const walk=free && !scope && !bench && !llave && !titeres && !peonza && !canicas && !cromos && sim.nearbyWalk
+      const walk=free && !scope && !bench && !llave && !titeres && !peonza && !canicas && !taller && !cromos && sim.nearbyWalk
       const harbour=sim.nearbyHarbour
       const plan=sim.nearbyPlan
       const portrait=plan?.start.person?plan.start:!plan && free && !scope && !bench && !walk && sim.nearbyEncounter

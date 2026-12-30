@@ -151,6 +151,7 @@ import { paseoAzcona } from './paseo-azcona.js'
 import { paseoSanidad } from './paseo-sanidad.js'
 import { paseoResidencial } from './paseo-residencial.js'
 import { paseoOrbera } from './paseo-orbera.js'
+import { dibujarTaller, tallerArte } from './taller-arte.js'
 import { paseoCazard } from './paseo-cazard.js'
 import { paseoRueda } from './paseo-rueda.js'
 import { paseoIsla } from './paseo-isla.js'
@@ -421,6 +422,8 @@ export class World {
     yield* paseoIsla(city)
     yield* paseoCazard(this)
     yield
+    yield* tallerArte(this)
+    yield
     yield* paseoRueda(city)
     yield* paseoOrbera(city)
     yield* paseoResidencial(city)
@@ -668,6 +671,7 @@ export class World {
     if(this.dockMeshes)for(const mesh of this.dockMeshes)if(mesh)this.renderer.free(mesh)
     if(this.washer)for(const mesh of Object.values(this.washer))this.renderer.free(mesh)
     if(this.scaleMeshes)for(const mesh of this.scaleMeshes)this.renderer.free(mesh)
+    if(this.prensaArte)for(const mesh of this.prensaArte)this.renderer.free(mesh)
     if(this.piezasCanicas)for(const mesh of this.piezasCanicas)this.renderer.free(mesh)
     if(this.damasMeshes)for(const mesh of this.damasMeshes)this.renderer.free(mesh)
     if(this.mallasCromos)for(const mesh of this.mallasCromos)this.renderer.free(mesh)
@@ -938,6 +942,7 @@ export class World {
     }
     if(this.city.flocks)drawBirds(this,list,camera)
     if(this.city.courses)drawDogs(this,list,camera)
+    if(this.city.torculo)dibujarTaller(this,list,camera)
     if(this.piezasCanicas)dibujarCanicas(this,list,camera)
     if(this.damasMeshes)dibujarDamas(this,list,camera)
     if(camera.cromos)dibujarCromos(this,list,camera)

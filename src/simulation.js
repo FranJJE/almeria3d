@@ -6,6 +6,7 @@ import { penaltyStep, startPenalties } from './penaltis.js'
 import { penaltyView } from './camara-penaltis.js'
 import { hop, rayuelaStep, rayuelaView, startRayuela } from './rayuela.js'
 import { scaleView, startWeighing, weighStep } from './balanza.js'
+import { cercaTaller, pasoTaller, usarTorculo, vistaTaller } from './torculo.js'
 import { cercaCanicas, jugarCanicas, pasoCanicas, vistaCanicas } from './canicas.js'
 import { jugarPeonza, vistaPeonza } from './peonza.js'
 import { abrirSobre, vistaCromos } from './cromos.js'
@@ -334,6 +335,7 @@ export class Simulation {
     const [u,v]=offset([0,0],this.walker.x-a.x,this.walker.z-a.z,-a.giro)
     return Math.abs(u)<1.36 && v>.21 && v<3.319
   }
+  get nearbyPress(){return !!this.city.torculo && cercaTaller(this) && canApproach(this)}
   get nearbyMarbles(){return !!this.city.canicas && cercaCanicas(this) && canApproach(this)}
   get nearbyTop(){
     const m=this.city.peonza
@@ -1160,6 +1162,7 @@ export class Simulation {
     else if(startSkate(this,this.nearbyRink))return true
     else if(startCourse(this,this.nearbyCourse))return true
     else if(observe(this,this.nearbyScope || this.nearbyStar))return true
+    else if(this.nearbyPress)return usarTorculo(this)
     else if(this.nearbyMarbles)return jugarCanicas(this)
     else if(this.nearbyTop)return jugarPeonza(this)
     else if(this.nearbyStickers)return abrirSobre(this)
@@ -1225,7 +1228,7 @@ export class Simulation {
     if(this.weighing || this.cometa || this.damas || this.roomState?.playing || this.music || this.agility)return
     if(this.camera.scope)return aim(this,dx,dy)
     this.camera.chicles=this.camera.peonza=this.camera.riego=false
-    this.camera.titeres=this.camera.canicas=null
+    this.camera.titeres=this.camera.canicas=this.camera.torculo=null
     this.camera.sobre=null
     if(this.neighbours.contact && (Math.abs(dx)+Math.abs(dy))>.001)this.neighbours.override=true
     this.camera.framed=null
@@ -1573,6 +1576,7 @@ export class Simulation {
     }
     const input={...noInput,...keys}
     this.time+=dt
+    if(this.camera.torculo)pasoTaller(this,input)
     if(this.camera.canicas)pasoCanicas(this,input)
     if(this.camera.titeres)pasoTiteres(this,input)
     if(this.camera.sobre && (input.forward || input.right || !this.nearbyStickers ||
@@ -1724,6 +1728,7 @@ export class Simulation {
     view.riego=this.riego
     view.titeres=this.camera.titeres
     view.canicas=this.camera.canicas
+    view.torculo=this.camera.torculo
     view.cometa=this.cometa
     view.partidaMesa=this.partidaMesa
     view.agility=this.agility
@@ -1741,6 +1746,7 @@ export class Simulation {
     if(this.weighing)return scaleView(this.weighing.scale,this.weighing,this.hour,aspect)
     if(this.damas)return vistaDamas(this.city.mesaDamas,this.damas,this.hour,aspect,height)
     if(this.cometa)return vistaCometa(this,aspect,height)
+    if(this.camera.torculo && this.nearbyPress)return vistaTaller(this.city.torculo,this.camera.torculo,this.time,this.hour,aspect,height)
     if(this.camera.canicas && this.nearbyMarbles)return vistaCanicas(this.city.canicas,this.hour,aspect)
     if(this.camera.titeres && this.nearbyPuppets)return vistaTiteres(this.city.titeres,this.hour,aspect)
     if(this.camera.peonza && this.nearbyTop)return vistaPeonza(this.city.peonza,this.hour,aspect)
