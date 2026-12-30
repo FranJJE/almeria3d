@@ -1,5 +1,11 @@
 # Almería · A tu aire
 
+## Arriba y abajo por la calle Granada · 30 de diciembre de 2026
+
+El [paseo de 120 m](http://127.0.0.1:4173/?real&offline&plan=PaseoGranada59) sale de [los balcones de La Flor de Valencia](http://127.0.0.1:4173/?real&offline&barrio=Centro&vista=BalconesFlor). Sube por los impares, pasa por [el rótulo de Modesto](http://127.0.0.1:4173/?real&offline&barrio=Centro&vista=Modesto) y cruza a la altura de [Farmaherbo](http://127.0.0.1:4173/?real&offline&barrio=Centro&vista=Farmaherbo). La vuelta baja por [la esquina de Amalia](http://127.0.0.1:4173/?real&offline&barrio=Centro&vista=EsquinaAmalia) hasta las lámparas de [Electricidad Aranda](http://127.0.0.1:4173/?real&offline&barrio=Centro&vista=Aranda).
+
+En el plano real, el regreso enlaza por la acera de los pares con la calle Cruz. Tress Diseño conserva su ficha y se ve en el número 49.
+
 ## Ida y vuelta por Canga Argüelles · 30 de diciembre de 2026
 
 El [paseo de 209 m](http://127.0.0.1:4173/?real&offline&plan=PaseoCanga) empieza bajo las galerías del [Alazán](http://127.0.0.1:4173/?real&offline&barrio=Altamira&vista=Alazan). Desde el vado se distingue el letrero de Nácar. Al llegar a [Tristán](http://127.0.0.1:4173/?real&offline&barrio=Altamira&vista=TristanCanga) se cruza Padre Juan Aguilar y se baja entre los miradores hacia Viajes Frahemar. La vuelta pasa por el chaflán del 10 y termina junto a los dos rótulos del [Café Preston](http://127.0.0.1:4173/?real&offline&barrio=Altamira&vista=Preston).

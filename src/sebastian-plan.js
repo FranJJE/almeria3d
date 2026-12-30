@@ -23,13 +23,14 @@ export function callesSebastian(roads){
       continue
     }
     if(!r.oneway || r.width!==6.68)continue
-    // En Cruz apenas hay siete metros entre las casas. Continuar la
-    // sección del Hotel Sevilla con dos aceras y un carril compartido
-    // con las bicis. La calle conserva sus nodos y el sentido de bajada.
-    if(r.name==='Calle Granada' && r.points.length===25 && distance(r.points.at(-5),[192.87,-375.74])<.08 &&
-      distance(r.points.at(-1),[128.01,-301.37])<.08){
-      roads.splice(i,1,{...r,points:r.points.slice(0,-4)},
-        {...r,points:r.points.slice(-5),width:3.491,lanes:1,kerbs:[-1,-1],sebastian:true})
+    // Frente a Oliveros caben dos carriles. Desde Menguez hasta
+    // el hotel el ancho entre portales llega a bajar de siete metros.
+    // Prolongar el carril compartido sin mover los nodos de los cruces.
+    if(r.name==='Calle Granada' && r.points.length===25 && distance(r.points.at(-8),[258.36,-465.51])<.08 &&
+      distance(r.points.at(-7),[229.59,-425.5])<.08 && distance(r.points.at(-1),[128.01,-301.37])<.08){
+      roads.splice(i,1,{...r,points:r.points.slice(0,-7)},
+        {...r,points:r.points.slice(-8,-6),width:5.312,kerbs:[-1,-1],sebastian:true},
+        {...r,points:r.points.slice(-7),width:3.491,lanes:1,kerbs:[-1,-1],sebastian:true})
       continue
     }
     const via=vias.find(([name,x,z,n])=>r.name===name && r.points.length===n && distance(r.points[0],[x,z])<.08)
