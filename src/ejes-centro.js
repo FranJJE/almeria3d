@@ -103,6 +103,13 @@ export function aceraCentro(e,real){
     return
   }
   if(real && e.road.sebastian)return aceraSebastian(e)
+  if(real && e.road.jover){
+    // En el paso entre la Reina y la Misericordia los brazos de
+    // luz van en la pared y las señales junto al bordillo.
+    e.luzEnFachada=true
+    e.margenSenal=.239
+    return
+  }
   if(real && e.road.hospital){
     // La línea de farolas ocupaba el centro de la acera, incluso
     // delante del arco. Los apliques se apoyan en la propia fachada.
@@ -378,7 +385,7 @@ export function aceraCentro(e,real){
 // Las puertas y la parada de la Compañía de María comparten acera. Dejar
 // despejados los accesos también en la segunda pasada de estacionamientos.
 export function accesoCentro(e,x,z){
-  if(e.road.ildefonso || e.road.tejar || e.orbera || e.reyes || e.rueda || e.sanLeonardo || e.moscardo || e.alix || e.entradaMendez ||
+  if(e.road.jover || e.road.ildefonso || e.road.tejar || e.orbera || e.reyes || e.rueda || e.sanLeonardo || e.moscardo || e.alix || e.entradaMendez ||
     e.entornoDiputacion && e.road.name==='Calle Aguilar de Campoo')return true
   if(e.rambla && e.pavement && andenRambla(x,z))return true
   if(e.rambla && e.dz<0){

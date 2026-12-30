@@ -1,5 +1,17 @@
 # Almería · A tu aire
 
+## De la farmacia a Defensa por Pedro Jover · 30 de diciembre de 2026
+
+El [paseo de 332 m](http://127.0.0.1:4173/?real&offline&plan=PaseoJover) empieza junto a la farmacia, en la esquina de la calle de la Reina con Pedro Jover, al lado del Hospital Provincial. Pasa bajo la Casa Grande. En la otra acera, los balcones del cuatro y el chaflán rojo dan a la entrada de la calle.
+
+Al cruzar Alborán aparece el [New Siena](http://127.0.0.1:4173/?real&offline&barrio=Casco%20hist%C3%B3rico&vista=NewSiena) en el 26. Sigue por los impares hasta San Juan y cruza al lado de la iglesia. El recorrido termina en General Luque, a la puerta del patio de los Naranjos. El GPS también enlaza a pie el patio del MUREC con la ermita de San Antón pasando por delante del cuartel.
+
+## Dos discos en Trajano · 30 de diciembre de 2026
+
+El [paseo de 147 m](http://127.0.0.1:4173/?real&offline&plan=PaseoTrajano) sale de la plaza de los Burros por Conde Ofalia. Gira junto a Jäätelö. En el cuatro, al lado de las tres lavadoras de La Colada, hay un [disco que recuerda al Jarapa](http://127.0.0.1:4173/?real&offline&barrio=Centro&vista=Jarapa). En la acera de enfrente, sobre la fachada de Carmela Trajano, busca el [disco del Dial 3](http://127.0.0.1:4173/?real&offline&barrio=Centro&vista=DialTres). Son dos guiños del juego a los antiguos locales.
+
+Al pasar los arcos y [la persiana de La Charka](http://127.0.0.1:4173/?real&offline&barrio=Centro&vista=Charka) la calle se ensancha. Sigue entre los árboles hasta las teclas de Beethoven, Bella Ciao, La Lupe y Eva. En el plano real puedes llegar a pie desde La Clásica. Si vienes en coche, se queda en uno de los extremos del tramo peatonal.
+
 ## Del callejón de Silencio a las casas de la Macarena · 30 de diciembre de 2026
 
 El [paseo de 100 m](http://127.0.0.1:4173/?real&offline&plan=PaseoSilencio) sale junto a la cancela del 65, deja a un lado la casa blanca y el portón verde y cruza a la acera de enfrente de Acosta. Busca el balcón rojo del 10 y [las macetas del 14](http://127.0.0.1:4173/?real&offline&barrio=Plaza%20de%20Toros&vista=GeraniosAcosta). Al pasar la calle Beata Soledad Torres Acosta aparecen la casa ocre, las dos portadas bajas frente a la [puerta de la Macarena](http://127.0.0.1:4173/?real&offline&barrio=Plaza%20de%20Toros&vista=PortonMercedes) y las celosías sobre las cocheras.
