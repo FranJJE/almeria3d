@@ -44,6 +44,10 @@ export function* paseoAmalia(city){
   if(!inicio || !balcones || !estudio || !persiana || !optica || !amarillo || !esquina || !fin)return
   destino(tress,estudio)
   destino(bici,persiana)
+  city.recuerdo59={x:bici.x,y:city.land.base(bici.x,bici.z),z:bici.z,giro:Math.atan2(bici.dz,bici.dx)}
+  persiana.activityInfo={id:'Ciclos59',group:'culture',title:'La bici del escaparate',icon:'bike',
+    venue:'Granada, 59 · El antiguo taller',aliases:'Modesto escaparate Ciclos López Mateos bici dinamo timbre',
+    hint:'Levanta la persiana. Dale a los pedales y toca el timbre mientras brilla el faro.'}
   destino(herbolario,optica)
   destino(aranda,fin)
   const r=walkingPath(inicio.access)

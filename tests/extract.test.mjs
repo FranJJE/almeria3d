@@ -79,6 +79,8 @@ verify('El plan de la capital cubre los barrios y enlaza cada acceso en su posic
           assert.ok(ruta.start.quickDrive && s.drive && !s.room,f.id)
           assert.ok(Math.hypot(s.car.x-x,s.car.z-z)<.01,f.id)
           assert.ok(Math.cos(s.car.yaw-yaw)>.999,f.id)
+        }else if(key==='Ciclos59'){
+          assert.ok(s.juntoAl59 && s.interact() && s.camera.recuerdo59,f.id)
         }else if(key==='Torculo'){
           assert.ok(s.nearbyPress && s.interact() && s.camera.torculo,f.id)
         }else if(key==='Canicas'){

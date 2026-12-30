@@ -1,5 +1,11 @@
 # Almería · A tu aire
 
+## Una vuelta de pedal en el 59 de Granada · 30 de diciembre de 2026
+
+Durante el [paseo de La Flor de Valencia a Aranda](http://127.0.0.1:4173/?real&offline&plan=PaseoGranada59), busca la [puerta doble del 59](http://127.0.0.1:4173/?real&offline&plan=Ciclos59). Sube la persiana para descubrir una bicicleta de otro tiempo. Pulsa de nuevo para mover los pedales y, mientras gira la rueda trasera, dale al timbre. El faro se apaga al perder velocidad.
+
+Se juega en el plano real con **F**, **A** o el botón de acción táctil. Para dejar el escaparate basta con echar a andar.
+
 ## Arriba y abajo por la calle Granada · 30 de diciembre de 2026
 
 El [paseo de 120 m](http://127.0.0.1:4173/?real&offline&plan=PaseoGranada59) sale de [los balcones de La Flor de Valencia](http://127.0.0.1:4173/?real&offline&barrio=Centro&vista=BalconesFlor). Sube por los impares, pasa por [el rótulo de Modesto](http://127.0.0.1:4173/?real&offline&barrio=Centro&vista=Modesto) y cruza a la altura de [Farmaherbo](http://127.0.0.1:4173/?real&offline&barrio=Centro&vista=Farmaherbo). La vuelta baja por [la esquina de Amalia](http://127.0.0.1:4173/?real&offline&barrio=Centro&vista=EsquinaAmalia) hasta las lámparas de [Electricidad Aranda](http://127.0.0.1:4173/?real&offline&barrio=Centro&vista=Aranda).

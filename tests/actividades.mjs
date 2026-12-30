@@ -172,7 +172,7 @@ export function checkActivities(check,city,plan){
       'PartidoPuche','sala-1012','PortadaVoz','RadioAlmeria','Hipermercado','Frescos','Cajas',
       'RiegoVillamaria','RiegoEsmeralda','RiegoAntoniaMerce']
     if(city.survey)keys.push('PaseoAzara','PaseoMendez','PaseoSanLuis','PaseoCostacabana',
-      'Chicles','CafeMendez','CafeLagarto','CafeAmigos')
+      'Ciclos59','Chicles','CafeMendez','CafeLagarto','CafeAmigos')
     for(const key of keys){
       const s=new Simulation(city),item=activityEntry(s,key)
       assert.ok(item && beginActivity(s,item,true) && s.drive,key)
@@ -191,6 +191,7 @@ export function checkActivities(check,city,plan){
       s.interact()
       advance(s,.79)
       if(item.start.trainStop)assert.equal(s.passenger?.stop?.i,item.start.i,key)
+      else if(key==='Ciclos59')assert.ok(s.camera.recuerdo59,key)
       else if(key==='Torculo')assert.ok(s.camera.torculo,key)
       else if(key==='Canicas')assert.ok(s.camera.canicas,key)
       else if(key==='Peonza')assert.ok(s.peonza,key)
