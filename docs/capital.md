@@ -4,7 +4,7 @@
 
 ## Por dónde continuar
 
-Recorrer los comercios de Rueda López desde el Indalo del Celia Viñas hacia Reyes Católicos en el **Centro (C05)** y los laterales del **Mercado (C04)**. Retomar los bajos de la carretera de Ronda en **Altamira (C06)**.
+Desde la Rambla llegar al **Mercado Central (C04)** por la Compañía de María, San Leonardo y Orberá. Retomar el frente del Museo en **Altamira (C06)** y la calle Ferrocarril en **Tagarete (S05)**.
 
 ### Peticiones del 29 de diciembre
 
@@ -56,7 +56,7 @@ Arranca `npm start` y abre el mapa de trabajo o los enlaces de las tablas. Para 
 | C02 | 2 | Santa Rita y Carreros | [Biblioteca José María Artero](http://127.0.0.1:4173/?real&offline&barrio=Altamira&vista=Artero) | Dar continuidad a las placetas de Amistad y Carreros y a las bocacalles | Volver a la biblioteca desde Carreros sin cruzar un portal | 433, -180 |
 | C03 | 1 | Centro Paseo y Purchena | [Dos homenajes en el Paseo, quioscos Plaza y de Toñi, Neuroeducamos, Refugios, Purchena y calle Granada por el Bonillo, Hotel Sevilla y La Cúpula](http://127.0.0.1:4173/?real&offline&barrio=Centro&vista=Eloy) | Continuar las dos aceras del 41 de Granada hacia Vilches | Subir desde Purchena y volver por la acera de los pares hasta Barea | 24, 9 |
 | C04 | 1 | Centro, Mercado y Orberá | [Compañía de María, nave del Mercado, Apolo, EMMA y Diputación](http://127.0.0.1:4173/?real&offline&barrio=Centro&vista=CompaniaMaria) | Completar San Leonardo y los laterales del mercado hacia las paradas | Salir por la otra puerta y volver desde la marquesina | 262, 16 |
-| C05 | 2 | Centro, Reyes Católicos y la Rambla | [Méndez Núñez, San Nicolás, Casa Sindical y quioscos Del Águila y Fernández en la acera del Celia Viñas](http://127.0.0.1:4173/?real&offline&barrio=Centro&vista=CasaSindical) | Completar los bajos de Rueda López, desde el Indalo hacia Reyes Católicos | Desde la puerta del instituto volver al puesto de prensa sin entrar en el carril de Javier Sanz | 248, 158 |
+| C05 | 2 | Centro, Reyes Católicos y la Rambla | [Rueda López del Indalo a Reyes por Mini Bar y el portal del Colegio, Méndez Núñez, San Nicolás, Casa Sindical y quioscos Del Águila y Fernández](http://127.0.0.1:4173/?real&offline&barrio=Centro&vista=MiniBar) | Enlazar los impares con Casa Langle y el 51 del Paseo. Revisar el lado de Almericentro entre Fantasía Italiana y Casa Sevilla | Pasar de una acera a otra por Reyes Católicos, volver por Marqués de Comillas y salir hacia la Rambla | 198, 252 |
 | C06 | 1 | Altamira y carretera de Ronda | [Museo, Los Pacos, pasaje comercial, parada 32, las dos aceras de Gregorio Marañón y La Churrería en la plaza 3 de Abril](http://127.0.0.1:4173/?real&offline&barrio=Altamira&vista=PlazaAbril) | Revisar el frente de Ronda junto al museo y completar los bajos de la plaza hacia el sur y Hermanos Pinzón | Bajar del autobús y volver desde las dársenas por el lado del arbolado hasta la cancela del 35 | 665, 312 |
 | C07 | 1 | Altamira y Belén | [Concordia, La Salle, fuentes de Belén, El Brasero de Juan, Medrano, Naranjito con balanza y el cruce de Canga Argüelles](http://127.0.0.1:4173/?real&offline&barrio=Altamira&vista=Naranjito) | Continuar por Canga Argüelles hacia Padre Juan Aguilar y la Rambla. Revisar la acera del edificio Alazán y los enlaces con Doctor Ferrán y Hermanos Pinzón | Salir del 35, pasar junto al portal 20 de Canga Argüelles, pesar los tres pedidos en Naranjito y volver desde el 40 de Altamira | 609, 3 |
 | C08 | 2 | Oliveros y Villaespesa | [Fanzine y las dos aceras de Artés de Arcos junto al Vicario, biblioteca, Nuevos Ministerios, Lubrín, Santa Teresa, fuente y juegos](http://127.0.0.1:4173/?real&offline&barrio=Oliveros&vista=Fanzine) | Unir Canónigo Molina Alonso con la Rambla por la acera de los portales. Continuar por Doctor Aráez Pacheco hacia Jesús Durbán Remón y completar los bajos de la Torre Quevedo | Salir de la parada 293, pasar por el escaparate de discos y regresar por el número 8. Rodear los juegos de Villaespesa y seguir hacia las jacarandas | 441, 363 |
@@ -171,6 +171,7 @@ El [mapa de trabajo](http://127.0.0.1:4173/docs/capital.html) permite filtrar es
 - [C04 · Compañía de María en Lugares de interés](http://127.0.0.1:4173/?real&offline&lugar=79)
 - [C05 · Por Méndez Núñez hasta la escalinata de la Casa Sindical](http://127.0.0.1:4173/?real&offline&plan=PaseoMendez)
 - [C05 · Del quiosco del Águila a Fernández por la acera del Celia Viñas](http://127.0.0.1:4173/?real&offline&plan=PaseoPrensa)
+- [C05 · Desde el Indalo del Celia Viñas por los impares de Rueda López a Reyes Católicos](http://127.0.0.1:4173/?real&offline&plan=PaseoRueda)
 - [C06 · Del Museo de Almería al patio de Altamira](http://127.0.0.1:4173/?real&offline&plan=PaseoAltamira)
 - [C06 · Las dos aceras de Gregorio Marañón desde la parada 32](http://127.0.0.1:4173/?real&offline&plan=PaseoMaranon)
 - [C06 · Desde la antigua estación de autobuses hasta La Churrería](http://127.0.0.1:4173/?real&offline&plan=PaseoAbril)

@@ -1,5 +1,11 @@
 # Almería · A tu aire
 
+## Del Indalo a Reyes por Rueda López · 30 de diciembre de 2026
+
+Un [paseo de 144 m](http://127.0.0.1:4173/?real&offline&plan=PaseoRueda) une el Indalo del Celia Viñas con Reyes Católicos. Bordea el quiosco Fernández y cruza Javier Sanz. Desde Flowers y AeMe se ven Redoble y el [Mini Bar](http://127.0.0.1:4173/?real&offline&barrio=Centro&vista=MiniBar), con sus mesas altas junto a la fachada. En el [19](http://127.0.0.1:4173/?real&offline&barrio=Centro&vista=SanCristobal19), el arco del portal queda entre los zapatos de Patricia Villanueva y las lámparas de Edison.
+
+Del 13 al 21 hay cinco portales y doce comercios. Se puede seguir desde [La Pulpería](http://127.0.0.1:4173/?real&offline&barrio=Centro&vista=Pulperia) hasta los carritos de Andarín. En el plano real, las fichas antiguas conservan los accesos por esta acera. Los dos planos mantienen el paseo de los quioscos.
+
 ## Del buzón del Zapillo a la playa por La Guinda · 30 de diciembre de 2026
 
 El [paseo de 172 m](http://127.0.0.1:4173/?real&offline&plan=PaseoIsla) sale de la plaza del Zapillo, pasa por [las casas de la avenida del Cabo de Gata](http://127.0.0.1:4173/?real&offline&barrio=El%20Zapillo&vista=LaGuinda), baja por Isla Cristina y termina en la pasarela de Playmar. En el 157 puedes acercarte a ver las [medias lunas en el escaparate](http://127.0.0.1:4173/?real&offline&barrio=El%20Zapillo&vista=EscaparateGuinda).
