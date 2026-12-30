@@ -50,6 +50,7 @@ import { checkInfancia } from './paseo-infancia.mjs'
 import { checkSocorro } from './paseo-socorro.mjs'
 import { checkAlmanzor } from './paseo-almanzor.mjs'
 import { checkBancoFlores } from './banco-flores.mjs'
+import { checkSanidad } from './paseo-sanidad.mjs'
 import { checkResidencial } from './paseo-residencial.mjs'
 import { checkOrbera } from './paseo-orbera.mjs'
 import { checkRueda } from './paseo-rueda.mjs'
@@ -254,6 +255,7 @@ export function checkDistricts(check,city,world,plan){
   checkRueda(check,city,plan)
   checkOrbera(check,city,plan)
   checkResidencial(check,city,plan)
+  checkSanidad(check,city,plan)
   checkCromos(check,city,plan)
   checkEstrellas(check,city,plan)
   checkAmalia(check,city,plan)
