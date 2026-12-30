@@ -4,7 +4,7 @@
 
 ## Por dónde continuar
 
-Seguir desde la esquina de Mirlo por la calle Alondra y la plaza del Profesor Mulián hacia la iglesia de **San Luis (N06)**. Revisar la otra acera de la Merced en **Regiones (E03)** y el entorno de la Escuela de Arte en **Centro (C11)**.
+Completar la acera oeste de la Merced y su encuentro con la Carrera del Perú en **Regiones (E03)**. Revisar la Escuela de Arte y el teatro en **Centro (C11)** y el lado sur de 3 de Abril en **Altamira (C06)**.
 
 ### Peticiones del 30 de diciembre
 
@@ -116,7 +116,7 @@ En **C04** también se puede elegir la [Compañía de María](http://127.0.0.1:4
 | N03 | 1 | Plaza de Toros y Vilches | [Vilches, Quintana, casas bajas, heladería, puertas y ruedo. Nuestra Señora de las Mercedes, San Ildefonso y regreso por Acosta](http://127.0.0.1:4173/?real&offline&barrio=Plaza%20de%20Toros&vista=TorreIldefonso) | Detallar las fachadas de Emilio Berruezo, el primer tramo de Silencio y las casas frente a la puerta de la Macarena | Volver del campanario a las casas bajas por Acosta y cruzar al banco de Vilches | 327, -712 |
 | N04 | 2 | Plaza de Toros y Caridad | [Paseo de la Caridad y Villa Cecilia](http://127.0.0.1:4173/?real&offline&barrio=Plaza%20de%20Toros&vista=Caridad) | Cerrar bordes de la antigua finca y doble frente de las calles hacia las Cruces | Pasar de la avenida al patio sin perder la cota de acera | -45, -903 |
 | N05 | 2 | Barrio Alto y San Félix | [San José, anfiteatro y depósitos de Santa Isabel](http://127.0.0.1:4173/?real&offline&barrio=Barrio%20Alto&vista=SanJose) | Modelar el itinerario de barrio desde Sor Policarpa hasta el borde de la Rambla | Unir el atrio y la cascada pasando por los cruces | 612, -505 |
-| N06 | 1 | San Luis | [Avión, damas en Cuevas de Almanzora, casas de Ruiseñor, esquina de Mirlo y templete de la Libertad](http://127.0.0.1:4173/?real&offline&barrio=San%20Luis&vista=Ruisenor) | Continuar por Alondra y Profesor Mulián hacia San Luis Gonzaga y resolver los frentes de Zurgena | Salir del quiosco por la escalera y llegar a la iglesia por la acera de Haza de Acosta | 1352, -1051 |
+| N06 | 1 | San Luis | [Avión, damas en Cuevas de Almanzora, Ruiseñor, Mirlo y templete de la Libertad. Alondra, Profesor Mulián y su jardín hasta San Luis Gonzaga](http://127.0.0.1:4173/?real&offline&barrio=San%20Luis&vista=Satelco) | Completar los bajos de Zurgena, el otro lado de Haza de Acosta y las casas de Margarita hacia la Bola Azul | Entrar por la curva de Alondra, bajar por el pasaje, sentarse en el jardín, llegar a San Luis Gonzaga y volver al escaparate de Mirlo | 1318, -957 |
 | N07 | 2 | San Luis y el Seminario | [Seminario, parque de Bomberos y Tito Pedro](http://127.0.0.1:4173/?real&offline&barrio=San%20Luis&vista=SanIndalecio) | Perfilar el cierre del Seminario y sus accesos desde Ronda | Seguir la tapia, localizar el portón y cruzar frente a la entrada | 1346, -653 |
 | N08 | 2 | Barrio Alto y avenida de Santa Isabel | [Los Pinares, Saponaria y el segundo depósito](http://127.0.0.1:4173/?real&offline&barrio=Barrio%20Alto&vista=Orquidea) | Prolongar las casas y tapias desde Orquídea hacia la plaza de Santa Isabel | Pasar de los depósitos a las pistas y regresar por la avenida | 697, -679 |
 | N09 | 2 | Los Ángeles y Llano Amarillo | [Bajada de la carretera de Granada, mercado abierto, balanza, rambla, parada 281, calle España y Bédar](http://127.0.0.1:4173/?real&offline&barrio=Los%20%C3%81ngeles&vista=NaveAngeles) | Completar los bajos de Campogris y el frente de Llano Amarillo hacia la calle Granada | Salir del mercado por la rampa y alcanzar a pie la parada de la calle Granada | 380, -897 |
@@ -223,6 +223,7 @@ El [mapa de trabajo](http://127.0.0.1:4173/docs/capital.html) permite filtrar es
 - [N03 · De la calle Granada a la plaza de toros por Vilches](http://127.0.0.1:4173/?real&offline&plan=PaseoVilches)
 - [N03 · De Vilches a San Ildefonso por el portón de la Macarena](http://127.0.0.1:4173/?real&offline&plan=PaseoIldefonso)
 - [N06 · De Cuevas de Almanzora al templete por Mirlo](http://127.0.0.1:4173/?real&offline&plan=PaseoMirlo)
+- [N06 · De Mirlo a San Luis Gonzaga por el pasaje de Alondra y Profesor Mulián](http://127.0.0.1:4173/?real&offline&plan=PaseoAlondra)
 - [N09 · De la parada del Humilladero al mercado de Los Ángeles](http://127.0.0.1:4173/?real&offline&plan=PaseoAngeles)
 - [N09 · Del acceso norte a San Sebastián por la carretera de Granada](http://127.0.0.1:4173/?real&offline&plan=BajadaGranada)
 - [N16 · De la parada del hospital al porche de Bahía de Almería](http://127.0.0.1:4173/?real&offline&plan=PaseoConsultas)

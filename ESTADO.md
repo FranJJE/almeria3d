@@ -1,5 +1,11 @@
 # Almería · A tu aire
 
+## Del escaparate de Mirlo a San Luis Gonzaga · 30 de diciembre de 2026
+
+El [paseo de 297 m](http://127.0.0.1:4173/?real&offline&plan=PaseoAlondra) sigue la curva de Alondra desde el 33 de Mirlo. Pasa al pie de las once plantas de [Javier Verdejo](http://127.0.0.1:4173/?real&offline&barrio=San%20Luis&vista=JavierVerdejo) y dobla por el pasaje junto al [escaparate de Satelco](http://127.0.0.1:4173/?real&offline&barrio=San%20Luis&vista=Satelco). En Profesor Mulián se distingue el rótulo antiguo de [De Toñi](http://127.0.0.1:4173/?real&offline&barrio=San%20Luis&vista=BarToni), frente a la [ortopedia](http://127.0.0.1:4173/?real&offline&barrio=San%20Luis&vista=BolaAzul).
+
+En el plano real se puede descansar en el [banco del jardín](http://127.0.0.1:4173/?real&offline&barrio=San%20Luis&vista=BancoMulian) y salir por Zurgena hasta los pasos de Haza de Acosta y la [iglesia de San Luis Gonzaga](http://127.0.0.1:4173/?real&offline&barrio=San%20Luis&vista=Gonzaga). Para seguir por Ruiseñor y el quiosco de la plaza de la Libertad, vuelve a [Mirlo](http://127.0.0.1:4173/?real&offline&plan=PaseoMirlo).
+
 ## Tres cañas junto al mar · 30 de diciembre de 2026
 
 En **Qué hacer → Mar y playa** se puede pescar junto a [La Ballena](http://127.0.0.1:4173/?real&offline&plan=PescaBallena), en el [Club de Mar](http://127.0.0.1:4173/?real&offline&plan=PescaClub) y en la [orilla de la Universidad hacia Costacabana](http://127.0.0.1:4173/?real&offline&plan=PescaCosta). Los puestos tienen acceso a pie en ambos planos. La [escultura](http://127.0.0.1:4173/?real&offline&barrio=Las%20Almadrabillas&vista=BallenaMar) también tiene visita propia. Desde el paseo se ve la horquilla con la caña. Al escoger el coche, el GPS conserva el último tramo a pie.
