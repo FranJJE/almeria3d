@@ -8,6 +8,7 @@ import { destination } from './almeria.js'
 import { touchNotice, padNotice } from './choices.js'
 import { labelKeys } from './pad-menu.js'
 import { scopeReading } from './prismaticos.js'
+import { señalCanicas } from './canicas.js'
 import { señalPeonza } from './peonza.js'
 import { señalCromos } from './cromos.js'
 import { señalTiteres } from './titeres.js'
@@ -476,13 +477,15 @@ export class Hud {
       const seatIcon=seat?.exercise?'exercise':seat?.swing?'swing':seat?.cafe?'cafe':seat?.bars?'music':'bench'
       const bench=seatAction(seat,activity)
       const uvas=sim.juntoReloj,pesca=sim.juntoPesca
+      const canicas=free && sim.nearbyMarbles
       const peonza=free && sim.nearbyTop
       const cromos=free && sim.nearbyStickers
       const chicles=free && sim.nearbyGumballs
       const titeres=free && sim.nearbyPuppets
       const llave=free && sim.nearbyValve
       const abierta=llave && sim.riego?.toma===llave && sim.time<sim.riego.fin
-      const lever=titeres?señalTiteres(sim):peonza?señalPeonza(sim):cromos?señalCromos(sim):chicles?'Girar la manivela':
+      const lever=titeres?señalTiteres(sim):canicas?señalCanicas(sim):
+        peonza?señalPeonza(sim):cromos?señalCromos(sim):chicles?'Girar la manivela':
         llave?abierta?'Cerrar el riego':'Regar '+llave.cultivo:sim.roomAction
       const rayuela=sim.nearbyRayuela,penalty=sim.nearbyPenalty
       const scale=sim.nearbyScale
@@ -490,7 +493,7 @@ export class Hud {
       const school=sim.nearbySchool,kart=sim.nearbyKart
       const rink=free && sim.nearbyRink
       const course=free && sim.nearbyCourse
-      const walk=free && !scope && !bench && !llave && !titeres && !peonza && !cromos && sim.nearbyWalk
+      const walk=free && !scope && !bench && !llave && !titeres && !peonza && !canicas && !cromos && sim.nearbyWalk
       const harbour=sim.nearbyHarbour
       const plan=sim.nearbyPlan
       const portrait=plan?.start.person?plan.start:!plan && free && !scope && !bench && !walk && sim.nearbyEncounter

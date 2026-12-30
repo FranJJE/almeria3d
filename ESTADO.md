@@ -1,5 +1,11 @@
 # Almería · A tu aire
 
+## Tres canicas al gua en San Luis · 30 de diciembre de 2026
+
+El [cajón de Profesor Mulián](http://127.0.0.1:4173/?real&offline&plan=Canicas) está junto al banco del jardín. En el [plano aproximado](http://127.0.0.1:4173/?local&offline&plan=Canicas) se juega en la plaza de la Libertad. La primera canica sale del centro, la segunda de la izquierda y la tercera de la derecha. Hay que apuntar al hoyo y dar a cada una su fuerza. Si va demasiado deprisa, pasará de largo.
+
+Elige **Tres canicas al gua** en Qué hacer o acércate al borde de la mesa y pulsa **F**, **A** en el mando o el botón de acción táctil. Pulsa de nuevo para fijar la dirección. Vuelve a pulsar cuando el aro llegue al hoyo. Puedes intentar otra partida al acabar, salir caminando o volver al [paseo de Alondra](http://127.0.0.1:4173/?real&offline&plan=PaseoAlondra).
+
 ## Del escaparate de Mirlo a San Luis Gonzaga · 30 de diciembre de 2026
 
 El [paseo de 297 m](http://127.0.0.1:4173/?real&offline&plan=PaseoAlondra) sigue la curva de Alondra desde el 33 de Mirlo. Pasa al pie de las once plantas de [Javier Verdejo](http://127.0.0.1:4173/?real&offline&barrio=San%20Luis&vista=JavierVerdejo) y dobla por el pasaje junto al [escaparate de Satelco](http://127.0.0.1:4173/?real&offline&barrio=San%20Luis&vista=Satelco). En Profesor Mulián se distingue el rótulo antiguo de [De Toñi](http://127.0.0.1:4173/?real&offline&barrio=San%20Luis&vista=BarToni), frente a la [ortopedia](http://127.0.0.1:4173/?real&offline&barrio=San%20Luis&vista=BolaAzul).

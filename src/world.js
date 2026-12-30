@@ -106,6 +106,7 @@ import { linkHarbours, padillaGardens, shoreTrails } from './jardines-padilla.js
 import { zapilloSquares } from './zapillo.js'
 import { vegaGardens } from './jardines-vega.js'
 import { drawDogs } from './perro.js'
+import { dibujarCanicas } from './mesa-canicas.js'
 import { dibujarDamas } from './mesa-damas.js'
 import { dibujarCromos } from './album-cromos.js'
 import { dibujarRiego } from './riego.js'
@@ -661,6 +662,7 @@ export class World {
     if(this.dockMeshes)for(const mesh of this.dockMeshes)if(mesh)this.renderer.free(mesh)
     if(this.washer)for(const mesh of Object.values(this.washer))this.renderer.free(mesh)
     if(this.scaleMeshes)for(const mesh of this.scaleMeshes)this.renderer.free(mesh)
+    if(this.piezasCanicas)for(const mesh of this.piezasCanicas)this.renderer.free(mesh)
     if(this.damasMeshes)for(const mesh of this.damasMeshes)this.renderer.free(mesh)
     if(this.mallasCromos)for(const mesh of this.mallasCromos)this.renderer.free(mesh)
     if(this.mallasRiego)for(const mesh of this.mallasRiego)this.renderer.free(mesh)
@@ -930,6 +932,7 @@ export class World {
     }
     if(this.city.flocks)drawBirds(this,list,camera)
     if(this.city.courses)drawDogs(this,list,camera)
+    if(this.piezasCanicas)dibujarCanicas(this,list,camera)
     if(this.damasMeshes)dibujarDamas(this,list,camera)
     if(camera.cromos)dibujarCromos(this,list,camera)
     if(this.mallasRiego)dibujarRiego(this,list,camera)

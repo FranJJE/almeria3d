@@ -1,5 +1,7 @@
 import { frentesAlondra } from './frentes-alondra.js'
 import { jardinMulian } from './jardin-mulian.js'
+import { mesaCanicas } from './mesa-canicas.js'
+import { offset } from './math.js'
 import { paseoBarrio } from './paseo-barrio.js'
 import { walkingPath } from './paseos.js'
 
@@ -40,6 +42,10 @@ export function* paseoAlondra(world){
   const plaza=[[1296.806,-917.781],[1290.447,-914.734],[1283.194,-914.523],[1275.366,-911.883]]
   const asiento=zona.vista('BancoMulian','Bajo los árboles del Profesor Mulián',banco.access,banco.face,
     -.262,[mulian[1],mulian[2],...plaza],{seat:banco.seat})
+  const mesa=[1267.468,-911.231,-.158]
+  const juego=offset(mesa,0,1.836,mesa[2])
+  zona.vista('Canicas','El cajón de canicas del jardín',juego,mesa,.372,
+    [mulian[1],mulian[2],...plaza,[1270.776,-910.338]],mesaCanicas(world,mesa))
   asociar(locales.satelco,esquina)
   asociar(locales.toni,bar)
   asociar(locales.bola,pares)
