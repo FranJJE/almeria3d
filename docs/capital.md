@@ -4,7 +4,7 @@
 
 ## Por dónde continuar
 
-Completar el frente de Santiago hasta el IES Azcona en **Nueva Andalucía (E01)**. Continuar por los portales del lado sur de 3 de Abril y la acera de Hermanos Pinzón en **Altamira (C06)** y por Alondra en **San Luis (N06)**.
+Seguir desde la esquina de Mirlo por la calle Alondra y la plaza del Profesor Mulián hacia la iglesia de **San Luis (N06)**. Revisar la otra acera de la Merced en **Regiones (E03)** y el entorno de la Escuela de Arte en **Centro (C11)**.
 
 ### Peticiones del 29 de diciembre
 
@@ -128,7 +128,7 @@ En **C04** también se puede elegir la [Compañía de María](http://127.0.0.1:4
 
 | ID | P | Zona | ✓ Visitable | □ Siguiente tramo | Comprobación | X, Z |
 | --- | --- | --- | --- | --- | --- | --- |
-| E01 | 1 | Nueva Andalucía y Padre Méndez | [Conservatorio, Montserrat, colegios, torres de Cubillas, patios y esquina del Roypa](http://127.0.0.1:4173/?real&offline&barrio=Nueva%20Andaluc%C3%ADa&vista=JardinCubillas) | Completar el lado este de Santiago hacia Arcipreste de Hita y el IES Azcona | Seguir desde el asador hasta la plaza y volver al Conservatorio por los patios | 1195, -43 |
+| E01 | 1 | Nueva Andalucía y Padre Méndez | [Conservatorio, Montserrat, Cubillas y patios. Azcona desde la parada 72, anexo, parada 55 y bloques de Salvador Rueda hasta la esquina del Roypa](http://127.0.0.1:4173/?real&offline&barrio=Nueva%20Andaluc%C3%ADa&vista=PatioAzcona) | Contrastar los bajos del lado de los impares de Arcipreste de Hita. Continuar por el lado sur de Padre Méndez y revisar los pasos hacia la avenida del Mediterráneo | Salir del autobús 5 en las dos paradas, buscar el arco y las dos cancelas. Bajar por Santiago desde el banco hasta el asador y girar a la terraza | 1428, -28 |
 | E02 | 2 | Nueva Andalucía y San Isidro | [Parque Gloria Fuertes, jardines, juzgados y circuito canino](http://127.0.0.1:4173/?real&offline&barrio=Nueva%20Andaluc%C3%ADa&vista=GloriaFuertes) | Continuar las fachadas hasta la avenida de la Estación y los pasos de la parte baja | Ir de los juegos a la escalinata y volver desde las pasarelas | 1243, 353 |
 | E03 | 1 | Regiones Devastadas | [Mercado, Padre Burló, campanario y boda en San Isidro Labrador, Santiago, antiguo INEM y coche de prácticas en el Parque Infantil de Tráfico](http://127.0.0.1:4173/?real&offline&barrio=Regiones%20Devastadas&vista=BodaBurlo) | Revisar la acera de enfrente de la Merced, el encuentro con la Carrera del Perú, Alta y Baja de la Iglesia, San Isidro y la salida hacia Ronda | Pasar de la torre al atrio y volver al banco. Desde el INEM, ir a la pista y completar los dos stop sin perder el coche aparcado | 1184, -485 |
 | E04 | 2 | El Diezmo | [Arco, patio de títeres y plaza de los Niños](http://127.0.0.1:4173/?real&offline&barrio=El%20Diezmo&vista=ArcoDiezmo) | Continuar la calle del patio hasta su conexión con San Gabriel y las tiendas | Pasar bajo el arco, salir de la función y alcanzar la plaza | 1684, -518 |
@@ -223,6 +223,7 @@ El [mapa de trabajo](http://127.0.0.1:4173/docs/capital.html) permite filtrar es
 - [N17 · La recepción de Marbe en Costa de la Luz, 92](http://127.0.0.1:4173/?real&offline&plan=sala-1021)
 - [N17 · La pizarra y el reloj de la clase de inglés en Villablanca](http://127.0.0.1:4173/?real&offline&plan=AulaMarbe)
 - [E01 · De Cubillas a la terraza del Roypa por Santiago](http://127.0.0.1:4173/?real&offline&plan=PaseoCubillas)
+- [E01 · De la parada 72 a la esquina del Roypa por el Azcona y Santiago](http://127.0.0.1:4173/?real&offline&plan=PaseoAzcona)
 - [E03 · Del mercado de Regiones a la pista de tráfico por la plaza del Padre Burló](http://127.0.0.1:4173/?real&offline&plan=PaseoRegiones)
 - [E03 · Dar una vuelta en patinete por el Parque Infantil de Tráfico](http://127.0.0.1:4173/?real&offline&plan=Autoescuela)
 - [E03 · Desde el Parque Infantil de Tráfico hasta el antiguo INEM](http://127.0.0.1:4173/?real&offline&plan=PaseoMerced)

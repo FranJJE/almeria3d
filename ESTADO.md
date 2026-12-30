@@ -1,5 +1,11 @@
 # Almería · A tu aire
 
+## Del Azcona a la esquina del Roypa · 30 de diciembre de 2026
+
+El [paseo de 485 m](http://127.0.0.1:4173/?real&offline&plan=PaseoAzcona) parte de la parada 72 de Padre Méndez, junto al [arco del instituto](http://127.0.0.1:4173/?real&offline&barrio=Nueva%20Andaluc%C3%ADa&vista=ArcoAzcona). Al doblar la esquina se ven las dos cancelas en la tapia roja de [Policía José Rueda Alcaraz](http://127.0.0.1:4173/?real&offline&barrio=Nueva%20Andaluc%C3%ADa&vista=PatioAzcona). La búsqueda reconoce también Poeta Fernando Herrera, el nombre del plano incluido. Se ha corregido la longitud del ala de aulas que invadía la acera. Las visitas quedan en el exterior.
+
+En [Arcipreste de Hita](http://127.0.0.1:4173/?real&offline&barrio=Nueva%20Andaluc%C3%ADa&vista=Bachillerato) se pasa por la reja del anexo y la parada 55. La autoescuela del 20, la [farmacia del 16](http://127.0.0.1:4173/?real&offline&barrio=Nueva%20Andaluc%C3%ADa&vista=FarmaciaHita) y el banco de la esquina del 2 dan paso a Santiago. El recorrido del plano real acaba en el asador Zeus y enlaza con la [terraza del Roypa](http://127.0.0.1:4173/?real&offline&barrio=Nueva%20Andaluc%C3%ADa&vista=ChurrosRoypa).
+
 ## Sanidad y la Aneja en la carretera de Ronda · 30 de diciembre de 2026
 
 El [paseo de 122 m](http://127.0.0.1:4173/?real&offline&plan=PaseoSanidad) empieza en la parada 31. Pasa junto a [la puerta de Sanidad](http://127.0.0.1:4173/?real&offline&barrio=Altamira&vista=DelegacionSalud) y cruza en el paso de cebra. Desde la [cancela del Freinet](http://127.0.0.1:4173/?real&offline&barrio=Altamira&vista=Freinet) se ven la fila de ventanas del antiguo Instituto Provincial de Higiene y el hueco alto de la torre. Sigue hasta la [escuela del número 110](http://127.0.0.1:4173/?real&offline&barrio=Altamira&vista=Ronda110) y la parada 9.
