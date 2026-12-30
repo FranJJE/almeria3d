@@ -1,5 +1,11 @@
 # Almería · A tu aire
 
+## Del escaparate de los dados a las dársenas · 30 de diciembre de 2026
+
+El [paseo de 156 m](http://127.0.0.1:4173/?real&offline&plan=PaseoPinzon) arranca en el 14 de Hermanos Pinzón. En la plaza 3 de Abril se puede pasar entre [Podozen](http://127.0.0.1:4173/?real&offline&barrio=Altamira&vista=Podozen) y [Trejo](http://127.0.0.1:4173/?real&offline&barrio=Altamira&vista=Trejo), descansar en la terraza de La Churrería o seguir las [dos galerías](http://127.0.0.1:4173/?real&offline&barrio=Altamira&vista=GaleriaAbril) hasta el 37 de la avenida de la Estación.
+
+El itinerario enlaza a pie con el paseo de Gregorio Marañón y las antiguas dársenas del plano real. En el plano aproximado se mantiene la entrada a la plaza desde Artés de Arcos.
+
 ## Una lámina del claustro · 30 de diciembre de 2026
 
 El [tórculo de la Escuela de Arte](http://127.0.0.1:4173/?real&offline&plan=Torculo) está dentro del claustro. En el plano real se llega desde la plaza de la Virgen del Mar o por la cancela de Pablo Cazard. En el [plano aproximado](http://127.0.0.1:4173/?local&offline&plan=Torculo), entra por el zaguán principal.
