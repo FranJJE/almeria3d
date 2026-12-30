@@ -4,7 +4,7 @@
 
 ## Por dónde continuar
 
-Cruzar la avenida del Cabo de Gata por el paso de La Guinda y enlazar la plaza del **Zapillo (S02)** con Isla Cristina y la pasarela de la playa. Continuar por los comercios de Rueda López hacia Reyes Católicos en el **Centro (C05)** y los laterales del **Mercado (C04)**.
+Recorrer los comercios de Rueda López desde el Indalo del Celia Viñas hacia Reyes Católicos en el **Centro (C05)** y los laterales del **Mercado (C04)**. Retomar los bajos de la carretera de Ronda en **Altamira (C06)**.
 
 ### Peticiones del 29 de diciembre
 
@@ -88,7 +88,7 @@ En **C04** también se puede elegir la [Compañía de María](http://127.0.0.1:4
 | ID | P | Zona | ✓ Visitable | □ Siguiente tramo | Comprobación | X, Z |
 | --- | --- | --- | --- | --- | --- | --- |
 | S01 | 2 | El Zapillo y Carmen de Burgos | [Del Tahití a Playmar y las Tres Torres por las terrazas y pasarelas de Carmen de Burgos](http://127.0.0.1:4173/?real&offline&barrio=El%20Zapillo&vista=PatioNaveros) | Seguir desde Antonio Atienza hasta Sorrento y las entradas de la playa de San Miguel | Probar los pasos entre las mesas, la fila de palmeras y el carril bici con la luz de la tarde | 1230, 1486 |
-| S02 | 1 | El Zapillo interior | [El Gran Kebab Rachid desde la plaza, calle Tejar, San Pío X y el paseo de Bar Barro a Angelo por Bilbao](http://127.0.0.1:4173/?real&offline&barrio=El%20Zapillo&vista=Rachid) | Llevar el recorrido desde la parada del Zapillo hasta Isla Cristina, con acceso a la playa | Enlazar el buzón y la pasarela por los pasos de la avenida y regresar por Costa del Sol | 1439, 1464 |
+| S02 | 2 | El Zapillo interior | [Las casas de La Guinda, Isla Cristina y Playmar desde el buzón, El Gran Kebab Rachid, Tejar, San Pío X y los bares de Barro a Angelo por Bilbao](http://127.0.0.1:4173/?real&offline&barrio=El%20Zapillo&vista=LaGuinda) | Continuar por Paterna del Río entre Rachid y Villaricos hacia Tagarete | Comprobar el enlace de las dos aceras con Abrucena y el acceso a la plaza desde el este | 1372, 1571 |
 | S03 | 2 | El Zapillo y El Palmeral | [Mercadillo, pasarela de baño y paseo](http://127.0.0.1:4173/?real&offline&barrio=El%20Zapillo&vista=Mercadillo) | Continuar los corredores del mercadillo al Palmeral por la sombra | Ir desde la última fila de puestos hasta la pasarela con la playa a la vista | 1691, 1458 |
 | S04 | 2 | Ciudad Jardín y plaza de España | [Bar Barro en la avenida de Madrid, casas bajas, San Antonio y tres fuentes](http://127.0.0.1:4173/?real&offline&barrio=Ciudad%20Jard%C3%ADn&vista=CasasJardin) | Extender los jardines domésticos y tapias al camino del centro de salud | Salir desde la pérgola y volver entre las casas por una calle lateral | 895, 899 |
 | S05 | 1 | Tagarete y calle Jaén | [Estanco Ciudad Jardín, Travesuras, El Patrón del Sur, Play, taller, tertulia, Moratín, Vagón y bodega de Lima](http://127.0.0.1:4173/?real&offline&barrio=Ciudad%20Jard%C3%ADn&vista=EstancoJaen) | Completar Ferrocarril entre el 65 y el taller del 85 y la parte baja de la avenida de Madrid hasta las Alpujarras | Volver del salón a Travesuras por los pasos de Lima y Jaén y seguir por los impares hacia el taller | 1135, 627 |
@@ -200,6 +200,7 @@ El [mapa de trabajo](http://127.0.0.1:4173/docs/capital.html) permite filtrar es
 - [S02 · De Bar Barro en la avenida de Madrid al Café Bar Angelo por Bilbao](http://127.0.0.1:4173/?real&offline&plan=PaseoBares)
 - [S02 · De la plaza del Zapillo a El Gran Kebab Rachid por Abrucena](http://127.0.0.1:4173/?real&offline&plan=PaseoRachid)
 - [S02 · Pedir un kebab en Paterna del Río, 47](http://127.0.0.1:4173/?real&offline&plan=KebabRachid)
+- [S02 · Del buzón de la plaza del Zapillo a Playmar por La Guinda e Isla Cristina](http://127.0.0.1:4173/?real&offline&plan=PaseoIsla)
 - [S05 · Del taller del Tagarete a la bodega de Lima](http://127.0.0.1:4173/?real&offline&plan=PaseoTagarete)
 - [S06 · Entre los patios de las 500 Viviendas y la plaza de la Infancia](http://127.0.0.1:4173/?real&offline&plan=PaseoInfancia)
 - [S08 · Del vagón cisterna a la entrada del Cable Inglés](http://127.0.0.1:4173/?real&offline&plan=PaseoCisterna)

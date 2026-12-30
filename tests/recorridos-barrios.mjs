@@ -50,6 +50,7 @@ import { checkInfancia } from './paseo-infancia.mjs'
 import { checkSocorro } from './paseo-socorro.mjs'
 import { checkAlmanzor } from './paseo-almanzor.mjs'
 import { checkBancoFlores } from './banco-flores.mjs'
+import { checkIsla } from './paseo-isla.mjs'
 import { checkPintadas } from './paseo-pintadas.mjs'
 import { checkPrensa } from './paseo-prensa.mjs'
 import { checkCromos } from './cromos.mjs'
@@ -246,6 +247,7 @@ export function checkDistricts(check,city,world,plan){
   checkPaseosCentro(check,city,plan)
   checkPrensa(check,city,plan)
   checkPintadas(check,city,plan)
+  checkIsla(check,city,plan)
   checkCromos(check,city,plan)
   checkEstrellas(check,city,plan)
   checkAmalia(check,city,plan)

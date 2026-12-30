@@ -1,5 +1,11 @@
 # Almería · A tu aire
 
+## Del buzón del Zapillo a la playa por La Guinda · 30 de diciembre de 2026
+
+El [paseo de 172 m](http://127.0.0.1:4173/?real&offline&plan=PaseoIsla) sale de la plaza del Zapillo, pasa por [las casas de la avenida del Cabo de Gata](http://127.0.0.1:4173/?real&offline&barrio=El%20Zapillo&vista=LaGuinda), baja por Isla Cristina y termina en la pasarela de Playmar. En el 157 puedes acercarte a ver las [medias lunas en el escaparate](http://127.0.0.1:4173/?real&offline&barrio=El%20Zapillo&vista=EscaparateGuinda).
+
+En el plano real se distinguen seis casas entre los números 153 y 163 y los cuatro portales de enfrente. Se recupera el ancho de las dos aceras sin estrechar la calzada. Se puede llegar a pie desde la parada 165 y cruzar por las marcas de la avenida y de Costa del Sol. Se mantienen los destinos guardados. El plano aproximado conserva su propio paseo marítimo.
+
 ## Dos pintadas de homenaje en el Paseo · 30 de diciembre de 2026
 
 En el plano real, busca [Eloy=campeón](http://127.0.0.1:4173/?real&offline&barrio=Centro&vista=Eloy) en la valla del Paseo de Almería. El [recorrido de 96 m](http://127.0.0.1:4173/?real&offline&plan=PaseoPintadas) rodea la manzana por Castelar y lleva a [Ǝli Preciosa](http://127.0.0.1:4173/?real&offline&barrio=Centro&vista=Eli) en San Francisco de Asís. También se puede recorrer en sentido inverso. En el buscador vale «Eli» con la E normal.
