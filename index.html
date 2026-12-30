@@ -1411,16 +1411,16 @@ body.playing .utilities time,body.playing #available,body.playing #toast {displa
   #hud.teatro #joystick {width:86px;height:86px}
 }
 
-/* Mantener libre la lámina cuando la prensa levanta la hoja. */
-#hud.estampando :is(#locality,#radar,#footStatus,#navigation,#todayChip,.brand),
-#hud.estampando~#available {display:none}
+/* Dejar sitio para la lámina del tórculo y la vitrina de Granada. */
+#hud.primerPlano :is(#locality,#radar,#footStatus,#navigation,#todayChip,.brand),
+#hud.primerPlano~#available {display:none}
 @media (orientation:portrait) {
-  #hud.estampando~#toast {top:max(13%,calc(53px + env(safe-area-inset-top)))}
-  #hud.estampando #doorHint {bottom:max(21%,calc(var(--bottom) + 99px))}
+  #hud.primerPlano~#toast {top:max(13%,calc(53px + env(safe-area-inset-top)))}
+  #hud.primerPlano #doorHint {bottom:max(21%,calc(var(--bottom) + 99px))}
 }
 @media (max-height:440px) {
-  #hud.estampando .utilities>:not(#pauseBtn) {display:none}
-  #hud.estampando~#toast {top:max(9px,env(safe-area-inset-top));padding:8px 12px;font-size:13px;max-width:64vw}
+  #hud.primerPlano .utilities>:not(#pauseBtn) {display:none}
+  #hud.primerPlano~#toast {top:max(9px,env(safe-area-inset-top));padding:8px 12px;font-size:13px;max-width:64vw}
 }
 
 /* Cometa. Deja libre el cielo entre la palanca y el marcador. */
@@ -3840,7 +3840,7 @@ For files under tasks/cc/text/language_detector/custom_ops/utils/utf/
       },true)
     </script>
   </main>
-  <script src="recursos/datos-f5f746723c8e9b.js"></script>
-<script id="game-code" src="recursos/juego-40f878984cf8ee.js"></script>
+  <script src="recursos/datos-3da71981808d9b.js"></script>
+<script id="game-code" src="recursos/juego-3eb0cd63a462a0.js"></script>
 </body>
 </html>
