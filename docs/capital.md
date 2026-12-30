@@ -4,7 +4,7 @@
 
 ## Por dónde continuar
 
-Prolongar las dos aceras de la calle Granada hacia Vilches en **Centro (C03)** y revisar la sede del Club de Mar en **Las Almadrabillas (S08)**.
+Dar una vuelta por la dársena del Club de Mar en **Las Almadrabillas (S08)** y revisar Emilio Berruezo en **Plaza de Toros (N03)**.
 
 ### Peticiones del 30 de diciembre
 
@@ -60,7 +60,7 @@ Arranca `npm start` y abre el mapa de trabajo o los enlaces de las tablas. Para 
 | --- | --- | --- | --- | --- | --- | --- |
 | C01 | 2 | Santa Rita y Alcalde Muñoz | [San Sebastián, Santa Rita, confitería, Policía Nacional y paseo al quiosco del 18 de Julio](http://127.0.0.1:4173/?real&offline&barrio=Centro&vista=PoliciaJulio) | Completar los bajos entre San Leonardo y la calle Amapola. Repasar los portales hasta San Sebastián | Ir de la confitería al quiosco del 18 de Julio con una parada en la comisaría | 471, -285 |
 | C02 | 2 | Santa Rita y Carreros | [Biblioteca José María Artero](http://127.0.0.1:4173/?real&offline&barrio=Altamira&vista=Artero) | Dar continuidad a las placetas de Amistad y Carreros y a las bocacalles | Volver a la biblioteca desde Carreros sin cruzar un portal | 433, -180 |
-| C03 | 2 | Centro Paseo y Purchena | [Homenajes, quioscos y Neuroeducamos en el Paseo. Refugios, Purchena y dos aceras de Granada por el Bonillo, Hotel Sevilla, La Cúpula, La Flor de Valencia y la bici del 59](http://127.0.0.1:4173/?real&offline&barrio=Centro&vista=Modesto) | Revisar el cruce de Menguez y prolongar las dos aceras de Granada desde el 61 hasta Vilches | Subir desde Purchena hasta el 59, encender el faro, tocar el timbre y bajar desde Amalia hasta Aranda | 215, -409 |
+| C03 | 2 | Centro Paseo y Purchena | [Homenajes, quioscos y Neuroeducamos en el Paseo. Refugios, Purchena y dos aceras de Granada hasta Vilches con La Cúpula, el 59, Antique y la casa de las rejas](http://127.0.0.1:4173/?real&offline&barrio=Centro&vista=Antique) | Recorrer las bocacalles hasta las Cruces, con sus casas de una planta, y revisar la continuidad hacia los impares de la Rambla | Subir por los miradores y el anticuario, cruzar junto a Vilches y bajar por el 72 y Fabiola hasta la casa amarilla | 251, -462 |
 | C04 | 2 | Centro, Mercado y Orberá | [De la Rambla a las pescaderías por la Compañía de María, San Leonardo y García Alix, nave del Mercado, Apolo, EMMA y Diputación](http://127.0.0.1:4173/?real&offline&barrio=Centro&vista=Pescaderias) | Revisar el frente de San Leonardo hacia el ambulatorio, los pares de Orberá y la conexión con la parada de Purchena | Enlazar los accesos del Apolo, el portal del colegio, los dos lados de la plaza y las paradas del entorno | 121, -16 |
 | C05 | 2 | Centro, Reyes Católicos y la Rambla | [Rueda López del Indalo a Reyes por Mini Bar y el portal del Colegio, Méndez Núñez, San Nicolás, Casa Sindical y quioscos Del Águila y Fernández](http://127.0.0.1:4173/?real&offline&barrio=Centro&vista=MiniBar) | Enlazar los impares con Casa Langle y el 51 del Paseo. Revisar el lado de Almericentro entre Fantasía Italiana y Casa Sevilla | Pasar de una acera a otra por Reyes Católicos, volver por Marqués de Comillas y salir hacia la Rambla | 198, 252 |
 | C06 | 2 | Altamira y carretera de Ronda | [Sanidad, Freinet, Museo, Los Pacos y pasaje entre las paradas 31, 9 y 32. Gregorio Marañón, La Churrería, Hermanos Pinzón y las dos galerías de 3 de Abril](http://127.0.0.1:4173/?real&offline&barrio=Altamira&vista=JuegosPinzon) | Revisar el paso a Magallanes y la acera de Ronda hacia Santiago. Completar las viviendas de Hermanos Pinzón hasta la esquina del estanco | Llegar desde Gregorio Marañón hasta la tienda de juegos, pasar entre las dos clínicas y volver desde el 37 de la avenida por las antiguas dársenas | 601, 277 |
@@ -176,6 +176,7 @@ El [mapa de trabajo](http://127.0.0.1:4173/docs/capital.html) permite filtrar es
 - [C03 · Dos pintadas de homenaje, del Paseo a San Francisco de Asís por Castelar](http://127.0.0.1:4173/?real&offline&plan=PaseoPintadas)
 - [C03 · De La Flor de Valencia a las lámparas de Aranda por el 59 de Granada](http://127.0.0.1:4173/?real&offline&plan=PaseoGranada59)
 - [C03 · Encender el faro y tocar el timbre de la bicicleta del 59 de Granada](http://127.0.0.1:4173/?real&offline&plan=Ciclos59)
+- [C03 · Por la esquina de Palma y el anticuario hasta las rejas del 72 de Granada](http://127.0.0.1:4173/?real&offline&plan=PaseoPalma)
 - [C04 · Compañía de María en Lugares de interés](http://127.0.0.1:4173/?real&offline&lugar=79)
 - [C04 · De la parada 419 a Juan Leal por Orberá, García Alix y el Mercado Central](http://127.0.0.1:4173/?real&offline&plan=PaseoOrbera)
 - [C04 · Por las escaleras del semisótano hasta los siete mostradores de pescado](http://127.0.0.1:4173/?real&offline&plan=sala-1024)

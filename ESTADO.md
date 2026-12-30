@@ -1,5 +1,11 @@
 # Almería · A tu aire
 
+## Del anticuario de la calle Granada a la casa de las rejas · 30 de diciembre de 2026
+
+El [paseo de 211 m por las dos aceras](http://127.0.0.1:4173/?real&offline&plan=PaseoPalma) une el 61 y la casa amarilla del 56. Pasa por el toldo de La Diligencia, los dos miradores del Bazar Centro y la [gramola del anticuario](http://127.0.0.1:4173/?real&offline&barrio=Centro&vista=Antique). En la esquina con Palma se ven los balcones que doblan hacia la calle lateral.
+
+En el plano real se puede seguir al [paseo de Vilches](http://127.0.0.1:4173/?real&offline&barrio=Plaza%20de%20Toros&vista=GranadaVilches) o cruzar al recuerdo de Salvauto. Al bajar, busca las rejas del 72 y el escaparate de Fabiola. La puerta del 72 conserva su ficha y ahora da a la calle.
+
 ## Una vuelta de pedal en el 59 de Granada · 30 de diciembre de 2026
 
 Durante el [paseo de La Flor de Valencia a Aranda](http://127.0.0.1:4173/?real&offline&plan=PaseoGranada59), busca la [puerta doble del 59](http://127.0.0.1:4173/?real&offline&plan=Ciclos59). Sube la persiana para descubrir una bicicleta de otro tiempo. Pulsa de nuevo para mover los pedales y, mientras gira la rueda trasera, dale al timbre. El faro se apaga al perder velocidad.

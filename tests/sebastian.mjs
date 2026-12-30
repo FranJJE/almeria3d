@@ -173,7 +173,10 @@ export function checkSebastian(check,city,world,plan){
     // Hermanos Oliveros y Menguez. Después se une al carril del hotel.
     const tramo=vias.find(e=>e.road.name==='Calle Granada' && distance(e.a,[258.36,-465.51])<.08)
     assert.ok(tramo && distance(tramo.b,[229.59,-425.5])<.08)
-    assert.equal(new Set(vias.map(e=>e.road)).size,10)
+    const salida=vias.find(e=>e.road.name==='Calle Menguez')
+    assert.ok(salida && distance(salida.a,tramo.b)<.08 && distance(salida.b,[216.38,-441.98])<.08)
+    assert.equal(laneCount(salida.road),1)
+    assert.equal(new Set(vias.map(e=>e.road)).size,11)
     assert.ok(vias.some(e=>e.ciclocalle && e.crossings?.length))
     for(const e of vias){
       assert.ok(e.road.oneway,e.road.name)

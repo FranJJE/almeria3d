@@ -22,6 +22,14 @@ export function callesSebastian(roads){
       roads[i]={...r,width:4.447,kerbs:[-1,-1]}
       continue
     }
+    // La boca de Menguez tiene un solo carril entre los dos chaflanes.
+    // Con el ancho importado, la calzada se mete bajo el portal del 61.
+    if(r.name==='Calle Menguez' && r.oneway && r.width===6 && r.points.length===6 &&
+      distance(r.points[0],[229.59,-425.5])<.08 && distance(r.points[1],[216.38,-441.98])<.08){
+      const linea={...r,points:r.points.slice(0,2),width:3.415,lanes:1,kerbs:[-1,-1],sebastian:true}
+      roads.splice(i,1,linea,{...r,points:r.points.slice(1)})
+      continue
+    }
     if(!r.oneway || r.width!==6.68)continue
     // Frente a Oliveros caben dos carriles. Desde Menguez hasta
     // el hotel el ancho entre portales llega a bajar de siete metros.
