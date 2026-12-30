@@ -272,18 +272,91 @@ test('Al estrellarse sobre dos ruedas el jugador cae, se levanta y puede seguir'
   }
 })
 
+// Ángulo entre el morro y la trayectoria, positivo hacia la derecha.
+const morro=c=>Math.hypot(c.speed,c.chassis.side)<1?0:Math.atan2(-c.chassis.side,c.speed)
+
+test('El derrape se queda en un ángulo, sigue al volante y nunca acaba en trompo',()=>{
+  for(const speed of [9,14,20,28,36])for(const lado of [-1,1]){
+    // Freno de mano mantenido: se cruza sin pasar de unos setenta grados.
+    const s=escena({speed})
+    for(let i=0;i<150;i++){
+      s.tick(1/60,0,{right:lado,run:true})
+      assert.ok(Math.abs(morro(s.car))<1.3,speed+' '+morro(s.car))
+    }
+    // Un toque y gas: el ángulo se sostiene mientras dura el volante.
+    const g=escena({speed})
+    g.tick(.4,1,{right:lado,run:true})
+    g.tick(.6,1,{right:lado})
+    for(let i=0;i<60;i++){
+      g.tick(1/60,1,{right:lado})
+      const a=morro(g.car)*lado
+      assert.ok(a>.4 && a<.8,speed+' '+a)
+    }
+    // Al soltarlo se endereza en menos de un segundo y conserva el impulso.
+    const antes=g.car.speed
+    g.tick(.9,1)
+    assert.ok(!g.car.chassis.deriva && Math.abs(morro(g.car))<.03,speed+' '+morro(g.car))
+    assert.ok(Math.abs(g.car.chassis.yawRate)<.1 && g.car.speed>antes)
+  }
+})
+
+test('Contravolantear corta el derrape sin lanzar el coche hacia el otro lado',()=>{
+  for(const speed of [14,25]){
+    const s=escena({speed})
+    s.tick(.7,0,{right:1,run:true})
+    assert.ok(morro(s.car)>.6)
+    let otro=0
+    for(let i=0;i<48;i++){
+      s.tick(1/60,1,{right:-1})
+      otro=Math.min(otro,morro(s.car))
+    }
+    assert.ok(!s.car.chassis.deriva && otro>-.2,otro)
+  }
+})
+
+test('El freno de mano marcha atrás para recto o da la vuelta según el volante',()=>{
+  const recto=escena({speed:-9})
+  recto.tick(1.5,0,{run:true})
+  cerca(recto.car.yaw,0,1e-6)
+  assert.ok(recto.car.speed>-5)
+  const vuelta=escena({speed:-9})
+  vuelta.tick(.9,0,{run:true,right:1})
+  vuelta.tick(.8,1)
+  // Sigue avanzando hacia el sur, ahora con el morro por delante.
+  assert.ok(vuelta.car.speed>4 && Math.abs(morro(vuelta.car))<.1)
+  assert.ok(vuelta.car.z>4)
+})
+
+test('Tras un choque se recupera el control al pedir volante o gas',()=>{
+  const golpe=()=>{
+    const s=escena({speed:18})
+    s.tick(1/120)
+    Object.assign(s.car.chassis,{side:-5,yawRate:1.6,derrape:1.1})
+    return s
+  }
+  const quieto=golpe(),activo=golpe()
+  quieto.tick(.3);activo.tick(.3,1,{right:-.4})
+  assert.ok(activo.car.chassis.derrape>0)
+  quieto.tick(.2);activo.tick(.2,1,{right:-.4})
+  assert.ok(quieto.car.chassis.derrape>0 && !activo.car.chassis.derrape)
+  activo.tick(1,1)
+  assert.ok(Math.abs(morro(activo.car))<.05 && activo.car.speed>10)
+})
+
 test('El freno de mano cruza el coche, sujeta en parado y no depende de los fotogramas',()=>{
   const run=(run,hz=120,right=1)=>{
     const s=escena({speed:16})
-    let max=0
+    let max=0,cruce=0
     for(let i=0;i<1.6*hz;i++){
       s.tick(1/hz,0,{right,run:run && i<.8*hz},hz)
       max=Math.max(max,Math.abs(s.car.chassis.side))
+      cruce=Math.max(cruce,Math.abs(morro(s.car)))
     }
-    return {yaw:s.car.yaw,x:s.car.x,z:s.car.z,max}
+    return {yaw:s.car.yaw,x:s.car.x,z:s.car.z,max,cruce}
   }
   const con=run(true),sin=run(false),fino=run(true,240)
-  assert.ok(con.yaw>1.2 && con.yaw>sin.yaw*1.6,con.yaw+' '+sin.yaw)
+  assert.ok(con.yaw>1.2 && con.yaw>sin.yaw,con.yaw+' '+sin.yaw)
+  assert.ok(con.cruce>.7 && sin.cruce<.25,con.cruce+' '+sin.cruce)
   assert.ok(con.max>4 && sin.max<2)
   for(const k of ['yaw','x','z'])cerca(con[k],fino[k],.12,k)
   const recto=run(true,120,0)

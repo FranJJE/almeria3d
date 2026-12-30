@@ -689,6 +689,10 @@ Abre [el garaje](https://almeria3d.es/?garaje) o pulsa **I** durante el juego. E
 3. Pulsa **Elegir coche** o **Intro** para conservar el modelo y el color en este navegador. **Esc** sale sin guardar. Si estás trabajando con un taxi o Surbus, la selección se aplica a tu coche personal cuando vuelvas a usarlo.
 4. Si acabas de empezar, aparecerás a pie frente a Carrefour. Sube con **F** y conduce con **WASD**. Cada modelo tiene una distancia entre ejes, respuesta del motor y radio de giro propios.
 
+### Derrapar con el coche
+
+En marcha, gira y da un toque al freno de mano con **Mayús**, **LB** en el mando o el botón **Mano**. Para alargar el derrape, mantén el volante hacia la curva y acelera. Para terminarlo, suelta el volante o gira hacia el otro lado. El coche se endereza solo. Con el freno de mano mantenido se cruza más y pierde velocidad, lo que sirve para dar media vuelta.
+
 ## En bicicleta
 
 Busca **M → Lugares → Bicicletas** o escribe «aparcabicis» en el mapa. Acércate a la bici que quieras y pulsa **F**, **A** en el mando o el botón de la bici. En un soporte compartido, **G** saca el patinete. También puedes salir desde [Nueva Andalucía](https://almeria3d.es/?real&offline&barrio=Nueva%20Andaluc%C3%ADa&vista=Bicicleta) o usar **Qué hacer → Coger una bicicleta** para empezar ya montado.
