@@ -184,7 +184,7 @@ function neighbourhoods(city,add){
       else if(harbour)add(name+'-'+k,'sea',description,name+' · Faluca Almariya','sail',
         'Lleva el timón o activa el piloto. Sigue las boyas hasta el otro embarcadero.',place,{aliases:'barco navegación mar travesía vela'})
       else if(k==='Prismaticos')add(name+'-visor','culture','Mirar por los prismáticos',name,'scope',
-        'Apunta al horizonte y cambia los aumentos del visor.',place,{action:'scope',aliases:view.description+' mirador observar'})
+        'Apunta al horizonte y cambia los aumentos del visor.',place,{action:'scope',aliases:(view?.description||description)+' mirador observar'})
       else if(seat)add(name+'-'+k,'cafe',description,name,'bench','Toma asiento y mira a tu alrededor.',place)
     }
   }

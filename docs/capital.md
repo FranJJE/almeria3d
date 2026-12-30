@@ -4,7 +4,7 @@
 
 ## Por dónde continuar
 
-Dar una vuelta por la dársena del Club de Mar en **Las Almadrabillas (S08)** y revisar Emilio Berruezo en **Plaza de Toros (N03)**.
+Detallar Emilio Berruezo y Silencio en **Plaza de Toros (N03)**. Revisar las dos aceras de Trajano y el acceso a la Unión en **Santiago (H04)**.
 
 ### Peticiones del 30 de diciembre
 
@@ -100,7 +100,7 @@ En **C04** también se puede elegir la [Compañía de María](http://127.0.0.1:4
 | S05 | 2 | Tagarete y calle Jaén | [Ferrocarril del 65 al 85 y escaleras del 54, Estanco Ciudad Jardín, Travesuras, El Patrón del Sur, Play, plazoleta, Moratín, Vagón y bodega de Lima](http://127.0.0.1:4173/?real&offline&barrio=Ciudad%20Jard%C3%ADn&vista=Residencial) | Completar los bajos del extremo de Ferrocarril junto a la avenida de Madrid y las Alpujarras. Contrastar el rótulo actual del 71 | Volver por el lado sur desde el 85, cruzar junto a las palmeras y salir por Alto de los Leones hacia Nicaragua | 1177, 626 |
 | S06 | 2 | 500 Viviendas | [Matías, farmacia, patios de Darrícal, plaza de la Infancia, peonza y palmeras de Albox](http://127.0.0.1:4173/?real&offline&barrio=Ciudad%20Jard%C3%ADn&vista=PatioDarrical) | Completar los bajos y el arbolado entre la iglesia de San Pablo y Jacinto Benavente | Volver del banco de Albox a San Pablo por Adra y salir hacia la avenida de Cabo de Gata | 1433, 753 |
 | S07 | 2 | San Miguel y Villagarcía | [Balneario, Naveros y Pezzi](http://127.0.0.1:4173/?real&offline&barrio=San%20Miguel&vista=Balneario) | Unir la avenida de Cabo de Gata con la parte trasera del paseo | Cruzar a pie, seguir las fachadas y salir al mar sin chocar con terrazas | 780, 1030 |
-| S08 | 2 | Las Almadrabillas y Cable Inglés | [Cable Inglés, vagón cisterna, memorial, parque, estanque, calistenia, La Ballena y dos puestos de pesca](http://127.0.0.1:4173/?real&offline&barrio=Las%20Almadrabillas&vista=BallenaMar) | Unir la puerta del parque con Ángel Jover y el acceso de la piscina exterior. Revisar la zona de patinaje, la sede del Club de Mar y los accesos a los pantalanes | Desde la parada 94, cruzar hasta las barras y regresar por la piscina. Recorrer la cola y el lomo de La Ballena a pie por el exterior y comparar los lances en las dos puntas | 16, 844 |
+| S08 | 2 | Las Almadrabillas y Cable Inglés | [Cable Inglés, memorial, estanque, calistenia y La Ballena. Club de Mar, pantalanes, prismáticos, pistas, dos piscinas y banco frente al mar. Dos puestos de pesca](http://127.0.0.1:4173/?real&offline&barrio=Las%20Almadrabillas&vista=PiscinaClub) | Revisar el encuentro de la zona de patinaje con el carril bici y la entrada desde Ángel Jover. Completar la fachada del varadero | Desde el dique volver a la puerta del Club, pasar entre las dos pistas de pádel y sentarse frente al mar tras las piscinas | 332, 956 |
 | S09 | 2 | Las Velas y desembocadura de la Rambla | [Cascadas de las Velas y plaza de los Pueblos](http://127.0.0.1:4173/?real&offline&barrio=Las%20Almadrabillas&vista=CascadaVelas) | Ajustar pasos y vistas hacia el muelle de Levante desde ambos lados del agua | Llegar desde la Circular y localizar la entrada del puerto | 77, 656 |
 | S10 | 2 | Nicolás Salmerón | [Parque Viejo, plaza de la Marina y fuente de los Peces](http://127.0.0.1:4173/?real&offline&barrio=Casco%20hist%C3%B3rico&vista=PlazaMarina) | Cerrar el paseo de sombra entre ficus, mobiliario y cruces hacia el casco | Ir desde la fuente al acceso de la estación marítima y al Parque Nuevo | -288, 464 |
 | S11 | 2 | Puerto de Almería | [Estación marítima, ferris, tinglado y muelle de Levante](http://127.0.0.1:4173/?real&offline&barrio=Puerto%20de%20Almer%C3%ADa&vista=Maritima) | Dar continuidad al frente de Ribera y los accesos de viajeros | Recorrer el borde permitido del puerto y volver a la parada | -314, 517 |
@@ -227,6 +227,8 @@ El [mapa de trabajo](http://127.0.0.1:4173/docs/capital.html) permite filtrar es
 - [S08 · Dominadas junto al mar en las Almadrabillas](http://127.0.0.1:4173/?real&offline&plan=BarrasMar)
 - [S08 · Pescar en el cantil junto a La Ballena](http://127.0.0.1:4173/?real&offline&plan=PescaBallena)
 - [S08 · Pescar en la punta del Club de Mar](http://127.0.0.1:4173/?real&offline&plan=PescaClub)
+- [S08 · Del varadero a los prismáticos del dique del Club de Mar](http://127.0.0.1:4173/?real&offline&plan=PaseoDique)
+- [S08 · Entre las pistas de pádel y las piscinas del Club de Mar hasta el banco de la orilla](http://127.0.0.1:4173/?real&offline&plan=PaseoPiscinaClub)
 - [N03 · De la calle Granada a la plaza de toros por Vilches](http://127.0.0.1:4173/?real&offline&plan=PaseoVilches)
 - [N03 · De Vilches a San Ildefonso por el portón de la Macarena](http://127.0.0.1:4173/?real&offline&plan=PaseoIldefonso)
 - [N06 · De Cuevas de Almanzora al templete por Mirlo](http://127.0.0.1:4173/?real&offline&plan=PaseoMirlo)

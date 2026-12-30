@@ -5,6 +5,8 @@ import { comerciosNorte } from './comercios-norte.js'
 import { farmaciaQuinientas } from './farmacia-quinientas.js'
 import { bloquesDarrical } from './bloques-darrical.js'
 import { autoescuela } from './autoescuela.js'
+import { paseoPiscinaClub } from './paseo-piscina-club.js'
+import { clubMar } from './paseo-dique.js'
 import { puestosMar } from './puestos-mar.js'
 import { dibujarPesca } from './cana.js'
 import { puertoSur } from './puerto-sur.js'
@@ -295,6 +297,10 @@ export class World {
       if(!city.survey)yield* ponienteLocal(this)
       yield* puertoSur(this)
       yield* puestosMar(this)
+      yield
+      yield* clubMar(this)
+      yield
+      yield* paseoPiscinaClub(this)
       yield* intermodal(this)
       yield* accesosBarcelona(this)
       yield* zapilloBarrio(this)

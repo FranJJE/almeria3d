@@ -61,6 +61,8 @@ import { checkAlondra } from './paseo-alondra.mjs'
 import { checkTaller } from './torculo.mjs'
 import { checkCazard } from './paseo-cazard.mjs'
 import { checkAzcona } from './paseo-azcona.mjs'
+import { checkPiscinaClub } from './paseo-piscina-club.mjs'
+import { checkClub } from './paseo-dique.mjs'
 import { checkPesca } from './pesca.mjs'
 import { checkUvas } from './uvas.mjs'
 import { checkSanidad } from './paseo-sanidad.mjs'
@@ -276,6 +278,8 @@ export function checkDistricts(check,city,world,plan){
   checkResidencial(check,city,plan)
   checkSanidad(check,city,plan)
   checkPesca(check,city,world,plan)
+  checkClub(check,city,world,plan)
+  checkPiscinaClub(check,city,plan)
   checkUvas(check,city,world,plan)
   checkAzcona(check,city,plan)
   checkCazard(check,city,plan)
@@ -603,7 +607,7 @@ export function checkDistricts(check,city,world,plan){
     const sim=new Simulation(city)
     const views=orderedPlaces('districts',sim).flatMap(place=>otherViews(place,city))
       .filter(q=>q.place.corner==='Prismaticos')
-    assert.equal(views.length,city.survey?3:2)
+    assert.equal(views.length,city.survey?4:2)
     for(const {place} of views){
       sim.view=2
       assert.ok(sim.visit(place,false))

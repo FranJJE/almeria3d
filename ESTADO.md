@@ -1,5 +1,17 @@
 # Almería · A tu aire
 
+## Hasta el banco de las piscinas · 30 de diciembre de 2026
+
+El [paseo de 172 m](http://127.0.0.1:4173/?real&offline&plan=PaseoPiscinaClub) cruza la vía de servicio del Club de Mar, pasa [entre las dos pistas de pádel](http://127.0.0.1:4173/?real&offline&barrio=Las%20Almadrabillas&vista=PadelClub) y gira junto al gimnasio hacia la pista de tenis. En el plano real se ven las pistas en lugar de dos edificios altos.
+
+Bordea [la piscina exterior](http://127.0.0.1:4173/?real&offline&barrio=Las%20Almadrabillas&vista=PiscinaClub), busca las sombrillas y sigue hasta el [banco frente al mar](http://127.0.0.1:4173/?real&offline&barrio=Las%20Almadrabillas&vista=BancoClub). Se puede volver a pie por el pórtico y enlazar con el paseo de los pantalanes.
+
+## Del varadero a los prismáticos del Club de Mar · 30 de diciembre de 2026
+
+El [paseo de 352 m](http://127.0.0.1:4173/?real&offline&plan=PaseoDique) rodea el Club de Mar. Pasa bajo el rótulo de la entrada, dobla junto a los ojos de buey y busca los tres mástiles sobre [la terraza entre las palmeras](http://127.0.0.1:4173/?real&offline&barrio=Las%20Almadrabillas&vista=Mastiles). Al otro lado de la vía de servicio se ven las cancelas de los pantalanes.
+
+En el plano real, [los prismáticos del dique](http://127.0.0.1:4173/?real&offline&plan=Las%20Almadrabillas-visor) miran hacia el club a través de los veleros. Al salir del visor se puede seguir a pie al [puesto de pesca](http://127.0.0.1:4173/?real&offline&plan=PescaClub). Los amarres comparten seis mallas que se preparan cuando entran en la vista.
+
 ## Del anticuario de la calle Granada a la casa de las rejas · 30 de diciembre de 2026
 
 El [paseo de 211 m por las dos aceras](http://127.0.0.1:4173/?real&offline&plan=PaseoPalma) une el 61 y la casa amarilla del 56. Pasa por el toldo de La Diligencia, los dos miradores del Bazar Centro y la [gramola del anticuario](http://127.0.0.1:4173/?real&offline&barrio=Centro&vista=Antique). En la esquina con Palma se ven los balcones que doblan hacia la calle lateral.
