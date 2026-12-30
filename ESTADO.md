@@ -1,5 +1,17 @@
 # Almería · A tu aire
 
+## Del callejón de Silencio a las casas de la Macarena · 30 de diciembre de 2026
+
+El [paseo de 100 m](http://127.0.0.1:4173/?real&offline&plan=PaseoSilencio) sale junto a la cancela del 65, deja a un lado la casa blanca y el portón verde y cruza a la acera de enfrente de Acosta. Busca el balcón rojo del 10 y [las macetas del 14](http://127.0.0.1:4173/?real&offline&barrio=Plaza%20de%20Toros&vista=GeraniosAcosta). Al pasar la calle Beata Soledad Torres Acosta aparecen la casa ocre, las dos portadas bajas frente a la [puerta de la Macarena](http://127.0.0.1:4173/?real&offline&barrio=Plaza%20de%20Toros&vista=PortonMercedes) y las celosías sobre las cocheras.
+
+En el plano real, el tramo más estrecho de Silencio mantiene las conexiones de tráfico en ambos sentidos con un carril compartido. Se pueden enlazar a pie las casas de Vilches y el portón de Nuestra Señora de las Mercedes.
+
+## Emilio Berruezo entre Vilches y Calvario · 30 de diciembre de 2026
+
+El [paseo de 147 m por Emilio Berruezo](http://127.0.0.1:4173/?real&offline&plan=PaseoBerruezo) sale del paseo de Vilches por la acera de los pares. Al cruzar Calvario se pueden comparar la casa de las molduras, la blanca y la [roja del 13](http://127.0.0.1:4173/?real&offline&barrio=Plaza%20de%20Toros&vista=RojaBerruezo). En la otra acera, las rejas del 14 y los balcones del 12 dan paso a las dos esquinas de Calvario. La vuelta acaba en el [taller de Arqueros](http://127.0.0.1:4173/?real&offline&barrio=Plaza%20de%20Toros&vista=Souza).
+
+En el plano real se han ajustado el ancho del carril y los cruces de las dos calles laterales para que se pueda caminar entre los portales. La numeración del 13, el 17 y el 27 conserva sus fichas.
+
 ## Hasta el banco de las piscinas · 30 de diciembre de 2026
 
 El [paseo de 172 m](http://127.0.0.1:4173/?real&offline&plan=PaseoPiscinaClub) cruza la vía de servicio del Club de Mar, pasa [entre las dos pistas de pádel](http://127.0.0.1:4173/?real&offline&barrio=Las%20Almadrabillas&vista=PadelClub) y gira junto al gimnasio hacia la pista de tenis. En el plano real se ven las pistas en lugar de dos edificios altos.

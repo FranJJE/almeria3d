@@ -1942,7 +1942,17 @@ export class Simulation {
       }
     }
     c.length=maxLength<c.length?maxLength:damp(c.length,maxLength,6.6,dt)
-    const d=c.length,ex=ax-forward[0]*d,ez=az-forward[1]*d
+    const d=c.length
+    // En calles estrechas, el retroceso mínimo de 31 cm más el
+    // desplazamiento del hombro puede meter el ojo en la pared. Al
+    // ocultarse el personaje, acercar el ojo al eje del cuerpo sin
+    // cambiar el ángulo ni hacer coincidir el objetivo con el ojo.
+    if(d<.69 && !drive && !this.room && !this.rider && !p.onDeck && !p.bench && !(c.roof>.01)){
+      const libre=smooth(.31,.69,d)
+      ax=mix(p.x+forward[0]*d,ax,libre)
+      az=mix(p.z+forward[1]*d,az,libre)
+    }
+    const ex=ax-forward[0]*d,ez=az-forward[1]*d
     let ey=Math.max((this.room?this.room.floor(ex,ez):this.city.stepAt(ex,ez)??this.city.land.height(ex,ez))+.36,ay+d*Math.tan(pitch))
     if(bus && busHit(p,ex,ez,.153))ey=Math.max(ey,p.y+(p.line===1?3.12:3.766))
     if(!this.room){

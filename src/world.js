@@ -96,6 +96,8 @@ import { parqueAndarax } from './parque-andarax.js'
 import { connectVega } from './paseo-vega.js'
 import { connectParks } from './paseo-pajaros.js'
 import { connectRestoy } from './paseo-restoy.js'
+import { paseoSilencio } from './paseo-silencio.js'
+import { paseoBerruezo } from './paseo-berruezo.js'
 import { paseoVilches } from './paseo-vilches.js'
 import { walkingSigns, senalesFeria } from './senales-paseos.js'
 import { dogPark } from './pista-canina.js'
@@ -414,6 +416,10 @@ export class World {
     yield* connectRestoy(city)
     yield
     yield* paseoVilches(this)
+    yield
+    yield* paseoBerruezo(city)
+    yield
+    yield* paseoSilencio(city)
     yield
     // El salón tiene ficha nueva. Darla de alta después de las demás
     // y cerrar aquí la red peatonal común de Ferrocarril y Jaén.
