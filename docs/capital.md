@@ -4,7 +4,7 @@
 
 ## Por dónde continuar
 
-En **La Almedina (H02)**, enlazar San Juan con Clarín y el Mesón Gitano. En **Santiago (H04)** quedan la Unión y Padre Luque. Comprobar la continuidad de las aceras junto a la zona de patinaje en **Las Almadrabillas (S08)**.
+En **La Almedina (H02)**, continuar desde lo alto de Clarín hacia las cuevas del Mesón Gitano. En **Santiago (H04)**, cerrar los huecos de la Unión y Padre Luque. Comprobar la continuidad de las aceras junto a la zona de patinaje en **Las Almadrabillas (S08)**.
 
 ### Peticiones del 30 de diciembre
 
@@ -77,7 +77,7 @@ En **C04** también se puede elegir la [Compañía de María](http://127.0.0.1:4
 | ID | P | Zona | ✓ Visitable | □ Siguiente tramo | Comprobación | X, Z |
 | --- | --- | --- | --- | --- | --- | --- |
 | H01 | 2 | Casco histórico y Plaza Vieja | [Cuatro soportales, entrada al CIP y terraza con vistas a la Alcazaba](http://127.0.0.1:4173/?real&offline&barrio=Centro&vista=PuertaCIP) | Detallar las traseras del Pósito y el enlace desde Juez hacia la calle de la Reina | Subir al mirador, volver por Marín y buscar la salida hacia la calle Real al pasar las Claras | -292, -66 |
-| H02 | 1 | Almedina y Alcazaba | [Baraka, escalinata hasta la Culebra, puertas, jardines y tercer recinto con el patio de armas y las torres del castillo](http://127.0.0.1:4173/?real&offline&barrio=Casco%20hist%C3%B3rico&vista=PuertaCastillo) | Enlazar San Juan con Clarín y la salida hacia el Mesón Gitano. Afinar el encuentro de las murallas con la ladera del barranco de la Hoya | Salir del adarve por la escalera y desandar el patio hasta la Vela. Después bajar a las cuevas | -795, -142 |
+| H02 | 1 | Almedina y Alcazaba | [Baraka, escalinata hasta la Culebra, puertas, jardines y tercer recinto con el patio y las torres del castillo. De San Juan a Clarín por las casas bajas de Chantre](http://127.0.0.1:4173/?real&offline&barrio=Casco%20hist%C3%B3rico&vista=MiradorRojo) | Seguir desde la salida de Clarín por Cruces Bajas hasta el Mesón Gitano. Afinar el encuentro de las murallas con la ladera del barranco de la Hoya | Salir de la iglesia de San Juan, ver las molduras del 39 y el mirador del 44, subir los cuatro tramos de Clarín y desandar la calle | -661, 56 |
 | H03 | 2 | Catedral, Puras y Guitarra | [Plaza de la Catedral, reloj de Nochevieja, claustro y Puras](http://127.0.0.1:4173/?real&offline&barrio=Casco%20hist%C3%B3rico&vista=Episcopal) | Revisar estrechamientos de Eduardo Pérez y enlace con el museo | Rodear la Catedral por ambas fachadas con la cámara a ras de calle | -289, 159 |
 | H04 | 2 | Santiago, Aljibes y las Tiendas | [Jovellanos, estatua de Lennon junto al Torreluz, Azara, Casa Puga, San Pedro, Sagrado Corazón de Jesús y Trajano de Conde Ofalia a Real](http://127.0.0.1:4173/?real&offline&barrio=Centro&vista=Jarapa) | Revisar los locales de la Unión, la continuidad de Padre Luque y las fachadas laterales de Real hacia la Catedral | Ir de la plaza de los Burros a la calle Real, ver los discos de Jarapa y Dial 3 y volver a La Clásica | -14, 214 |
 | H05 | 2 | Virgen del Mar y la Almedina baja | [Santuario, Escuela de Arte y claustro con tórculo de estampación, CAF y Bendicho](http://127.0.0.1:4173/?real&offline&barrio=Centro&vista=Torculo) | Resolver las esquinas de Gravina hasta el eje de la Catedral y los accesos del CAF desde Pintor Díaz Molina | Estampar una lámina desde Pablo Cazard, salir por la Virgen del Mar y recorrer los dos patios por calles distintas | -48, 321 |
@@ -206,6 +206,7 @@ El [mapa de trabajo](http://127.0.0.1:4173/docs/capital.html) permite filtrar es
 - [H01 · Los soportales de la Plaza Vieja y el acceso al CIP](http://127.0.0.1:4173/?real&offline&plan=PaseoSoportales)
 - [H02 · De la tetería de Almanzor a los jardines de la Alcazaba](http://127.0.0.1:4173/?real&offline&plan=PaseoAlmanzor)
 - [H02 · Del arco del castillo cristiano a la Pólvora y el adarve de la Noria](http://127.0.0.1:4173/?real&offline&plan=PaseoCastillo)
+- [H02 · De San Juan al último descansillo de Clarín por las casas de Chantre](http://127.0.0.1:4173/?real&offline&plan=PaseoChantre)
 - [H04 · Sentarse en el banco de Lennon en la plaza de las Flores](http://127.0.0.1:4173/?real&offline&plan=BancoLennon)
 - [H04 · De la plaza de San Pedro al Sagrado Corazón de Jesús](http://127.0.0.1:4173/?real&offline&plan=PaseoEsclavas)
 - [H04 · De la plaza de los Burros a Real entre los discos del Jarapa y Dial 3](http://127.0.0.1:4173/?real&offline&plan=PaseoTrajano)

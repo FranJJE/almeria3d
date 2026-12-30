@@ -103,6 +103,12 @@ export function aceraCentro(e,real){
     return
   }
   if(real && e.road.sebastian)return aceraSebastian(e)
+  if(real && e.road.chantre){
+    e.luzEnFachada=true
+    e.terrazo=0xd2c7af
+    e.pavement=[1.58,1.92]
+    return
+  }
   if(real && e.road.jover){
     // En el paso entre la Reina y la Misericordia los brazos de
     // luz van en la pared y las señales junto al bordillo.

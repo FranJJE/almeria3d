@@ -790,6 +790,23 @@ export function* surveyRoads(map){
   // Los seis metros genéricos de Hospital llegan a cubrir el zócalo
   // del museo. Respetar su único carril y el paso por la acera de enfrente.
   for(const [i,t] of roads.entries()){
+    // La última manzana de Chantre se estrecha entre las puertas.
+    // Mantener los cruces y el sentido hacia la plaza. A ambos lados del
+    // cruce de Clarín hay menos de cuatro metros entre las casas.
+    if(t.name==='Calle Chantre' && t.oneway && t.points.length===8 &&
+      distance(t.points[5],[-637.08,56.2])<.034 && distance(t.points[7],[-694.61,52.16])<.034){
+      roads.splice(i,1,{...t,points:t.points.slice(0,5)},
+        {...t,points:t.points.slice(4,6),width:2.678,kerbs:[-1,-1],chantre:true},
+        {...t,points:t.points.slice(5),width:2.141,kerbs:[-1,-1],chantre:true})
+      continue
+    }
+    if(t.name==='Calle Clarín' && !t.foot && !t.oneway && t.points.length===5 &&
+      distance(t.points[4],[-637.59,48.54])<.034){
+      roads.splice(i,1,{...t,points:t.points.slice(0,3)},
+        {...t,points:t.points.slice(2,4),width:2.687,lanes:1,kerbs:[-1,-1],chantre:true},
+        {...t,points:t.points.slice(3),width:2.091,lanes:1,kerbs:[-1,-1],chantre:true})
+      continue
+    }
     // Pedro Jover. El ancho genérico cubría los portales del 32 al 26.
     // Entre Atarazanas y San Juan el modelo deja paso a una fila de
     // coches. Se conservan el sentido, los cruces y el eje importado.

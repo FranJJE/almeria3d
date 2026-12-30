@@ -61,6 +61,7 @@ import { checkBancoFlores } from './banco-flores.mjs'
 import { checkCanicas } from './canicas.mjs'
 import { checkAlondra } from './paseo-alondra.mjs'
 import { checkTaller } from './torculo.mjs'
+import { checkChantre } from './paseo-chantre.mjs'
 import { checkJover } from './paseo-jover.mjs'
 import { checkTrajano } from './paseo-trajano.mjs'
 import { checkCazard } from './paseo-cazard.mjs'
@@ -291,6 +292,7 @@ export function checkDistricts(check,city,world,plan){
   checkCazard(check,city,plan)
   checkTrajano(check,city,plan)
   checkJover(check,city,plan)
+  checkChantre(check,city,plan)
   checkTaller(check,city,plan)
   checkAlondra(check,city,plan)
   checkCanicas(check,city,plan)

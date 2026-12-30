@@ -1,5 +1,11 @@
 # Almería · A tu aire
 
+## Las dos aceras de Chantre y la escalera de Clarín · 30 de diciembre de 2026
+
+El [paseo de 195 m](http://127.0.0.1:4173/?real&offline&plan=PaseoChantre) se inicia junto a la iglesia de San Juan. Va hacia la plaza de San Antón, cruza junto a la casa del 58 y recorre el último tramo de la calle Chantre en sentido contrario a los coches. En la acera de los impares, [tres molduras blancas](http://127.0.0.1:4173/?real&offline&barrio=Casco%20hist%C3%B3rico&vista=PuertaMostaza) enmarcan la puerta y las ventanas del 39. En los pares sobresale el [mirador rojo del 44](http://127.0.0.1:4173/?real&offline&barrio=Casco%20hist%C3%B3rico&vista=MiradorRojo). A su lado, el [toldo a rayas de Marimar](http://127.0.0.1:4173/?real&offline&barrio=Casco%20hist%C3%B3rico&vista=Marimar) recuerda el supermercado del 42.
+
+Al girar a la izquierda aparecen los cuatro tramos de peldaños de Clarín. Arriba, antes de Cruces Bajas, puedes [ver la escalera entera](http://127.0.0.1:4173/?real&offline&barrio=Casco%20hist%C3%B3rico&vista=CimaClarin) y volver a San Juan. El paseo nuevo usa el plano real.
+
 ## De la farmacia a Defensa por Pedro Jover · 30 de diciembre de 2026
 
 El [paseo de 332 m](http://127.0.0.1:4173/?real&offline&plan=PaseoJover) empieza junto a la farmacia, en la esquina de la calle de la Reina con Pedro Jover, al lado del Hospital Provincial. Pasa bajo la Casa Grande. En la otra acera, los balcones del cuatro y el chaflán rojo dan a la entrada de la calle.
