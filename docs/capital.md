@@ -4,7 +4,7 @@
 
 ## Por dónde continuar
 
-Completar la acera oeste de la Merced y su encuentro con la Carrera del Perú en **Regiones (E03)**. Revisar la Escuela de Arte y el teatro en **Centro (C11)** y el lado sur de 3 de Abril en **Altamira (C06)**.
+Enlazar el lateral del Cervantes con la Escuela de Arte en **Centro (C11)**. Revisar la plaza 3 de Abril hacia Hermanos Pinzón en **Altamira (C06)** y los laterales de Real en **Santiago (H04)**.
 
 ### Peticiones del 30 de diciembre
 
@@ -136,7 +136,7 @@ En **C04** también se puede elegir la [Compañía de María](http://127.0.0.1:4
 | --- | --- | --- | --- | --- | --- | --- |
 | E01 | 1 | Nueva Andalucía y Padre Méndez | [Conservatorio, Montserrat, Cubillas y patios. Azcona desde la parada 72, anexo, parada 55 y bloques de Salvador Rueda hasta la esquina del Roypa](http://127.0.0.1:4173/?real&offline&barrio=Nueva%20Andaluc%C3%ADa&vista=PatioAzcona) | Contrastar los bajos del lado de los impares de Arcipreste de Hita. Continuar por el lado sur de Padre Méndez y revisar los pasos hacia la avenida del Mediterráneo | Salir del autobús 5 en las dos paradas, buscar el arco y las dos cancelas. Bajar por Santiago desde el banco hasta el asador y girar a la terraza | 1428, -28 |
 | E02 | 2 | Nueva Andalucía y San Isidro | [Parque Gloria Fuertes, jardines, juzgados y circuito canino](http://127.0.0.1:4173/?real&offline&barrio=Nueva%20Andaluc%C3%ADa&vista=GloriaFuertes) | Continuar las fachadas hasta la avenida de la Estación y los pasos de la parte baja | Ir de los juegos a la escalinata y volver desde las pasarelas | 1243, 353 |
-| E03 | 1 | Regiones Devastadas | [Mercado, Padre Burló, campanario y boda en San Isidro Labrador, Santiago, antiguo INEM y coche de prácticas en el Parque Infantil de Tráfico](http://127.0.0.1:4173/?real&offline&barrio=Regiones%20Devastadas&vista=BodaBurlo) | Revisar la acera de enfrente de la Merced, el encuentro con la Carrera del Perú, Alta y Baja de la Iglesia, San Isidro y la salida hacia Ronda | Pasar de la torre al atrio y volver al banco. Desde el INEM, ir a la pista y completar los dos stop sin perder el coche aparcado | 1184, -485 |
+| E03 | 1 | Regiones Devastadas | [Mercado, Padre Burló, campanario y boda en San Isidro Labrador, Santiago y coche de prácticas en la pista. Antiguo INEM, bloque del 21 y tres comercios de Carrera del Perú](http://127.0.0.1:4173/?real&offline&barrio=Regiones%20Devastadas&vista=Patios21) | Continuar por Alta y Baja de la Iglesia, San Isidro y la salida hacia Ronda. Revisar la continuidad de las dos aceras de Carrera del Perú hacia la plaza de Regiones | Bajar por los rótulos del 17, cruzar junto al INEM y volver desde Montesinos por el café. Ir a la pista desde la oficina y comprobar los dos stop | 1370, -503 |
 | E04 | 2 | El Diezmo | [Arco, patio de títeres y plaza de los Niños](http://127.0.0.1:4173/?real&offline&barrio=El%20Diezmo&vista=ArcoDiezmo) | Continuar la calle del patio hasta su conexión con San Gabriel y las tiendas | Pasar bajo el arco, salir de la función y alcanzar la plaza | 1684, -518 |
 | E05 | 2 | Los Molinos y Cauce Cantareros | [Indalpizza y la esquina de Olivo, Santa María Magdalena, frutería, bodega, molino y La Abadía en Instinción](http://127.0.0.1:4173/?real&offline&barrio=Los%20Molinos&vista=Indalpizza) | Unir la carretera de Níjar con el molino por Olivo. Seguir desde el pub por Instinción hasta el antiguo cauce y la carretera del Mamí | Llegar desde Los Díaz, girar delante del escaparate y volver sin entrar en el carril de Olivo | 1913, -654 |
 | E06 | 2 | Los Molinos y Chocillas | [La Salle Chocillas, Víctor Hugo y Muñoz Serrano](http://127.0.0.1:4173/?real&offline&barrio=Los%20Molinos&vista=Chocillas) | Enlazar las pistas con la zona de casas y el borde de Huerta Blanco | Seguir el muro exterior y volver por la entrada de la casa | 2154, -1280 |
@@ -238,6 +238,7 @@ El [mapa de trabajo](http://127.0.0.1:4173/docs/capital.html) permite filtrar es
 - [E03 · Dar una vuelta en patinete por el Parque Infantil de Tráfico](http://127.0.0.1:4173/?real&offline&plan=Autoescuela)
 - [E03 · Desde el Parque Infantil de Tráfico hasta el antiguo INEM](http://127.0.0.1:4173/?real&offline&plan=PaseoMerced)
 - [E03 · Conducir el coche del Parque Infantil de Tráfico y practicar las dos paradas](http://127.0.0.1:4173/?real&offline&plan=KartTrafico)
+- [E03 · De La Merced a Montesinos por Nuestra Señora del Mar y la Carrera del Perú](http://127.0.0.1:4173/?real&offline&plan=PaseoPeru)
 - [E05 · Un café bajo el toldo de La Abadía en la calle Instinción](http://127.0.0.1:4173/?real&offline&plan=CafeAbadia)
 - [E05 · Los Molinos, de Los Díaz al rótulo de Indalpizza en el 278](http://127.0.0.1:4173/?real&offline&plan=PaseoIndalpizza)
 - [E08 · Las galerías y los patios de El Puche](http://127.0.0.1:4173/?real&offline&plan=PaseoGalerias)

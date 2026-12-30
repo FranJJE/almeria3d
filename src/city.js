@@ -10,6 +10,7 @@ import { casetaDeParque } from './casetas.js'
 import { surveyedBuilding, addUpperFloors } from './alturas.js'
 import { fillBlocks, finishBlocks } from './manzanas.js'
 import { beachWalk, beachStructures } from './carmen-plan.js'
+import { manzanaMerced } from './manzana-merced.js'
 import { barrioRegiones, approachSpace } from './regiones-casas.js'
 import { generalifePlot } from './generalife-plan.js'
 import { torreParcel } from './torre-plan.js'
@@ -223,6 +224,8 @@ export class City {
     if(this.survey){
       yield [59,'Completando las manzanas…']
       yield* fillBlocks(this,special)
+      manzanaMerced(this)
+      yield
       barrioRegiones(this)
     }
     if(map.source==='local')cultivate(this)

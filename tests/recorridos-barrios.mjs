@@ -35,6 +35,7 @@ import { checkCastillo } from './paseo-castillo.mjs'
 import { checkIldefonso } from './paseo-ildefonso.mjs'
 import { checkRegiones } from './paseo-regiones.mjs'
 import { checkBoda } from './boda-burlo.mjs'
+import { checkPeru } from './paseo-peru.mjs'
 import { checkMerced } from './paseo-merced.mjs'
 import { checkEstadioBus } from './paseo-estadio.mjs'
 import { checkConsultas } from './paseo-consultas.mjs'
@@ -185,6 +186,7 @@ export function checkDistricts(check,city,world,plan){
   checkRegiones(check,city,plan)
   checkBoda(check,city,plan)
   checkMerced(check,city,plan)
+  checkPeru(check,city,plan)
   checkEstadioBus(check,city,plan)
   checkConsultas(check,city,plan)
   checkParkingHospital(check,city,plan)

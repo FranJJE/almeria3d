@@ -1,5 +1,11 @@
 # Almería · A tu aire
 
+## Del 21 de La Merced a la Carrera del Perú · 30 de diciembre de 2026
+
+El [paseo de 160 m](http://127.0.0.1:4173/?real&offline&plan=PaseoPeru) recorre la otra acera de la calle. Frente a los patios de Antonio Gaudí se levantan las terrazas del [bloque del 21](http://127.0.0.1:4173/?real&offline&barrio=Regiones%20Devastadas&vista=Patios21). Los [dos talleres del 17](http://127.0.0.1:4173/?real&offline&barrio=Regiones%20Devastadas&vista=TallerMerced) conservan los rótulos de la foto antigua. Al doblar la esquina se ven otros dos patios [sobre los garajes](http://127.0.0.1:4173/?real&offline&barrio=Regiones%20Devastadas&vista=PortalesDelMar).
+
+El paso junto a la oficina permite volver desde [el antiguo INEM](http://127.0.0.1:4173/?real&offline&barrio=Regiones%20Devastadas&vista=OficinaMerced) al [Parque Infantil de Tráfico](http://127.0.0.1:4173/?real&offline&plan=PaseoMerced). Hacia el sur, busca el toldo de [Café Patri II](http://127.0.0.1:4173/?real&offline&barrio=Regiones%20Devastadas&vista=Patri) y cruza al escaparate de [El 04](http://127.0.0.1:4173/?real&offline&barrio=Regiones%20Devastadas&vista=Auto04). El paseo del plano real termina en [Montesinos](http://127.0.0.1:4173/?real&offline&barrio=Regiones%20Devastadas&vista=Montesinos). El plano aproximado conserva la ruta de la pista a la oficina.
+
 ## Tres canicas al gua en San Luis · 30 de diciembre de 2026
 
 El [cajón de Profesor Mulián](http://127.0.0.1:4173/?real&offline&plan=Canicas) está junto al banco del jardín. En el [plano aproximado](http://127.0.0.1:4173/?local&offline&plan=Canicas) se juega en la plaza de la Libertad. La primera canica sale del centro, la segunda de la izquierda y la tercera de la derecha. Hay que apuntar al hoyo y dar a cada una su fuerza. Si va demasiado deprisa, pasará de largo.
