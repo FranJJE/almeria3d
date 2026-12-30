@@ -1,5 +1,11 @@
 # Almería · A tu aire
 
+## Las doce uvas de la Catedral · 30 de diciembre de 2026
+
+El [plan de Nochevieja](http://127.0.0.1:4173/?real&offline&plan=Uvas) aparece sólo el 31 de diciembre según el calendario de Almería. Funciona sin conexión en ambos planos. Desde la plaza, mira el reloj para iniciar la cuenta atrás. Los cuatro avisos dobles dejan paso a doce campanadas. El botón y el racimo marcan el momento de pulsar. Al acabar, los fuegos y el saludo se adaptan al año entrante.
+
+La escena usa la esfera del campanario. El segundero se carga al jugar por primera vez y los efectos de sonido se sintetizan en el navegador. El paseo queda en pausa y conserva su hora.
+
 ## Del Azcona a la esquina del Roypa · 30 de diciembre de 2026
 
 El [paseo de 485 m](http://127.0.0.1:4173/?real&offline&plan=PaseoAzcona) parte de la parada 72 de Padre Méndez, junto al [arco del instituto](http://127.0.0.1:4173/?real&offline&barrio=Nueva%20Andaluc%C3%ADa&vista=ArcoAzcona). Al doblar la esquina se ven las dos cancelas en la tapia roja de [Policía José Rueda Alcaraz](http://127.0.0.1:4173/?real&offline&barrio=Nueva%20Andaluc%C3%ADa&vista=PatioAzcona). La búsqueda reconoce también Poeta Fernando Herrera, el nombre del plano incluido. Se ha corregido la longitud del ala de aulas que invadía la acera. Las visitas quedan en el exterior.

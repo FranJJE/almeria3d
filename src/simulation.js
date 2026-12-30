@@ -1,3 +1,4 @@
+import { avanzarUvas, comerUva, miraReloj, tomarUvas, vistaUvas } from './uvas.js'
 import { repetir } from './deporte-sala.js'
 import { penaltyStep, startPenalties } from './penaltis.js'
 import { penaltyView } from './camara-penaltis.js'
@@ -314,6 +315,8 @@ export class Simulation {
   get nearbyPuppets(){
     return !!this.city.titeres && juntoAlTeatro(this) && canApproach(this)
   }
+  get uvas(){return this.camera.uvas}
+  get juntoReloj(){return !this.uvas && miraReloj(this) && canApproach(this)}
   get nearbyValve(){
     if(this.city.riegos && canApproach(this))return llaveCercana(this)
   }
@@ -1053,6 +1056,8 @@ export class Simulation {
     else if(this.car.work?.kind==='taxi')taxiKey(this)
   }
   interact(){
+    if(this.uvas)return comerUva(this)
+    if(this.juntoReloj)return tomarUvas(this)
     const plan=this.nearbyPlan
     if(plan)return this.startPlanHere(plan)
     if(this.cometa){
@@ -1185,6 +1190,7 @@ export class Simulation {
     return false
   }
   jump() {
+    if(this.uvas)return
     if(this.roomState?.practica)return this.room.juego.pulsar(this.roomState.practica,this)
     if(this.penalties)return
     if(this.rayuela)return hop(this,1)
@@ -1199,6 +1205,7 @@ export class Simulation {
     if(!this.drive)takeOff(this.walker)
   }
   look(dx,dy){
+    if(this.uvas)return
     if(this.roomState?.practica)return
     if(this.skate || this.rayuela || this.penalties)return
     if(this.voyage)return sailLook(this.voyage,dx,dy)
@@ -1214,6 +1221,7 @@ export class Simulation {
     this.camera.manual=2.3
   }
   changeCamera(){
+    if(this.uvas)return
     if(this.cometa){
       this.cometa.camara=(this.cometa.camara+1)%3
       return
@@ -1538,6 +1546,7 @@ export class Simulation {
       !this.room && this.hour>9 && this.hour<19 && !this.city.hallAt(p.x,p.z))
   }
   update(dt,keys=noInput) {
+    if(this.uvas)return avanzarUvas(this,dt)
     if(this.passenger && keys.brake){
       const step={...keys,brake:false}
       const original=this.passenger.stop
@@ -1707,6 +1716,7 @@ export class Simulation {
     return this.neighbours.view(view,aspect)
   }
   currentView(dt,aspect,height) {
+    if(this.uvas)return vistaUvas(this.city.nochevieja.reloj,this.uvas,aspect,height)
     if(this.skate)return skateView(this,aspect)
     if(this.voyage)return sailView(this,aspect)
     if(this.penalties)return penaltyView(this,aspect,height)

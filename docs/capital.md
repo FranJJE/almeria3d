@@ -6,6 +6,12 @@
 
 Seguir desde la esquina de Mirlo por la calle Alondra y la plaza del Profesor Mulián hacia la iglesia de **San Luis (N06)**. Revisar la otra acera de la Merced en **Regiones (E03)** y el entorno de la Escuela de Arte en **Centro (C11)**.
 
+### Peticiones del 30 de diciembre
+
+- [x] **H03 · Las doce uvas.** El 31 de diciembre, hora de Almería, ve a la [plaza de la Catedral](http://127.0.0.1:4173/?real&offline&plan=Uvas), mira la esfera de la torre y pulsa **Tomar las uvas**. En los dos planos se puede jugar a cualquier hora de ese día.
+- [ ] **S08 · Pesca en Las Almadrabillas.** Situar dos puntos de pesca, uno junto a La Ballena y otro junto al Club de Mar. Revisar la línea de agua, el acceso a pie y el paso por el paseo.
+- [ ] **L04 y L05 · Pesca al este.** Buscar una orilla practicable entre la Universidad y Costacabana. Comprobar el lanzamiento y la recogida con teclado, mando y pantalla táctil.
+
 ### Peticiones del 29 de diciembre
 
 - [x] **S02 y E10 · El Gran Kebab Rachid.** Entra por el [47 de Paterna del Río](http://127.0.0.1:4173/?real&offline&plan=sala-1022) o el [155 de Árbol de la Seda](http://127.0.0.1:4173/?real&offline&plan=sala-1023). En la barra puedes elegir la carne y la salsa, ver cómo llega el pedido y recogerlo al oír el timbre.
@@ -72,7 +78,7 @@ En **C04** también se puede elegir la [Compañía de María](http://127.0.0.1:4
 | --- | --- | --- | --- | --- | --- | --- |
 | H01 | 2 | Casco histórico y Plaza Vieja | [Cuatro soportales, entrada al CIP y terraza con vistas a la Alcazaba](http://127.0.0.1:4173/?real&offline&barrio=Centro&vista=PuertaCIP) | Detallar las traseras del Pósito y el enlace desde Juez hacia la calle de la Reina | Subir al mirador, volver por Marín y buscar la salida hacia la calle Real al pasar las Claras | -292, -66 |
 | H02 | 1 | Almedina y Alcazaba | [Baraka, escalinata hasta la Culebra, puertas, jardines y tercer recinto con el patio de armas y las torres del castillo](http://127.0.0.1:4173/?real&offline&barrio=Casco%20hist%C3%B3rico&vista=PuertaCastillo) | Enlazar San Juan con Clarín y la salida hacia el Mesón Gitano. Afinar el encuentro de las murallas con la ladera del barranco de la Hoya | Salir del adarve por la escalera y desandar el patio hasta la Vela. Después bajar a las cuevas | -795, -142 |
-| H03 | 2 | Catedral, Puras y Guitarra | [Plaza de la Catedral, claustro y Puras](http://127.0.0.1:4173/?real&offline&barrio=Casco%20hist%C3%B3rico&vista=Episcopal) | Revisar estrechamientos de Eduardo Pérez y enlace con el museo | Rodear la Catedral por ambas fachadas con la cámara a ras de calle | -289, 159 |
+| H03 | 2 | Catedral, Puras y Guitarra | [Plaza de la Catedral, reloj de Nochevieja, claustro y Puras](http://127.0.0.1:4173/?real&offline&barrio=Casco%20hist%C3%B3rico&vista=Episcopal) | Revisar estrechamientos de Eduardo Pérez y enlace con el museo | Rodear la Catedral por ambas fachadas con la cámara a ras de calle | -289, 159 |
 | H04 | 1 | Santiago, Aljibes y las Tiendas | [Jovellanos, estatua de Lennon junto al Torreluz, Azara, Casa Puga, San Pedro y Sagrado Corazón de Jesús](http://127.0.0.1:4173/?real&offline&barrio=Centro&vista=Esclavas) | Completar los accesos desde Trajano y los laterales de Real. Revisar los locales de la Unión y la continuidad de Padre Luque | Salir de la plaza de San Pedro y llegar al portal de las Esclavas entre jardineras. Volver por Gabriel Callejón | -66, 147 |
 | H05 | 2 | Virgen del Mar y la Almedina baja | [Santuario, Escuela de Arte, CAF y Bendicho](http://127.0.0.1:4173/?real&offline&barrio=Centro&vista=VirgenMar) | Resolver las esquinas de Gravina hasta el eje de la Catedral | Enlazar los dos patios por calles distintas | -78, 326 |
 | H06 | 1 | Hospital Provincial y La Almedina | [MUREC, hospicio, salazones, plaza Galeno y patio de los Naranjos de Defensa](http://127.0.0.1:4173/?real&offline&barrio=Casco%20hist%C3%B3rico&vista=PortalDefensa) | Perfilar el encuentro entre Pedro Jover y el frente del parque. Continuar el paseo desde el cuartel de la Misericordia hasta el Hospital Provincial | Volver entre naranjos al portón y salir a la acera de General Luque. Llegar a la Puerta de Almería por la acera alta | -740, 168 |

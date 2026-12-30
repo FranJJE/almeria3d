@@ -82,7 +82,7 @@ export function checkActivities(check,city,plan){
     const list=activities(s),here=at(s.player)
     assert.equal(new Set(list.map(a=>a.activity)).size,list.length)
     assert.ok(list.length>=(city.survey?140:90))
-    assert.deepEqual(list.slice(0,5).map(a=>a.activity),['noria','Penaltis','Piano','Ensayo','Churros'])
+    assert.deepEqual(list.filter(a=>a.activity!=='Uvas').slice(0,5).map(a=>a.activity),['noria','Penaltis','Piano','Ensayo','Churros'])
     // Las nuevas llegadas de una sala y las vistas que declaran una
     // acción deben aparecer sin mantener una segunda lista en la prueba.
     for(const [id,room] of city.rooms){

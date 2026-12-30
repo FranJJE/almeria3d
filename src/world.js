@@ -163,7 +163,7 @@ import { Horizon } from './horizon.js'
 import { coastalMesh } from './coast.js'
 import { scrub, riverBanks } from './nature.js'
 import { indexRail, railMesh } from './rail.js'
-import { clockHand, handAngle } from './relojes.js'
+import { clockHand, handAngle, segundero } from './relojes.js'
 
 const SIZE=96
 const key=(x,z)=>x+z*65536
@@ -481,6 +481,7 @@ export class World {
       const m=clockHand(radius,minute,color)
       this.hands.push({mesh:this.renderer.upload(m),x:u,y,z:v,yaw,minute})
     }
+    return {x:u,y,z:v,yaw,r:radius}
   }
   // Pequeños mecanismos del paisaje con una o varias copias articuladas.
   // La simulación proporciona el tiempo, cada cámara reconstruye las poses.
@@ -645,6 +646,7 @@ export class World {
   dispose() {
     this.clearViews()
     // También sirve para un mundo que no se ha terminado de construir.
+    if(this.segundero)this.renderer.free(this.segundero)
     for (const list of [this.background,this.landmarks,this.hands,this.movingParts])for(const obj of list||[])if(obj.mesh)this.renderer.free(obj.mesh)
     this.fair?.dispose()
     this.cars?.dispose()
@@ -927,6 +929,12 @@ export class World {
     if(this.mallasTiteres)dibujarTiteres(this,list,camera)
     if(this.mallasCometa)pintarCometa(this,list,camera)
     if(this.wheel)drawWheel(this.wheel,list,camera)
+    if(camera.uvas){
+      const {x,y,z,yaw,r}=this.city.nochevieja.reloj
+      this.segundero??=this.renderer.upload(segundero(r))
+      const giro=handAngle(camera.uvas.t/60,true)
+      list.push({mesh:this.segundero,model:pose(x,y,z,yaw,0,giro),far:250})
+    }
     for(const h of this.hands)if(len2(h.x-eye[0],h.z-eye[2])<228){
       const theta=handAngle(camera.hour,h.minute)
       list.push({mesh:h.mesh,model:pose(h.x,h.y,h.z,h.yaw,0,theta),far:250})

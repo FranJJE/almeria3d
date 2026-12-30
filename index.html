@@ -173,6 +173,29 @@
           </div>
         </div>
       </div>
+      <div id="nochevieja" role="group" aria-label="Las doce uvas en la Catedral" hidden>
+        <canvas id="polvora" aria-hidden="true" hidden></canvas>
+        <button id="dejarUvas" data-action="salirUvas" aria-label="Volver a la plaza"><span data-icon="back"></span>Salir</button>
+        <div id="relojUvas">
+          <strong>ALMERÍA</strong>
+          <span>Plaza de la Catedral</span>
+          <time></time>
+        </div>
+        <div id="saludoUvas" hidden>
+          <span>PLAZA DE LA CATEDRAL</span>
+          <strong></strong>
+          <span>ALMERÍA</span>
+        </div>
+        <div id="tiraUvas">
+          <div id="fraseUvas" role="status" aria-atomic="true"></div>
+          <div id="racimo" aria-hidden="true"></div>
+          <div id="turnoUvas"></div>
+          <div id="botonesUvas">
+            <button id="uva" data-press data-action="enter"><span></span><strong></strong></button>
+            <button id="otraDocena" data-action="reset" hidden>Repetir</button>
+          </div>
+        </div>
+      </div>
       <div id="damas" role="group" aria-label="Damas en San Luis" hidden>
         <div class="damasTools">
           <button data-action="enter" class="glass" aria-label="Volver a la plaza"><span data-icon="back"></span>Volver<span class="keyCap">F</span><span class="padCap">B</span></button>

@@ -1,3 +1,4 @@
+import { nochevieja } from './uvas.js'
 import { places } from './almeria.js'
 import { galleryEntry,otherViews } from './arrivals.js'
 import { courtPoint } from './baloncesto.js'
@@ -18,7 +19,7 @@ export const categories={
   ride:'Bici, patinete y kart',travel:'Coche y transporte'
 }
 
-const highlights=['noria','Penaltis','Piano','Ensayo','Churros','TrenTuristico','Escalada','CrossFit','Americano','Cantante','Batuta','bici','Monopatin','Tocar','El Zapillo-Travesia',
+const highlights=['Uvas','noria','Penaltis','Piano','Ensayo','Churros','TrenTuristico','Escalada','CrossFit','Americano','Cantante','Batuta','bici','Monopatin','Tocar','El Zapillo-Travesia',
   'Agility-Canela','Maqueta','Metalofono','Palco','patinete','Rayuela','PaseoAlmeria']
 const featured=key=>highlights.includes(key)?highlights.indexOf(key):highlights.length
 const link=(id,vista)=>galleryEntry(new URLSearchParams({lugar:id,vista}))
@@ -320,6 +321,9 @@ export function activities(sim,here=[sim.player.x,sim.player.z]){
     list.push({activity,category,name,description:venue,icon,hint,search,start,p,access:p,
       carAccess,seat,parkWalk,streetWalk,bikeId,dock,continueOnFoot,action:options.action,goal:options.goal,deck:start.id===33})
   }
+  if(city.nochevieja && nochevieja())add('Uvas','games','Tomar las uvas','Plaza de la Catedral','bell',
+    'Mira el reloj de la torre. Deja pasar los cuatro avisos dobles y pulsa una vez por cada campanada.',
+    city.nochevieja,{aliases:'Nochevieja 31 de diciembre año nuevo doce uvas cuartos'})
   if(city.wheel)add('noria','games','Subir a la noria','Recinto Ferial · La Goleta','wheel',
     'Da una vuelta en cabina. Cambia de cámara para ver la ciudad desde arriba.',link(64,'Cabina'),
     {aliases:'visitar feria atracciones taquilla cabina rueda panorámica'})
@@ -385,6 +389,7 @@ export function parkForActivity(item){
 }
 
 export function beginActivity(sim,item,drive=false){
+  if(item.activity==='Uvas' && !nochevieja())return false
   const byCar=drive && parkForActivity(item)
   if(!sim.visit(item.start,byCar))return false
   if(item.goal && Number.isFinite(item.parkWalk?.hour))sim.hour=item.parkWalk.hour
