@@ -4,7 +4,7 @@
 
 ## Por dónde continuar
 
-Medir el peso de los nuevos paseos y los interiores. Continuar por los portales de Ferrocarril entre Jaén y **Tagarete (S05)**, los accesos a Sanidad en **Altamira (C06)** y la mitad este de Santiago en **Nueva Andalucía (E01)**.
+Enlazar el **Museo de Almería (C06)** con Sanidad y el colegio Freinet en Ronda. Continuar por los portales de Santiago, Arcipreste de Hita y el IES Azcona en **Nueva Andalucía (E01)**.
 
 ### Peticiones del 29 de diciembre
 
@@ -91,7 +91,7 @@ En **C04** también se puede elegir la [Compañía de María](http://127.0.0.1:4
 | S02 | 2 | El Zapillo interior | [Las casas de La Guinda, Isla Cristina y Playmar desde el buzón, El Gran Kebab Rachid, Tejar, San Pío X y los bares de Barro a Angelo por Bilbao](http://127.0.0.1:4173/?real&offline&barrio=El%20Zapillo&vista=LaGuinda) | Continuar por Paterna del Río entre Rachid y Villaricos hacia Tagarete | Comprobar el enlace de las dos aceras con Abrucena y el acceso a la plaza desde el este | 1372, 1571 |
 | S03 | 2 | El Zapillo y El Palmeral | [Mercadillo, pasarela de baño y paseo](http://127.0.0.1:4173/?real&offline&barrio=El%20Zapillo&vista=Mercadillo) | Continuar los corredores del mercadillo al Palmeral por la sombra | Ir desde la última fila de puestos hasta la pasarela con la playa a la vista | 1691, 1458 |
 | S04 | 2 | Ciudad Jardín y plaza de España | [Bar Barro en la avenida de Madrid, casas bajas, San Antonio y tres fuentes](http://127.0.0.1:4173/?real&offline&barrio=Ciudad%20Jard%C3%ADn&vista=CasasJardin) | Extender los jardines domésticos y tapias al camino del centro de salud | Salir desde la pérgola y volver entre las casas por una calle lateral | 895, 899 |
-| S05 | 1 | Tagarete y calle Jaén | [Estanco Ciudad Jardín, Travesuras, El Patrón del Sur, Play, taller, tertulia, Moratín, Vagón y bodega de Lima](http://127.0.0.1:4173/?real&offline&barrio=Ciudad%20Jard%C3%ADn&vista=EstancoJaen) | Completar Ferrocarril entre el 65 y el taller del 85 y la parte baja de la avenida de Madrid hasta las Alpujarras | Volver del salón a Travesuras por los pasos de Lima y Jaén y seguir por los impares hacia el taller | 1135, 627 |
+| S05 | 2 | Tagarete y calle Jaén | [Ferrocarril del 65 al 85 y escaleras del 54, Estanco Ciudad Jardín, Travesuras, El Patrón del Sur, Play, plazoleta, Moratín, Vagón y bodega de Lima](http://127.0.0.1:4173/?real&offline&barrio=Ciudad%20Jard%C3%ADn&vista=Residencial) | Completar los bajos del extremo de Ferrocarril junto a la avenida de Madrid y las Alpujarras. Contrastar el rótulo actual del 71 | Volver por el lado sur desde el 85, cruzar junto a las palmeras y salir por Alto de los Leones hacia Nicaragua | 1177, 626 |
 | S06 | 2 | 500 Viviendas | [Matías, farmacia, patios de Darrícal, plaza de la Infancia, peonza y palmeras de Albox](http://127.0.0.1:4173/?real&offline&barrio=Ciudad%20Jard%C3%ADn&vista=PatioDarrical) | Completar los bajos y el arbolado entre la iglesia de San Pablo y Jacinto Benavente | Volver del banco de Albox a San Pablo por Adra y salir hacia la avenida de Cabo de Gata | 1433, 753 |
 | S07 | 2 | San Miguel y Villagarcía | [Balneario, Naveros y Pezzi](http://127.0.0.1:4173/?real&offline&barrio=San%20Miguel&vista=Balneario) | Unir la avenida de Cabo de Gata con la parte trasera del paseo | Cruzar a pie, seguir las fachadas y salir al mar sin chocar con terrazas | 780, 1030 |
 | S08 | 2 | Las Almadrabillas y Cable Inglés | [Cable Inglés, vagón cisterna, memorial, parque, estanque y calistenia junto al mar](http://127.0.0.1:4173/?real&offline&barrio=Las%20Almadrabillas&vista=BarrasMar) | Unir la puerta del parque con Ángel Jover y el acceso de la piscina exterior. Revisar la zona de patinaje al otro lado de la entrada desde la avenida | Desde la parada 94, cruzar el vial del aparcamiento y subir a la barra. Volver por el lado de la piscina | 498, 976 |
@@ -206,6 +206,7 @@ El [mapa de trabajo](http://127.0.0.1:4173/docs/capital.html) permite filtrar es
 - [S02 · Pedir un kebab en Paterna del Río, 47](http://127.0.0.1:4173/?real&offline&plan=KebabRachid)
 - [S02 · Del buzón de la plaza del Zapillo a Playmar por La Guinda e Isla Cristina](http://127.0.0.1:4173/?real&offline&plan=PaseoIsla)
 - [S05 · Del taller del Tagarete a la bodega de Lima](http://127.0.0.1:4173/?real&offline&plan=PaseoTagarete)
+- [S05 · Por Ferrocarril del 65 al 54, con un desvío al taller del 85](http://127.0.0.1:4173/?real&offline&plan=PaseoResidencial)
 - [S06 · Entre los patios de las 500 Viviendas y la plaza de la Infancia](http://127.0.0.1:4173/?real&offline&plan=PaseoInfancia)
 - [S08 · Del vagón cisterna a la entrada del Cable Inglés](http://127.0.0.1:4173/?real&offline&plan=PaseoCisterna)
 - [S08 · Desde la parada de Terraza Almadrabillas al parque de calistenia](http://127.0.0.1:4173/?real&offline&plan=PaseoBarras)

@@ -1,5 +1,11 @@
 # Almería · A tu aire
 
+## Las escaleras del 54 de Ferrocarril · 30 de diciembre de 2026
+
+El [paseo de 195 m](http://127.0.0.1:4173/?real&offline&plan=PaseoResidencial) continúa desde el portal de Travesuras. Pasa por el 67, el 69 y [la esquina del supermercado](http://127.0.0.1:4173/?real&offline&barrio=Ciudad%20Jard%C3%ADn&vista=ArbolFerrocarril), cruza Moratín y vuelve frente a la plazoleta del Tagarete. Se puede seguir por el 83 hasta [el taller del 85](http://127.0.0.1:4173/?real&offline&plan=PaseoTagarete).
+
+En la acera de los pares se recuperan [los tres cuerpos de ladrillo](http://127.0.0.1:4173/?real&offline&barrio=Ciudad%20Jard%C3%ADn&vista=Residencial) que faltaban en el plano real, con cuatro portales, celosías en las escaleras y barandillas en el zócalo. Se puede [subir al descansillo del 54](http://127.0.0.1:4173/?real&offline&barrio=Ciudad%20Jard%C3%ADn&vista=Ferrocarril54). El 71 conserva el rótulo histórico de El Árbol que traía el mapa. El plano aproximado mantiene su recorrido por el Tagarete.
+
 ## Del autobús a las pescaderías de la plaza · 30 de diciembre de 2026
 
 El [paseo de Orberá](http://127.0.0.1:4173/?real&offline&plan=PaseoOrbera) empieza en la parada 419, junto al edificio Concordia. Recorre 396 m por la Compañía de María y San Leonardo, cruza frente al Teatro Apolo y entra al Mercado Central por la [rampa de García Alix](http://127.0.0.1:4173/?real&offline&barrio=Centro&vista=Alix). Atraviesa la nave hasta Juan Leal y busca [la flecha azul](http://127.0.0.1:4173/?real&offline&barrio=Centro&vista=Pescaderias) a la izquierda de la escalinata.

@@ -142,6 +142,7 @@ import { paseoBares } from './paseo-bares.js'
 import { paseoJulio } from './paseo-julio.js'
 import { paseoMarbe } from './paseo-marbe.js'
 import { paseoIndalpizza } from './paseo-indalpizza.js'
+import { paseoResidencial } from './paseo-residencial.js'
 import { paseoOrbera } from './paseo-orbera.js'
 import { paseoRueda } from './paseo-rueda.js'
 import { paseoIsla } from './paseo-isla.js'
@@ -411,6 +412,7 @@ export class World {
     yield* paseoIsla(city)
     yield* paseoRueda(city)
     yield* paseoOrbera(city)
+    yield* paseoResidencial(city)
     yield
     yield [78,'Marcando los aparcamientos…']
     yield* addBays(city)
