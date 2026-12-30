@@ -4,7 +4,7 @@
 
 ## Por dónde continuar
 
-Desde la Rambla llegar al **Mercado Central (C04)** por la Compañía de María, San Leonardo y Orberá. Retomar el frente del Museo en **Altamira (C06)** y la calle Ferrocarril en **Tagarete (S05)**.
+Medir el peso de los nuevos paseos y los interiores. Continuar por los portales de Ferrocarril entre Jaén y **Tagarete (S05)**, los accesos a Sanidad en **Altamira (C06)** y la mitad este de Santiago en **Nueva Andalucía (E01)**.
 
 ### Peticiones del 29 de diciembre
 
@@ -55,7 +55,7 @@ Arranca `npm start` y abre el mapa de trabajo o los enlaces de las tablas. Para 
 | C01 | 2 | Santa Rita y Alcalde Muñoz | [San Sebastián, Santa Rita, confitería, Policía Nacional y paseo al quiosco del 18 de Julio](http://127.0.0.1:4173/?real&offline&barrio=Centro&vista=PoliciaJulio) | Completar los bajos entre San Leonardo y la calle Amapola. Repasar los portales hasta San Sebastián | Ir de la confitería al quiosco del 18 de Julio con una parada en la comisaría | 471, -285 |
 | C02 | 2 | Santa Rita y Carreros | [Biblioteca José María Artero](http://127.0.0.1:4173/?real&offline&barrio=Altamira&vista=Artero) | Dar continuidad a las placetas de Amistad y Carreros y a las bocacalles | Volver a la biblioteca desde Carreros sin cruzar un portal | 433, -180 |
 | C03 | 1 | Centro Paseo y Purchena | [Dos homenajes en el Paseo, quioscos Plaza y de Toñi, Neuroeducamos, Refugios, Purchena y calle Granada por el Bonillo, Hotel Sevilla y La Cúpula](http://127.0.0.1:4173/?real&offline&barrio=Centro&vista=Eloy) | Continuar las dos aceras del 41 de Granada hacia Vilches | Subir desde Purchena y volver por la acera de los pares hasta Barea | 24, 9 |
-| C04 | 1 | Centro, Mercado y Orberá | [Compañía de María, nave del Mercado, Apolo, EMMA y Diputación](http://127.0.0.1:4173/?real&offline&barrio=Centro&vista=CompaniaMaria) | Completar San Leonardo y los laterales del mercado hacia las paradas | Salir por la otra puerta y volver desde la marquesina | 262, 16 |
+| C04 | 2 | Centro, Mercado y Orberá | [De la Rambla a las pescaderías por la Compañía de María, San Leonardo y García Alix, nave del Mercado, Apolo, EMMA y Diputación](http://127.0.0.1:4173/?real&offline&barrio=Centro&vista=Pescaderias) | Revisar el frente de San Leonardo hacia el ambulatorio, los pares de Orberá y la conexión con la parada de Purchena | Enlazar los accesos del Apolo, el portal del colegio, los dos lados de la plaza y las paradas del entorno | 121, -16 |
 | C05 | 2 | Centro, Reyes Católicos y la Rambla | [Rueda López del Indalo a Reyes por Mini Bar y el portal del Colegio, Méndez Núñez, San Nicolás, Casa Sindical y quioscos Del Águila y Fernández](http://127.0.0.1:4173/?real&offline&barrio=Centro&vista=MiniBar) | Enlazar los impares con Casa Langle y el 51 del Paseo. Revisar el lado de Almericentro entre Fantasía Italiana y Casa Sevilla | Pasar de una acera a otra por Reyes Católicos, volver por Marqués de Comillas y salir hacia la Rambla | 198, 252 |
 | C06 | 1 | Altamira y carretera de Ronda | [Museo, Los Pacos, pasaje comercial, parada 32, las dos aceras de Gregorio Marañón y La Churrería en la plaza 3 de Abril](http://127.0.0.1:4173/?real&offline&barrio=Altamira&vista=PlazaAbril) | Revisar el frente de Ronda junto al museo y completar los bajos de la plaza hacia el sur y Hermanos Pinzón | Bajar del autobús y volver desde las dársenas por el lado del arbolado hasta la cancela del 35 | 665, 312 |
 | C07 | 1 | Altamira y Belén | [Concordia, La Salle, fuentes de Belén, El Brasero de Juan, Medrano, Naranjito con balanza y el cruce de Canga Argüelles](http://127.0.0.1:4173/?real&offline&barrio=Altamira&vista=Naranjito) | Continuar por Canga Argüelles hacia Padre Juan Aguilar y la Rambla. Revisar la acera del edificio Alazán y los enlaces con Doctor Ferrán y Hermanos Pinzón | Salir del 35, pasar junto al portal 20 de Canga Argüelles, pesar los tres pedidos en Naranjito y volver desde el 40 de Altamira | 609, 3 |
@@ -169,6 +169,9 @@ El [mapa de trabajo](http://127.0.0.1:4173/docs/capital.html) permite filtrar es
 - [C03 · Un sobre de cromos en el mostrador del quiosco Plaza](http://127.0.0.1:4173/?real&offline&plan=CromosPlaza)
 - [C03 · Dos pintadas de homenaje, del Paseo a San Francisco de Asís por Castelar](http://127.0.0.1:4173/?real&offline&plan=PaseoPintadas)
 - [C04 · Compañía de María en Lugares de interés](http://127.0.0.1:4173/?real&offline&lugar=79)
+- [C04 · De la parada 419 a Juan Leal por Orberá, García Alix y el Mercado Central](http://127.0.0.1:4173/?real&offline&plan=PaseoOrbera)
+- [C04 · Por las escaleras del semisótano hasta los siete mostradores de pescado](http://127.0.0.1:4173/?real&offline&plan=sala-1024)
+- [C04 · Haz una compra de tres productos, empezando en el 34 por la gamba roja](http://127.0.0.1:4173/?real&offline&plan=CompraPlaza)
 - [C05 · Por Méndez Núñez hasta la escalinata de la Casa Sindical](http://127.0.0.1:4173/?real&offline&plan=PaseoMendez)
 - [C05 · Del quiosco del Águila a Fernández por la acera del Celia Viñas](http://127.0.0.1:4173/?real&offline&plan=PaseoPrensa)
 - [C05 · Desde el Indalo del Celia Viñas por los impares de Rueda López a Reyes Católicos](http://127.0.0.1:4173/?real&offline&plan=PaseoRueda)

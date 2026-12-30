@@ -1,5 +1,13 @@
 # Almería · A tu aire
 
+## Del autobús a las pescaderías de la plaza · 30 de diciembre de 2026
+
+El [paseo de Orberá](http://127.0.0.1:4173/?real&offline&plan=PaseoOrbera) empieza en la parada 419, junto al edificio Concordia. Recorre 396 m por la Compañía de María y San Leonardo, cruza frente al Teatro Apolo y entra al Mercado Central por la [rampa de García Alix](http://127.0.0.1:4173/?real&offline&barrio=Centro&vista=Alix). Atraviesa la nave hasta Juan Leal y busca [la flecha azul](http://127.0.0.1:4173/?real&offline&barrio=Centro&vista=Pescaderias) a la izquierda de la escalinata.
+
+Se puede [bajar al semisótano](http://127.0.0.1:4173/?real&offline&plan=sala-1024) y empezar la compra en cualquiera de los siete mostradores. Al pedir, la cámara se acerca a la bandeja y el aviso te indica el siguiente número. El [atajo al puesto 34](http://127.0.0.1:4173/?real&offline&plan=CompraPlaza) empieza con gamba roja. Continúa por el pulpo del 26 y las sardinas del 16. Al tercer producto suena el timbre. Se puede hacer otra vuelta o salir a la calle.
+
+Es una actividad libre en el plano real. Los puestos se cargan al entrar y cada visita comienza sin pedidos. Los recorridos de la nave, las rampas y la terraza siguen disponibles.
+
 ## Del Indalo a Reyes por Rueda López · 30 de diciembre de 2026
 
 Un [paseo de 144 m](http://127.0.0.1:4173/?real&offline&plan=PaseoRueda) une el Indalo del Celia Viñas con Reyes Católicos. Bordea el quiosco Fernández y cruza Javier Sanz. Desde Flowers y AeMe se ven Redoble y el [Mini Bar](http://127.0.0.1:4173/?real&offline&barrio=Centro&vista=MiniBar), con sus mesas altas junto a la fachada. En el [19](http://127.0.0.1:4173/?real&offline&barrio=Centro&vista=SanCristobal19), el arco del portal queda entre los zapatos de Patricia Villanueva y las lámparas de Edison.

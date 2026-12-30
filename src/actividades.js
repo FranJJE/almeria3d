@@ -69,6 +69,8 @@ const rooms={
   1021:['Entrar en Marbe','Pasa por la recepción de Costa de la Luz y busca el aula a la izquierda del mural.','door'],
   1022:['Entrar en El Gran Kebab Rachid','Pasa bajo el toldo de Paterna del Río y acércate a la barra del fondo.','cafe'],
   1023:['Entrar en El Gran Kebab Rachid 2','Busca la puerta con la corona en el 155 de Árbol de la Seda.','cafe'],
+  1024:['Bajar a las pescaderías','Entra en la plaza por Juan Leal y baja al semisótano.','door'],
+  CompraPlaza:['Hacer la compra en la plaza','Pide en el 34. Busca los otros dos productos por el número del puesto.','store'],
   KebabRachid:['Pedir un kebab en El Zapillo','Elige la carne y después la salsa. Muévete a un lado u otro de la barra y recoge el pedido al oír el timbre.','cafe'],
   KebabVega:['Pedir un kebab en la Vega de Acá','Primero elige pollo o ternera. Después pide yogur a la izquierda o picante a la derecha y recoge la bandeja.','cafe'],
   AulaMarbe:['La clase de inglés de Marbe','Pasa entre las mesas y compara la hora del reloj con la pizarra.','door'],
