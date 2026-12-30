@@ -1,5 +1,11 @@
 # Almería · A tu aire
 
+## Ida y vuelta por Canga Argüelles · 30 de diciembre de 2026
+
+El [paseo de 209 m](http://127.0.0.1:4173/?real&offline&plan=PaseoCanga) empieza bajo las galerías del [Alazán](http://127.0.0.1:4173/?real&offline&barrio=Altamira&vista=Alazan). Desde el vado se distingue el letrero de Nácar. Al llegar a [Tristán](http://127.0.0.1:4173/?real&offline&barrio=Altamira&vista=TristanCanga) se cruza Padre Juan Aguilar y se baja entre los miradores hacia Viajes Frahemar. La vuelta pasa por el chaflán del 10 y termina junto a los dos rótulos del [Café Preston](http://127.0.0.1:4173/?real&offline&barrio=Altamira&vista=Preston).
+
+En el plano real se puede seguir a pie hasta el Mesón, la frutería y el paseo central de la Rambla por Santos Zárate. El buscador distingue la esquina de la peluquería en el 9 del rótulo de Profesor López Neyra. El plano aproximado conserva los paseos anteriores de Altamira.
+
 ## Del escaparate de los dados a las dársenas · 30 de diciembre de 2026
 
 El [paseo de 156 m](http://127.0.0.1:4173/?real&offline&plan=PaseoPinzon) arranca en el 14 de Hermanos Pinzón. En la plaza 3 de Abril se puede pasar entre [Podozen](http://127.0.0.1:4173/?real&offline&barrio=Altamira&vista=Podozen) y [Trejo](http://127.0.0.1:4173/?real&offline&barrio=Altamira&vista=Trejo), descansar en la terraza de La Churrería o seguir las [dos galerías](http://127.0.0.1:4173/?real&offline&barrio=Altamira&vista=GaleriaAbril) hasta el 37 de la avenida de la Estación.
