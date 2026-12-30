@@ -4,7 +4,7 @@
 
 ## Por dónde continuar
 
-Enlazar el lateral del Cervantes con la Escuela de Arte en **Centro (C11)**. Revisar la plaza 3 de Abril hacia Hermanos Pinzón en **Altamira (C06)** y los laterales de Real en **Santiago (H04)**.
+Probar una actividad en el claustro de **Virgen del Mar (H05)** y continuar en **Altamira (C06 y C07)** por el lado sur de la plaza 3 de Abril, Hermanos Pinzón y Canga Argüelles. Seguir los laterales de Real en **Santiago (H04)**.
 
 ### Peticiones del 30 de diciembre
 
@@ -68,7 +68,7 @@ Arranca `npm start` y abre el mapa de trabajo o los enlaces de las tablas. Para 
 | C08 | 2 | Oliveros y Villaespesa | [Fanzine y las dos aceras de Artés de Arcos junto al Vicario, biblioteca, Nuevos Ministerios, Lubrín, Santa Teresa, fuente y juegos](http://127.0.0.1:4173/?real&offline&barrio=Oliveros&vista=Fanzine) | Unir Canónigo Molina Alonso con la Rambla por la acera de los portales. Continuar por Doctor Aráez Pacheco hacia Jesús Durbán Remón y completar los bajos de la Torre Quevedo | Salir de la parada 293, pasar por el escaparate de discos y regresar por el número 8. Rodear los juegos de Villaespesa y seguir hacia las jacarandas | 441, 363 |
 | C09 | 2 | Oliveros y estaciones | [Estación histórica, dársenas, Espacio 2, porche del Preventorio, plaza Carlos Cano y llegada a Barcelona](http://127.0.0.1:4173/?real&offline&barrio=Oliveros&vista=Darsenas) | Seguir desde la entrada del museo por Jardín de Medina y el paso de la calle interior hasta Montserrat | Entrar desde la parada de Ronda y volver desde las salas por la rampa hasta el banco del jardín | 784, 507 |
 | C10 | 2 | Rambla baja y plaza Circular | [Doña Pakyta, Telamones y plaza Circular](http://127.0.0.1:4173/?real&offline&barrio=Oliveros&vista=Pakyta) | Revisar pasos, bancos y sombra entre General Tamayo y la plaza | Pasar ante el porche y llegar al mirador sin pisar la rotonda | 70, 516 |
-| C11 | 1 | Centro sur y teatro | [Cervantes, estrellas, La Clásica, Casino, plaza de los Burros, quiosco y terraza del Colón](http://127.0.0.1:4173/?real&offline&barrio=Centro&vista=LaClasica) | Enlazar el lateral del Cervantes con Pablo Cazard y la Escuela de Arte. Revisar la continuidad entre Gerona y Martínez Campos | Salir del pub hacia Trajano y comprobar la llegada por las dos aceras a Conde Ofalia | 24, 299 |
+| C11 | 1 | Centro sur y teatro | [Cervantes, estrellas, La Clásica, Casino, plaza de los Burros, quiosco, Colón, fuente, Conde Ofalia 30 y paso desde el Círculo a Pablo Cazard](http://127.0.0.1:4173/?real&offline&barrio=Centro&vista=FuenteBurros) | Seguir desde la esquina de la plaza por Martínez Campos y Gerona hasta General Tamayo. Revisar la fachada sur de la plaza | Rodear la fuente, seguir las estrellas hasta la cartelera y entrar en el claustro sin salir a la calzada. Volver por el lado de La Clásica | 7, 298 |
 
 En **C04** también se puede elegir la [Compañía de María](http://127.0.0.1:4173/?real&offline&lugar=79) en Lugares de interés. Compara la fachada desde Orberá y el [portón](http://127.0.0.1:4173/?real&offline&lugar=79&vista=PuertaCompania). Más al oeste sigue abierta la [nave del Mercado](http://127.0.0.1:4173/?real&offline&barrio=Centro&vista=NaveMercado).
 
@@ -197,6 +197,7 @@ El [mapa de trabajo](http://127.0.0.1:4173/docs/capital.html) permite filtrar es
 - [C11 · De Poeta Villaespesa al quiosco de la plaza de los Burros](http://127.0.0.1:4173/?real&offline&plan=PaseoBurros)
 - [C11 · Churros en la terraza del Colón, en Marqués de Heredia](http://127.0.0.1:4173/?real&offline&plan=Centro-ChurrosColon)
 - [C11 · De Trajano a La Clásica por las terrazas de la plaza de los Burros](http://127.0.0.1:4173/?real&offline&plan=PaseoClasica)
+- [C11 · Del Círculo a la cartelera de Pablo Cazard por las estrellas](http://127.0.0.1:4173/?real&offline&plan=PaseoCazard)
 - [H01 · Los soportales de la Plaza Vieja y el acceso al CIP](http://127.0.0.1:4173/?real&offline&plan=PaseoSoportales)
 - [H02 · De la tetería de Almanzor a los jardines de la Alcazaba](http://127.0.0.1:4173/?real&offline&plan=PaseoAlmanzor)
 - [H02 · Del arco del castillo cristiano a la Pólvora y el adarve de la Noria](http://127.0.0.1:4173/?real&offline&plan=PaseoCastillo)

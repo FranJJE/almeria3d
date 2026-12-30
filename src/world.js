@@ -151,6 +151,7 @@ import { paseoAzcona } from './paseo-azcona.js'
 import { paseoSanidad } from './paseo-sanidad.js'
 import { paseoResidencial } from './paseo-residencial.js'
 import { paseoOrbera } from './paseo-orbera.js'
+import { paseoCazard } from './paseo-cazard.js'
 import { paseoRueda } from './paseo-rueda.js'
 import { paseoIsla } from './paseo-isla.js'
 import { paseoRachid } from './paseo-rachid.js'
@@ -418,6 +419,8 @@ export class World {
     yield* paseoRachid(city)
     yield* paseoHomenajes(city)
     yield* paseoIsla(city)
+    yield* paseoCazard(this)
+    yield
     yield* paseoRueda(city)
     yield* paseoOrbera(city)
     yield* paseoResidencial(city)

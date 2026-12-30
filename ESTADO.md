@@ -1,5 +1,11 @@
 # Almería · A tu aire
 
+## Del Círculo Mercantil a Pablo Cazard · 30 de diciembre de 2026
+
+En el plano real, el [paseo de 130 m](http://127.0.0.1:4173/?real&offline&plan=PaseoCazard) sale del Círculo Mercantil, dobla por la puerta del Cervantes y sigue la fila de estrellas junto al teatro hasta la [cartelera de Pablo Cazard](http://127.0.0.1:4173/?real&offline&barrio=Centro&vista=CartelesCervantes). Frente al teatro se puede continuar por el [claustro de Santo Domingo](http://127.0.0.1:4173/?real&offline&plan=PaseoClaustro).
+
+El giro del fondo de Villaespesa permite desviarse al [30 de Conde Ofalia](http://127.0.0.1:4173/?real&offline&barrio=Centro&vista=Ofalia30). La [fuente cónica](http://127.0.0.1:4173/?real&offline&barrio=Centro&vista=FuenteBurros) se puede rodear entre el arranque de las terrazas y el Paseo de la Fama. El plano sencillo mantiene los paseos cortos a La Clásica y al quiosco.
+
 ## Del 21 de La Merced a la Carrera del Perú · 30 de diciembre de 2026
 
 El [paseo de 160 m](http://127.0.0.1:4173/?real&offline&plan=PaseoPeru) recorre la otra acera de la calle. Frente a los patios de Antonio Gaudí se levantan las terrazas del [bloque del 21](http://127.0.0.1:4173/?real&offline&barrio=Regiones%20Devastadas&vista=Patios21). Los [dos talleres del 17](http://127.0.0.1:4173/?real&offline&barrio=Regiones%20Devastadas&vista=TallerMerced) conservan los rótulos de la foto antigua. Al doblar la esquina se ven otros dos patios [sobre los garajes](http://127.0.0.1:4173/?real&offline&barrio=Regiones%20Devastadas&vista=PortalesDelMar).
