@@ -15,6 +15,7 @@ import { playPiano, silencePiano } from './teclado.js'
 import { conduct } from './batuta.js'
 import { playGuitar } from './cuerdas.js'
 import { weigh } from './balanza.js'
+import { accionPesca } from './pesca.js'
 import { accionUvas } from './uvas.js'
 import { accionDamas } from './damas.js'
 import { soltarCometa } from './cometa.js'
@@ -181,7 +182,7 @@ document.addEventListener('keydown',e=>{
 byId('choices').onclick=e=>{if(e.target===e.currentTarget)action('resume')}
 let lastScroll=0
 const input=new Input({act:action,look:(x,y)=>{pace.wake();sim?.look(x,y)},unlock:()=>sound.unlock(),
-  playing:()=>!panel && (sim?.uvas?'uvas':sim?.roomState?.practica?sim.room.juego.modo:sim?.penalties?'penaltis':sim?.damas?'damas':sim?.cometa?'cometa':sim?.weighing?'balanza':sim?.agility?'agility':sim?.music?'bars':
+  playing:()=>!panel && (sim?.pesca?'pesca':sim?.uvas?'uvas':sim?.roomState?.practica?sim.room.juego.modo:sim?.penalties?'penaltis':sim?.damas?'damas':sim?.cometa?'cometa':sim?.weighing?'balanza':sim?.agility?'agility':sim?.music?'bars':
     sim?.roomState?.playing && (sim.roomState.conductor?'batuta':sim.roomState.piano?'piano':'guitar')),
   active:()=>!!sim && !busy && !panel,drive:()=>!panel && (sim?.drive||!!sim?.rider),
   menu:()=>!busy && panel && panel!=='air'?byId(panel):null,device:kind=>hud.device(kind),scroll:(x,y,zoom)=>{
@@ -636,6 +637,7 @@ function action(name,direct=false){
     return
   }
   if(!panel && sim.penalties?.phase==='finished' && name==='view' && input.padMode)name='photo'
+  if(!panel && sim.pesca && accionPesca(sim,name)){hud.update(0,true);return}
   if(!panel && sim.uvas && accionUvas(sim,name)){hud.update(0,true);return}
   if(!panel && sim.damas && accionDamas(sim,name)){hud.update(0);return}
   if(!panel && (weigh(sim.weighing,name)||conduct(sim,name)||playPiano(sim,name)||playGuitar(sim,name)||playBars(sim,name))){hud.update(0);return}

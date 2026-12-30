@@ -79,6 +79,10 @@ verify('El plan de la capital cubre los barrios y enlaza cada acceso en su posic
           assert.ok(ruta.start.quickDrive && s.drive && !s.room,f.id)
           assert.ok(Math.hypot(s.car.x-x,s.car.z-z)<.01,f.id)
           assert.ok(Math.cos(s.car.yaw-yaw)>.999,f.id)
+        }else if(key.startsWith('Pesca')){
+          const puesto=s.juntoPesca
+          assert.ok(puesto && ruta.start.corner===key,f.id)
+          assert.ok(s.interact() && s.pesca?.puesto===puesto,f.id)
         }else if(key==='KartTrafico'){
           assert.ok(ruta.start.kart && s.kart?.lane?.practica,f.id)
           assert.deepEqual(s.kart.lane.points[0],city.parqueTrafico.vuelta.points[0])

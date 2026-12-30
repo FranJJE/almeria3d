@@ -5,6 +5,8 @@ import { comerciosNorte } from './comercios-norte.js'
 import { farmaciaQuinientas } from './farmacia-quinientas.js'
 import { bloquesDarrical } from './bloques-darrical.js'
 import { autoescuela } from './autoescuela.js'
+import { puestosMar } from './puestos-mar.js'
+import { dibujarPesca } from './cana.js'
 import { puertoSur } from './puerto-sur.js'
 import { intermodal } from './intermodal.js'
 import { zapilloBarrio } from './zapillo-barrio.js'
@@ -282,6 +284,7 @@ export class World {
       yield* poniente(this)
       if(!city.survey)yield* ponienteLocal(this)
       yield* puertoSur(this)
+      yield* puestosMar(this)
       yield* intermodal(this)
       yield* accesosBarcelona(this)
       yield* zapilloBarrio(this)
@@ -646,6 +649,7 @@ export class World {
   dispose() {
     this.clearViews()
     // También sirve para un mundo que no se ha terminado de construir.
+    if(this.equipoPesca)for(const m of this.equipoPesca.values())this.renderer.free(m)
     if(this.segundero)this.renderer.free(this.segundero)
     for (const list of [this.background,this.landmarks,this.hands,this.movingParts])for(const obj of list||[])if(obj.mesh)this.renderer.free(obj.mesh)
     this.fair?.dispose()
@@ -929,6 +933,7 @@ export class World {
     if(this.mallasTiteres)dibujarTiteres(this,list,camera)
     if(this.mallasCometa)pintarCometa(this,list,camera)
     if(this.wheel)drawWheel(this.wheel,list,camera)
+    dibujarPesca(this,list,camera)
     if(camera.uvas){
       const {x,y,z,yaw,r}=this.city.nochevieja.reloj
       this.segundero??=this.renderer.upload(segundero(r))

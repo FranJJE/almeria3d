@@ -208,6 +208,17 @@ En la [galería del parque y del puerto](docs/galeria.html#parque) puedes elegir
 
 ### Del Cable Inglés a las estaciones
 
+#### ¿Picará algo?
+
+Busca la caja azul y la caña junto a [La Ballena](https://almeria3d.es/?real&offline&plan=PescaBallena), en la [punta del Club de Mar](https://almeria3d.es/?real&offline&plan=PescaClub) o en la [playa entre la Universidad y Costacabana](https://almeria3d.es/?real&offline&plan=PescaCosta). Puedes elegir los tres puestos en **Qué hacer → Mar y playa**. Para mirar la escultura de cerca, entra en [La Ballena de Las Almadrabillas](https://almeria3d.es/?real&offline&barrio=Las%20Almadrabillas&vista=BallenaMar).
+
+1. Pulsa **F**, **A** en el mando o el botón de la pantalla para coger la caña. Usa el mismo botón para jugar. La barra indica la fuerza. Lanza al pasar la marca por la franja dorada.
+2. La boya puede dar un par de toques. Espera a que se hunda y pulsa cuando veas **¡Ha picado!**.
+3. Recoge a tirones. Pulsa una vez cada vez que el indicador esté en verde. Deja que afloje si se pone rojo. Si tardas demasiado, el pez se suelta.
+4. Mira la especie y la medida. Pulsa para devolverlo al agua y repite para preparar otro lance. **Retroceso**, **B** o **Salir** guardan la caña.
+
+#### El cargadero y la estación
+
 - [Recorre las vías](https://almeria3d.es/?real&offline&plan=lugar-1) durante 530 m hasta el mirador. Si prefieres [llegar en coche](https://almeria3d.es/?real&offline&lugar=33&coche), baja, sigue el GPS hasta la cancela y usa **Subir al mirador**. Para salir vuelve a la entrada. Desde el extremo puedes [mirar hacia la ciudad](https://almeria3d.es/?real&offline&lugar=33&vista=TierraCable).
 - [Asómate al memorial](https://almeria3d.es/?real&offline&lugar=33&vista=ExplanadaCable). A ras de suelo, el [paseo de las Almadrabillas](https://almeria3d.es/?real&offline&plan=PaseoAlmadrabillas) bordea el Monumento a la Tolerancia y sigue hasta la cala. Son 100 m en el plano incluido.
 - [Pasea del andén histórico a las taquillas](https://almeria3d.es/?real&offline&plan=PaseoEstaciones). Rodea la estación, busca el reloj en la vidriera y cruza por la plaza hacia los autobuses. Son 171 m. La [galería](docs/galeria.html#ferrocarril) permite también volver a la fachada iluminada, entrar al vestíbulo o acercarse a la maqueta.

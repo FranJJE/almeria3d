@@ -271,6 +271,23 @@ export class Sound {
         break
       case 'power':
         this.hit(888,.116,.173);this.hit(1397,.092,.218,false,'sine',1,.065);break
+      case 'lance':
+        this.hit(1132,.067,.356,true,'sine',.51)
+        break
+      case 'carrete':
+        for(let i=0;i<5;i++)this.hit(1675+i*125,.097*value,.043,true,'sine',1,i*.043)
+        break
+      case 'picada':
+      case 'chapuzon':{
+        const fuerza=name==='picada'?1:value
+        this.hit(539,.21*fuerza,.564,true)
+        for(let i=0;i<4;i++)this.hit(173+i*97,.101*fuerza,.171,false,'sine',2.45,i*.048)
+        break
+      }
+      case 'captura':
+        this.hit(770,.083,.167,false,'sine',1.375)
+        this.hit(1293,.052,.364,false,'sine',1.036,.144)
+        break
       case 'cuarto':
       case 'campanada':{
         // Golpes de dos campanas pequeñas y un bronce de resonancia larga.

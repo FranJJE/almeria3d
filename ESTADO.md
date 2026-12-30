@@ -1,5 +1,11 @@
 # Almería · A tu aire
 
+## Tres cañas junto al mar · 30 de diciembre de 2026
+
+En **Qué hacer → Mar y playa** se puede pescar junto a [La Ballena](http://127.0.0.1:4173/?real&offline&plan=PescaBallena), en el [Club de Mar](http://127.0.0.1:4173/?real&offline&plan=PescaClub) y en la [orilla de la Universidad hacia Costacabana](http://127.0.0.1:4173/?real&offline&plan=PescaCosta). Los puestos tienen acceso a pie en ambos planos. La [escultura](http://127.0.0.1:4173/?real&offline&barrio=Las%20Almadrabillas&vista=BallenaMar) también tiene visita propia. Desde el paseo se ve la horquilla con la caña. Al escoger el coche, el GPS conserva el último tramo a pie.
+
+Elige la fuerza, espera a que se hunda el flotador y recoge a tirones. El mejor lance permite encontrar otras especies. El medidor avisa cuando hay que aflojar. Se pueden sacar sargos, herreras, doradas y lubinas, medirlos y devolverlos al agua. El recuento y la mejor longitud se conservan hasta dejar la caña. Las piezas móviles se cargan al acercarse y se reutilizan en los tres puestos.
+
 ## Las doce uvas de la Catedral · 30 de diciembre de 2026
 
 El [plan de Nochevieja](http://127.0.0.1:4173/?real&offline&plan=Uvas) aparece sólo el 31 de diciembre según el calendario de Almería. Funciona sin conexión en ambos planos. Desde la plaza, mira el reloj para iniciar la cuenta atrás. Los cuatro avisos dobles dejan paso a doce campanadas. El botón y el racimo marcan el momento de pulsar. Al acabar, los fuegos y el saludo se adaptan al año entrante.

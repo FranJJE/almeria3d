@@ -1762,7 +1762,61 @@ body.skating #available,body.skating #touch .actions,body.skating #touch .pedals
   #batuta [data-action=beat] {grid-column:1/-1;grid-row:1;width:100%;display:flex;gap:14px;min-height:44px}
 }
 
-/* El peso justo. Dejar libres los platillos entre el pedido y las frutas. */
+/* Caña en primera persona. El centro queda libre para seguir la boya. */
+body.pesca:not(.panelOpen) #hud {opacity:1;visibility:visible}
+body.pesca #hud>:not(#pesca,.utilities,#byline),body.pesca .utilities>:not(#audio,#pauseBtn),
+body.pesca #available,body.pesca #toast {display:none!important}
+#pesca {
+  position:absolute;inset:0;text-align:center;isolation:isolate;
+  background:linear-gradient(180deg,#0016287a,#00162800 24% 70%,#00162896);
+  --noche:#07233b;--sol:#ffdc76;--menta:#65edbf;--aviso:#ff9477;
+}
+#dejarPesca,#sitioPesca,#puestoPesca {
+  position:absolute;color:white;border:1px solid #d5faff38;background:#031c31e8;border-radius:16px;
+  box-shadow:0 6px 24px #05192935
+}
+#dejarPesca {left:var(--edge);top:var(--edge);min-height:42px;padding:0 13px;border-radius:12px}
+#sitioPesca,#puestoPesca {left:50%;transform:translateX(-50%)}
+#sitioPesca {top:var(--edge);padding:10px 22px;max-width:49%;font-size:clamp(14px,1.9vh,18px)}
+#cuentaPesca {margin-top:3px;color:var(--sol);font-size:.88em;font-weight:650;font-variant-numeric:tabular-nums}
+#puestoPesca {
+  bottom:calc(var(--edge) + 1.7em);width:min(410px,94%);padding:13px 15px 14px;
+  font-size:clamp(14px,1.75vh,17px);--boton:var(--sol)
+}
+#puestoPesca[data-estado=bien] {--boton:var(--menta)}
+#puestoPesca[data-estado=rojo] {--boton:var(--aviso)}
+#puestoPesca[data-estado=espera] {--boton:#bcd3de}
+#puestoPesca[data-estado=picada] {border-color:var(--sol);background:#12354ff7}
+#tituloPesca {font-size:1.41em;font-weight:820;letter-spacing:-.03em;color:var(--boton)}
+#pistaPesca {margin:4px 0 0;line-height:1.27;color:#f1f8ff;text-wrap:balance}
+#medidorPesca {
+  height:14px;position:relative;margin:15px 9px 5px;border-radius:6px;box-shadow:0 0 0 2px var(--noche),0 0 0 3px #ffffff42;
+  background:linear-gradient(to right,#526f84 calc(var(--sitio) - 13.9%),var(--sol) 0 calc(var(--sitio) + 13.9%),#526f84 0)
+}
+#medidorPesca i {
+  position:absolute;top:-5px;bottom:-5px;left:var(--valor);width:6px;background:white;
+  box-shadow:0 0 0 2px var(--noche),0 1px 5px #0009;border-radius:3px;transform:translateX(-50%)
+}
+#medidorPesca[data-fase=tira] {background:linear-gradient(to right,var(--menta) var(--sitio),#fa785e 0)}
+#medidorPesca[data-fase=picada] {background:linear-gradient(to right,var(--sol) var(--valor),#466277 0)}
+#pescar {
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  border-radius:11px;width:100%;min-height:47px;font-size:1.14em;margin-top:13px;color:var(--noche);
+  background:var(--boton);transition:none;touch-action:manipulation
+}
+#pescar:active {filter:brightness(.85)}
+#teclaPesca:not(:empty) {padding:2px 6px;background:var(--noche);font-weight:bold;font-size:.81em;border-radius:5px;color:white}
+@media (max-width:600px) {
+  #sitioPesca {top:calc(var(--edge) + 49px);padding:7px 13px;max-width:92%;width:max-content}
+  #puestoPesca {padding:10px 11px 11px}
+}
+@media (max-height:490px) {
+  #sitioPesca {top:var(--edge);font-size:12px;max-width:55%;padding:5px 10px}
+  #puestoPesca {width:min(93%,510px);bottom:calc(var(--edge) + 12px);padding:8px 158px 8px 12px;font-size:13px;min-height:76px}
+  #tituloPesca {font-size:1.17em}
+  #medidorPesca {margin:10px 6px 4px;height:9px}
+  #pescar {position:absolute;width:136px;right:9px;top:50%;margin:0;transform:translateY(-50%)}
+}
 /* Retransmisión de Nochevieja sobre el reloj de la torre. */
 body.uvas:not(.panelOpen) #hud {opacity:1;visibility:visible}
 body.uvas #hud>:not(#nochevieja,.utilities),body.uvas .utilities>:not(#audio,#pauseBtn),
