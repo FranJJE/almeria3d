@@ -275,29 +275,71 @@ test('Al estrellarse sobre dos ruedas el jugador cae, se levanta y puede seguir'
 // Ángulo entre el morro y la trayectoria, positivo hacia la derecha.
 const morro=c=>Math.hypot(c.speed,c.chassis.side)<1?0:Math.atan2(-c.chassis.side,c.speed)
 
-test('El derrape se queda en un ángulo, sigue al volante y nunca acaba en trompo',()=>{
-  for(const speed of [9,14,20,28,36])for(const lado of [-1,1]){
-    // Freno de mano mantenido: se cruza sin pasar de unos setenta grados.
+test('El acelerador sostiene el derrape en la curva sin acabar en trompo',()=>{
+  for(const speed of [10,14,20,28,36])for(const lado of [-1,1]){
+    // Freno de mano mantenido: se cruza sin pasar de unos setenta y cinco grados.
     const s=escena({speed})
     for(let i=0;i<150;i++){
       s.tick(1/60,0,{right:lado,run:true})
-      assert.ok(Math.abs(morro(s.car))<1.3,speed+' '+morro(s.car))
+      assert.ok(Math.abs(morro(s.car))<1.32,speed+' '+morro(s.car))
     }
-    // Un toque y gas: el ángulo se sostiene mientras dura el volante.
+    // Un toque y gas: el coche sigue de lado mientras se pise a fondo.
     const g=escena({speed})
-    g.tick(.4,1,{right:lado,run:true})
-    g.tick(.6,1,{right:lado})
-    for(let i=0;i<60;i++){
+    g.tick(.35,1,{right:lado,run:true})
+    g.tick(.5,1,{right:lado})
+    const rumbo=g.car.yaw
+    for(let i=0;i<90;i++){
       g.tick(1/60,1,{right:lado})
       const a=morro(g.car)*lado
-      assert.ok(a>.4 && a<.8,speed+' '+a)
+      assert.ok(a>.65 && a<1.15,speed+' '+a)
     }
-    // Al soltarlo se endereza en menos de un segundo y conserva el impulso.
-    const antes=g.car.speed
-    g.tick(.9,1)
+    assert.ok((g.car.yaw-rumbo)*lado>.4)
+    // Al soltar el volante se cierra poco a poco, no de golpe.
+    const antes=morro(g.car)*lado
+    let previo=antes
+    for(let i=0;i<100;i++){
+      g.tick(1/60,1)
+      const a=morro(g.car)*lado
+      assert.ok(previo-a<.045,speed+' '+(previo-a))
+      previo=a
+      if(i===17)assert.ok(a>antes*.6,speed+' '+a)
+    }
+    g.tick(.4,1)
     assert.ok(!g.car.chassis.deriva && Math.abs(morro(g.car))<.03,speed+' '+morro(g.car))
-    assert.ok(Math.abs(g.car.chassis.yawRate)<.1 && g.car.speed>antes)
+    assert.ok(Math.abs(g.car.chassis.yawRate)<.1)
   }
+})
+
+test('Los toques de acelerador gradúan cuánto se cruza el coche',()=>{
+  const medir=gas=>{
+    const s=escena({speed:18})
+    s.tick(.35,1,{right:1,run:true})
+    s.tick(.65,1,{right:1})
+    let suma=0
+    for(let i=0;i<120;i++){
+      s.tick(1/60,gas(i),{right:1})
+      if(i>=60)suma+=morro(s.car)/60
+    }
+    return {s,media:suma}
+  }
+  const fondo=medir(()=>1),toques=medir(i=>i%30<15?1:0),levantado=medir(()=>0)
+  assert.ok(fondo.media>.85 && toques.media<fondo.media-.12 && toques.media>.5,fondo.media+' '+toques.media)
+  assert.ok(toques.s.car.chassis.deriva)
+  // Sin gas las ruedas vuelven a agarrar aunque se mantenga el volante.
+  assert.ok(levantado.media<.35 && !levantado.s.car.chassis.deriva,levantado.media)
+  // Si se pisa de nuevo antes de que agarre, la zaga se vuelve a abrir.
+  const {s}=medir(i=>i<30?0:1)
+  assert.ok(morro(s.car)>.8,morro(s.car))
+})
+
+test('Otro toque de freno de mano enlaza el derrape hacia el lado contrario',()=>{
+  const s=escena({speed:20})
+  s.tick(.4,1,{right:1,run:true})
+  s.tick(.6,1,{right:1})
+  assert.ok(morro(s.car)>.7)
+  s.tick(.4,1,{right:-1,run:true})
+  s.tick(.6,1,{right:-1})
+  assert.ok(morro(s.car)<-.6,morro(s.car))
 })
 
 test('Contravolantear corta el derrape sin lanzar el coche hacia el otro lado',()=>{
@@ -306,7 +348,7 @@ test('Contravolantear corta el derrape sin lanzar el coche hacia el otro lado',(
     s.tick(.7,0,{right:1,run:true})
     assert.ok(morro(s.car)>.6)
     let otro=0
-    for(let i=0;i<48;i++){
+    for(let i=0;i<84;i++){
       s.tick(1/60,1,{right:-1})
       otro=Math.min(otro,morro(s.car))
     }
@@ -320,11 +362,11 @@ test('El freno de mano marcha atrás para recto o da la vuelta según el volante
   cerca(recto.car.yaw,0,1e-6)
   assert.ok(recto.car.speed>-5)
   const vuelta=escena({speed:-9})
-  vuelta.tick(.9,0,{run:true,right:1})
-  vuelta.tick(.8,1)
+  vuelta.tick(.8,0,{run:true,right:1})
+  vuelta.tick(1.2,1)
   // Sigue avanzando hacia el sur, ahora con el morro por delante.
   assert.ok(vuelta.car.speed>4 && Math.abs(morro(vuelta.car))<.1)
-  assert.ok(vuelta.car.z>4)
+  assert.ok(vuelta.car.z>4 && Math.cos(vuelta.car.yaw)<-.5,String(vuelta.car.yaw))
 })
 
 test('Tras un choque se recupera el control al pedir volante o gas',()=>{

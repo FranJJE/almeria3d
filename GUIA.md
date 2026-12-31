@@ -691,7 +691,7 @@ Abre [el garaje](https://almeria3d.es/?garaje) o pulsa **I** durante el juego. E
 
 ### Derrapar con el coche
 
-En marcha, gira y da un toque al freno de mano con **Mayús**, **LB** en el mando o el botón **Mano**. Para alargar el derrape, mantén el volante hacia la curva y acelera. Para terminarlo, suelta el volante o gira hacia el otro lado. El coche se endereza solo. Con el freno de mano mantenido se cruza más y pierde velocidad, lo que sirve para dar media vuelta.
+En marcha, gira y da un toque al freno de mano con **Mayús**, **LB** en el mando o el botón **Mano**. Mantén el acelerador a fondo y el volante hacia la curva para tomarla de lado. Da toques al acelerador para cerrar o abrir el derrape. Para salir, suelta el volante o el acelerador y el coche se enderezará poco a poco. Si giras hacia el otro lado, saldrás antes. Con otro toque de freno de mano puedes enlazar una curva con la siguiente. Si lo mantienes pulsado, el coche se cruza más y pierde velocidad, lo que sirve para dar media vuelta.
 
 ## En bicicleta
 

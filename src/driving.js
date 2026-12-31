@@ -32,8 +32,7 @@ export function carCollision(city,x,z,yaw,traffic,body){
 // Six overlapping ranges. Engine speed depends on wheel speed in the
 // selected gear, including when coasting. Hysteresis prevents hunting.
 const ratios=[.29,.471,.646,.818,.985,1.165]
-function gearbox(c,s,gas,top,dt){
-  const v=Math.abs(c.speed)
+function gearbox(c,s,gas,top,dt,v=Math.abs(c.speed)){
   s.shift=Math.max(0,s.shift-dt)
   if(c.speed<-.04)c.gear=-1
   else if(c.gear<1 || v<.4)c.gear=1
@@ -239,10 +238,11 @@ function skid(sim,c,s,b,grip,brake,dt){
   s.derrape=Math.abs(s.side)<.4 && Math.abs(s.yawRate)<.3?0:Math.max(0,s.derrape-dt)
 }
 
-// Derrape asistido. Los neumáticos deciden la trayectoria y el volante
-// pide un ángulo entre el morro y esa trayectoria. El coche lo busca y se
-// queda ahí: no trompea aunque se mantenga el freno de mano. Al soltar el
-// volante, o al contravolantear, se endereza y vuelve a agarrar.
+// Derrape asistido. El freno de mano lo empieza y el acelerador lo lleva.
+// Con gas las ruedas traseras patinan y la zaga se abre hacia donde pide el
+// volante. Al levantar el pie vuelven a agarrar y el coche se cierra poco a
+// poco, de modo que dando toques al gas se elige cuánto se cruza. El ángulo
+// tiene un tope: no trompea aunque se mantenga pisado.
 function drift(sim,c,s,b,model,input,brake,hand,grip,dt){
   const gas=hand?0:input.forward,top=model?.max??45
   const a=-b.front,r=b.rear,base=a+r
@@ -252,27 +252,32 @@ function drift(sim,c,s,b,model,input,brake,hand,grip,dt){
   const sn=Math.sin(nose),cs=Math.cos(nose)
   const stopping=brake || gas*c.speed<0
   if(hand && Math.abs(input.right)>.2)s.lado=Math.sign(input.right)
-  else if(!s.lado || Math.abs(nose)>.25)s.lado=Math.sign(nose) || s.lado
-  const into=input.right*s.lado
-  const reach=hand?mix(1.19,.74,smooth(13,32,v)):stopping?.06:.12+.5*Math.max(0,gas)
-  const wanted=input.right*(into>0?reach:.3)
+  else if(!s.lado)s.lado=Math.sign(nose)
+  const into=input.right*s.lado,pisado=stopping || !s.sostiene?0:Math.max(0,input.forward)
+  s.patina=damp(s.patina,pisado,pisado>s.patina?8:3.4,dt)
+  if(hand)s.angulo=damp(s.angulo,s.sostiene?input.right*mix(1.22,.86,smooth(13,32,v)):0,9,dt)
+  else{
+    const goal=into>0?s.lado*Math.sqrt(into)*s.patina*mix(.96,.68,smooth(16,34,v)):0
+    const opening=goal*s.lado>s.angulo*s.lado
+    s.angulo=damp(s.angulo,goal,opening?4.2:stopping || !s.sostiene?4:into<0?2.1-1.9*into:2.1,dt)
+  }
 
   const capacity=gravity*lateralGrip(grip,v)
   const front=capacity*r/base,back=capacity*a/base
   const reaction=Math.max(1.65,v)
   // El seno vale igual hacia delante que marcha atrás.
   const frontSide=tyre(Math.asin(Math.sin(c.steer+nose))-a*s.yawRate/reaction,94,front*(stopping?.7:1))
-  const rearSide=tyre(Math.asin(sn)+r*s.yawRate/reaction,109,back)*(hand?.72:1)
+  const rearSide=tyre(Math.asin(sn)+r*s.yawRate/reaction,38,back)*(hand?.72:1)
   const thrust=stopping?0:gas>0?gas*(model?.accel??7.93)*(1-.36*v/top):gas*4.21
   const push=clamp(thrust,-back,back)-gravity*Math.sin(c.pitch)
   const side=(frontSide+rearSide)*smooth(0,4,v)
   const slope=-gravity*Math.sin(c.roll)
   // De lado se pierde velocidad, pero sólo parte de la que rasparía la
-  // goma. Con gas a fondo un deportivo sostiene el derrape.
+  // goma. Con gas a fondo un deportivo mantiene la marcha.
   const drag=(stopping?.96*grip*gravity:hand?.37*grip*gravity:.235)+.018*v+.00217*v*v
-  const along=push*cs-slope*sn-.42*Math.abs(side*sn)
-  const across=push*sn+(side+slope)*Math.max(.55,Math.abs(cs))
-  const bend=clamp(across/Math.max(3,v),-2.4,2.4)
+  const along=push*cs-slope*sn-.36*Math.abs(side*sn)
+  const across=push*sn+(side+slope)*Math.max(.7,Math.abs(cs))
+  const bend=clamp(across/Math.max(3,v),-1.9,1.9)
   v=Math.max(0,v+along*dt-Math.min(v,drag*dt))
 
   // Marcha atrás, el volante lanza el morro hasta mirar hacia delante.
@@ -280,7 +285,7 @@ function drift(sim,c,s,b,model,input,brake,hand,grip,dt){
   let turn
   if(backwards && !hand)turn=bend+4*angle(Math.PI-Math.abs(nose))*Math.sign(nose)
   else if(backwards)turn=Math.abs(input.right)>.2?-Math.sign(input.right)*2.7:bend
-  else turn=bend+(hand?3.6:4.4)*(wanted-nose)
+  else turn=bend+(hand?3.9:4.6)*(s.angulo-nose)
   s.yawRate=damp(s.yawRate,clamp(turn,-2.8,2.8)*smooth(0,2.6,v),hand?9.5:12,dt)
   if((hand || stopping) && v<.45)v=s.yawRate=0
 
@@ -294,9 +299,11 @@ function drift(sim,c,s,b,model,input,brake,hand,grip,dt){
   }
   c.slide=damp(c.slide,v*(hand?.45+.55*Math.abs(sn):Math.abs(sn)),11,dt)
   // Al cruzar la trayectoria los neumáticos ya ruedan rectos. Terminar ahí
-  // evita que un contravolante largo lance el coche hacia el otro lado.
-  const straight=after*s.lado<0 || Math.abs(after)<.09 && Math.abs(wanted)<=.12
-  if(v<.8 || !hand && (straight || Math.abs(after)>2.9))s.deriva=false
+  // evita que un contravolante largo lance el coche hacia el otro lado. Si
+  // el freno de mano acaba de pedir el lado contrario, falta por llegar.
+  const straight=s.angulo*s.lado<.09 && after*s.lado<.07
+  // Un golpe que lo endereza también corta el derrape.
+  if(v<.8 || hit && !s.side || !hand && (straight || Math.abs(after)>2.9))s.deriva=false
   return side
 }
 
@@ -321,13 +328,17 @@ export function driveCar(sim,dt,input){
   if(hand && !brake)c.brake=false
   if(hand && !(s.derrape>0) && speed>2.2 && !s.deriva){
     s.deriva=true
-    s.lado=0
+    // Marcha atrás el morro da la vuelta entera y sale derecho.
+    s.sostiene=old>0
+    s.lado=s.angulo=s.patina=0
   }
   // Tras un golpe, quien pide volante o gas recupera el control en cuanto
   // pasa la sacudida, en lugar de esperar a que el coche se pare.
   if(s.derrape>0 && s.derrape<.72 && c.speed>2.2 && (input.right || gas>0)){
-    s.derrape=s.lado=0
+    s.derrape=s.lado=s.patina=0
+    s.angulo=Math.atan2(-s.side,c.speed)
     s.deriva=true
+    s.sostiene=false
   }
   c.speed=parkingSpeed(sim.city.land.carPark,c,beltLimit(sim.city.tunnel,next,dt),dt)
   // El tope del volante es el giro que admiten los neumáticos a esa
@@ -358,7 +369,8 @@ export function driveCar(sim,dt,input){
     const lateral=drift(sim,c,s,b,model,input,brake,hand,grip,dt)
     if(locked && c.wheels)c.wheels.set(locked,2)
     marcar(sim,c,s,b)
-    gearbox(c,s,hand?0:gas,model?.max??45,dt)
+    // De lado, las ruedas motrices giran al ritmo de toda la velocidad.
+    gearbox(c,s,hand?0:gas,model?.max??45,dt,len2(c.speed,s.side))
     fitChassis(c,sim.city,dt,(c.speed-old)/dt,lateral)
     if(sim.exitRequested && Math.abs(c.speed)<.15)sim.exitVehicle()
     return

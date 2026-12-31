@@ -1683,7 +1683,7 @@ export class Simulation {
       const speed=Math.abs(this.car.speed)
       const rate=this.view===2?24:clamp(speed*.93,3,11)
       // En pleno derrape, mirar en parte hacia donde se desliza el coche.
-      const slip=this.view!==2 && this.car.chassis?.deriva && speed>1?clamp(angle(this.car.travel-this.car.yaw),-1.2,1.2)*.55:0
+      const slip=this.view!==2 && this.car.chassis?.deriva && speed>1?clamp(angle(this.car.travel-this.car.yaw),-1.2,1.2)*.72:0
       this.camera.yaw=turn(this.camera.yaw,this.car.yaw+slip,rate,dt)
       const target=this.car.bus?(this.view===2?.272:.227):.203
       this.camera.pitch=damp(this.camera.pitch,target,2.32,dt)
