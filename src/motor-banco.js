@@ -5,8 +5,11 @@ export const piezas={
   aire:[0,48004,1],
   silbido:[48004,28804,9000],
   descarga:[76808,15124,0],
-  aleteo:[91932,11044,0]
+  aleteo:[91932,11044,0],
+  claxon:[102976,31203,0]
 }
+// Tramo del claxon que se repite, en segundos.
+export const claxon=[0.635000,1.289979]
 // Amplitud de cada medio orden del cigüeñal, en diezmilésimas, a cada
 // régimen en rpm. Las fases, en partes de 512, valen para todos.
 export const timbres={

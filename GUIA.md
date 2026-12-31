@@ -695,7 +695,11 @@ En marcha, gira y da un toque al freno de mano con **Mayús**, **LB** en el mand
 
 Mientras derrapas con el acelerador pisado, las ruedas traseras patinan, el motor sube hasta el corte y los neumáticos echan humo. Al principio son dos hilos. La goma se va calentando y en unos cinco segundos se convierte en una nube, que se queda flotando y se la lleva la brisa. Si sueltas el acelerador deja de salir, y si enlazas otra curva enseguida vuelve con fuerza porque las ruedas siguen calientes. En arena, césped o tierra las ruedas no humean.
 
-El motor del coupé deportivo toma su timbre de la grabación de un Toyota Supra turbo. Pisa a fondo y espera a que cargue el turbo: el silbido sube con las vueltas. Al levantar el pie o cambiar de marcha se oye la válvula de descarga, más fuerte cuanta más presión llevaba. Desde dentro del coche llega más apagado. Los demás modelos del garaje conservan su sonido sintético.
+El motor del coupé deportivo toma su timbre de la grabación de un Toyota Supra turbo. Pisa a fondo y espera a que cargue el turbo: el silbido sube con las vueltas. Al levantar el pie o cambiar de marcha se oye la válvula de descarga, más fuerte cuanta más presión llevaba. Desde dentro del coche llega más apagado. Los demás modelos del garaje conservan su motor sintético.
+
+El claxon es una grabación y lo comparten todos los coches, también el taxi. Un toque a **B** da un pitido corto y, si la mantienes, suena hasta que la sueltas. Con el mando es la cruceta hacia abajo.
+
+Los conductores del tráfico llevan el mismo claxon. Pitan si les cierras el paso sin motivo, si te cruzas y tienen que frenar en seco o si les das un golpe. Esperan sin protestar cuando el semáforo está en rojo, tienes a alguien delante o llevas puestas las luces de emergencia.
 
 ## En bicicleta
 

@@ -61,7 +61,7 @@ test('El banco del motor ocupa poco y cada pieza sigue a la anterior',()=>{
     assert.ok(cima>.25 && cima<=1,clave+' '+cima)
   }
   assert.equal(fin,banco.length)
-  assert.ok(banco.length<120e3)
+  assert.ok(banco.length<150e3)
 })
 
 test('Cada régimen suena a seis cilindros, sin gorgoteo y sin chasquido al repetirse',()=>{

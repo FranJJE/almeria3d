@@ -7,6 +7,7 @@ import { Announcements } from './announcements.js'
 import { BowSound } from './arcos.js'
 import { PianoSound } from './martillos.js'
 import { GuitarSound } from './pulsacion.js'
+import { Claxon, ClaxonesTrafico } from './claxon.js'
 import { MotorGrabado } from './motor.js'
 import { chimes } from './repique.js'
 
@@ -60,6 +61,8 @@ export class Sound {
     this.guitar=new GuitarSound(ctx,master)
     this.piano=new PianoSound(ctx,master)
     this.motor=new MotorGrabado(ctx,master)
+    this.claxon=new Claxon(ctx,master)
+    this.ajenos=new ClaxonesTrafico(ctx,master)
     compressor.threshold.value=-16;compressor.ratio.value=5
     const noise=this.noise=ctx.createBuffer(1,ctx.sampleRate*3,ctx.sampleRate)
     const data=noise.getChannelData(0),r=random(3819)
@@ -111,7 +114,7 @@ export class Sound {
   mute(value) {
     this.enabled=!value
     if(this.enabled)this.unlock()
-    else {this.voice.stop(true);this.guitar?.silence();this.piano?.silence();this.quartet?.silence()}
+    else {this.claxon?.soltar();this.ajenos?.soltar();this.voice.stop(true);this.guitar?.silence();this.piano?.silence();this.quartet?.silence()}
     this.volume()
   }
   volume() {
@@ -131,7 +134,7 @@ export class Sound {
   }
   togglePause(pause){
     this.paused=pause
-    if(pause){this.voice.stop(true);this.guitar?.silence();this.piano?.silence();this.quartet?.silence()}
+    if(pause){this.claxon?.soltar();this.ajenos?.soltar();this.voice.stop(true);this.guitar?.silence();this.piano?.silence();this.quartet?.silence()}
     this.volume()
   }
   hit(freq,level,duration,noise=false,type='sine',drop=1,delay=0){
@@ -332,6 +335,8 @@ export class Sound {
         }
         break
       case 'horn':
+        // En los coches es una grabación y suena hasta que se suelta.
+        if(this.coche && this.enabled && !this.paused && this.claxon.pulsar(this.motor.buffers.claxon))break
         this.hit(361,.21,.65,false,'sawtooth',.99);this.hit(455,.157,.63,false,'triangle'); break
       case 'door':
         this.hit(785,.51,.21,true);this.hit(168,.53,.27,false,'sine',.26,.034);break
@@ -437,18 +442,25 @@ export class Sound {
     const limite=patina*smooth(.84,.96,c.rev)
     set(this.golpeteo.gain,limite*.085)
     set(this.vaiven.gain,limite*46)
-    // El motor del coupé sale de una grabación. Los demás coches, los autobuses y los
-    // taxis usan el sintético, que también cubre mientras llega el banco.
+    // El motor del coupé sale de una grabación. Los demás coches, los
+    // autobuses y los taxis usan el sintético, que también cubre mientras
+    // llega el banco.
     const gas=c.speed<-.04?-input.forward:input.forward
     const coupe=!c.bus && !c.work && !personal(c)
     // Sólo se levanta el pie al subir de marcha.
     if(c.gear!==this.marcha){this.sube=c.gear>this.marcha;this.marcha=c.gear}
-    const cerca=coupe && !sim.skate && !sim.voyage && !sim.passenger && !sim.room
+    const libre=!sim.skate && !sim.voyage && !sim.passenger && !sim.room,cerca=coupe && libre
     this.motor.update(cerca?{
       rev:c.rev,gas:input.brake?0:Math.max(0,gas),patina,limite,cambio:this.sube && c.chassis?.shift>0,
       dentro:sim.view===2,lejos:sim.drive?null:sim.toCar
     }:null)
     const grabado=coupe && this.motor.listo,limpio=grabado && cerca && sim.drive
+    // El claxon va en el mismo banco y lo comparten todos los coches,
+    // también los del tráfico.
+    this.coche=libre && sim.drive && !c.bus
+    if(this.coche || sim.traffic?.enabled)this.motor.cargar()
+    this.claxon.update(this.coche && input.horn,sim.view===2)
+    this.ajenos.update(sim.room || sim.passenger || sim.voyage?[]:sim.traffic?.pitidos?.activos||[],this.motor.buffers.claxon,sim)
     set(this.wind.filter.frequency,limpio?900:360,.3)
     set(this.graves.frequency,limpio?260:20,.3)
     const water=fountainSound(sim)

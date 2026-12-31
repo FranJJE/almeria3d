@@ -1,6 +1,6 @@
-"""Prepara el sonido del motor a partir de dos grabaciones CC0.
+"""Prepara los sonidos del coupé a partir de tres grabaciones.
 
-python tools/motor.py ruta/496171_1784475-hq.mp3 ruta/659544_13241413-hq.mp3
+python tools/motor.py ruta/496171_1784475-hq.mp3 ruta/659544_13241413-hq.mp3 ruta/54187_230160-hq.mp3
 Necesita numpy y ffmpeg. Genera assets/motor.bin y src/motor-banco.js.
 Las grabaciones se quedan fuera del repositorio. Los enlaces, los autores y
 la licencia están en docs/referencias.md.
@@ -10,7 +10,7 @@ grabación da un gorgoteo: el ruido del local y el cambio de vueltas hacen que
 cada nota suba y baje varias veces por segundo. En su lugar se mide cuánto
 suena cada orden del cigüeñal a cada régimen y el juego vuelve a formar con
 ello una onda limpia. La segunda aporta el aleteo del turbo al soltar el
-acelerador.
+acelerador y la tercera, el claxon.
 """
 from pathlib import Path
 import argparse
@@ -305,6 +305,19 @@ def suelto(x, a, b, bajo, subida, bajada):
     return y * np.clip(t / subida, 0, 1) * (.5 + .5 * np.cos(np.pi * np.clip((t - (n / SR - bajada)) / bajada, 0, 1)))
 
 
+def claxon(x):
+    """El ataque y un tramo que se repite mientras se mantiene pulsado."""
+    # Las dos bocinas vuelven a coincidir tras 31.439 muestras.
+    inicio, desde, largo = int(.215 * SR), 40800, 31439
+    cruce = int(.08 * SR)
+    y = x[inicio:desde + largo + int(.01 * SR)].copy()
+    a, b = desde - inicio, desde - inicio + largo
+    k = .5 - .5 * np.cos(np.pi * np.arange(cruce) / cruce)
+    y[b - cruce:b] = y[b - cruce:b] * (1 - k) + y[a - cruce:a] * k
+    y[b:] = y[a:a + len(y) - b]
+    return filtrar(y, 120) * np.clip(np.arange(len(y)) / (.003 * SR), 0, 1), (a / SR, b / SR)
+
+
 PASOS = [7, 8, 9, 10, 11, 12, 13, 14, 16, 17, 19, 21, 23, 25, 28, 31, 34, 37, 41, 45, 50, 55, 60, 66, 73, 80, 88, 97,
          107, 118, 130, 143, 157, 173, 190, 209, 230, 253, 279, 307, 337, 371, 408, 449, 494, 544, 598, 658, 724, 796,
          876, 963, 1060, 1166, 1282, 1411, 1552, 1707, 1878, 2066, 2272, 2499, 2749, 3024, 3327, 3660, 4026, 4428,
@@ -353,6 +366,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument('supra', type=Path)
     p.add_argument('valvula', type=Path)
+    p.add_argument('claxon', type=Path)
     p.add_argument('--salida', type=Path, default=BASE)
     p.add_argument('--muestras', type=Path, help='carpeta para guardar cada clip en WAV')
     args = p.parse_args()
@@ -362,9 +376,10 @@ def main():
     tabla, giros, ruido = timbres(filtrar(sin_silbidos(x), 28), fase, nota)
     piezas = []
     v = leer(args.valvula)
+    bocina, repite = claxon(leer(args.claxon))
     for clave, valor, y in (('aire', 1, ruido), ('silbido', SILBIDO, silbido(x)),
                             ('descarga', 0, suelto(x, 25.47, 26.1, 2900, .012, .4)),
-                            ('aleteo', 0, suelto(v, .9, 1.36, 1300, .01, .12))):
+                            ('aleteo', 0, suelto(v, .9, 1.36, 1300, .01, .12)), ('claxon', 0, bocina)):
         piezas.append((clave, valor, y * .92 / np.abs(y).max()))
 
     datos, filas = b'', []
@@ -387,6 +402,8 @@ def main():
         '// aire se repite sin nota y los efectos que suenan una vez llevan un cero.\n'
         f'export const frecuencia={SR}\n'
         'export const piezas={\n' + ',\n'.join(filas) + '\n}\n'
+        '// Tramo del claxon que se repite, en segundos.\n'
+        f'export const claxon=[{repite[0]:.6f},{repite[1]:.6f}]\n'
         '// Amplitud de cada medio orden del cigüeñal, en diezmilésimas, a cada\n'
         '// régimen en rpm. Las fases, en partes de 512, valen para todos.\n'
         'export const timbres={\n' + ',\n'.join(lineas) + '\n}\n'
