@@ -75,6 +75,7 @@ export class StreetLights {
     }
     const nearest=(a,b)=>a.d-b.d
     lamps.sort(nearest);traffic.sort(nearest)
+    this.cerca=lamps.slice(0,16).map(({obj})=>obj)
     const n=Math.min(lamps.length,4+r.quality*4),k=Math.min(traffic.length,2+r.quality)
     scene.int('uLampCount',n);scene.int('uTrafficCount',k)
     for(let i=0;i<n;i++)scene.vec4('uLamp['+i+']',...lamps[i].obj)

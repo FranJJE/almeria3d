@@ -73,6 +73,16 @@ export class Sound {
       osc.connect(gain).connect(this.engine);osc.start()
       return {osc,multiple}
     })
+    // Corte de inyección. Al llegar al límite de vueltas el motor pierde y
+    // recupera fuerza unas quince veces por segundo.
+    this.corte=ctx.createOscillator()
+    this.corte.type='triangle';this.corte.frequency.value=15
+    this.golpeteo=ctx.createGain();this.golpeteo.gain.value=0
+    this.vaiven=ctx.createGain();this.vaiven.gain.value=0
+    this.corte.connect(this.golpeteo).connect(this.engine.gain)
+    this.corte.connect(this.vaiven)
+    for(const {osc} of this.notes)this.vaiven.connect(osc.detune)
+    this.corte.start()
     this.electric=ctx.createGain();this.electric.gain.value=0
     this.rotor=ctx.createOscillator()
     this.rotor.type='sine'
@@ -415,6 +425,11 @@ export class Sound {
     this.ball=ball
     const c=sim.car,t=this.ctx.currentTime,v=Math.abs(sim.rider?.speed??c.speed)
     const set=(slot,value,k=.05)=>slot.setTargetAtTime(value,t,k)
+    // Derrapando con gas las ruedas patinan y el motor se queda arriba.
+    const patina=sim.drive && !c.bus && !sim.room && c.chassis?.patinaje||0
+    const limite=patina*smooth(.84,.96,c.rev)
+    set(this.golpeteo.gain,limite*.085)
+    set(this.vaiven.gain,limite*46)
     const water=fountainSound(sim)
     if(water){
       if(!this.water){
@@ -473,11 +488,11 @@ export class Sound {
     }
     const driver=sim.drive
     const throttle=driver?Math.abs(input.forward):0
-    const rpm=38+152*c.rev+Math.sin(sim.time*18)*.47
+    const rpm=38+152*c.rev+31*limite+Math.sin(sim.time*18)*.47
     set(this.master.gain,.58)
     for(const {osc,multiple} of this.notes)set(osc.frequency,rpm*multiple*(personal(c)?.pitch||1))
-    set(this.engine.gain,driver?.105+.16*throttle+.094*c.rev:.069/(1+sim.toCar*.35))
-    set(this.motorFilter.frequency,143+rpm*2+throttle*263)
+    set(this.engine.gain,driver?.105+.16*throttle+.094*c.rev+.045*patina:.069/(1+sim.toCar*.35))
+    set(this.motorFilter.frequency,143+rpm*2+throttle*263+patina*480)
     set(this.wind.gain,.038+(sim.rider?.149*v/6.95:.25*v/45))
     const wash=sim.city?.tunnel
     set(this.road.gain,wash?.active?.175+.031*Math.sin(sim.time*9.6):driver?.12*v/45:sim.rider?.081*v/6.95:.003)

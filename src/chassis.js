@@ -31,7 +31,7 @@ export function bodyFrame(c,base=pose(c.x,c.y,c.z,c.yaw,c.pitch,c.roll)){
 const axis=value=>({value,velocity:0})
 function suspension(b){
   return {body:b,heights:new Float64Array(4),offsets:new Float64Array(4),
-    bounce:axis(0),roll:axis(0),pitch:axis(0),side:0,yawRate:0,shift:0,derrape:0,deriva:false,lado:0,angulo:0,patina:0,sostiene:false,mano:false,tirado:false}
+    bounce:axis(0),roll:axis(0),pitch:axis(0),side:0,yawRate:0,shift:0,derrape:0,deriva:false,lado:0,angulo:0,patina:0,patinaje:0,sostiene:false,mano:false,tirado:false}
 }
 
 // Use the same kerb height and gaps (junctions, taxi ranks and parking

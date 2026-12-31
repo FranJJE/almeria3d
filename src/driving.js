@@ -7,6 +7,7 @@ import { parkingSpeed } from './mall-plan.js'
 import { beltLimit } from './tunnel.js'
 import { leaveRank } from './taxista.js'
 import { marcar } from './huellas.js'
+import { quemar } from './humo.js'
 import { atropellar,chocar,frenarDerrape,paredCercana } from './golpes.js'
 
 const gravity=9.81
@@ -45,7 +46,19 @@ function gearbox(c,s,gas,top,dt,v=Math.abs(c.speed)){
   }
   const normalized=v/(c.gear<0?14:top*ratios[c.gear-1])
   const clutch=.126+Math.abs(gas)*.127*(1-smooth(0,4,v))
-  c.rev=damp(c.rev,clamp(normalized,clutch,1),s.shift?14:10,dt)
+  // Si las ruedas motrices patinan, el motor sube hasta el corte.
+  const rev=clamp(normalized,clutch,1)
+  c.rev=damp(c.rev,mix(rev,Math.max(rev,.97),s.patinaje),s.shift?14:10,dt)
+}
+
+// De lado y con el acelerador pisado, las ruedas motrices giran más deprisa
+// que el suelo. El cuentavueltas, el sonido y el humo comparten este valor,
+// de cero a uno. También cuenta con el freno de mano echado: el embrague
+// suelta el motor mientras las ruedas arrastran.
+function patinar(s,input,brake,dt){
+  const goal=(s.deriva || s.derrape>0) && !brake?Math.max(0,input.forward):0
+  s.patinaje=damp(s.patinaje,goal,goal>s.patinaje?7:4.5,dt)
+  if(!goal && s.patinaje<.01)s.patinaje=0
 }
 
 function surface(city,c,b){
@@ -353,11 +366,13 @@ export function driveCar(sim,dt,input){
     if(c.signal*c.steer>.093 && speed>.54)c.turned=true
     if(c.turned && c.signal*c.steer<.028)c.signal=0
   }
+  patinar(s,input,brake,dt)
   if(s.derrape>0){
     c.speed=old
     s.deriva=false
     skid(sim,c,s,b,grip,brake || hand,dt)
     marcar(sim,c,s,b)
+    quemar(sim,c,s,b,grip,dt)
     gearbox(c,s,gas,model?.max??45,dt)
     fitChassis(c,sim.city,dt,(c.speed-old)/dt,s.side*3)
     if(sim.exitRequested && Math.abs(c.speed)<.15)sim.exitVehicle()
@@ -369,6 +384,7 @@ export function driveCar(sim,dt,input){
     const lateral=drift(sim,c,s,b,model,input,brake,hand,grip,dt)
     if(locked && c.wheels)c.wheels.set(locked,2)
     marcar(sim,c,s,b)
+    quemar(sim,c,s,b,grip,dt)
     // De lado, las ruedas motrices giran al ritmo de toda la velocidad.
     gearbox(c,s,hand?0:gas,model?.max??45,dt,len2(c.speed,s.side))
     fitChassis(c,sim.city,dt,(c.speed-old)/dt,lateral)

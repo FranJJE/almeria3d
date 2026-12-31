@@ -693,6 +693,8 @@ Abre [el garaje](https://almeria3d.es/?garaje) o pulsa **I** durante el juego. E
 
 En marcha, gira y da un toque al freno de mano con **Mayús**, **LB** en el mando o el botón **Mano**. Mantén el acelerador a fondo y el volante hacia la curva para tomarla de lado. Da toques al acelerador para cerrar o abrir el derrape. Para salir, suelta el volante o el acelerador y el coche se enderezará poco a poco. Si giras hacia el otro lado, saldrás antes. Con otro toque de freno de mano puedes enlazar una curva con la siguiente. Si lo mantienes pulsado, el coche se cruza más y pierde velocidad, lo que sirve para dar media vuelta.
 
+Mientras derrapas con el acelerador pisado, las ruedas traseras patinan, el motor sube hasta el corte y los neumáticos echan humo. Al principio son dos hilos. La goma se va calentando y en unos cinco segundos se convierte en una nube, que se queda flotando y se la lleva la brisa. Si sueltas el acelerador deja de salir, y si enlazas otra curva enseguida vuelve con fuerza porque las ruedas siguen calientes. En arena, césped o tierra las ruedas no humean.
+
 ## En bicicleta
 
 Busca **M → Lugares → Bicicletas** o escribe «aparcabicis» en el mapa. Acércate a la bici que quieras y pulsa **F**, **A** en el mando o el botón de la bici. En un soporte compartido, **G** saca el patinete. También puedes salir desde [Nueva Andalucía](https://almeria3d.es/?real&offline&barrio=Nueva%20Andaluc%C3%ADa&vista=Bicicleta) o usar **Qué hacer → Coger una bicicleta** para empezar ya montado.
