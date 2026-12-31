@@ -3,7 +3,7 @@ import { readFile,writeFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import { textures } from '../src/mesh.js'
 import { laminas } from '../src/misiones.js'
-import { assemble } from '../src/pack.js'
+import { assemble,bancos } from '../src/pack.js'
 import { gamePage } from './creditos.mjs'
 
 const root=fileURLToPath(new URL('../',import.meta.url))
@@ -22,8 +22,10 @@ for(const name of textures.concat('cielo',laminas)){
   const img=await readFile(root+'assets/'+name+'.webp')
   files[name]='data:image/webp;base64,'+img.toString('base64')
 }
-const voices=await readFile(root+'assets/avisos.bin')
-files.avisos='data:application/octet-stream;base64,'+voices.toString('base64')
+for(const name of bancos){
+  const banco=await readFile(root+'assets/'+name+'.bin')
+  files[name]='data:application/octet-stream;base64,'+banco.toString('base64')
+}
 html=html.replace(/  <script id="local-launch">.*?<\/script>\n/,'')
   .replace('<link rel="stylesheet" href="src/style.css">',()=>'<style>\n'+css+'</style>')
   .replace('<script type="module" src="src/main.js"></script>','<!--game-scripts-->')

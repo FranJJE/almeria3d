@@ -695,6 +695,8 @@ En marcha, gira y da un toque al freno de mano con **Mayús**, **LB** en el mand
 
 Mientras derrapas con el acelerador pisado, las ruedas traseras patinan, el motor sube hasta el corte y los neumáticos echan humo. Al principio son dos hilos. La goma se va calentando y en unos cinco segundos se convierte en una nube, que se queda flotando y se la lleva la brisa. Si sueltas el acelerador deja de salir, y si enlazas otra curva enseguida vuelve con fuerza porque las ruedas siguen calientes. En arena, césped o tierra las ruedas no humean.
 
+El motor del coupé deportivo toma su timbre de la grabación de un Toyota Supra turbo. Pisa a fondo y espera a que cargue el turbo: el silbido sube con las vueltas. Al levantar el pie o cambiar de marcha se oye la válvula de descarga, más fuerte cuanta más presión llevaba. Desde dentro del coche llega más apagado. Los demás modelos del garaje conservan su sonido sintético.
+
 ## En bicicleta
 
 Busca **M → Lugares → Bicicletas** o escribe «aparcabicis» en el mapa. Acércate a la bici que quieras y pulsa **F**, **A** en el mando o el botón de la bici. En un soporte compartido, **G** saca el patinete. También puedes salir desde [Nueva Andalucía](https://almeria3d.es/?real&offline&barrio=Nueva%20Andaluc%C3%ADa&vista=Bicicleta) o usar **Qué hacer → Coger una bicicleta** para empezar ya montado.

@@ -1,5 +1,7 @@
 // The source template is captured by the build, before any settings, DOM
 // updates or user-provided street names are rendered. All map data is base64.
+// Los bancos de sonido viajan con las texturas, pero no son imágenes.
+export const bancos=['avisos','motor']
 export function assemble(template,assets,code,data=''){
   if(!template.includes('<!--game-scripts-->') || !/^[A-Za-z0-9+/=]*$/.test(data))
     throw new Error('Plantilla de juego no válida.')
@@ -36,7 +38,7 @@ async function webGame(b64){
   const code=await (await get(document.getElementById('game-code').src)).text()
   for(const [name,path] of Object.entries(globalThis.ALMERIA_FILES)){
     const bytes=await (await get(path)).arrayBuffer()
-    const mime=name==='avisos'?'application/octet-stream':'image/webp'
+    const mime=bancos.includes(name)?'application/octet-stream':'image/webp'
     files[name]='data:'+mime+';base64,'+base64Bytes(new Uint8Array(bytes))
   }
   return assemble(globalThis.ALMERIA_TEMPLATE,files,code,b64)
